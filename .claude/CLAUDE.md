@@ -13,11 +13,12 @@ Stand: 1 oktober 2026, opgezet vanuit een Claude Code-sessie in watchcafe.eu.
 
 ## Architectuur
 
-Vanilla HTML/CSS/JS, geen build-stap. Elke pagina is grotendeels zelfstandig (CSS en JS inline), behalve Range Card. Geen gedeelde nav of thema zoals op watchcafe.eu. Externe bron: Google Fonts op de meeste pagina's.
+Vanilla HTML/CSS/JS, geen build-stap. Elke pagina is grotendeels zelfstandig (CSS en JS inline), behalve Range Card en Telefooncentrale. Geen gedeelde nav of thema zoals op watchcafe.eu. Externe bron: Google Fonts op de meeste pagina's.
 
 | Pad | Rol |
 | --- | --- |
 | `index.html` | Homepage "Projecten": tegels uit de `PROJECTEN`-array in het script (titel, tekst, url, kleur, hoog, nav). Taal: NL |
+| `centrale/` | Telefooncentrale: interactieve uitleg over de analoge (hefdraaikiezer-)centrale. NL |
 | `rangecard/` | Range Card: ballistiek/holdover-calculator voor luchtdruk. Eigen `README.md` met alle details |
 | `domeinen/index.html` + `domeinen.txt` | Domeinnamen te koop: nep-websiteje per domein met verkooptekst en contactformulier. NL/EN |
 | `hoofdkwartier/index.html` | Archief: eerdere homepage in spionagestijl (UV-lamp, codewoord) |
@@ -30,6 +31,7 @@ localStorage-keys:
 - `rc.theme`, `rc.view`, `rc.state`: Range Card (alles met prefix `rc.`).
 - `crashalot-taal`: taalkeuze op de domeinenpagina.
 - `crashalot-toegang`: ontgrendeld-status van het hoofdkwartier.
+- `centrale.theme`, `centrale.geluid`: Telefooncentrale (licht/donker, geluid aan/uit).
 
 ## Domeinen
 
@@ -49,6 +51,14 @@ localStorage-keys:
 - `check.html` is een validatiepagina, niet gelinkt vanuit de app.
 - UI in het Engels.
 
+## Telefooncentrale
+
+- Bestanden in `centrale/`: `index.html` (alle teksten), `theme.css` (alle kleuren, licht/donker), `app.css` (alleen layout), `audio.js` (Web Audio, geen DOM), `centrale.js` (model van de centrale, geen DOM), `toestel.js` (kiesschijf + scoop), `kiezer.js` (hefdraaikiezer-tekening), `ui.js` (koppelt alles).
+- `telefoonboek.txt`: één abonnee per regel, `nummer | naam | gedrag | wat ze zeggen`; gedrag `neemt-op`, `bezet`, `neemt-niet-op`, `eigen`. Alleen nummers 2xxx en 3xxx kunnen bestaan (bedrade niveaus van de 1e groepskiezer, `BEDRADE_DUIZENDTALLEN` in `centrale.js`). Eigen nummer: 2417.
+- Kiesschijf: gat i rust op -20-30·i graden, aanslag op 45; terug met 300°/s geeft 10 pulsen/s (60/40 ms). Pulsen = floor((draaihoek-35)/30).
+- Tijdlijn-feiten met bronnen in de footer (KPN, telefoonmuseum.com, Computable). Haarlem 1925 (KPN) en Amsterdam-Zuid 1911 (telefoonmuseum) staan er bewust allebei, met de vermelding dat bronnen verschillen.
+
 ## Open punten
 
 - [ ] De root-`README.md` is vrijwel leeg.
+- [ ] Telefooncentrale: de KPN-bron (Haarlem 1925) gaf een 403 bij automatisch ophalen en is niet zelf nagelezen.
