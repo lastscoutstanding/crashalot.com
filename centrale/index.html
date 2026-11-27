@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De telefooncentrale</title>
+<meta name="description" content="Interactieve uitleg over de analoge telefooncentrale: kiesschijf, pulsen, hefdraaikiezers, tonen en de telefoniste.">
+<script>
+  // Anti-flash: apply the saved theme before the first paint
+  try { var t = localStorage.getItem("centrale.theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="kop">
+  <div class="wrap kop-binnen">
+    <a class="kop-terug" href="/">crashalot.com</a>
+    <nav class="kop-nav" aria-label="Onderdelen">
+      <a href="#toestel">Toestel</a>
+      <a href="#kiezer">Kiezer</a>
+      <a href="#centrale">Centrale</a>
+      <a href="#traceren">Traceren</a>
+      <a href="#signalen">Signalen</a>
+      <a href="#telefoniste">Telefoniste</a>
+      <a href="#tijdlijn">Tijdlijn</a>
+    </nav>
+    <div class="kop-knoppen">
+      <button class="knop klein" id="geluidKnop" aria-pressed="true" title="Geluid aan/uit">Geluid aan</button>
+      <button class="knop klein" id="themaKnop" title="Licht of donker">Licht/donker</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 1. HET TOESTEL ============ -->
+<section id="toestel" class="wrap sectie hero">
+  <div class="hero-tekst">
+    <div class="kicker">1 · Het toestel</div>
+    <h1>Bellen met een draaischijf</h1>
+    <p class="lead">Lang voor er chips waren, werd elk telefoongesprek doorgeschakeld door klikkende relais en draaiende contactarmen. Je telefoon had daarbij maar één taak: op het goede moment de stroom aan- en uitzetten.</p>
+    <ol class="stappen">
+      <li><b>Neem de hoorn op.</b> Klik op de hoorn, of druk op <kbd>H</kbd>.</li>
+      <li><b>Kies.</b> Steek je vinger (of muis) in het gat van een cijfer en draai met de klok mee tot de messing aanslag. Tikken op een cijfer draait hem vanzelf. Toetsen <kbd>0</kbd>–<kbd>9</kbd> werken ook.</li>
+      <li><b>Laat los</b> en kijk wat de stroom doet.</li>
+    </ol>
+  </div>
+
+  <div class="hero-toestel">
+    <div id="toestelHouder" class="toestel-houder"></div>
+    <button class="knop" id="haakKnop">Hoorn opnemen</button>
+  </div>
+
+  <div class="hero-meter">
+    <div class="status-regel"><span class="lamp" id="lusLamp"></span> <span id="statusTekst">Hoorn ligt erop. Geen stroom in de lus.</span></div>
+    <div class="gekozen-rij">
+      <div class="gekozen" id="gekozen" aria-live="polite"><span class="leeg">____</span></div>
+      <div class="pulsteller"><span id="pulsTeller">0</span> <span id="pulsWoord">pulsen</span></div>
+    </div>
+    <div class="scoop">
+      <div class="scoop-kop"><span>LUSSTROOM</span><span id="scoopWaarde">0 mA</span></div>
+      <canvas id="scoop" aria-label="Oscilloscoop met de lusstroom van je toestel"></canvas>
+      <div class="scoop-voet"><span>4 s</span><span>10 pulsen/s · 60 ms open · 40 ms dicht</span></div>
+    </div>
+    <p class="melding" id="toestelMelding" aria-live="polite"></p>
+  </div>
+
+  <div class="uitleg drie">
+    <div>
+      <h3>De lus</h3>
+      <p>Twee koperdraden lopen van je huis naar de centrale: de a- en de b-draad. Ligt de hoorn op de haak, dan is de stroomkring open. Neem je op, dan sluit de haakschakelaar de lus en loopt er een kleine gelijkstroom. Daaraan ziet de centrale dat je wilt bellen. Ze antwoordt met de <em>kiestoon</em>.</p>
+    </div>
+    <div>
+      <h3>Pulsen tellen</h3>
+      <p>Kiezen is niets anders dan de lus heel even onderbreken. Bij het terugdraaien opent een contactje in de schijf de lus tien keer per seconde: 60 ms open, 40 ms dicht. Een 1 geeft één puls, een 9 negen, en de 0 tien. Een regelaar in de schijf zorgt dat hij altijd even snel terugdraait.</p>
+    </div>
+    <div>
+      <h3>Te vroeg losgelaten?</h3>
+      <p>De centrale ziet geen cijfers, alleen pulsen. Laat je de schijf los voor de aanslag, dan draait hij minder ver terug en tel je minder pulsen. Draai je de 4 maar half, dan kiest de centrale misschien een 2. Probeer maar: je belt dan gewoon een ander nummer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. DE HEFDRAAIKIEZER ============ -->
+<section id="kiezer" class="wrap sectie">
+  <div class="kicker">2 · De hefdraaikiezer</div>
+  <h2>Eerst omhoog, dan rond</h2>
+  <p class="lead">Het hart van de centrale is de hefdraaikiezer. Het idee is van de Amerikaan Almon Strowger; in Nederland stond vooral de versie van Siemens in de rekken. Een as met een contactarm staat in een halve cirkel van contacten: <b>10 niveaus boven elkaar, met 10 contacten per niveau</b>. Samen zijn dat 100 mogelijke aansluitingen.</p>
+
+  <div class="kiezer-opzet">
+    <figure class="kiezer-fig">
+      <div id="kiezerZij"></div>
+      <figcaption>Zijaanzicht: elke puls laat de <b>hefmagneet</b> de as één tand omhoog trekken.</figcaption>
+    </figure>
+    <figure class="kiezer-fig">
+      <div id="kiezerBoven"></div>
+      <figcaption>Bovenaanzicht: daarna draait de <b>draaimagneet</b> de arm contact voor contact verder.</figcaption>
+    </figure>
+    <div class="kiezer-paneel">
+      <div class="kiezer-stand" id="kiezerStand">In rust</div>
+      <p class="kiezer-vraag" id="kiezerVraag">Kies het <b>eerste cijfer</b>: zoveel stappen gaat de arm omhoog.</p>
+      <div class="cijfertoetsen" id="kiezerToetsen" role="group" aria-label="Cijfer kiezen"></div>
+      <button class="knop" id="kiezerTerug">Terugvallen</button>
+      <label class="schakel"><input type="checkbox" id="kiezerVolg" checked> Laat zien wat de <select id="kiezerWelke" aria-label="Welke kiezer volgen">
+        <option value="ek">eindkiezer</option>
+        <option value="gk1">1e groepskiezer</option>
+        <option value="gk2">2e groepskiezer</option>
+        <option value="lz">lijnzoeker</option>
+      </select> doet als je belt</label>
+    </div>
+  </div>
+
+  <div class="uitleg drie">
+    <div>
+      <h3>Heffen</h3>
+      <p>Elke stroompuls trekt de hefmagneet één keer aan. Een pal grijpt in de tanden van de as en tilt die één niveau op. Een tweede pal houdt hem daar vast. Na het eerste cijfer staat de arm op de goede hoogte.</p>
+    </div>
+    <div>
+      <h3>Draaien</h3>
+      <p>Bij een <em>eindkiezer</em> bepaalt het tweede cijfer hoe ver de draaimagneet de arm ronddraait. Een <em>groepskiezer</em> draait na het heffen vanzelf door tot het eerste vrije contact. Het maakt niet uit welke lijn hij pakt, als hij maar naar de goede groep gaat.</p>
+    </div>
+    <div>
+      <h3>Stap 11 en terugvallen</h3>
+      <p>Is op een niveau alles bezet, dan draait de arm door naar een elfde stand. Dat contact geeft de bezettoon. Bij ophangen valt de arm terug: eerst draait hij terug, daarna zakt hij onder zijn eigen gewicht naar beneden. Dat geeft het typische geratel.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. DE HELE CENTRALE ============ -->
+<section id="centrale" class="wrap sectie">
+  <div class="kicker">3 · De centrale</div>
+  <h2>Van jouw toestel naar de ander</h2>
+  <p class="lead">Eén kiezer heeft maar 100 contacten. Voor een net met 10.000 nummers schakel je er dus een paar achter elkaar. Elk cijfer stuurt de volgende kiezer aan. Jouw nummer is <b>2417</b>.</p>
+
+  <ol class="schema" id="schema" aria-label="De weg van het gesprek door de centrale"></ol>
+
+  <div class="centrale-onder">
+    <div class="paneel">
+      <h3>Bedienen</h3>
+      <div class="bedien-rij">
+        <button class="knop" id="haakKnop2">Hoorn opnemen</button>
+        <div class="gekozen klein" id="gekozen2"><span class="leeg">____</span></div>
+      </div>
+      <div class="cijfertoetsen" id="schemaToetsen" role="group" aria-label="Kiezen"></div>
+      <p class="hint">De toetsen draaien de kiesschijf bovenaan voor je.</p>
+      <h3>Telefoonboek</h3>
+      <ul class="boek" id="boek"></ul>
+      <p class="hint">Of verzin zelf een nummer. Nummers die niet met 2 of 3 beginnen lopen al bij de eerste kiezer vast.</p>
+    </div>
+    <div class="paneel logboek-paneel">
+      <h3>Wat er gebeurt</h3>
+      <ol class="logboek" id="logboek" aria-live="polite"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. TRACEREN ============ -->
+<section id="traceren" class="wrap sectie">
+  <div class="kicker">4 · Traceren</div>
+  <h2>Wie belt daar?</h2>
+  <p class="lead">Een nummerweergave bestond niet. Wilde iemand weten waar een (anoniem) telefoontje vandaan kwam, dan ging een monteur het rek in. Hij volgde de verbinding met de hand terug, kiezer voor kiezer. Zijn houvast was de <b>c-draad</b>: de derde draad die elke bezette kiezer onder spanning houdt.</p>
+
+  <ol class="spoor" id="spoor" aria-label="Spoor van de monteur"></ol>
+
+  <div class="spoor-bediening">
+    <button class="knop vol" id="traceerKnop" disabled>Traceer dit gesprek</button>
+    <label class="schakel"><input type="checkbox" id="vasthouden"> Verbinding vasthouden</label>
+    <button class="knop" id="belAnnie">Bel 2730 (neemt niet op)</button>
+  </div>
+  <p class="melding" id="spoorMelding" aria-live="polite">Bel eerst iemand. Tante Annie (2730) neemt nooit op, dus dan heb je alle tijd.</p>
+
+  <div class="uitleg twee">
+    <div>
+      <h3>Waarom het spoor verdwijnt</h3>
+      <p>De kiezers blijven alleen staan zolang er stroom over de c-draad loopt, en die loopt alleen zolang de beller de lus dicht houdt. Hangt de beller op, dan vallen alle kiezers terug. Er is dan nergens meer te zien wie er belde. De monteur moest dus snel zijn.</p>
+    </div>
+    <div>
+      <h3>Vasthouden</h3>
+      <p>Daarom konden sommige lijnen de verbinding vanaf de gebelde kant vasthouden. Zet je <em>verbinding vasthouden</em> aan, dan blijft de c-draad onder spanning, ook als de beller ophangt. Pas als de monteur klaar is, valt alles terug.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. SIGNALEN ============ -->
+<section id="signalen" class="wrap sectie">
+  <div class="kicker">5 · Signalen en spanningen</div>
+  <h2>Wat er over de draad gaat</h2>
+  <p class="lead">Over dezelfde twee draden gaan voeding, belstroom, tonen en je stem. Klik om te luisteren. Zet je geluid niet te hard: dit zijn kale sinustonen.</p>
+  <div class="signalen" id="signaalLijst"></div>
+  <p class="noot">425 Hz is de Europese standaardtoon die je in Nederland lang hoorde. Oudere centrales klonken soms net iets anders. Spanningen en tijden zijn typische waarden, geen exacte specificatie van één centrale.</p>
+</section>
+
+<!-- ============ 6. TELEFONISTE ============ -->
+<section id="telefoniste" class="wrap sectie">
+  <div class="kicker">6 · Vóór de kiezers</div>
+  <h2>De telefoniste</h2>
+  <div class="telefoniste">
+    <div>
+      <p class="lead">De eerste centrales werden met de hand bediend. Belde je, dan viel bij de telefoniste een klepje met jouw nummer. Zij stak de <b>antwoordstekker</b> in jouw jack en vroeg: <em>“Centrale, welk nummer?”</em> Daarna stak ze de <b>belstekker</b> van hetzelfde snoerpaar in het jack van de ander en liet daar met de <b>belsleutel</b> de bel gaan.</p>
+      <p>Probeer het zelf:</p>
+      <ol class="stappen" id="bordStappen">
+        <li data-stap="0">Laat iemand bellen.</li>
+        <li data-stap="1">Klik op het jack onder het gevallen klepje.</li>
+        <li data-stap="2">Klik op het jack van het gevraagde nummer.</li>
+        <li data-stap="3">Druk op de belsleutel.</li>
+      </ol>
+      <div class="bord-knoppen">
+        <button class="knop vol" id="bordBel">Laat iemand bellen</button>
+        <button class="knop" id="bordSleutel" disabled>Belsleutel</button>
+        <button class="knop" id="bordReset">Stekkers eruit</button>
+      </div>
+      <p class="melding" id="bordMelding" aria-live="polite"></p>
+    </div>
+    <div id="bord" class="bord-houder"></div>
+  </div>
+</section>
+
+<!-- ============ 7. TIJDLIJN ============ -->
+<section id="tijdlijn" class="wrap sectie">
+  <div class="kicker">7 · Tijdlijn</div>
+  <h2>Van slinger naar chip</h2>
+  <ol class="tijdlijn">
+    <li><span class="jaar">1876</span><div><b>Alexander Graham Bell</b> krijgt in de Verenigde Staten patent op de telefoon.</div></li>
+    <li><span class="jaar">1881</span><div>Op 1 juni opent de Nederlandsche Bell-Telephoon Maatschappij in <b>Amsterdam</b> het eerste openbare telefoonnet van Nederland. <a href="#bron-kpn" class="bron">[1]</a> <a href="#bron-museum" class="bron">[2]</a></div></li>
+    <li><span class="jaar">1891</span><div><b>Almon Strowger</b> krijgt patent op zijn automatische kiezer (aangevraagd in 1889). Het verhaal gaat dat hij, begrafenisondernemer in Kansas City, dacht dat een telefoniste zijn klanten doorverbond met een concurrent.</div></li>
+    <li><span class="jaar">1892</span><div>In La Porte (Indiana, VS) gaat de eerste openbare centrale met Strowger-kiezers open.</div></li>
+    <li><span class="jaar">1907</span><div>De cacaofabriek van <b>Van Houten in Weesp</b> krijgt een van de eerste automatische (bedrijfs)centrales van Europa. <a href="#bron-museum" class="bron">[2]</a></div></li>
+    <li><span class="jaar">1911</span><div><b>Amsterdam-Zuid</b>: de eerste halfautomatische openbare centrale van Nederland, gebouwd door Siemens &amp; Halske onder Strowger-licentie. <a href="#bron-museum" class="bron">[2]</a></div></li>
+    <li><span class="jaar">1922</span><div>De eerste volautomatische centrales: Amsterdam (Siemens) en Den Haag (Bell 7A). <a href="#bron-museum" class="bron">[2]</a></div></li>
+    <li><span class="jaar">1925</span><div>Volgens KPN gaat in <b>Haarlem</b> de eerste automatische telefooncentrale van Nederland in gebruik. <a href="#bron-kpn" class="bron">[1]</a><p class="twijfel">Bronnen verschillen hier. Het hangt ervan af wat je ‘eerste’ en ‘automatisch’ noemt: half- of volautomatisch, een openbaar net of een bedrijf, de gemeente Amsterdam of het Rijk.</p></div></li>
+    <li><span class="jaar">1960</span><div>Scheerwolde is de laatste handbediende lokale centrale die automatisch wordt. <a href="#bron-museum" class="bron">[2]</a></div></li>
+    <li><span class="jaar">1962</span><div>De automatisering van het Nederlandse telefoonnet is voltooid; een postzegel herdenkt het. Volgens het telefoonmuseum is Warffum de laatste plaats en is Nederland na Zwitserland het tweede land met een volledig automatisch net. <a href="#bron-museum" class="bron">[2]</a></div></li>
+    <li><span class="jaar">1980+</span><div><b>Digitaal.</b> Computergestuurde centrales vervangen de hefdraaikiezers, en drukknoppen met tonen vervangen de pulsen. De kiezers ratelen niet meer.</div></li>
+  </ol>
+</section>
+
+<footer class="wrap voet">
+  <h3>Wat hier vereenvoudigd is</h3>
+  <p>Een echte centrale had meer relais per kiezer, voerde de a-, b- en c-draad allemaal door elke kiezer en had veel meer kiezers parallel. Hier telt de centrale 10.000 nummers, maar zijn alleen de duizendtallen 2 en 3 aangesloten. Welke uitgangen bezet zijn, is willekeurig. Tijden, spanningen en tonen zijn typische waarden.</p>
+  <h3>Bronnen</h3>
+  <ol class="bronnen">
+    <li id="bron-kpn"><a href="https://www.kpn.com/beleef-xs4all/blog/geschiedenis-telefonie">KPN: Geschiedenis van de telefonie</a></li>
+    <li id="bron-museum"><a href="https://www.telefoonmuseum.com/timeline/">Telefoonmuseum: tijdlijn</a></li>
+    <li id="bron-computable"><a href="https://www.computable.nl/?p=242147">Computable: over de voorkeur van de Rijkstelefoon voor Siemens-hefdraaikiezers</a></li>
+  </ol>
+  <p class="klein"><a href="/">← crashalot.com</a></p>
+</footer>
+
+</main>
+
+<script src="audio.js"></script>
+<script src="centrale.js"></script>
+<script src="toestel.js"></script>
+<script src="kiezer.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

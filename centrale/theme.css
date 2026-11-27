@@ -1,0 +1,210 @@
+/* =========================================================
+   theme.css — all colours. app.css is layout only.
+   Light = paper, dark = basement exchange.
+   ========================================================= */
+:root {
+    color-scheme: light;
+    --papier: #efe9dc;
+    --vlak: #f8f4ea;
+    --vlak-2: #ebe4d4;
+    --inkt: #1c1916;
+    --inkt-zacht: #5d554b;
+    --lijn: #d6cdbb;
+    --bakeliet: #1b1815;
+    --bakeliet-glans: #4a433b;
+    --cijferring: #e9e1cf;
+    --rek: #2f5a45;
+    --rek-licht: #dbe7de;
+    --rek-tekst: #ffffff;
+    --messing: #b08a3e;
+    --koper: #b5653a;
+    --stroom: #cf3524;
+    --stroom-zacht: #cf352422;
+    --bezet: #9d9486;
+    --scherm: #0f1a14;
+    --scherm-tekst: #cfe9d6;
+    --scherm-zacht: #6f8f7a;
+    --scherm-spoor: #6fe09a;
+    --scherm-raster: #1f3328;
+    --hout: #7a4b2a;
+    --hout-donker: #4e2f1a;
+    --focus: #2f5a45;
+    --toestel-rand: #00000000;
+    --toestel-schaduw: #00000022;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --papier: #13110f;
+        --vlak: #1d1a17;
+        --vlak-2: #26221e;
+        --inkt: #ece5d8;
+        --inkt-zacht: #a89e8f;
+        --lijn: #36312a;
+        --bakeliet: #0a0908;
+        --bakeliet-glans: #5a5244;
+        --cijferring: #d9d0bc;
+        --rek: #5c9a78;
+        --rek-licht: #1b2a22;
+        --rek-tekst: #0d1410;
+        --messing: #d4ad5c;
+        --koper: #d98256;
+        --stroom: #ff5b47;
+        --stroom-zacht: #ff5b4726;
+        --bezet: #6b645a;
+        --hout: #5c3a22;
+        --hout-donker: #3a2414;
+        --focus: #8fd0aa;
+        --toestel-rand: #ffffff2e;
+        --toestel-schaduw: #00000088;
+    }
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --papier: #13110f;
+    --vlak: #1d1a17;
+    --vlak-2: #26221e;
+    --inkt: #ece5d8;
+    --inkt-zacht: #a89e8f;
+    --lijn: #36312a;
+    --bakeliet: #0a0908;
+    --bakeliet-glans: #5a5244;
+    --cijferring: #d9d0bc;
+    --rek: #5c9a78;
+    --rek-licht: #1b2a22;
+    --rek-tekst: #0d1410;
+    --messing: #d4ad5c;
+    --koper: #d98256;
+    --stroom: #ff5b47;
+    --stroom-zacht: #ff5b4726;
+    --bezet: #6b645a;
+    --hout: #5c3a22;
+    --hout-donker: #3a2414;
+    --focus: #8fd0aa;
+    --toestel-rand: #ffffff2e;
+    --toestel-schaduw: #00000088;
+}
+
+body { background: var(--papier); color: var(--inkt); }
+a { color: var(--rek); }
+.kop { background: color-mix(in srgb, var(--papier) 88%, transparent); border-bottom: 1px solid var(--lijn); }
+.kop-terug, .kop-nav a { color: var(--inkt-zacht); }
+.kop-nav a:hover { color: var(--inkt); }
+.kicker { color: var(--rek); }
+.lead, .hint, .noot, .kaart-sub, .signaal-spec, .klein, .tijdlijn .twijfel { color: var(--inkt-zacht); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.knop { background: var(--vlak); color: var(--inkt); border: 1px solid var(--lijn); }
+.knop:hover:not(:disabled) { border-color: var(--rek); }
+.knop.vol { background: var(--rek); border-color: var(--rek); color: var(--rek-tekst); }
+.knop.speelt { background: var(--stroom); border-color: var(--stroom); color: #fff; }
+.toets { background: var(--bakeliet); color: var(--cijferring); border: 2px solid var(--bakeliet-glans); }
+.toets:hover { border-color: var(--messing); }
+kbd { background: var(--vlak-2); border: 1px solid var(--lijn); color: var(--inkt); }
+
+/* phone */
+.wiel-schijf { fill: #141210; opacity: .93; }
+.toestel-rand { stroke: var(--toestel-rand); stroke-width: 1.5; }
+.toestel-schaduw { fill: var(--toestel-schaduw); }
+.schijf-cijfer, .schijf-tekst { fill: #1c1916; }
+.hoorn, .haak-knop { cursor: pointer; }
+.lamp { background: var(--bezet); }
+.lamp.aan { background: var(--stroom); box-shadow: 0 0 8px var(--stroom); }
+.gekozen .leeg { color: var(--lijn); }
+.melding { color: var(--stroom); }
+
+/* oscilloscope & log */
+.scoop { background: var(--scherm); border-color: var(--bakeliet); box-shadow: inset 0 0 30px #000a; }
+.scoop-kop, .scoop-voet { color: #8fbf9f; }
+.logboek { background: var(--scherm); color: var(--scherm-tekst); }
+.logboek .t { color: var(--scherm-zacht); }
+.logboek .stroom { color: #ff9a8a; }
+.logboek .fout { color: #ffc36b; }
+.logboek .spraak { color: #fff; font-style: italic; }
+.logboek .spoor, .logboek .spoor-klaar { color: #e8c77a; }
+.logboek .scheiding { color: var(--scherm-zacht); border-top: 1px dashed #2c4436; }
+
+/* selector drawings */
+.kiezer-fig, .paneel, .signaal, .kaart, .spoor-node .node-blok { background: var(--vlak); border: 1px solid var(--lijn); }
+.kiezer-fig { background: var(--rek-licht); border-color: transparent; }
+.bank-laag { fill: var(--koper); opacity: .35; }
+.bank-boog { fill: none; stroke: var(--koper); stroke-width: 10; opacity: .25; stroke-linecap: round; }
+.pin { fill: var(--koper); opacity: .7; }
+.pin.rij { opacity: 1; }
+.pin.bezet { fill: var(--bezet); opacity: 1; }
+.pin.geen { fill: none; stroke: var(--bezet); stroke-dasharray: 2 2; }
+.pin.raak { fill: var(--messing); opacity: 1; }
+.pin.stroom { fill: var(--stroom); opacity: 1; }
+.pin.elf { fill: var(--inkt-zacht); }
+.as { fill: var(--inkt-zacht); }
+.tand { fill: var(--inkt-zacht); }
+.arm { stroke: var(--messing); }
+.naaf { fill: var(--rek); }
+.naaf-tekst { fill: var(--rek-tekst); }
+.as-label { fill: var(--inkt-zacht); }
+.magneet rect { fill: var(--rek); }
+.magneet text { fill: var(--rek-tekst); }
+.magneet.aan rect { fill: var(--stroom); }
+
+/* exchange diagram */
+.kaart-draad { background: var(--lijn); }
+.kaart.in-gebruik { border-color: var(--messing); }
+.kaart.stroom { border-color: var(--stroom); box-shadow: 0 0 0 1px var(--stroom), 0 4px 18px var(--stroom-zacht); }
+.kaart.stroom .kaart-draad { background: var(--stroom); }
+.kaart-stand { color: var(--inkt); }
+.grid-rij { fill: var(--rek-licht); }
+.cel { fill: var(--koper); opacity: .45; }
+.cel.bezet { fill: var(--bezet); opacity: 1; }
+.cel.geen { fill: none; stroke: var(--bezet); opacity: 1; }
+.cel.raak { fill: var(--messing); opacity: 1; }
+.cel.stroom { fill: var(--stroom); opacity: 1; }
+.cel.elf { fill: var(--inkt-zacht); opacity: 1; }
+.grid-arm { fill: none; stroke: var(--messing); stroke-width: 2; }
+.kaart.stroom .grid-arm { stroke: var(--stroom); }
+.grid-label { fill: var(--inkt-zacht); }
+.boek li { border-bottom: 1px solid var(--lijn); }
+.boek small { color: var(--inkt-zacht); }
+
+/* tracing */
+.c-draad { background: var(--lijn); }
+.spoor-node.pad .c-draad { background: var(--stroom); }
+.spoor-node.pad .node-blok { border-color: var(--stroom); }
+.spoor-node.gevolgd .node-blok { background: var(--messing); border-color: var(--messing); color: #1c1916; }
+.spoor-node.kwijt .node-blok { border-style: dashed; color: var(--inkt-zacht); }
+.monteur-plek { color: var(--messing); }
+
+/* signals */
+.golf-as { stroke: var(--lijn); }
+.golf-lijn { stroke: var(--rek); }
+.signaal-beeld { background: var(--rek-licht); }
+
+/* switchboard */
+.bord-hout { fill: var(--hout); }
+.bord-paneel { fill: var(--hout-donker); }
+.bord-plank { fill: var(--hout); }
+.klep-kast { fill: #f2ecdc; }
+.klep-nr { fill: var(--stroom); }
+.klep-deur { fill: var(--bakeliet); stroke: #000; }
+.jack-ring { fill: var(--messing); }
+.jack-gat { fill: #000; }
+.jack:hover .jack-ring, .jack:focus-visible .jack-ring { fill: #f0cf7c; }
+.stekker, .stekker-kop { fill: var(--messing); stroke: #000; stroke-width: 1; }
+.snoer { stroke: #1a1a1a; }
+.snoer.b { stroke: #6b2b1f; }
+.sleutel { fill: var(--bakeliet); stroke: var(--messing); }
+.sleutel.ingedrukt { fill: var(--stroom); }
+.plank-label { fill: #f2ecdc; }
+.fig-lijf { fill: #3c4a63; }
+.fig-hoofd { fill: #e0b48f; }
+.fig-haar { fill: #4a2f1e; }
+.fig-headset { fill: none; stroke: #111; }
+.fig-oor { fill: #111; }
+
+/* timeline */
+.tijdlijn li { border-left-color: var(--lijn); }
+.tijdlijn .jaar { color: var(--rek); }
+.tijdlijn li::before { background: var(--messing); border-color: var(--papier); }
+.tijdlijn .twijfel { border-left-color: var(--messing); }
+.voet { border-top: 1px solid var(--lijn); }

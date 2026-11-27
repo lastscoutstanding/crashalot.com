@@ -1,0 +1,20 @@
+# Telefoonboek van de oefencentrale
+#
+# Eén abonnee per regel, velden gescheiden door |
+#   nummer | naam | gedrag | wat ze zeggen als ze opnemen
+#
+# nummer:  vier cijfers. Alleen nummers die met 2 of 3 beginnen bestaan;
+#          op de andere niveaus van de 1e groepskiezer is niets aangesloten.
+# gedrag:  neemt-op       gaat over en wordt na ongeveer twee keer bellen opgenomen
+#          bezet          in gesprek, je krijgt de bezettoon
+#          neemt-niet-op  blijft overgaan tot je ophangt
+#          eigen          dit toestel zelf (bellen geeft bezet)
+#
+# Een nummer dat hier niet staat bestaat niet: "nummer niet in gebruik".
+# Regels die met # beginnen zijn commentaar.
+
+2417 | Jij (dit toestel)   | eigen
+2561 | Bakkerij Van Dijk   | neemt-op      | Bakkerij Van Dijk, goedemiddag! Het brood is nog warm.
+3108 | Huisarts Jansen     | bezet
+2730 | Tante Annie         | neemt-niet-op
+3492 | Garage De Zwaan     | neemt-op      | Garage De Zwaan, met Henk. Wat kan ik voor u doen?
