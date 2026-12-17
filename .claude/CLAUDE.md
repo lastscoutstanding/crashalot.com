@@ -67,11 +67,10 @@ localStorage-keys:
   - `tijd.js` heeft geen DOM-afhankelijkheid.
   - Alleen donker thema (geen lichte variant).
 - `gebeurtenissen.txt`: `start | eind | laag | belang | naam | beschrijving`. Datums: jaartal (`-44` = 44 v.Chr.), of `12ka` / `66Ma` / `4.54Ga`; `ca.` = onzeker; `nu` als eind. Lagen: kosmos, tijdvak (geologisch), periode (historisch), leven, mens, techniek, cultuur, personen. Belang 1-5.
-- Nog niet gelinkt vanaf de homepage (`PROJECTEN` in `index.html`).
+- Tegel op de homepage (`PROJECTEN` in `index.html`), status "Prototype", kleur oranje, niet in de nav.
 
 ## Open punten
 
 - [ ] De root-`README.md` is vrijwel leeg.
-- [ ] Tijdkaart: tegel op de homepage toevoegen (na akkoord Bas).
 - [ ] Tijdkaart: data aanvullen, eventueel via een Wikidata-script.
 - [ ] Telefooncentrale: de KPN-bron (Haarlem 1925) gaf een 403 bij automatisch ophalen en is niet zelf nagelezen.
