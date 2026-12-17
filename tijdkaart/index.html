@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tijdkaart · CrashALot</title>
+    <meta name="description" content="Zoom door de geschiedenis van alles, van de oerknal tot nu, zoals je door een kaart zoomt.">
+    <meta name="theme-color" content="#0b0c0f">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23111'/><circle cx='50' cy='50' r='30' fill='none' stroke='%23ff6a33' stroke-width='8'/><path d='M50 30v22l14 10' fill='none' stroke='%23ff6a33' stroke-width='8' stroke-linecap='round'/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <header class="kop">
+        <div class="titel">
+            <a class="terug" href="../">← CrashALot</a>
+            <h1>Tijdkaart</h1>
+            <p class="sub">De geschiedenis van alles, van de oerknal tot nu</p>
+        </div>
+        <div class="zoekbox">
+            <input id="zoek" type="search" autocomplete="off" spellcheck="false"
+                   placeholder="Zoek, bijvoorbeeld Romeinen, Darwin of Jura"
+                   role="combobox" aria-expanded="false" aria-controls="resultaten" aria-autocomplete="list"
+                   aria-label="Zoek in de tijdkaart">
+            <ul id="resultaten" role="listbox" hidden></ul>
+        </div>
+    </header>
+
+    <nav class="balk" aria-label="Navigatie">
+        <div id="sprongen" class="sprongen" aria-label="Spring naar"></div>
+        <div class="bereik" aria-live="polite"><span id="bereik"></span><span id="schaal" class="schaal"></span></div>
+    </nav>
+    <div id="lagen" class="lagen" aria-label="Lagen aan of uit"></div>
+
+    <main class="kaart-wrap">
+        <canvas id="kaart" role="img" aria-label="Interactieve tijdkaart. Scroll om te zoomen, sleep om te schuiven."></canvas>
+        <div class="zoomknoppen">
+            <button id="zoom-in" type="button" aria-label="Inzoomen">+</button>
+            <button id="zoom-uit" type="button" aria-label="Uitzoomen">−</button>
+        </div>
+        <aside id="info" class="info" hidden aria-live="polite">
+            <button id="info-sluit" type="button" aria-label="Sluiten">×</button>
+            <p class="info-laag"><span class="stip" aria-hidden="true"></span><span id="info-laag"></span></p>
+            <h2 id="info-naam"></h2>
+            <p id="info-datum"></p>
+            <p id="info-tekst"></p>
+            <div class="info-acties">
+                <button id="info-zoom" type="button">Zoom hierheen</button>
+                <a id="info-wiki" href="#" target="_blank" rel="noopener">Wikipedia ↗</a>
+            </div>
+        </aside>
+        <p id="melding" class="melding" hidden></p>
+    </main>
+
+    <div class="mini-wrap"><canvas id="minimap" aria-label="Overzicht van de hele tijdlijn; klik om erheen te gaan"></canvas></div>
+
+    <footer class="voet">
+        <span>Scroll of knijp om te zoomen · sleep om te schuiven · klik voor details · <kbd>/</kbd> zoeken · <kbd>0</kbd> alles</span>
+        <span>Logaritmische tijdas: ver uitgezoomd is elke stap naar rechts tien keer dichter bij nu. <span id="aantal"></span></span>
+    </footer>
+
+    <script src="tijd.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

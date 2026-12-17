@@ -13,12 +13,13 @@ Stand: 1 oktober 2026, opgezet vanuit een Claude Code-sessie in watchcafe.eu.
 
 ## Architectuur
 
-Vanilla HTML/CSS/JS, geen build-stap. Elke pagina is grotendeels zelfstandig (CSS en JS inline), behalve Range Card en Telefooncentrale. Geen gedeelde nav of thema zoals op watchcafe.eu. Externe bron: Google Fonts op de meeste pagina's.
+Vanilla HTML/CSS/JS, geen build-stap. Elke pagina is grotendeels zelfstandig (CSS en JS inline), behalve Range Card, Telefooncentrale en Tijdkaart. Geen gedeelde nav of thema zoals op watchcafe.eu. Externe bron: Google Fonts op de meeste pagina's.
 
 | Pad | Rol |
 | --- | --- |
 | `index.html` | Homepage "Projecten": tegels uit de `PROJECTEN`-array in het script (titel, tekst, url, kleur, hoog, nav). Taal: NL |
 | `centrale/` | Telefooncentrale: interactieve uitleg over de analoge (hefdraaikiezer-)centrale. NL |
+| `tijdkaart/` | Tijdkaart: zoombare tijdlijn van de oerknal tot nu, met lagen. Eigen `README.md`. NL |
 | `rangecard/` | Range Card: ballistiek/holdover-calculator voor luchtdruk. Eigen `README.md` met alle details |
 | `domeinen/index.html` + `domeinen.txt` | Domeinnamen te koop: nep-websiteje per domein met verkooptekst en contactformulier. NL/EN |
 | `hoofdkwartier/index.html` | Archief: eerdere homepage in spionagestijl (UV-lamp, codewoord) |
@@ -32,6 +33,7 @@ localStorage-keys:
 - `crashalot-taal`: taalkeuze op de domeinenpagina.
 - `crashalot-toegang`: ontgrendeld-status van het hoofdkwartier.
 - `centrale.theme`, `centrale.geluid`: Telefooncentrale (licht/donker, geluid aan/uit).
+- `tk.lagen`: Tijdkaart (verborgen lagen).
 
 ## Domeinen
 
@@ -58,7 +60,18 @@ localStorage-keys:
 - Kiesschijf: gat i rust op -20-30·i graden, aanslag op 45; terug met 300°/s geeft 10 pulsen/s (60/40 ms). Pulsen = floor((draaihoek-35)/30).
 - Tijdlijn-feiten met bronnen in de footer (KPN, telefoonmuseum.com, Computable). Haarlem 1925 (KPN) en Amsterdam-Zuid 1911 (telefoonmuseum) staan er bewust allebei, met de vermelding dat bronnen verschillen.
 
+## Tijdkaart
+
+- Lees eerst `tijdkaart/README.md`. Kernregels:
+  - Geen kleur buiten `tijdkaart/theme.css`; `app.css` is alleen layout. Laagkleuren: `--laag-<id>`.
+  - `tijd.js` heeft geen DOM-afhankelijkheid.
+  - Alleen donker thema (geen lichte variant).
+- `gebeurtenissen.txt`: `start | eind | laag | belang | naam | beschrijving`. Datums: jaartal (`-44` = 44 v.Chr.), of `12ka` / `66Ma` / `4.54Ga`; `ca.` = onzeker; `nu` als eind. Lagen: kosmos, tijdvak (geologisch), periode (historisch), leven, mens, techniek, cultuur, personen. Belang 1-5.
+- Nog niet gelinkt vanaf de homepage (`PROJECTEN` in `index.html`).
+
 ## Open punten
 
 - [ ] De root-`README.md` is vrijwel leeg.
+- [ ] Tijdkaart: tegel op de homepage toevoegen (na akkoord Bas).
+- [ ] Tijdkaart: data aanvullen, eventueel via een Wikidata-script.
 - [ ] Telefooncentrale: de KPN-bron (Haarlem 1925) gaf een 403 bij automatisch ophalen en is niet zelf nagelezen.

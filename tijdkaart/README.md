@@ -1,0 +1,51 @@
+# Tijdkaart
+
+Zoom door de geschiedenis van alles, van de oerknal tot nu, zoals je door een kaart zoomt.
+Live op crashalot.com/tijdkaart/. Vanilla HTML/CSS/JS, geen build-stap.
+
+## Bestanden
+
+| Bestand | Rol |
+| --- | --- |
+| `index.html` | Structuur en alle vaste teksten (NL) |
+| `theme.css` | Alle kleuren, ook de laagkleuren die het canvas gebruikt (`--laag-<id>`) |
+| `app.css` | Alleen layout |
+| `tijd.js` | Tijdmodel zonder DOM: datums parsen, as-ticks, opmaak |
+| `app.js` | Canvas tekenen, zoomen/schuiven, zoeken, infopaneel, minimap |
+| `gebeurtenissen.txt` | De data. Wordt met `fetch` geladen, dus testen via `python3 -m http.server` |
+
+## Hoe het werkt
+
+- Intern is elk moment `t` = jaren geleden. De as is `u = log10(t)`. Ver uitgezoomd is dat logaritmisch
+  (elke stap naar rechts is tien keer dichter bij nu); ingezoomd wordt het vanzelf vrijwel lineair.
+  Zoomen en schuiven gebeuren in `u`. Grenzen: ~18 dagen geleden (rechts) tot 20 miljard jaar (links),
+  en nooit smaller dan ~3 jaar (de data heeft jaarprecisie).
+- Detailniveau zoals bij kaarttegels: per laag worden items gesorteerd op belang en daarna op breedte,
+  en greedy in rijen geplaatst. Wat niet past wordt een streepje onderaan de laag ("zoom in voor meer").
+- Periodes die het hele beeld bedekken (bijv. Fanerozoïcum als je op Rome inzoomt) gaan niet in een rij
+  maar in het kruimelpad naast de laagnaam.
+- Laag `tijdvak` houdt een vaste hiërarchie: belang 5 = eon (rij 1), 4 = era, 3 = periode, 2 = epoch.
+- Laaghoogtes schalen mee met wat er in beeld is (met easing).
+- `ca.`-datums: gestippelde rand (periodes) of open rondje (momenten).
+
+## Data toevoegen
+
+Eén regel per item in `gebeurtenissen.txt`; het formaat staat bovenin dat bestand.
+Een item toevoegen = een regel toevoegen, geen codewijziging. Fouten verschijnen in de console
+en als melding op de pagina; de rest laadt gewoon.
+
+## Bediening
+
+Scroll/knijp = zoomen, slepen = schuiven, dubbelklik = inzoomen, klik = details.
+Toetsen: `+` `-` `←` `→`, `0` = alles, `/` = zoeken, `Esc` = paneel sluiten.
+De view staat in de URL (`#v=a,b`), dus een link deelt precies wat je ziet.
+
+localStorage: `tk.lagen` (verborgen lagen).
+
+## Ideeën voor later
+
+- Wikidata-pijplijn: script dat via SPARQL items met datum + aantal taalversies (sitelinks, als maat voor belang)
+  ophaalt en naar hetzelfde tekstformaat schrijft.
+- Kaartlaag: wereldkaart met tijdschuif (OpenHistoricalMap voor grenzen).
+- Toekomst: geplande en voorspelde gebeurtenissen, visueel duidelijk anders.
+- Correctie voor westerse/recente vertekening in de data.

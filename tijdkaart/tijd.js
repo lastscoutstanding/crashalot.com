@@ -1,0 +1,224 @@
+// tijd.js: time model for Tijdkaart. No DOM dependencies.
+//
+// Internally every moment is "t": years before now (always > 0).
+// The map axis is u = log10(t). Zoomed out this is logarithmic (each step
+// right is ten times closer to now); zoomed in it becomes practically linear.
+(function (global) {
+    'use strict';
+
+    const T_MIN = 0.05;        // ~18 days ago: right edge of the map
+    const T_MAX = 2e10;        // left edge, a bit before the Big Bang
+    const U_MIN = Math.log10(T_MIN);
+    const U_MAX = Math.log10(T_MAX);
+
+    function decimalYear(d) {
+        const y = d.getFullYear();
+        const start = new Date(y, 0, 1).getTime();
+        const end = new Date(y + 1, 0, 1).getTime();
+        return y + (d.getTime() - start) / (end - start);
+    }
+    const NOW = decimalYear(new Date());   // e.g. 2026.96
+
+    const nf = (opts) => new Intl.NumberFormat('nl-NL', opts);
+    const fmt3 = nf({ maximumSignificantDigits: 3 });
+    const fmtInt = nf({ maximumFractionDigits: 0 });
+
+    // Historical year (no year 0; -44 = 44 BC) <-> astronomical year (0 = 1 BC)
+    const histToAstro = (h) => (h < 0 ? h + 1 : h);
+    const astroToHist = (a) => (a <= 0 ? a - 1 : a);
+
+    function formatYear(h) {
+        if (h < 0) return `${-h} v.Chr.`;
+        if (h < 1000) return `${h} n.Chr.`;
+        return String(h);
+    }
+
+    function formatAgo(t) {
+        if (t >= 1e9) return `${fmt3.format(t / 1e9)} miljard jaar geleden`;
+        if (t >= 1e6) return `${fmt3.format(t / 1e6)} miljoen jaar geleden`;
+        if (t >= 1) return `${fmt3.format(t)} jaar geleden`;
+        return `${Math.max(1, Math.round(t * 365))} dagen geleden`;
+    }
+
+    // Parse one date token from gebeurtenissen.txt.
+    function parseToken(raw) {
+        let s = (raw || '').trim();
+        if (!s) return null;
+        let ca = false;
+        if (/^ca\./i.test(s)) { ca = true; s = s.slice(3).trim(); }
+        if (/^nu$/i.test(s)) return { t: 0, ca: false, now: true, label: 'nu' };
+
+        let m = s.match(/^(\d+(?:[.,]\d+)?)\s*(ga|ma|ka)$/i);
+        if (m) {
+            const v = parseFloat(m[1].replace(',', '.'));
+            const t = v * { ga: 1e9, ma: 1e6, ka: 1e3 }[m[2].toLowerCase()];
+            return { t, ca, deep: true, label: (ca ? 'ca. ' : '') + formatAgo(t) };
+        }
+        m = s.match(/^-?\d+$/);
+        if (m) {
+            const h = parseInt(s, 10);
+            if (h === 0) throw new Error('jaar 0 bestaat niet');
+            const t = NOW - (histToAstro(h) + 0.5);   // middle of that year
+            if (t <= 0) throw new Error('datum ligt in de toekomst');
+            return { t, ca, year: h, label: (ca ? 'ca. ' : '') + formatYear(h) };
+        }
+        throw new Error(`onbekende datum "${raw.trim()}"`);
+    }
+
+    const LAGEN = ['kosmos', 'tijdvak', 'periode', 'leven', 'mens', 'techniek', 'cultuur', 'personen'];
+
+    // Parse the whole data file. Returns { items, errors }.
+    function parseData(text) {
+        const items = [];
+        const errors = [];
+        text.split(/\r?\n/).forEach((line, i) => {
+            const trimmed = line.trim();
+            if (!trimmed || trimmed.startsWith('#')) return;
+            const f = line.split('|').map((x) => x.trim());
+            if (f.length < 5) { errors.push(`regel ${i + 1}: te weinig velden`); return; }
+            try {
+                const start = parseToken(f[0]);
+                const end = parseToken(f[1]);
+                const laag = f[2].toLowerCase();
+                const belang = parseInt(f[3], 10);
+                const naam = f[4];
+                const beschrijving = f.slice(5).join('|').trim();
+                if (!start || start.now) throw new Error('start ontbreekt');
+                if (!LAGEN.includes(laag)) throw new Error(`onbekende laag "${f[2]}"`);
+                if (!(belang >= 1 && belang <= 5)) throw new Error('belang moet 1 t/m 5 zijn');
+                if (!naam) throw new Error('naam ontbreekt');
+                if (end && end.t > start.t) throw new Error('eind ligt vóór start');
+                const tS = Math.max(start.t, T_MIN);
+                const tE = end ? Math.max(end.t, T_MIN) : tS;
+                items.push({
+                    id: items.length, start, end, laag, belang, naam, beschrijving,
+                    uS: Math.log10(tS), uE: Math.log10(tE),
+                    zoek: normalize(naam + ' ' + beschrijving),
+                    zoekNaam: normalize(naam),
+                    regel: i + 1,
+                });
+            } catch (e) {
+                errors.push(`regel ${i + 1}: ${e.message}`);
+            }
+        });
+        return { items, errors };
+    }
+
+    function normalize(s) {
+        return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    }
+
+    function niceStep(x) {
+        const p = Math.pow(10, Math.floor(Math.log10(x)));
+        const f = x / p;
+        return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p;
+    }
+
+    function shortAgo(t, step) {
+        // Decimals follow the tick step so 66,00 / 66,01 Ma stay distinguishable.
+        const unit = t >= 1e9 ? 1e9 : t >= 1e6 ? 1e6 : 1;
+        const name = unit === 1e9 ? 'mld jaar' : unit === 1e6 ? 'mln jaar' : 'jaar';
+        const dec = step ? Math.max(0, Math.min(6, -Math.floor(Math.log10(step / unit) + 1e-9))) : 0;
+        const v = new Intl.NumberFormat('nl-NL', { maximumFractionDigits: dec }).format(t / unit);
+        if (t < 1) return `${Math.max(1, Math.round(t * 365))} dagen`;
+        return `${v} ${name}`;
+    }
+
+    // Axis ticks for view [a (older, left), b (newer, right)] in u.
+    function ticks(a, b, px) {
+        const span = a - b;
+        const target = Math.max(2, Math.floor(px / 130));
+        const out = [];
+        if (span > 1.3 && Math.pow(10, a) < 12000) {
+            // Log scale over recent history: label calendar years, not "50 jaar".
+            const xOf = (u) => ((a - u) / span) * px;
+            const placed = [];
+            for (const st of [1000, 500, 100, 50, 10, 5]) {
+                const hOld = astroToHist(Math.floor(NOW - Math.pow(10, a)));
+                const hNew = astroToHist(Math.floor(NOW - Math.pow(10, b)));
+                for (let h = Math.ceil(hOld / st) * st; h <= hNew; h += st) {
+                    if (h === 0) continue;
+                    const t = NOW - histToAstro(h);
+                    if (t <= Math.pow(10, b)) continue;
+                    const x = xOf(Math.log10(t));
+                    if (placed.some((p) => Math.abs(p - x) < 110)) continue;
+                    placed.push(x);
+                    out.push({ u: Math.log10(t), label: formatYear(h) });
+                }
+            }
+            return out;
+        }
+        if (span > 1.3) {
+            let step = 1;
+            while (span / step > target) step++;
+            const k0 = Math.ceil(b), k1 = Math.floor(a);
+            for (let k = k0; k <= k1; k++) {
+                if (k % step !== 0) continue;
+                out.push({ u: k, label: shortAgo(Math.pow(10, k)) });
+            }
+            if (span < target * 0.45) {
+                for (let k = Math.floor(b); k <= k1; k++) {
+                    for (const m of [2, 5]) {
+                        const u = k + Math.log10(m);
+                        if (u > b && u < a) out.push({ u, label: shortAgo(m * Math.pow(10, k)), minor: true });
+                    }
+                }
+            }
+            return out;
+        }
+        const tOld = Math.pow(10, a), tNew = Math.pow(10, b);
+        if (tOld < 30000) {
+            // Calendar years, in historical numbering so ticks land on 500 v.Chr., 0, 500 ...
+            const aOld = NOW - tOld, aNew = NOW - tNew;
+            const step = Math.max(1, niceStep((aNew - aOld) / target));
+            const hOld = astroToHist(Math.floor(aOld)), hNew = astroToHist(Math.floor(aNew));
+            for (let h = Math.ceil(hOld / step) * step; h <= hNew; h += step) {
+                const hh = h === 0 ? 1 : h;
+                const t = NOW - histToAstro(hh);
+                if (t <= 0) continue;
+                out.push({ u: Math.log10(t), label: h === 0 ? 'jaartelling' : formatYear(hh) });
+            }
+            return out;
+        }
+        const step = niceStep((tOld - tNew) / target);
+        for (let t = Math.ceil(tNew / step) * step; t <= tOld; t += step) {
+            out.push({ u: Math.log10(t), label: shortAgo(t, step) });
+        }
+        return out;
+    }
+
+    // Human readable description of the visible range.
+    function describeRange(a, b) {
+        const tOld = Math.pow(10, a), tNew = Math.pow(10, b);
+        const kind = a - b > 1.3 ? 'logaritmisch' : 'vrijwel lineair';
+        const end = (t) => {
+            if (t <= 0.2) return 'nu';
+            if (t >= 13.8e9) return 'oerknal';
+            if (t < 30000) return formatYear(astroToHist(Math.floor(NOW - t)));
+            return formatAgo(t);
+        };
+        return { text: `${end(tOld)} → ${end(tNew)}`, kind };
+    }
+
+    function duration(item) {
+        if (!item.end) return null;
+        const d = item.start.t - (item.end.now ? 0 : item.end.t);
+        if (d < 1.5) return null;
+        if (item.laag === 'personen') return `werd ${fmtInt.format(Math.round(d))} jaar`;
+        if (d >= 1e9) return `${fmt3.format(d / 1e9)} miljard jaar`;
+        if (d >= 1e6) return `${fmt3.format(d / 1e6)} miljoen jaar`;
+        return `${fmt3.format(Math.round(d))} jaar`;
+    }
+
+    // Convert a preset token ('66Ma', '1453', 'nu') to u.
+    function tokenToU(tok) {
+        const p = parseToken(tok);
+        return Math.log10(Math.max(p.now ? T_MIN : p.t, T_MIN));
+    }
+
+    global.Tijd = {
+        NOW, T_MIN, T_MAX, U_MIN, U_MAX, LAGEN,
+        parseToken, parseData, ticks, describeRange, duration, tokenToU,
+        formatYear, formatAgo, normalize,
+    };
+})(typeof window !== 'undefined' ? window : globalThis);

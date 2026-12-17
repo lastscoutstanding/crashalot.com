@@ -1,0 +1,66 @@
+/* theme.css: all colours of Tijdkaart. app.css holds layout only.
+   The canvas reads these variables once at start-up (app.js, readColours). */
+:root {
+    color-scheme: dark;
+
+    --pagina: #0b0c0f;
+    --paneel: #15171c;
+    --paneel-rand: #262a32;
+    --tekst: #ecedef;
+    --tekst-zacht: #b4b8c0;
+    --gedempt: #7d828c;
+    --accent: #ff6a33;
+    --selectie: #ffffff;
+
+    /* map */
+    --kaart-bg: #0e1014;
+    --baan-a: #111318;
+    --baan-b: #0d0f13;
+    --raster: rgba(255, 255, 255, 0.06);
+    --as-bg: #15171c;
+    --mini-dim: rgba(0, 0, 0, 0.55);
+
+    /* one colour per layer (crashalot palette where possible) */
+    --laag-kosmos: #b57bf2;
+    --laag-tijdvak: #a7adb7;
+    --laag-periode: #d9b38c;
+    --laag-leven: #5fd38d;
+    --laag-mens: #ff6a33;
+    --laag-techniek: #4fd8f2;
+    --laag-cultuur: #f27bb5;
+    --laag-personen: #e8d84f;
+}
+
+body { background: var(--pagina); color: var(--tekst); }
+a { color: var(--tekst); }
+.sub, .voet, .schaal, .r-datum, #info-datum { color: var(--gedempt); }
+.terug { color: var(--tekst-zacht); }
+.terug:hover { color: var(--accent); }
+
+input[type="search"] {
+    background: var(--paneel); color: var(--tekst);
+    border: 1px solid var(--paneel-rand);
+}
+input[type="search"]:focus { border-color: var(--accent); outline: none; }
+input[type="search"]::placeholder { color: var(--gedempt); }
+
+#resultaten { background: var(--paneel); border: 1px solid var(--paneel-rand); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
+#resultaten li[aria-selected="true"], #resultaten li:hover { background: #20242c; }
+
+.chip, .sprong, .zoomknoppen button, .info-acties button, .info-acties a, #info-sluit {
+    background: var(--paneel); color: var(--tekst-zacht);
+    border: 1px solid var(--paneel-rand);
+}
+.chip:hover, .sprong:hover, .zoomknoppen button:hover, .info-acties button:hover, .info-acties a:hover, #info-sluit:hover {
+    color: var(--tekst); border-color: #3a3f4a;
+}
+.chip[aria-pressed="false"] { color: var(--gedempt); opacity: 0.55; }
+.chip[aria-pressed="false"] .stip { background: transparent; box-shadow: inset 0 0 0 1.5px var(--stip); }
+.stip { background: var(--stip); }
+
+.info { background: rgba(21, 23, 28, 0.96); border: 1px solid var(--paneel-rand); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55); }
+.info-laag { color: var(--tekst-zacht); }
+.melding { background: #3a1d12; color: #ffcbb6; border: 1px solid #6b3018; }
+.mini-wrap, .balk, .lagen { border-color: var(--paneel-rand); }
+kbd { background: var(--paneel); border: 1px solid var(--paneel-rand); color: var(--tekst-zacht); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

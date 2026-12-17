@@ -1,0 +1,766 @@
+// app.js: canvas rendering and interaction for Tijdkaart.
+// Depends on tijd.js (window.Tijd). All colours come from theme.css.
+(() => {
+    'use strict';
+    const T = window.Tijd;
+    const $ = (sel) => document.querySelector(sel);
+
+    const LANES = [
+        { id: 'kosmos', naam: 'Kosmos & aarde', w: 0.9 },
+        { id: 'tijdvak', naam: 'Geologische tijd', w: 1.6, hierarchy: true },
+        { id: 'periode', naam: 'Historische perioden', w: 1.0 },
+        { id: 'leven', naam: 'Leven', w: 1.0 },
+        { id: 'mens', naam: 'Mens & beschaving', w: 1.5 },
+        { id: 'techniek', naam: 'Wetenschap & techniek', w: 1.0 },
+        { id: 'cultuur', naam: 'Cultuur & religie', w: 0.9 },
+        { id: 'personen', naam: 'Personen', w: 1.1 },
+    ];
+    const LANE_NAME = Object.fromEntries(LANES.map((l) => [l.id, l.naam]));
+    const LAST_YEAR = String(Math.floor(T.NOW) - 1);
+    const PRESETS = [
+        { naam: 'Alles', van: '13.9Ga', tot: 'nu', pad: 0.006 },
+        { naam: 'Leven', van: '4Ga', tot: '10ka' },
+        { naam: 'Dinosauriërs', van: '260Ma', tot: '50Ma' },
+        { naam: 'Mensheid', van: '8Ma', tot: 'nu' },
+        { naam: 'Oudheid', van: '-3500', tot: '600' },
+        { naam: 'Middeleeuwen', van: '400', tot: '1560' },
+        { naam: 'Gouden Eeuw', van: '1560', tot: '1700' },
+        { naam: '20e eeuw', van: '1895', tot: LAST_YEAR },
+    ];
+
+    const AXIS_H = 30;      // tick labels at the top of the map
+    const LANE_HEAD = 19;   // lane title strip (also holds the breadcrumb)
+    const ROW_H = 22;       // one row of bars / points
+    const GAP = 8;          // min. horizontal gap between placed items
+    const FONT = '"Instrument Sans", "Helvetica Neue", Arial, system-ui, sans-serif';
+
+    // ------------------------------------------------------------ state
+    const view = { a: 10.25, b: -0.3 };   // u of left (old) and right (new) edge
+    let anim = null;
+    let items = [];
+    let byLane = {};
+    let selected = null;
+    let hover = null;
+    let hits = [];
+    let col = {};
+    const hidden = new Set(load('tk.lagen', []));
+
+    const canvas = $('#kaart');
+    const ctx = canvas.getContext('2d');
+    const mini = $('#minimap');
+    const mctx = mini.getContext('2d');
+    let W = 0, H = 0, MW = 0, MH = 0, dpr = 1;
+
+    function load(key, fallback) {
+        try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
+    }
+    function save(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode */ }
+    }
+
+    // ------------------------------------------------------------ colours
+    function readColours() {
+        const cs = getComputedStyle(document.documentElement);
+        const v = (n) => cs.getPropertyValue(n).trim();
+        col = {
+            bg: v('--kaart-bg'), laneA: v('--baan-a'), laneB: v('--baan-b'),
+            grid: v('--raster'), axis: v('--as-bg'), text: v('--tekst'), soft: v('--tekst-zacht'),
+            muted: v('--gedempt'), select: v('--selectie'), dim: v('--mini-dim'),
+            laag: Object.fromEntries(LANES.map((l) => [l.id, v(`--laag-${l.id}`)])),
+        };
+    }
+
+    // ------------------------------------------------------------ view math
+    const X = (u) => ((view.a - u) / (view.a - view.b)) * W;
+    const U = (x) => view.a - (x / W) * (view.a - view.b);
+    const MX = (u) => ((T.U_MAX - u) / (T.U_MAX - T.U_MIN)) * MW;
+    const MU = (x) => T.U_MAX - (x / MW) * (T.U_MAX - T.U_MIN);
+
+    function clamp(v) {
+        let a = v.a, b = v.b;
+        // Never narrower than ~3 years: the data has year precision.
+        const c = (a + b) / 2;
+        const tc = Math.pow(10, c);
+        const minSpan = (2 * Math.asinh(1.5 / tc)) / Math.LN10;
+        const maxSpan = T.U_MAX - T.U_MIN;
+        let span = Math.min(Math.max(a - b, minSpan), maxSpan);
+        a = c + span / 2; b = c - span / 2;
+        if (a > T.U_MAX) { b -= a - T.U_MAX; a = T.U_MAX; }
+        if (b < T.U_MIN) { a += T.U_MIN - b; b = T.U_MIN; }
+        return { a, b };
+    }
+    function setView(v, keepAnim) {
+        if (!keepAnim) anim = null;
+        const c = clamp(v);
+        view.a = c.a; view.b = c.b;
+        changed();
+    }
+    function zoomAt(x, factor) {
+        const uc = U(x);
+        setView({ a: uc + (view.a - uc) * factor, b: uc + (view.b - uc) * factor });
+    }
+    function panBy(dx) {
+        const du = (dx / W) * (view.a - view.b);
+        setView({ a: view.a + du, b: view.b + du });
+    }
+    function animateTo(target, ms = 650) {
+        const from = { a: view.a, b: view.b };
+        const to = clamp(target);
+        const t0 = performance.now();
+        const a = { from, to, t0, ms };
+        anim = a;
+        const step = (now) => {
+            if (anim !== a) return;
+            const k = Math.min(1, (now - t0) / ms);
+            const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+            setView({ a: from.a + (to.a - from.a) * e, b: from.b + (to.b - from.b) * e }, true);
+            if (k < 1) requestAnimationFrame(step); else anim = null;
+        };
+        requestAnimationFrame(step);
+    }
+    function presetView(p) {
+        const a = T.tokenToU(p.van), b = T.tokenToU(p.tot);
+        const pad = (a - b) * (p.pad ?? 0.03);
+        return { a: a + pad, b: p.tot === 'nu' ? b : b - pad };
+    }
+    function itemView(it) {
+        if (it.end && it.uS - it.uE > 1e-6) {
+            const pad = (it.uS - it.uE) * 0.15;
+            return { a: it.uS + pad, b: it.uE - pad };
+        }
+        return { a: it.uS + 0.08, b: it.uS - 0.08 };
+    }
+
+    // ------------------------------------------------------------ text
+    const widthCache = new Map();
+    function textW(s, font) {
+        const key = font + '|' + s;
+        let w = widthCache.get(key);
+        if (w === undefined) { ctx.font = font; w = ctx.measureText(s).width; widthCache.set(key, w); }
+        return w;
+    }
+    const F_ITEM = `500 12px ${FONT}`;
+    const F_HEAD = `600 11px ${FONT}`;
+    const F_AXIS = `500 11px ${FONT}`;
+
+    // ------------------------------------------------------------ drawing
+    let dirty = false;
+    function changed() {
+        if (!dirty) { dirty = true; requestAnimationFrame(draw); }
+        updateRange();
+        scheduleHash();
+    }
+
+    // Lane heights follow how much is in view, eased so zooming doesn't jump.
+    const laneWeight = {};
+    function laneDemand(l) {
+        let n = 0;
+        for (const it of byLane[l.id] || []) {
+            const x1 = X(it.uS), x2 = X(it.uE);
+            if (x2 < 0 || x1 > W) continue;
+            if (it.end && x1 < -W * 0.25 && x2 > W * 1.25) continue;
+            n++;
+        }
+        laneCount[l.id] = n;
+        return n ? l.w * Math.min(2.2, 0.45 + Math.sqrt(n) * 0.32) : 0.05;
+    }
+    const laneCount = {};
+    function lanesLayout() {
+        const vis = LANES.filter((l) => !hidden.has(l.id));
+        let moving = false;
+        for (const l of vis) {
+            const target = laneDemand(l);
+            const prev = laneWeight[l.id] ?? target;
+            const next = prev + (target - prev) * 0.3;
+            if (Math.abs(next - target) > 0.01) moving = true;
+            laneWeight[l.id] = Math.abs(next - target) > 0.01 ? next : target;
+        }
+        if (moving && !dirty) { dirty = true; requestAnimationFrame(draw); }
+        const total = vis.reduce((s, l) => s + laneWeight[l.id], 0) || 1;
+        // Minimum: title + one row, or only the title strip when nothing is in view.
+        const minH = (l) => (laneCount[l.id] ? LANE_HEAD + ROW_H + 8 : LANE_HEAD + 8);
+        const avail = Math.max(0, H - AXIS_H - vis.reduce((s, l) => s + minH(l), 0));
+        let y = AXIS_H;
+        return vis.map((l, i) => {
+            const h = i === vis.length - 1 ? H - y : minH(l) + Math.round((avail * laneWeight[l.id]) / total);
+            const out = { lane: l, top: y, h, idx: i };
+            y += h;
+            return out;
+        });
+    }
+
+    function draw() {
+        dirty = false;
+        hits = [];
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.fillStyle = col.bg;
+        ctx.fillRect(0, 0, W, H);
+
+        const layout = lanesLayout();
+        const tks = T.ticks(view.a, view.b, W);
+
+        for (const L of layout) {
+            ctx.fillStyle = L.idx % 2 ? col.laneB : col.laneA;
+            ctx.fillRect(0, L.top, W, L.h);
+        }
+        ctx.strokeStyle = col.grid;
+        ctx.lineWidth = 1;
+        for (const t of tks) {
+            const x = Math.round(X(t.u)) + 0.5;
+            ctx.globalAlpha = t.minor ? 0.5 : 1;
+            ctx.beginPath(); ctx.moveTo(x, AXIS_H); ctx.lineTo(x, H); ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+
+        for (const L of layout) L.crumbs = drawLane(L);
+
+        // Lane titles, plus a breadcrumb of the periods that cover the whole
+        // view (like the country/province line on a map when zoomed in).
+        for (const L of layout) {
+            const label = L.lane.naam;
+            const w = textW(label, F_HEAD);
+            let x = 21 + w;
+            const parts = [];
+            for (const it of L.crumbs) {
+                const s = (parts.length ? '›  ' : '·  ') + it.naam;
+                const sw = textW(s, F_ITEM);
+                if (x + 10 + sw > W - 60) break;
+                parts.push({ it, s, x: x + 10, w: sw });
+                x += 10 + sw;
+            }
+            ctx.fillStyle = L.idx % 2 ? col.laneB : col.laneA;
+            ctx.globalAlpha = 0.9;
+            ctx.fillRect(0, L.top, x + 10, LANE_HEAD - 1);
+            ctx.globalAlpha = 1;
+            ctx.font = F_HEAD;
+            ctx.fillStyle = col.laag[L.lane.id];
+            ctx.fillRect(10, L.top + 7, 6, 6);
+            ctx.fillText(label, 21, L.top + 14);
+            ctx.font = F_ITEM;
+            for (const p of parts) {
+                ctx.fillStyle = p.it === selected || p.it === hover ? col.text : col.soft;
+                ctx.fillText(p.s, p.x, L.top + 14);
+                hits.push({ it: p.it, x0: p.x + 14, y0: L.top + 2, x1: p.x + p.w, y1: L.top + LANE_HEAD });
+            }
+        }
+
+        // Axis
+        ctx.fillStyle = col.axis;
+        ctx.fillRect(0, 0, W, AXIS_H);
+        ctx.font = F_AXIS;
+        ctx.textAlign = 'center';
+        let lastRight = -Infinity;
+        const sorted = tks.slice().sort((p, q) => (p.minor ? 1 : 0) - (q.minor ? 1 : 0));
+        const placed = [];
+        for (const t of sorted) {
+            const x = X(t.u);
+            const w = textW(t.label, F_AXIS);
+            const x0 = x - w / 2 - 8, x1 = x + w / 2 + 8;
+            if (x0 < 2 || x1 > W - 2) continue;
+            if (placed.some(([p, q]) => !(x1 < p || x0 > q))) continue;
+            placed.push([x0, x1]);
+            ctx.fillStyle = t.minor ? col.muted : col.soft;
+            ctx.fillText(t.label, x, 19);
+            lastRight = Math.max(lastRight, x1);
+        }
+        ctx.textAlign = 'left';
+
+        drawMini(layout);
+    }
+
+    function drawLane(L) {
+        const color = col.laag[L.lane.id];
+        const rows = Math.max(1, Math.floor((L.h - LANE_HEAD - 8) / ROW_H));
+        const occ = Array.from({ length: rows }, () => []);
+        const free = (r, o0, o1) => occ[r].every(([p, q]) => o1 + GAP <= p || o0 >= q + GAP);
+        const overflow = [];
+        const crumbs = [];
+
+        const cand = [];
+        for (const it of byLane[L.lane.id] || []) {
+            const x1 = X(it.uS), x2 = X(it.uE);
+            if (x2 < -40 || x1 > W + 40) continue;
+            // Covers the whole view: context, not content. Goes in the breadcrumb.
+            if (it.end && x1 < -W * 0.25 && x2 > W * 1.25) { crumbs.push(it); continue; }
+            cand.push({ it, x1, x2 });
+        }
+        crumbs.sort((p, q) => (q.uS - q.uE) - (p.uS - p.uE));
+        cand.sort((p, q) => q.it.belang - p.it.belang || (q.x2 - q.x1) - (p.x2 - p.x1) || p.it.id - q.it.id);
+
+        ctx.font = F_ITEM;
+        for (const c of cand) {
+            const { it, x1, x2 } = c;
+            const lw = textW(it.naam, F_ITEM);
+            const isBar = it.end && x2 - x1 >= 4;
+            const tries = [];
+            if (isBar) {
+                const c0 = Math.max(x1, 0), c1 = Math.min(x2, W);
+                if (c1 - c0 >= lw + 14) tries.push({ o0: x1, o1: x2, mode: 'in' });
+                else {
+                    // Label right of the bar, or left when that runs off screen.
+                    if (x2 + 6 + lw <= W - 4 || x1 - 6 - lw < 4) tries.push({ o0: x1, o1: x2 + 6 + lw, mode: 'out' });
+                    else tries.push({ o0: x1 - 6 - lw, o1: x2, mode: 'left' });
+                    if (x2 - x1 >= 24) tries.push({ o0: x1, o1: x2, mode: 'bare' });
+                }
+            } else {
+                const x = (x1 + x2) / 2;
+                if (x + 9 + lw <= W - 4) tries.push({ o0: x - 6, o1: x + 9 + lw, mode: 'pt' });
+                else tries.push({ o0: x - 9 - lw, o1: x + 6, mode: 'ptl' });
+            }
+            // Geological time keeps its hierarchy: eons, eras, periods, epochs.
+            const minRow = L.lane.hierarchy ? Math.min(rows - 1, Math.max(0, 5 - it.belang)) : 0;
+            let done = false;
+            for (const tr of tries) {
+                for (let r = minRow; r < rows && !done; r++) {
+                    if (!free(r, tr.o0, tr.o1)) continue;
+                    occ[r].push([tr.o0, tr.o1]);
+                    const y = L.top + LANE_HEAD + r * ROW_H;
+                    if (isBar) drawBar(it, x1, x2, y, tr.mode, color, lw);
+                    else drawPoint(it, (x1 + x2) / 2, y, color, tr.mode === 'ptl');
+                    done = true;
+                }
+                if (done) break;
+            }
+            if (!done) overflow.push(c);
+        }
+
+        // Items without room: small ticks along the bottom of the lane,
+        // a hint that zooming in reveals more.
+        if (overflow.length) {
+            const y = L.top + L.h - 5;
+            ctx.fillStyle = color;
+            ctx.globalAlpha = 0.5;
+            for (const { x1, x2 } of overflow) {
+                const a = Math.max(x1, 0), b = Math.min(Math.max(x2, x1 + 1.5), W);
+                if (b > a) ctx.fillRect(a, y, b - a, 3);
+            }
+            ctx.globalAlpha = 1;
+        }
+        return crumbs;
+    }
+
+    function drawBar(it, x1, x2, y, mode, color, lw) {
+        const top = y + 2, h = ROW_H - 5;
+        const a = Math.max(x1, -4), b = Math.min(x2, W + 4);
+        const active = it === selected || it === hover;
+        ctx.fillStyle = color;
+        ctx.globalAlpha = active ? 0.42 : 0.2;
+        roundRect(a, top, b - a, h, 4); ctx.fill();
+        ctx.globalAlpha = active ? 1 : 0.75;
+        ctx.strokeStyle = it === selected ? col.select : color;
+        ctx.lineWidth = it === selected ? 1.5 : 1;
+        ctx.setLineDash(it.start.ca || (it.end && it.end.ca) ? [3, 3] : []);
+        roundRect(a + 0.5, top + 0.5, b - a - 1, h - 1, 4); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+        if (mode !== 'bare') {
+            ctx.fillStyle = it.belang <= 2 ? col.soft : col.text;
+            if (mode === 'in') {
+                ctx.save();
+                ctx.beginPath(); ctx.rect(a, top, b - a, h); ctx.clip();
+                const tx = Math.min(Math.max(x1, 0) + 7, x2 - lw - 7);
+                ctx.fillText(it.naam, tx, top + h / 2 + 4);
+                ctx.restore();
+            } else if (mode === 'left') {
+                ctx.fillText(it.naam, x1 - 6 - lw, top + h / 2 + 4);
+            } else {
+                ctx.fillText(it.naam, x2 + 6, top + h / 2 + 4);
+            }
+        }
+        hits.push({
+            it, y0: top, y1: top + h,
+            x0: mode === 'left' ? x1 - 6 - lw : a,
+            x1: mode === 'out' ? x2 + 6 + lw : b,
+        });
+    }
+
+    function drawPoint(it, x, y, color, labelLeft) {
+        const cy = y + ROW_H / 2;
+        const r = 2.6 + it.belang * 0.45;
+        const active = it === selected || it === hover;
+        ctx.beginPath(); ctx.arc(x, cy, r + (active ? 1 : 0), 0, Math.PI * 2);
+        if (it.start.ca) {
+            ctx.strokeStyle = color; ctx.lineWidth = 1.6; ctx.stroke();
+        } else {
+            ctx.fillStyle = color; ctx.fill();
+        }
+        if (it === selected) {
+            ctx.beginPath(); ctx.arc(x, cy, r + 3.5, 0, Math.PI * 2);
+            ctx.strokeStyle = col.select; ctx.lineWidth = 1.5; ctx.stroke();
+        }
+        ctx.fillStyle = active ? col.text : it.belang <= 2 ? col.soft : col.text;
+        const lw = textW(it.naam, F_ITEM);
+        const lx = labelLeft ? x - 9 - lw : x + 9;
+        ctx.fillText(it.naam, lx, cy + 4);
+        hits.push({ it, x0: Math.min(lx, x - r - 3), y0: y, x1: Math.max(lx + lw, x + r + 3), y1: y + ROW_H });
+    }
+
+    function roundRect(x, y, w, h, r) {
+        r = Math.max(0, Math.min(r, w / 2, h / 2));
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+    }
+
+    // ------------------------------------------------------------ minimap
+    function drawMini(layout) {
+        mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        mctx.fillStyle = col.axis;
+        mctx.fillRect(0, 0, MW, MH);
+        const rows = layout.length || 1;
+        const top = 6, bottom = MH - 16;
+        const rh = (bottom - top) / rows;
+        layout.forEach((L, i) => {
+            mctx.fillStyle = col.laag[L.lane.id];
+            mctx.globalAlpha = 0.75;
+            const y = top + i * rh + rh / 2;
+            for (const it of byLane[L.lane.id] || []) {
+                const x1 = MX(it.uS), x2 = MX(it.uE);
+                mctx.fillRect(x1, y - 1, Math.max(1.5, x2 - x1), 2);
+            }
+        });
+        mctx.globalAlpha = 1;
+
+        // Decade labels
+        mctx.font = `500 10px ${FONT}`;
+        mctx.fillStyle = col.muted;
+        mctx.textAlign = 'center';
+        for (const [u, s] of [[10, '10 mld'], [9, '1 mld jaar'], [6, '1 mln'], [3, '1000 jaar'], [0, '1 jaar']]) {
+            const x = MX(u);
+            if (x > 24 && x < MW - 24) mctx.fillText(s, x, MH - 4);
+        }
+        mctx.textAlign = 'right';
+        mctx.fillText('nu', MW - 4, MH - 4);
+        mctx.textAlign = 'left';
+
+        // Viewport
+        let x0 = MX(view.a), x1 = MX(view.b);
+        if (x1 - x0 < 4) { const c = (x0 + x1) / 2; x0 = c - 2; x1 = c + 2; }
+        mctx.fillStyle = col.dim;
+        mctx.fillRect(0, 0, x0, MH - 14);
+        mctx.fillRect(x1, 0, MW - x1, MH - 14);
+        mctx.strokeStyle = col.select;
+        mctx.lineWidth = 1.5;
+        mctx.strokeRect(x0 + 0.75, 1, x1 - x0 - 1.5, MH - 16);
+    }
+
+    // ------------------------------------------------------------ header bits
+    function updateRange() {
+        const r = T.describeRange(view.a, view.b);
+        $('#bereik').textContent = r.text;
+        $('#schaal').textContent = r.kind;
+    }
+    let hashTimer = 0;
+    function scheduleHash() {
+        clearTimeout(hashTimer);
+        hashTimer = setTimeout(() => {
+            const h = `#v=${view.a.toFixed(6)},${view.b.toFixed(6)}`;
+            try { history.replaceState(null, '', h); } catch { /* sandboxed preview */ }
+        }, 300);
+    }
+    function viewFromHash() {
+        const m = location.hash.match(/v=(-?[\d.]+),(-?[\d.]+)/);
+        if (!m) return null;
+        const a = parseFloat(m[1]), b = parseFloat(m[2]);
+        return a > b ? { a, b } : null;
+    }
+
+    // ------------------------------------------------------------ info panel
+    const info = $('#info');
+    function showInfo(it) {
+        selected = it;
+        if (!it) { info.hidden = true; changed(); return; }
+        $('#info-laag').textContent = LANE_NAME[it.laag];
+        info.style.setProperty('--stip', col.laag[it.laag]);
+        $('#info-naam').textContent = it.naam;
+        let datum = it.end ? `${it.start.label} – ${it.end.now ? 'nu' : it.end.label}` : it.start.label;
+        if (!it.end && it.start.year) {
+            const ago = Math.round(it.start.t);
+            datum += ago >= 1 ? ` · ${ago.toLocaleString('nl-NL')} jaar geleden` : '';
+        }
+        const dur = T.duration(it);
+        if (dur) datum += ` · ${dur}`;
+        $('#info-datum').textContent = datum;
+        $('#info-tekst').textContent = it.beschrijving || '';
+        $('#info-tekst').hidden = !it.beschrijving;
+        const q = it.naam.replace(/^'|'$/g, '');
+        $('#info-wiki').href = `https://nl.wikipedia.org/w/index.php?search=${encodeURIComponent(q)}`;
+        info.hidden = false;
+        changed();
+    }
+    $('#info-sluit').addEventListener('click', () => showInfo(null));
+    $('#info-zoom').addEventListener('click', () => selected && animateTo(itemView(selected)));
+
+    function choose(it) {
+        if (hidden.has(it.laag)) { hidden.delete(it.laag); save('tk.lagen', [...hidden]); renderChips(); }
+        showInfo(it);
+        animateTo(itemView(it));
+    }
+
+    // ------------------------------------------------------------ lanes, presets, search
+    function renderChips() {
+        const box = $('#lagen');
+        box.innerHTML = '';
+        for (const l of LANES) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'chip';
+            b.style.setProperty('--stip', `var(--laag-${l.id})`);
+            b.setAttribute('aria-pressed', String(!hidden.has(l.id)));
+            b.innerHTML = '<span class="stip" aria-hidden="true"></span>';
+            b.append(l.naam);
+            b.addEventListener('click', () => {
+                if (hidden.has(l.id)) hidden.delete(l.id);
+                else if (hidden.size < LANES.length - 1) hidden.add(l.id);
+                save('tk.lagen', [...hidden]);
+                renderChips();
+                changed();
+            });
+            box.append(b);
+        }
+    }
+    function renderPresets() {
+        const box = $('#sprongen');
+        for (const p of PRESETS) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'sprong';
+            b.textContent = p.naam;
+            b.addEventListener('click', () => animateTo(presetView(p)));
+            box.append(b);
+        }
+    }
+
+    const zoek = $('#zoek');
+    const res = $('#resultaten');
+    let matches = [], active = -1;
+    function search() {
+        const q = T.normalize(zoek.value.trim());
+        if (q.length < 2) { matches = []; renderResults(); return; }
+        matches = items
+            .map((it) => {
+                let s = -1;
+                if (it.zoekNaam.startsWith(q)) s = 20;
+                else if (it.zoekNaam.includes(q)) s = 10;
+                else if (it.zoek.includes(q)) s = 2;
+                return s < 0 ? null : { it, s: s + it.belang };
+            })
+            .filter(Boolean)
+            .sort((p, q2) => q2.s - p.s)
+            .slice(0, 8)
+            .map((m) => m.it);
+        active = matches.length ? 0 : -1;
+        renderResults();
+    }
+    function renderResults() {
+        res.innerHTML = '';
+        res.hidden = !matches.length;
+        zoek.setAttribute('aria-expanded', String(!!matches.length));
+        matches.forEach((it, i) => {
+            const li = document.createElement('li');
+            li.setAttribute('role', 'option');
+            li.setAttribute('aria-selected', String(i === active));
+            li.style.setProperty('--stip', `var(--laag-${it.laag})`);
+            li.innerHTML = '<span class="stip" aria-hidden="true"></span><span class="r-naam"></span><span class="r-datum"></span>';
+            li.querySelector('.r-naam').textContent = it.naam;
+            li.querySelector('.r-datum').textContent = it.start.label;
+            li.addEventListener('mousedown', (e) => { e.preventDefault(); pick(it); });
+            res.append(li);
+        });
+    }
+    function pick(it) {
+        zoek.value = '';
+        matches = [];
+        renderResults();
+        zoek.blur();
+        choose(it);
+    }
+    zoek.addEventListener('input', search);
+    zoek.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' && matches.length) { active = (active + 1) % matches.length; renderResults(); e.preventDefault(); }
+        else if (e.key === 'ArrowUp' && matches.length) { active = (active - 1 + matches.length) % matches.length; renderResults(); e.preventDefault(); }
+        else if (e.key === 'Enter' && matches[active]) { pick(matches[active]); e.preventDefault(); }
+        else if (e.key === 'Escape') { zoek.value = ''; search(); zoek.blur(); }
+    });
+    zoek.addEventListener('blur', () => setTimeout(() => { matches = []; renderResults(); }, 100));
+
+    // ------------------------------------------------------------ pointer input (map)
+    const pointers = new Map();
+    let gesture = null;
+    function hitAt(x, y) {
+        for (let i = hits.length - 1; i >= 0; i--) {
+            const h = hits[i];
+            if (x >= h.x0 && x <= h.x1 && y >= h.y0 && y <= h.y1) return h.it;
+        }
+        return null;
+    }
+    function localXY(e, el) {
+        const r = el.getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+    canvas.addEventListener('pointerdown', (e) => {
+        canvas.setPointerCapture(e.pointerId);
+        pointers.set(e.pointerId, localXY(e, canvas));
+        anim = null;
+        const pts = [...pointers.values()];
+        if (pts.length === 1) {
+            gesture = { kind: 'pan', x0: pts[0].x, y0: pts[0].y, v0: { ...view }, moved: false };
+        } else if (pts.length === 2) {
+            const cx = (pts[0].x + pts[1].x) / 2;
+            gesture = { kind: 'pinch', d0: Math.abs(pts[0].x - pts[1].x) || 1, cx0: cx, uc: U(cx), v0: { ...view }, moved: true };
+        }
+    });
+    canvas.addEventListener('pointermove', (e) => {
+        const p = localXY(e, canvas);
+        if (pointers.has(e.pointerId)) pointers.set(e.pointerId, p);
+        if (!gesture) {
+            const h = hitAt(p.x, p.y);
+            if (h !== hover) { hover = h; canvas.style.cursor = h ? 'pointer' : 'grab'; changed(); }
+            return;
+        }
+        const pts = [...pointers.values()];
+        if (gesture.kind === 'pan' && pts.length === 1) {
+            const dx = p.x - gesture.x0;
+            if (Math.abs(dx) > 3 || Math.abs(p.y - gesture.y0) > 3) gesture.moved = true;
+            if (gesture.moved) {
+                canvas.style.cursor = 'grabbing';
+                const du = (dx / W) * (gesture.v0.a - gesture.v0.b);
+                setView({ a: gesture.v0.a + du, b: gesture.v0.b + du });
+            }
+        } else if (gesture.kind === 'pinch' && pts.length >= 2) {
+            const d = Math.abs(pts[0].x - pts[1].x) || 1;
+            const cx = (pts[0].x + pts[1].x) / 2;
+            const f = gesture.d0 / d;
+            const v0 = gesture.v0;
+            let a = gesture.uc + (v0.a - gesture.uc) * f;
+            let b = gesture.uc + (v0.b - gesture.uc) * f;
+            const du = ((cx - gesture.cx0) / W) * (a - b);
+            setView({ a: a + du, b: b + du });
+        }
+    });
+    function endPointer(e) {
+        const p = localXY(e, canvas);
+        pointers.delete(e.pointerId);
+        if (gesture && gesture.kind === 'pan' && !gesture.moved && e.type === 'pointerup') {
+            const it = hitAt(p.x, p.y);
+            showInfo(it);
+        }
+        if (pointers.size === 0) { gesture = null; canvas.style.cursor = hover ? 'pointer' : 'grab'; }
+        else if (pointers.size === 1) {
+            const q = [...pointers.values()][0];
+            gesture = { kind: 'pan', x0: q.x, y0: q.y, v0: { ...view }, moved: true };
+        }
+    }
+    canvas.addEventListener('pointerup', endPointer);
+    canvas.addEventListener('pointercancel', endPointer);
+    canvas.addEventListener('pointerleave', () => { if (!gesture && hover) { hover = null; changed(); } });
+    canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        anim = null;
+        const scale = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
+        const dx = e.deltaX * scale, dy = e.deltaY * scale;
+        if (Math.abs(dx) > Math.abs(dy)) { panBy(-dx); return; }
+        const p = localXY(e, canvas);
+        zoomAt(p.x, Math.exp(dy * (e.ctrlKey ? 0.01 : 0.0016)));
+    }, { passive: false });
+    canvas.addEventListener('dblclick', (e) => {
+        const p = localXY(e, canvas);
+        if (hitAt(p.x, p.y)) return;
+        const uc = U(p.x);
+        animateTo({ a: uc + (view.a - uc) * 0.35, b: uc + (view.b - uc) * 0.35 }, 450);
+    });
+
+    // Minimap: click or drag to move the view
+    let miniDrag = false;
+    function miniMove(e) {
+        const { x } = localXY(e, mini);
+        const span = view.a - view.b;
+        const u = MU(x);
+        setView({ a: u + span / 2, b: u - span / 2 });
+    }
+    mini.addEventListener('pointerdown', (e) => { miniDrag = true; mini.setPointerCapture(e.pointerId); miniMove(e); });
+    mini.addEventListener('pointermove', (e) => { if (miniDrag) miniMove(e); });
+    mini.addEventListener('pointerup', () => { miniDrag = false; });
+    mini.addEventListener('pointercancel', () => { miniDrag = false; });
+
+    // Keyboard
+    document.addEventListener('keydown', (e) => {
+        if (e.target.closest('input, textarea')) return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const c = W / 2;
+        if (e.key === '+' || e.key === '=') zoomAt(c, 0.7);
+        else if (e.key === '-' || e.key === '_') zoomAt(c, 1 / 0.7);
+        else if (e.key === 'ArrowLeft') panBy(W * 0.15);
+        else if (e.key === 'ArrowRight') panBy(-W * 0.15);
+        else if (e.key === '0') animateTo(presetView(PRESETS[0]));
+        else if (e.key === 'Escape') showInfo(null);
+        else if (e.key === '/') { zoek.focus(); e.preventDefault(); return; }
+        else return;
+        e.preventDefault();
+    });
+    $('#zoom-in').addEventListener('click', () => zoomAt(W / 2, 0.6));
+    $('#zoom-uit').addEventListener('click', () => zoomAt(W / 2, 1 / 0.6));
+
+    // ------------------------------------------------------------ sizing
+    function resize() {
+        dpr = window.devicePixelRatio || 1;
+        const r = canvas.parentElement.getBoundingClientRect();
+        W = Math.max(200, Math.floor(r.width)); H = Math.max(200, Math.floor(r.height));
+        canvas.width = W * dpr; canvas.height = H * dpr;
+        canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+        const mr = mini.parentElement.getBoundingClientRect();
+        MW = Math.max(200, Math.floor(mr.width)); MH = 48;
+        mini.width = MW * dpr; mini.height = MH * dpr;
+        mini.style.width = MW + 'px'; mini.style.height = MH + 'px';
+        changed();
+    }
+    new ResizeObserver(resize).observe(canvas.parentElement);
+
+    // ------------------------------------------------------------ start
+    async function loadText() {
+        const inline = document.getElementById('data-inline');
+        if (inline) return inline.textContent;
+        const r = await fetch('gebeurtenissen.txt', { cache: 'no-cache' });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.text();
+    }
+
+    async function start() {
+        readColours();
+        renderChips();
+        renderPresets();
+        const fromHash = viewFromHash();
+        const v = fromHash || presetView(PRESETS[0]);
+        view.a = v.a; view.b = v.b;
+        resize();
+        let text;
+        try {
+            text = await loadText();
+        } catch (e) {
+            $('#melding').hidden = false;
+            $('#melding').textContent = 'De gegevens (gebeurtenissen.txt) konden niet worden geladen. Open de pagina via een webserver, niet als los bestand.';
+            return;
+        }
+        const parsed = T.parseData(text);
+        items = parsed.items;
+        byLane = {};
+        for (const it of items) (byLane[it.laag] = byLane[it.laag] || []).push(it);
+        if (parsed.errors.length) {
+            console.warn('Tijdkaart: fouten in gebeurtenissen.txt\n' + parsed.errors.join('\n'));
+            $('#melding').hidden = false;
+            $('#melding').textContent = `${parsed.errors.length} regel(s) in gebeurtenissen.txt overgeslagen; zie de console.`;
+        }
+        $('#aantal').textContent = `${items.length} items`;
+        setView(view);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { widthCache.clear(); changed(); });
+        window.addEventListener('hashchange', () => { const hv = viewFromHash(); if (hv) setView(hv); });
+    }
+    start();
+
+    // Exposed for testing in the browser console.
+    window.Tijdkaart = { view, setView, animateTo, presetView, items: () => items, PRESETS };
+})();
