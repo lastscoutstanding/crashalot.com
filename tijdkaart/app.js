@@ -18,7 +18,7 @@
     const LANE_NAME = Object.fromEntries(LANES.map((l) => [l.id, l.naam]));
     const LAST_YEAR = String(Math.floor(T.NOW) - 1);
     const PRESETS = [
-        { naam: 'Alles', van: '13.9Ga', tot: 'nu', pad: 0.006 },
+        { naam: 'Hele tijdlijn', van: '13.9Ga', tot: 'nu', pad: 0.006 },
         { naam: 'Leven', van: '4Ga', tot: '10ka' },
         { naam: 'Dinosauriërs', van: '260Ma', tot: '50Ma' },
         { naam: 'Mensheid', van: '8Ma', tot: 'nu' },

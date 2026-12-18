@@ -57,7 +57,7 @@ en als melding op de pagina; de rest laadt gewoon.
 Scroll/knijp = zoomen, slepen = schuiven, dubbelklik = inzoomen, klik = details.
 Laagfilter: "Alle lagen" toont alles. Klik dan een laag = alleen die laag; volgende klikken voegen lagen
 toe of halen ze weg. De laatste weghalen, of alle lagen aanzetten, geeft weer "Alle lagen".
-Toetsen: `+` `-` `←` `→`, `0` = alles, `/` = zoeken, `Esc` = paneel sluiten.
+Toetsen: `+` `-` `←` `→`, `0` = hele tijdlijn, `/` = zoeken, `Esc` = paneel sluiten.
 De view staat in de URL (`#v=a,b`), dus een link deelt precies wat je ziet.
 
 localStorage: `tk.lagen` (verborgen lagen).
