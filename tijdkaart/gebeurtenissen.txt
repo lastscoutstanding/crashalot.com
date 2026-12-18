@@ -265,7 +265,7 @@ ca.1760 | ca.1840 | techniek | 5 | Industriële Revolutie | Machines, fabrieken 
 1971 |  | techniek | 2 | Microprocessor | Intel 4004. | Q5297
 1981 |  | techniek | 2 | IBM PC | | Q202712
 1991 |  | techniek | 4 | World Wide Web | Tim Berners-Lee (CERN) maakt het web openbaar. | Q466
-1998 | 2025 | techniek | 2 | K2 Electronics | K2 Electronics ontwikkelt een moderne versie van de VETAG transponder voor openbaar vervoer. | 
+1998 | 2025 | techniek | 2 | K2 Electronics | K2 Electronics ontwikkelt een moderne versie van de VETAG transponder voor openbaar vervoer.
 2003 |  | techniek | 2 | Menselijk genoom | Het menselijk DNA is in kaart gebracht. | Q192446
 2007 |  | techniek | 3 | Smartphone | De iPhone komt uit. | Q621427
 2012 |  | techniek | 2 | Higgs-deeltje | Ontdekt bij CERN. | Q402
