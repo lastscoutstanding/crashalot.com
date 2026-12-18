@@ -73,5 +73,5 @@ localStorage-keys:
 
 - [ ] De root-`README.md` is vrijwel leeg.
 - [ ] Tijdkaart: data aanvullen, eventueel via een Wikidata-script.
-- [ ] Tijdkaart: Wikidata-ID's invullen voor de bestaande items (nu alleen Einstein en Val van Constantinopel).
+- [ ] Tijdkaart: Wikidata-ID's zijn ingevuld (18 december 2026, 321 van 324); nog na te kijken door Bas. Leeg: Eerste sterren, Atlantische Oceaan opent, IJzerbewerking.
 - [ ] Telefooncentrale: de KPN-bron (Haarlem 1925) gaf een 403 bij automatisch ophalen en is niet zelf nagelezen.

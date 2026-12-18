@@ -24,341 +24,341 @@
 # Regels die met # beginnen worden overgeslagen.
 
 # ---------------------------------------------------------------- kosmos
-13.8Ga |  | kosmos | 5 | Oerknal | Begin van ruimte, tijd en materie.
+13.8Ga |  | kosmos | 5 | Oerknal | Begin van ruimte, tijd en materie. | Q323
 ca.13.6Ga |  | kosmos | 3 | Eerste sterren | De eerste sterren ontbranden en maken de zwaardere elementen.
-ca.13.5Ga |  | kosmos | 2 | Melkweg ontstaat | De oudste sterren van onze Melkweg vormen zich.
-4.57Ga |  | kosmos | 4 | Zon ontstaat | Het zonnestelsel vormt zich uit een wolk van gas en stof.
-4.54Ga |  | kosmos | 5 | Aarde ontstaat | De aarde klontert samen uit stof en brokstukken rond de jonge zon.
-ca.4.5Ga |  | kosmos | 3 | Maan ontstaat | Waarschijnlijk na een botsing van de jonge aarde met het hemellichaam Theia.
-ca.4.4Ga |  | kosmos | 2 | Eerste oceanen | De oudste zirkoonkristallen wijzen al op vloeibaar water.
-ca.4.1Ga | ca.3.8Ga | kosmos | 2 | Laat Groot Bombardement | Mogelijk een periode met veel inslagen op aarde en maan; nog omstreden.
-2.4Ga | 2.0Ga | kosmos | 4 | Grote Oxidatie | Zuurstof uit fotosynthese hoopt zich op in de atmosfeer.
-720Ma | 635Ma | kosmos | 3 | Sneeuwbalaarde | De aarde is bijna volledig bevroren.
-ca.335Ma | ca.175Ma | kosmos | 3 | Supercontinent Pangea | Vrijwel al het land vormt één groot continent.
+ca.13.5Ga |  | kosmos | 2 | Melkweg ontstaat | De oudste sterren van onze Melkweg vormen zich. | Q321
+4.57Ga |  | kosmos | 4 | Zon ontstaat | Het zonnestelsel vormt zich uit een wolk van gas en stof. | Q3535
+4.54Ga |  | kosmos | 5 | Aarde ontstaat | De aarde klontert samen uit stof en brokstukken rond de jonge zon. | Q156312
+ca.4.5Ga |  | kosmos | 3 | Maan ontstaat | Waarschijnlijk na een botsing van de jonge aarde met het hemellichaam Theia. | Q723219
+ca.4.4Ga |  | kosmos | 2 | Eerste oceanen | De oudste zirkoonkristallen wijzen al op vloeibaar water. | Q1610127
+ca.4.1Ga | ca.3.8Ga | kosmos | 2 | Laat Groot Bombardement | Mogelijk een periode met veel inslagen op aarde en maan; nog omstreden. | Q591571
+2.4Ga | 2.0Ga | kosmos | 4 | Grote Oxidatie | Zuurstof uit fotosynthese hoopt zich op in de atmosfeer. | Q837561
+720Ma | 635Ma | kosmos | 3 | Sneeuwbalaarde | De aarde is bijna volledig bevroren. | Q214689
+ca.335Ma | ca.175Ma | kosmos | 3 | Supercontinent Pangea | Vrijwel al het land vormt één groot continent. | Q4398
 ca.180Ma |  | kosmos | 2 | Atlantische Oceaan opent | Pangea breekt open; Amerika en Afrika drijven uit elkaar.
-66Ma |  | kosmos | 5 | Inslag Chicxulub | Een planetoïde van ongeveer 10 km slaat in bij Yucatán, Mexico.
-ca.50Ma |  | kosmos | 2 | Himalaya begint te rijzen | India botst op Azië.
-2.58Ma | nu | kosmos | 3 | IJstijden | Koude en warmere periodes wisselen elkaar af.
-ca.74ka |  | kosmos | 2 | Uitbarsting Toba | Supervulkaan op Sumatra; een van de grootste uitbarstingen van de laatste miljoenen jaren.
-ca.26ka | ca.19ka | kosmos | 3 | Laatste Glaciale Maximum | IJskappen op hun grootst; de zeespiegel staat zo'n 120 meter lager.
-ca.12.9ka | ca.11.7ka | kosmos | 1 | Jonge Dryas | Plotselinge terugkeer van de kou aan het eind van de laatste ijstijd.
-ca.8.2ka |  | kosmos | 2 | Doggerland verdwijnt | Het land tussen Nederland en Engeland loopt onder water.
-79 |  | kosmos | 2 | Vesuvius begraaft Pompeii | De uitbarsting bedekt Pompeii en Herculaneum onder as.
-1815 |  | kosmos | 2 | Uitbarsting Tambora | Gevolg: 1816 wordt 'het jaar zonder zomer'.
-1883 |  | kosmos | 1 | Uitbarsting Krakatau | De knal is duizenden kilometers ver te horen.
-1950 | nu | kosmos | 3 | Grote Versnelling | Snelle stijging van CO2, bevolking en grondstoffengebruik.
+66Ma |  | kosmos | 5 | Inslag Chicxulub | Een planetoïde van ongeveer 10 km slaat in bij Yucatán, Mexico. | Q55816
+ca.50Ma |  | kosmos | 2 | Himalaya begint te rijzen | India botst op Azië. | Q5451
+2.58Ma | nu | kosmos | 3 | IJstijden | Koude en warmere periodes wisselen elkaar af. | Q1040770
+ca.74ka |  | kosmos | 2 | Uitbarsting Toba | Supervulkaan op Sumatra; een van de grootste uitbarstingen van de laatste miljoenen jaren. | Q65159662
+ca.26ka | ca.19ka | kosmos | 3 | Laatste Glaciale Maximum | IJskappen op hun grootst; de zeespiegel staat zo'n 120 meter lager. | Q1979625
+ca.12.9ka | ca.11.7ka | kosmos | 1 | Jonge Dryas | Plotselinge terugkeer van de kou aan het eind van de laatste ijstijd. | Q944279
+ca.8.2ka |  | kosmos | 2 | Doggerland verdwijnt | Het land tussen Nederland en Engeland loopt onder water. | Q1138308
+79 |  | kosmos | 2 | Vesuvius begraaft Pompeii | De uitbarsting bedekt Pompeii en Herculaneum onder as. | Q2411998
+1815 |  | kosmos | 2 | Uitbarsting Tambora | Gevolg: 1816 wordt 'het jaar zonder zomer'. | Q3591483
+1883 |  | kosmos | 1 | Uitbarsting Krakatau | De knal is duizenden kilometers ver te horen. | Q8094772
+1950 | nu | kosmos | 3 | Grote Versnelling | Snelle stijging van CO2, bevolking en grondstoffengebruik. | Q26841
 
 # ---------------------------------------------------------------- tijdvak (geologisch)
-4.567Ga | 4.031Ga | tijdvak | 5 | Hadeïcum | Eon van de jonge, gloeiende aarde.
-4.031Ga | 2.5Ga | tijdvak | 5 | Archaïcum | Eon van de eerste continenten en het eerste leven.
-2.5Ga | 538.8Ma | tijdvak | 5 | Proterozoïcum | Eon van zuurstof, complexe cellen en de eerste meercellige dieren.
-538.8Ma | nu | tijdvak | 5 | Fanerozoïcum | Eon van het zichtbare leven: dieren met skeletten en schelpen.
-2.5Ga | 1.6Ga | tijdvak | 4 | Paleoproterozoïcum | Era van de Grote Oxidatie.
-1.6Ga | 1.0Ga | tijdvak | 4 | Mesoproterozoïcum | Era van de eerste meercellige algen.
-1.0Ga | 538.8Ma | tijdvak | 4 | Neoproterozoïcum | Era van de sneeuwbalaarde en de Ediacara-fauna.
-538.8Ma | 251.902Ma | tijdvak | 4 | Paleozoïcum | 'Oud leven': van de Cambrische explosie tot de Grote Sterfte.
-251.902Ma | 66Ma | tijdvak | 4 | Mesozoïcum | 'Middelste leven': het tijdperk van de dinosauriërs.
-66Ma | nu | tijdvak | 4 | Cenozoïcum | 'Nieuw leven': het tijdperk van de zoogdieren.
-720Ma | 635Ma | tijdvak | 2 | Cryogenium | Periode van de sneeuwbalaarde.
-635Ma | 538.8Ma | tijdvak | 2 | Ediacarium | Periode van de eerste grote, zachte dieren.
-538.8Ma | 486.85Ma | tijdvak | 3 | Cambrium | Explosie van diergroepen in zee.
-486.85Ma | 443.1Ma | tijdvak | 3 | Ordovicium | Eerste landplanten; eindigt met een massa-extinctie.
-443.1Ma | 419.62Ma | tijdvak | 3 | Siluur | Vissen met kaken verschijnen.
-419.62Ma | 358.86Ma | tijdvak | 3 | Devoon | 'Tijdperk van de vissen'; de eerste bossen.
-358.86Ma | 298.9Ma | tijdvak | 3 | Carboon | Moerasbossen die later steenkool worden.
-298.9Ma | 251.902Ma | tijdvak | 3 | Perm | Eindigt met de grootste massa-extinctie ooit.
-251.902Ma | 201.4Ma | tijdvak | 3 | Trias | Eerste dinosauriërs en zoogdieren.
-201.4Ma | 143.1Ma | tijdvak | 3 | Jura | Reuzensauriërs en de eerste vogels.
-143.1Ma | 66Ma | tijdvak | 3 | Krijt | Bloemplanten verschijnen; eindigt met de inslag van Chicxulub.
-66Ma | 23.04Ma | tijdvak | 3 | Paleogeen | Zoogdieren vullen de lege plekken van de dinosauriërs.
-23.04Ma | 2.58Ma | tijdvak | 3 | Neogeen | Graslanden breiden uit; de eerste mensachtigen.
-2.58Ma | nu | tijdvak | 3 | Kwartair | Periode van de ijstijden en van de mens.
-66Ma | 56Ma | tijdvak | 2 | Paleoceen | Herstel na het uitsterven van de dinosauriërs.
-56Ma | 33.9Ma | tijdvak | 2 | Eoceen | Warm tijdvak; vroege paarden, walvissen en primaten.
-33.9Ma | 23.04Ma | tijdvak | 2 | Oligoceen | Afkoeling; ijs vormt zich op Antarctica.
-23.04Ma | 5.333Ma | tijdvak | 2 | Mioceen | Mensapen verspreiden zich.
-5.333Ma | 2.58Ma | tijdvak | 2 | Plioceen | Eerste rechtop lopende mensachtigen.
-2.58Ma | 11.7ka | tijdvak | 2 | Pleistoceen | Het tijdvak van de ijstijden.
-11.7ka | nu | tijdvak | 2 | Holoceen | Warm tijdvak sinds de laatste ijstijd: landbouw, steden, schrift.
+4.567Ga | 4.031Ga | tijdvak | 5 | Hadeïcum | Eon van de jonge, gloeiende aarde. | Q104460
+4.031Ga | 2.5Ga | tijdvak | 5 | Archaïcum | Eon van de eerste continenten en het eerste leven. | Q104168
+2.5Ga | 538.8Ma | tijdvak | 5 | Proterozoïcum | Eon van zuurstof, complexe cellen en de eerste meercellige dieren. | Q104162
+538.8Ma | nu | tijdvak | 5 | Fanerozoïcum | Eon van het zichtbare leven: dieren met skeletten en schelpen. | Q101313
+2.5Ga | 1.6Ga | tijdvak | 4 | Paleoproterozoïcum | Era van de Grote Oxidatie. | Q193738
+1.6Ga | 1.0Ga | tijdvak | 4 | Mesoproterozoïcum | Era van de eerste meercellige algen. | Q210611
+1.0Ga | 538.8Ma | tijdvak | 4 | Neoproterozoïcum | Era van de sneeuwbalaarde en de Ediacara-fauna. | Q191935
+538.8Ma | 251.902Ma | tijdvak | 4 | Paleozoïcum | 'Oud leven': van de Cambrische explosie tot de Grote Sterfte. | Q75507
+251.902Ma | 66Ma | tijdvak | 4 | Mesozoïcum | 'Middelste leven': het tijdperk van de dinosauriërs. | Q83222
+66Ma | nu | tijdvak | 4 | Cenozoïcum | 'Nieuw leven': het tijdperk van de zoogdieren. | Q102416
+720Ma | 635Ma | tijdvak | 2 | Cryogenium | Periode van de sneeuwbalaarde. | Q507402
+635Ma | 538.8Ma | tijdvak | 2 | Ediacarium | Periode van de eerste grote, zachte dieren. | Q188654
+538.8Ma | 486.85Ma | tijdvak | 3 | Cambrium | Explosie van diergroepen in zee. | Q79064
+486.85Ma | 443.1Ma | tijdvak | 3 | Ordovicium | Eerste landplanten; eindigt met een massa-extinctie. | Q62100
+443.1Ma | 419.62Ma | tijdvak | 3 | Siluur | Vissen met kaken verschijnen. | Q62412
+419.62Ma | 358.86Ma | tijdvak | 3 | Devoon | 'Tijdperk van de vissen'; de eerste bossen. | Q65955
+358.86Ma | 298.9Ma | tijdvak | 3 | Carboon | Moerasbossen die later steenkool worden. | Q133738
+298.9Ma | 251.902Ma | tijdvak | 3 | Perm | Eindigt met de grootste massa-extinctie ooit. | Q76402
+251.902Ma | 201.4Ma | tijdvak | 3 | Trias | Eerste dinosauriërs en zoogdieren. | Q47158
+201.4Ma | 143.1Ma | tijdvak | 3 | Jura | Reuzensauriërs en de eerste vogels. | Q45805
+143.1Ma | 66Ma | tijdvak | 3 | Krijt | Bloemplanten verschijnen; eindigt met de inslag van Chicxulub. | Q44626
+66Ma | 23.04Ma | tijdvak | 3 | Paleogeen | Zoogdieren vullen de lege plekken van de dinosauriërs. | Q55810
+23.04Ma | 2.58Ma | tijdvak | 3 | Neogeen | Graslanden breiden uit; de eerste mensachtigen. | Q103924
+2.58Ma | nu | tijdvak | 3 | Kwartair | Periode van de ijstijden en van de mens. | Q26185
+66Ma | 56Ma | tijdvak | 2 | Paleoceen | Herstel na het uitsterven van de dinosauriërs. | Q76252
+56Ma | 33.9Ma | tijdvak | 2 | Eoceen | Warm tijdvak; vroege paarden, walvissen en primaten. | Q76274
+33.9Ma | 23.04Ma | tijdvak | 2 | Oligoceen | Afkoeling; ijs vormt zich op Antarctica. | Q101873
+23.04Ma | 5.333Ma | tijdvak | 2 | Mioceen | Mensapen verspreiden zich. | Q76267
+5.333Ma | 2.58Ma | tijdvak | 2 | Plioceen | Eerste rechtop lopende mensachtigen. | Q76259
+2.58Ma | 11.7ka | tijdvak | 2 | Pleistoceen | Het tijdvak van de ijstijden. | Q25546
+11.7ka | nu | tijdvak | 2 | Holoceen | Warm tijdvak sinds de laatste ijstijd: landbouw, steden, schrift. | Q25445
 
 # ---------------------------------------------------------------- periode (historische indeling, Lage Landen / Europa)
-3.3Ma | ca.11.7ka | periode | 3 | Oude Steentijd | Paleolithicum: jagers en verzamelaars met stenen werktuigen.
-ca.11.7ka | ca.-5300 | periode | 2 | Midden-Steentijd | Mesolithicum in de Lage Landen: jagers in een opwarmend landschap.
-ca.-5300 | ca.-2000 | periode | 2 | Nieuwe Steentijd | Neolithicum in de Lage Landen: de eerste boeren.
-ca.-2000 | ca.-800 | periode | 2 | Bronstijd | In de Lage Landen.
-ca.-800 | -12 | periode | 2 | IJzertijd | In de Lage Landen, tot de komst van de Romeinen.
-ca.-3000 | 476 | periode | 4 | Oudheid | Van het ontstaan van het schrift tot de val van West-Rome.
-476 | 1492 | periode | 4 | Middeleeuwen | Europese indeling: van de val van West-Rome tot Columbus.
-476 | 1050 | periode | 2 | Vroege middeleeuwen | Volksverhuizingen, Franken en Vikingen.
-1050 | 1250 | periode | 2 | Hoge middeleeuwen | Groei van steden, handel en kathedralen.
-1250 | 1492 | periode | 2 | Late middeleeuwen | Pest, crises en het begin van de renaissance.
-1492 | 1789 | periode | 4 | Vroegmoderne tijd | Ontdekkingsreizen, Reformatie en Verlichting.
-1789 | nu | periode | 4 | Moderne tijd | Revoluties, industrialisatie en wereldoorlogen.
+3.3Ma | ca.11.7ka | periode | 3 | Oude Steentijd | Paleolithicum: jagers en verzamelaars met stenen werktuigen. | Q40203
+ca.11.7ka | ca.-5300 | periode | 2 | Midden-Steentijd | Mesolithicum in de Lage Landen: jagers in een opwarmend landschap. | Q44155
+ca.-5300 | ca.-2000 | periode | 2 | Nieuwe Steentijd | Neolithicum in de Lage Landen: de eerste boeren. | Q36422
+ca.-2000 | ca.-800 | periode | 2 | Bronstijd | In de Lage Landen. | Q11761
+ca.-800 | -12 | periode | 2 | IJzertijd | In de Lage Landen, tot de komst van de Romeinen. | Q11764
+ca.-3000 | 476 | periode | 4 | Oudheid | Van het ontstaan van het schrift tot de val van West-Rome. | Q41493
+476 | 1492 | periode | 4 | Middeleeuwen | Europese indeling: van de val van West-Rome tot Columbus. | Q12554
+476 | 1050 | periode | 2 | Vroege middeleeuwen | Volksverhuizingen, Franken en Vikingen. | Q202763
+1050 | 1250 | periode | 2 | Hoge middeleeuwen | Groei van steden, handel en kathedralen. | Q212685
+1250 | 1492 | periode | 2 | Late middeleeuwen | Pest, crises en het begin van de renaissance. | Q212976
+1492 | 1789 | periode | 4 | Vroegmoderne tijd | Ontdekkingsreizen, Reformatie en Verlichting. | Q5308718
+1789 | nu | periode | 4 | Moderne tijd | Revoluties, industrialisatie en wereldoorlogen. | Q6495391
 
 # ---------------------------------------------------------------- leven
-ca.3.7Ga |  | leven | 5 | Eerste leven | De oudste (omstreden) sporen van eencellig leven.
-3.48Ga |  | leven | 2 | Oudste stromatolieten | Gelaagde bacteriekolonies, gevonden in West-Australië.
-ca.2.7Ga |  | leven | 3 | Zuurstofproducerende fotosynthese | Cyanobacteriën maken zuurstof uit zonlicht en water.
-ca.2.0Ga |  | leven | 3 | Eerste complexe cellen | Eukaryoten: cellen met een celkern.
-ca.1.0Ga |  | leven | 2 | Meercellige organismen | Roodwieren behoren tot de oudste bekende.
-575Ma | 538.8Ma | leven | 3 | Ediacara-fauna | De eerste grote, zachte meercellige dieren.
-538.8Ma | ca.515Ma | leven | 5 | Cambrische explosie | Vrijwel alle diergroepen verschijnen in korte tijd.
-ca.518Ma |  | leven | 2 | Eerste gewervelden | Kleine visachtige dieren zoals Haikouichthys.
-ca.470Ma |  | leven | 4 | Planten op het land | Mosachtige planten veroveren het land.
-445Ma | 443Ma | leven | 3 | Massa-extinctie Ordovicium-Siluur | Zo'n 85% van de soorten sterft uit.
-ca.400Ma |  | leven | 2 | Eerste insecten |
-ca.385Ma |  | leven | 2 | Eerste bossen | Bomen zoals Archaeopteris vormen de eerste bossen.
-375Ma |  | leven | 3 | Tiktaalik | Overgangsvorm tussen vis en viervoetig landdier.
-ca.372Ma |  | leven | 3 | Massa-extinctie Laat-Devoon | Vooral riffen en zeeleven worden getroffen.
-ca.312Ma |  | leven | 3 | Eerste reptielen | Zoals Hylonomus; eieren met een schaal maken leven ver van water mogelijk.
-251.9Ma |  | leven | 5 | De Grote Sterfte | Perm-Trias-extinctie: ongeveer 90% van het zeeleven verdwijnt.
-ca.233Ma | 66Ma | leven | 5 | Dinosauriërs | Van de eerste dinosauriërs tot hun uitsterven (vogels uitgezonderd).
-ca.225Ma |  | leven | 3 | Eerste zoogdieren | Kleine, spitsmuisachtige dieren.
-201.4Ma |  | leven | 3 | Massa-extinctie Trias-Jura | Ruimt baan voor de grote dinosauriërs.
-ca.150Ma |  | leven | 3 | Archaeopteryx | Vroege vogel met veren én tanden.
-ca.130Ma |  | leven | 3 | Eerste bloemplanten |
-68Ma | 66Ma | leven | 2 | Tyrannosaurus rex |
-66Ma |  | leven | 5 | Einde van de dinosauriërs | Na de inslag sterft ongeveer 75% van alle soorten uit.
-ca.55Ma |  | leven | 2 | Vroege primaten |
-ca.50Ma |  | leven | 2 | Walvissen terug naar zee | Landdieren zoals Pakicetus zijn de voorouders van walvissen.
-ca.25Ma |  | leven | 2 | Mensapen splitsen af | De lijnen van mensapen en andere apen gaan uiteen.
-ca.400ka | ca.4ka | leven | 2 | Wolharige mammoet | De laatste populatie leeft nog op Wrangeleiland.
-ca.50ka | ca.10ka | leven | 3 | Uitsterven megafauna | Mammoeten, reuzenluiaards en sabeltandtijgers verdwijnen.
-ca.20ka |  | leven | 3 | Hond gedomesticeerd | Wolven worden honden: het eerste huisdier.
-1662 |  | leven | 2 | Dodo uitgestorven | Laatste betrouwbare waarneming op Mauritius.
-1914 |  | leven | 1 | Laatste trekduif | 'Martha' sterft in de dierentuin van Cincinnati.
-1936 |  | leven | 1 | Buidelwolf uitgestorven | Het laatste bekende exemplaar sterft in een dierentuin in Tasmanië.
-1970 | nu | leven | 2 | Biodiversiteitsverlies | Populaties wilde dieren nemen wereldwijd sterk af.
+ca.3.7Ga |  | leven | 5 | Eerste leven | De oudste (omstreden) sporen van eencellig leven. | Q29572919
+3.48Ga |  | leven | 2 | Oudste stromatolieten | Gelaagde bacteriekolonies, gevonden in West-Australië. | Q176739
+ca.2.7Ga |  | leven | 3 | Zuurstofproducerende fotosynthese | Cyanobacteriën maken zuurstof uit zonlicht en water. | Q17012783
+ca.2.0Ga |  | leven | 3 | Eerste complexe cellen | Eukaryoten: cellen met een celkern. | Q8843724
+ca.1.0Ga |  | leven | 2 | Meercellige organismen | Roodwieren behoren tot de oudste bekende. | Q36458
+575Ma | 538.8Ma | leven | 3 | Ediacara-fauna | De eerste grote, zachte meercellige dieren. | Q723846
+538.8Ma | ca.515Ma | leven | 5 | Cambrische explosie | Vrijwel alle diergroepen verschijnen in korte tijd. | Q32919
+ca.518Ma |  | leven | 2 | Eerste gewervelden | Kleine visachtige dieren zoals Haikouichthys. | Q25241
+ca.470Ma |  | leven | 4 | Planten op het land | Mosachtige planten veroveren het land. | Q1369634
+445Ma | 443Ma | leven | 3 | Massa-extinctie Ordovicium-Siluur | Zo'n 85% van de soorten sterft uit. | Q1065985
+ca.400Ma |  | leven | 2 | Eerste insecten | | Q2337235
+ca.385Ma |  | leven | 2 | Eerste bossen | Bomen zoals Archaeopteris vormen de eerste bossen. | Q134691
+375Ma |  | leven | 3 | Tiktaalik | Overgangsvorm tussen vis en viervoetig landdier. | Q131481
+ca.372Ma |  | leven | 3 | Massa-extinctie Laat-Devoon | Vooral riffen en zeeleven worden getroffen. | Q678023
+ca.312Ma |  | leven | 3 | Eerste reptielen | Zoals Hylonomus; eieren met een schaal maken leven ver van water mogelijk. | Q10811
+251.9Ma |  | leven | 5 | De Grote Sterfte | Perm-Trias-extinctie: ongeveer 90% van het zeeleven verdwijnt. | Q141118
+ca.233Ma | 66Ma | leven | 5 | Dinosauriërs | Van de eerste dinosauriërs tot hun uitsterven (vogels uitgezonderd). | Q430
+ca.225Ma |  | leven | 3 | Eerste zoogdieren | Kleine, spitsmuisachtige dieren. | Q785301
+201.4Ma |  | leven | 3 | Massa-extinctie Trias-Jura | Ruimt baan voor de grote dinosauriërs. | Q835034
+ca.150Ma |  | leven | 3 | Archaeopteryx | Vroege vogel met veren én tanden. | Q100196
+ca.130Ma |  | leven | 3 | Eerste bloemplanten | | Q25314
+68Ma | 66Ma | leven | 2 | Tyrannosaurus rex | | Q14332
+66Ma |  | leven | 5 | Einde van de dinosauriërs | Na de inslag sterft ongeveer 75% van alle soorten uit. | Q55811
+ca.55Ma |  | leven | 2 | Vroege primaten | | Q3138136
+ca.50Ma |  | leven | 2 | Walvissen terug naar zee | Landdieren zoals Pakicetus zijn de voorouders van walvissen. | Q464493
+ca.25Ma |  | leven | 2 | Mensapen splitsen af | De lijnen van mensapen en andere apen gaan uiteen. | Q5099441
+ca.400ka | ca.4ka | leven | 2 | Wolharige mammoet | De laatste populatie leeft nog op Wrangeleiland. | Q3699044
+ca.50ka | ca.10ka | leven | 3 | Uitsterven megafauna | Mammoeten, reuzenluiaards en sabeltandtijgers verdwijnen. | Q1759232
+ca.20ka |  | leven | 3 | Hond gedomesticeerd | Wolven worden honden: het eerste huisdier. | Q39110
+1662 |  | leven | 2 | Dodo uitgestorven | Laatste betrouwbare waarneming op Mauritius. | Q43502
+1914 |  | leven | 1 | Laatste trekduif | 'Martha' sterft in de dierentuin van Cincinnati. | Q1536726
+1936 |  | leven | 1 | Buidelwolf uitgestorven | Het laatste bekende exemplaar sterft in een dierentuin in Tasmanië. | Q123102
+1970 | nu | leven | 2 | Biodiversiteitsverlies | Populaties wilde dieren nemen wereldwijd sterk af. | Q18466271
 
 # ---------------------------------------------------------------- mens
-ca.7Ma |  | mens | 3 | Sahelanthropus | Mogelijk de oudste bekende mensachtige.
-ca.3.2Ma |  | mens | 3 | 'Lucy' | Australopithecus afarensis: liep al rechtop.
-ca.2.4Ma | ca.1.4Ma | mens | 2 | Homo habilis |
-ca.1.9Ma | ca.110ka | mens | 4 | Homo erectus | De eerste mensachtige die Afrika verliet.
-ca.400ka | ca.40ka | mens | 4 | Neanderthalers | Leefden in Europa en West-Azië.
-ca.300ka | nu | mens | 5 | Homo sapiens | De oudste fossielen komen uit Jebel Irhoud, Marokko.
-ca.70ka | ca.50ka | mens | 4 | Uit Afrika | Moderne mensen verspreiden zich over de wereld.
-ca.50ka |  | mens | 2 | Mensen bereiken Australië |
-ca.20ka |  | mens | 3 | Mensen bereiken Amerika |
-ca.-9500 |  | mens | 5 | Begin van de landbouw | In de Vruchtbare Halvemaan; later ook op andere plekken.
-ca.-7100 | ca.-5700 | mens | 2 | Çatalhöyük | Een van de oudste grote nederzettingen, in Anatolië.
-ca.-4500 | ca.-1900 | mens | 4 | Sumer | De eerste steden in Mesopotamië, zoals Uruk.
-ca.-3100 | -30 | mens | 5 | Oude Egypte | Van de eenwording tot de dood van Cleopatra.
-ca.-3300 | ca.-1300 | mens | 3 | Indusbeschaving | Planmatig gebouwde steden zoals Mohenjo-daro.
-ca.-3100 | ca.-1100 | mens | 2 | Minoïsche beschaving | Paleiscultuur op Kreta.
-ca.-2334 | ca.-2154 | mens | 2 | Akkadische Rijk | Vaak gezien als het eerste rijk.
-ca.-1750 | ca.-1050 | mens | 2 | Myceense beschaving |
-ca.-1600 | -1046 | mens | 3 | Shang-dynastie |
-ca.-1200 | ca.-1150 | mens | 3 | Ineenstorting van de Bronstijd | Rijken rond de Middellandse Zee storten in.
-ca.-1200 | ca.-400 | mens | 2 | Olmeken | Vroege beschaving in Mexico.
--1046 | -256 | mens | 3 | Zhou-dynastie |
--911 | -609 | mens | 2 | Nieuw-Assyrische Rijk |
--550 | -330 | mens | 4 | Perzische Rijk | Het rijk van de Achaemeniden.
--509 | -27 | mens | 4 | Romeinse Republiek |
--508 |  | mens | 3 | Democratie in Athene | Hervormingen van Kleisthenes.
--336 | -323 | mens | 3 | Rijk van Alexander de Grote |
-ca.-322 | ca.-185 | mens | 2 | Mauryarijk |
--221 |  | mens | 4 | China verenigd | Qin Shi Huang wordt de eerste keizer.
--202 | 220 | mens | 3 | Han-dynastie |
--27 | 476 | mens | 5 | Romeinse Keizerrijk | Tot de val van West-Rome.
-ca.47 | ca.275 | mens | 2 | Romeinse limes in Nederland | De Rijn is de noordgrens van het rijk.
-224 | 651 | mens | 2 | Sassanidische Rijk |
-ca.250 | ca.900 | mens | 3 | Klassieke Maya |
-ca.320 | ca.550 | mens | 2 | Guptarijk |
-330 | 1453 | mens | 4 | Byzantijnse Rijk | Het Oost-Romeinse Rijk, met Constantinopel als hoofdstad.
-476 |  | mens | 4 | Val van West-Rome |
-618 | 907 | mens | 3 | Tang-dynastie |
-632 | 661 | mens | 2 | Rashidun-kalifaat |
-661 | 750 | mens | 2 | Omajjaden | Kalifaat van Spanje tot Centraal-Azië.
-750 | 1258 | mens | 3 | Abbasiden | Bagdad als centrum van wetenschap.
-800 | 888 | mens | 3 | Karolingische Rijk | Karel de Grote wordt in 800 tot keizer gekroond.
-793 | 1066 | mens | 3 | Vikingtijd |
-962 | 1806 | mens | 3 | Heilige Roomse Rijk |
-960 | 1279 | mens | 2 | Song-dynastie |
-1096 | 1291 | mens | 3 | Kruistochten |
-1206 | 1368 | mens | 4 | Mongoolse Rijk | Het grootste aaneengesloten landrijk ooit.
-ca.1235 | ca.1670 | mens | 3 | Malirijk | Rijk aan goud, met Timboektoe als leercentrum.
-1299 | 1922 | mens | 4 | Ottomaanse Rijk |
-1337 | 1453 | mens | 2 | Honderdjarige Oorlog |
-1347 | 1351 | mens | 4 | Zwarte Dood | De pest doodt naar schatting een derde tot de helft van Europa.
-1368 | 1644 | mens | 3 | Ming-dynastie |
-ca.1428 | 1521 | mens | 3 | Aztekenrijk |
-ca.1438 | 1533 | mens | 3 | Incarijk |
+ca.7Ma |  | mens | 3 | Sahelanthropus | Mogelijk de oudste bekende mensachtige. | Q192383
+ca.3.2Ma |  | mens | 3 | 'Lucy' | Australopithecus afarensis: liep al rechtop. | Q245388
+ca.2.4Ma | ca.1.4Ma | mens | 2 | Homo habilis | | Q101373
+ca.1.9Ma | ca.110ka | mens | 4 | Homo erectus | De eerste mensachtige die Afrika verliet. | Q101362
+ca.400ka | ca.40ka | mens | 4 | Neanderthalers | Leefden in Europa en West-Azië. | Q40171
+ca.300ka | nu | mens | 5 | Homo sapiens | De oudste fossielen komen uit Jebel Irhoud, Marokko. | Q5
+ca.70ka | ca.50ka | mens | 4 | Uit Afrika | Moderne mensen verspreiden zich over de wereld. | Q7478419
+ca.50ka |  | mens | 2 | Mensen bereiken Australië | | Q2588711
+ca.20ka |  | mens | 3 | Mensen bereiken Amerika | | Q13925462
+ca.-9500 |  | mens | 5 | Begin van de landbouw | In de Vruchtbare Halvemaan; later ook op andere plekken. | Q180548
+ca.-7100 | ca.-5700 | mens | 2 | Çatalhöyük | Een van de oudste grote nederzettingen, in Anatolië. | Q192522
+ca.-4500 | ca.-1900 | mens | 4 | Sumer | De eerste steden in Mesopotamië, zoals Uruk. | Q35355
+ca.-3100 | -30 | mens | 5 | Oude Egypte | Van de eenwording tot de dood van Cleopatra. | Q11768
+ca.-3300 | ca.-1300 | mens | 3 | Indusbeschaving | Planmatig gebouwde steden zoals Mohenjo-daro. | Q42534
+ca.-3100 | ca.-1100 | mens | 2 | Minoïsche beschaving | Paleiscultuur op Kreta. | Q134178
+ca.-2334 | ca.-2154 | mens | 2 | Akkadische Rijk | Vaak gezien als het eerste rijk. | Q4461035
+ca.-1750 | ca.-1050 | mens | 2 | Myceense beschaving | | Q181264
+ca.-1600 | -1046 | mens | 3 | Shang-dynastie | | Q128938
+ca.-1200 | ca.-1150 | mens | 3 | Ineenstorting van de Bronstijd | Rijken rond de Middellandse Zee storten in. | Q1059758
+ca.-1200 | ca.-400 | mens | 2 | Olmeken | Vroege beschaving in Mexico. | Q135364
+-1046 | -256 | mens | 3 | Zhou-dynastie | | Q35216
+-911 | -609 | mens | 2 | Nieuw-Assyrische Rijk | | Q10914393
+-550 | -330 | mens | 4 | Perzische Rijk | Het rijk van de Achaemeniden. | Q83311
+-509 | -27 | mens | 4 | Romeinse Republiek | | Q17167
+-508 |  | mens | 3 | Democratie in Athene | Hervormingen van Kleisthenes. | Q223767
+-336 | -323 | mens | 3 | Rijk van Alexander de Grote | | Q551888
+ca.-322 | ca.-185 | mens | 2 | Mauryarijk | | Q62943
+-221 |  | mens | 4 | China verenigd | Qin Shi Huang wordt de eerste keizer. | Q2986801
+-202 | 220 | mens | 3 | Han-dynastie | | Q7209
+-27 | 476 | mens | 5 | Romeinse Keizerrijk | Tot de val van West-Rome. | Q2277
+ca.47 | ca.275 | mens | 2 | Romeinse limes in Nederland | De Rijn is de noordgrens van het rijk. | Q1265889
+224 | 651 | mens | 2 | Sassanidische Rijk | | Q83891
+ca.250 | ca.900 | mens | 3 | Klassieke Maya | | Q28567
+ca.320 | ca.550 | mens | 2 | Guptarijk | | Q11774
+330 | 1453 | mens | 4 | Byzantijnse Rijk | Het Oost-Romeinse Rijk, met Constantinopel als hoofdstad. | Q12544
+476 |  | mens | 4 | Val van West-Rome | | Q608613
+618 | 907 | mens | 3 | Tang-dynastie | | Q9683
+632 | 661 | mens | 2 | Rashidun-kalifaat | | Q12490507
+661 | 750 | mens | 2 | Omajjaden | Kalifaat van Spanje tot Centraal-Azië. | Q45646
+750 | 1258 | mens | 3 | Abbasiden | Bagdad als centrum van wetenschap. | Q12536
+800 | 888 | mens | 3 | Karolingische Rijk | Karel de Grote wordt in 800 tot keizer gekroond. | Q31929
+793 | 1066 | mens | 3 | Vikingtijd | | Q213649
+962 | 1806 | mens | 3 | Heilige Roomse Rijk | | Q12548
+960 | 1279 | mens | 2 | Song-dynastie | | Q7462
+1096 | 1291 | mens | 3 | Kruistochten | | Q12546
+1206 | 1368 | mens | 4 | Mongoolse Rijk | Het grootste aaneengesloten landrijk ooit. | Q12557
+ca.1235 | ca.1670 | mens | 3 | Malirijk | Rijk aan goud, met Timboektoe als leercentrum. | Q184536
+1299 | 1922 | mens | 4 | Ottomaanse Rijk | | Q12560
+1337 | 1453 | mens | 2 | Honderdjarige Oorlog | | Q12551
+1347 | 1351 | mens | 4 | Zwarte Dood | De pest doodt naar schatting een derde tot de helft van Europa. | Q42005
+1368 | 1644 | mens | 3 | Ming-dynastie | | Q9903
+ca.1428 | 1521 | mens | 3 | Aztekenrijk | | Q2608489
+ca.1438 | 1533 | mens | 3 | Incarijk | | Q28573
 1453 |  | mens | 3 | Val van Constantinopel |  | Q160077
-1492 |  | mens | 5 | Columbus bereikt Amerika |
-1498 |  | mens | 2 | Vasco da Gama bereikt India | Over zee, rond Afrika.
-1519 | 1522 | mens | 2 | Eerste reis rond de wereld | De expeditie van Magellaan.
-1526 | 1857 | mens | 3 | Mogolrijk |
-ca.1526 | 1867 | mens | 3 | Trans-Atlantische slavenhandel | Ruim 12 miljoen Afrikanen worden naar Amerika verscheept.
-1568 | 1648 | mens | 4 | Tachtigjarige Oorlog | Opstand van de Nederlanden tegen Spanje.
-1588 | 1795 | mens | 4 | Republiek der Zeven Verenigde Nederlanden |
-1602 | 1799 | mens | 4 | VOC |
-1618 | 1648 | mens | 2 | Dertigjarige Oorlog |
-1644 | 1912 | mens | 3 | Qing-dynastie |
-1648 |  | mens | 2 | Vrede van Westfalen | Spanje erkent de Republiek; begin van de moderne statenwereld.
-1776 |  | mens | 4 | Onafhankelijkheid VS |
-1789 | 1799 | mens | 4 | Franse Revolutie |
-1803 | 1815 | mens | 3 | Napoleontische oorlogen |
-1804 |  | mens | 1 | 1 miljard mensen | De wereldbevolking passeert het miljard.
-1815 |  | mens | 2 | Koninkrijk der Nederlanden |
-1863 |  | mens | 2 | Afschaffing slavernij | In Suriname en op de Antillen; door het staatstoezicht pas echt in 1873.
-1914 | 1918 | mens | 5 | Eerste Wereldoorlog |
-1917 |  | mens | 3 | Russische Revolutie |
-1918 | 1920 | mens | 2 | Spaanse griep |
-1929 |  | mens | 2 | Beurskrach Wall Street | Begin van de Grote Depressie.
-1939 | 1945 | mens | 5 | Tweede Wereldoorlog |
-1945 |  | mens | 3 | Verenigde Naties |
-1945 | ca.1975 | mens | 3 | Dekolonisatie |
-1947 | 1991 | mens | 4 | Koude Oorlog |
-1953 |  | mens | 2 | Watersnoodramp | 1836 doden in Zeeland, Zuid-Holland en Noord-Brabant.
-1989 |  | mens | 3 | Val van de Berlijnse Muur |
-1993 |  | mens | 2 | Europese Unie | Het Verdrag van Maastricht treedt in werking.
-2001 |  | mens | 2 | Aanslagen van 11 september |
-2020 | 2023 | mens | 3 | COVID-19-pandemie |
-2022 |  | mens | 2 | Rusland valt Oekraïne binnen |
-2022 |  | mens | 1 | 8 miljard mensen | De wereldbevolking passeert de 8 miljard.
+1492 |  | mens | 5 | Columbus bereikt Amerika | | Q18578423
+1498 |  | mens | 2 | Vasco da Gama bereikt India | Over zee, rond Afrika. | Q951383
+1519 | 1522 | mens | 2 | Eerste reis rond de wereld | De expeditie van Magellaan. | Q1225170
+1526 | 1857 | mens | 3 | Mogolrijk | | Q33296
+ca.1526 | 1867 | mens | 3 | Trans-Atlantische slavenhandel | Ruim 12 miljoen Afrikanen worden naar Amerika verscheept. | Q10701282
+1568 | 1648 | mens | 4 | Tachtigjarige Oorlog | Opstand van de Nederlanden tegen Spanje. | Q164432
+1588 | 1795 | mens | 4 | Republiek der Zeven Verenigde Nederlanden | | Q170072
+1602 | 1799 | mens | 4 | VOC | | Q159766
+1618 | 1648 | mens | 2 | Dertigjarige Oorlog | | Q2487
+1644 | 1912 | mens | 3 | Qing-dynastie | | Q8733
+1648 |  | mens | 2 | Vrede van Westfalen | Spanje erkent de Republiek; begin van de moderne statenwereld. | Q150995
+1776 |  | mens | 4 | Onafhankelijkheid VS | | Q127912
+1789 | 1799 | mens | 4 | Franse Revolutie | | Q6534
+1803 | 1815 | mens | 3 | Napoleontische oorlogen | | Q15053704
+1804 |  | mens | 1 | 1 miljard mensen | De wereldbevolking passeert het miljard. | Q11188
+1815 |  | mens | 2 | Koninkrijk der Nederlanden | | Q29999
+1863 |  | mens | 2 | Afschaffing slavernij | In Suriname en op de Antillen; door het staatstoezicht pas echt in 1873. | Q1835902
+1914 | 1918 | mens | 5 | Eerste Wereldoorlog | | Q361
+1917 |  | mens | 3 | Russische Revolutie | | Q8729
+1918 | 1920 | mens | 2 | Spaanse griep | | Q178275
+1929 |  | mens | 2 | Beurskrach Wall Street | Begin van de Grote Depressie. | Q201684
+1939 | 1945 | mens | 5 | Tweede Wereldoorlog | | Q362
+1945 |  | mens | 3 | Verenigde Naties | | Q1065
+1945 | ca.1975 | mens | 3 | Dekolonisatie | | Q230533
+1947 | 1991 | mens | 4 | Koude Oorlog | | Q8683
+1953 |  | mens | 2 | Watersnoodramp | 1836 doden in Zeeland, Zuid-Holland en Noord-Brabant. | Q504934
+1989 |  | mens | 3 | Val van de Berlijnse Muur | | Q69163529
+1993 |  | mens | 2 | Europese Unie | Het Verdrag van Maastricht treedt in werking. | Q458
+2001 |  | mens | 2 | Aanslagen van 11 september | | Q10806
+2020 | 2023 | mens | 3 | COVID-19-pandemie | | Q81068910
+2022 |  | mens | 2 | Rusland valt Oekraïne binnen | | Q110999040
+2022 |  | mens | 1 | 8 miljard mensen | De wereldbevolking passeert de 8 miljard. | Q11188
 
 # ---------------------------------------------------------------- techniek
-ca.3.3Ma |  | techniek | 4 | Eerste stenen werktuigen | Gevonden bij Lomekwi in Kenia.
-ca.1Ma |  | techniek | 3 | Beheersing van vuur |
-ca.20ka |  | techniek | 2 | Aardewerk | De oudste potten komen uit China.
-ca.-5000 |  | techniek | 2 | Koper smelten |
-ca.-3500 |  | techniek | 3 | Het wiel |
-ca.-3300 |  | techniek | 3 | Brons |
-ca.-3200 |  | techniek | 5 | Schrift | Spijkerschrift in Mesopotamië; kort daarna hiërogliefen in Egypte.
+ca.3.3Ma |  | techniek | 4 | Eerste stenen werktuigen | Gevonden bij Lomekwi in Kenia. | Q19833854
+ca.1Ma |  | techniek | 3 | Beheersing van vuur | | Q912205
+ca.20ka |  | techniek | 2 | Aardewerk | De oudste potten komen uit China. | Q1377111
+ca.-5000 |  | techniek | 2 | Koper smelten | | Q130253
+ca.-3500 |  | techniek | 3 | Het wiel | | Q446
+ca.-3300 |  | techniek | 3 | Brons | | Q34095
+ca.-3200 |  | techniek | 5 | Schrift | Spijkerschrift in Mesopotamië; kort daarna hiërogliefen in Egypte. | Q8192
 ca.-1200 |  | techniek | 3 | IJzerbewerking |
-ca.-1050 |  | techniek | 3 | Fenicisch alfabet | Voorloper van het Griekse en Latijnse alfabet.
-ca.-300 |  | techniek | 2 | Elementen van Euclides | Leerboek meetkunde dat ruim 2000 jaar gebruikt wordt.
-ca.-100 |  | techniek | 2 | Mechanisme van Antikythera | Griekse 'analoge computer' voor de stand van zon en maan.
-105 |  | techniek | 3 | Papier | Traditioneel toegeschreven aan Cai Lun in China.
-628 |  | techniek | 2 | Nul als getal | De Indiase wiskundige Brahmagupta rekent met nul.
-ca.850 |  | techniek | 2 | Buskruit | Uitgevonden in China.
-ca.1450 |  | techniek | 5 | Boekdrukkunst | Johannes Gutenberg drukt met losse letters.
-1543 |  | techniek | 3 | De zon in het midden | Copernicus publiceert zijn heliocentrische wereldbeeld.
-1608 |  | techniek | 3 | Telescoop | Hans Lipperhey uit Middelburg vraagt octrooi aan.
-1676 |  | techniek | 2 | Micro-organismen ontdekt | Antoni van Leeuwenhoek ziet 'diertjes' in een waterdruppel.
-1687 |  | techniek | 4 | Principia van Newton | Zwaartekracht en bewegingswetten.
-1769 |  | techniek | 3 | Stoommachine van Watt |
-ca.1760 | ca.1840 | techniek | 5 | Industriële Revolutie | Machines, fabrieken en steenkool veranderen de wereld.
-1796 |  | techniek | 2 | Eerste vaccin | Edward Jenner vaccineert tegen pokken.
-1800 |  | techniek | 2 | Batterij | Alessandro Volta.
-1825 |  | techniek | 2 | Eerste openbare spoorlijn | Stockton-Darlington in Engeland.
-1839 |  | techniek | 2 | Fotografie | De daguerreotypie wordt openbaar gemaakt.
-1839 |  | techniek | 1 | Eerste trein in Nederland | Amsterdam-Haarlem.
-1859 |  | techniek | 4 | Evolutietheorie | Darwin publiceert On the Origin of Species.
-1869 |  | techniek | 2 | Periodiek systeem | Dmitri Mendelejev.
-1876 |  | techniek | 3 | Telefoon |
-1879 |  | techniek | 2 | Gloeilamp | Edison maakt een praktisch bruikbare gloeilamp.
-1886 |  | techniek | 3 | Automobiel | Carl Benz.
-1895 |  | techniek | 2 | Röntgenstraling | Wilhelm Röntgen.
-1903 |  | techniek | 4 | Eerste gemotoriseerde vlucht | De gebroeders Wright.
-1905 |  | techniek | 3 | Relativiteitstheorie | Einstein publiceert de speciale relativiteitstheorie; de algemene volgt in 1915.
-1928 |  | techniek | 3 | Penicilline | Alexander Fleming.
-1938 |  | techniek | 2 | Kernsplijting | Ontdekt door Hahn en Strassmann, verklaard door Meitner en Frisch.
-1945 |  | techniek | 3 | Atoombom | Hiroshima en Nagasaki.
-1945 |  | techniek | 2 | ENIAC | Een van de eerste elektronische computers.
-1947 |  | techniek | 3 | Transistor |
-1953 |  | techniek | 4 | DNA-dubbele helix | Watson, Crick, Franklin en Wilkins.
-1957 |  | techniek | 3 | Spoetnik | De eerste kunstmaan.
-1969 |  | techniek | 5 | Maanlanding | Apollo 11.
-1969 |  | techniek | 2 | ARPANET | Voorloper van het internet.
-1971 |  | techniek | 2 | Microprocessor | Intel 4004.
-1981 |  | techniek | 2 | IBM PC |
-1991 |  | techniek | 4 | World Wide Web | Tim Berners-Lee (CERN) maakt het web openbaar.
-2003 |  | techniek | 2 | Menselijk genoom | Het menselijk DNA is in kaart gebracht.
-2007 |  | techniek | 3 | Smartphone | De iPhone komt uit.
-2012 |  | techniek | 2 | Higgs-deeltje | Ontdekt bij CERN.
-2012 |  | techniek | 2 | CRISPR | De 'genetische schaar' wordt beschreven.
-2021 |  | techniek | 2 | James Webb-telescoop | Gelanceerd op eerste kerstdag.
-2022 |  | techniek | 3 | ChatGPT | Generatieve AI breekt door bij het grote publiek.
+ca.-1050 |  | techniek | 3 | Fenicisch alfabet | Voorloper van het Griekse en Latijnse alfabet. | Q26752
+ca.-300 |  | techniek | 2 | Elementen van Euclides | Leerboek meetkunde dat ruim 2000 jaar gebruikt wordt. | Q172891
+ca.-100 |  | techniek | 2 | Mechanisme van Antikythera | Griekse 'analoge computer' voor de stand van zon en maan. | Q182324
+105 |  | techniek | 3 | Papier | Traditioneel toegeschreven aan Cai Lun in China. | Q11472
+628 |  | techniek | 2 | Nul als getal | De Indiase wiskundige Brahmagupta rekent met nul. | Q204
+ca.850 |  | techniek | 2 | Buskruit | Uitgevonden in China. | Q12861
+ca.1450 |  | techniek | 5 | Boekdrukkunst | Johannes Gutenberg drukt met losse letters. | Q11034
+1543 |  | techniek | 3 | De zon in het midden | Copernicus publiceert zijn heliocentrische wereldbeeld. | Q3984081
+1608 |  | techniek | 3 | Telescoop | Hans Lipperhey uit Middelburg vraagt octrooi aan. | Q2530956
+1676 |  | techniek | 2 | Micro-organismen ontdekt | Antoni van Leeuwenhoek ziet 'diertjes' in een waterdruppel. | Q39833
+1687 |  | techniek | 4 | Principia van Newton | Zwaartekracht en bewegingswetten. | Q205921
+1769 |  | techniek | 3 | Stoommachine van Watt | | Q3099902
+ca.1760 | ca.1840 | techniek | 5 | Industriële Revolutie | Machines, fabrieken en steenkool veranderen de wereld. | Q2269
+1796 |  | techniek | 2 | Eerste vaccin | Edward Jenner vaccineert tegen pokken. | Q1037810
+1800 |  | techniek | 2 | Batterij | Alessandro Volta. | Q663273
+1825 |  | techniek | 2 | Eerste openbare spoorlijn | Stockton-Darlington in Engeland. | Q375044
+1839 |  | techniek | 2 | Fotografie | De daguerreotypie wordt openbaar gemaakt. | Q11633
+1839 |  | techniek | 1 | Eerste trein in Nederland | Amsterdam-Haarlem. | Q801843
+1859 |  | techniek | 4 | Evolutietheorie | Darwin publiceert On the Origin of Species. | Q11640129
+1869 |  | techniek | 2 | Periodiek systeem | Dmitri Mendelejev. | Q10693
+1876 |  | techniek | 3 | Telefoon | | Q13443401
+1879 |  | techniek | 2 | Gloeilamp | Edison maakt een praktisch bruikbare gloeilamp. | Q47616
+1886 |  | techniek | 3 | Automobiel | Carl Benz. | Q1420
+1895 |  | techniek | 2 | Röntgenstraling | Wilhelm Röntgen. | Q34777
+1903 |  | techniek | 4 | Eerste gemotoriseerde vlucht | De gebroeders Wright. | Q688605
+1905 |  | techniek | 3 | Relativiteitstheorie | Einstein publiceert de speciale relativiteitstheorie; de algemene volgt in 1915. | Q43514
+1928 |  | techniek | 3 | Penicilline | Alexander Fleming. | Q12190
+1938 |  | techniek | 2 | Kernsplijting | Ontdekt door Hahn en Strassmann, verklaard door Meitner en Frisch. | Q11429
+1945 |  | techniek | 3 | Atoombom | Hiroshima en Nagasaki. | Q488
+1945 |  | techniek | 2 | ENIAC | Een van de eerste elektronische computers. | Q169399
+1947 |  | techniek | 3 | Transistor | | Q5339
+1953 |  | techniek | 4 | DNA-dubbele helix | Watson, Crick, Franklin en Wilkins. | Q60535862
+1957 |  | techniek | 3 | Spoetnik | De eerste kunstmaan. | Q80811
+1969 |  | techniek | 5 | Maanlanding | Apollo 11. | Q43653
+1969 |  | techniek | 2 | ARPANET | Voorloper van het internet. | Q177524
+1971 |  | techniek | 2 | Microprocessor | Intel 4004. | Q5297
+1981 |  | techniek | 2 | IBM PC | | Q202712
+1991 |  | techniek | 4 | World Wide Web | Tim Berners-Lee (CERN) maakt het web openbaar. | Q466
+2003 |  | techniek | 2 | Menselijk genoom | Het menselijk DNA is in kaart gebracht. | Q192446
+2007 |  | techniek | 3 | Smartphone | De iPhone komt uit. | Q621427
+2012 |  | techniek | 2 | Higgs-deeltje | Ontdekt bij CERN. | Q402
+2012 |  | techniek | 2 | CRISPR | De 'genetische schaar' wordt beschreven. | Q17310682
+2021 |  | techniek | 2 | James Webb-telescoop | Gelanceerd op eerste kerstdag. | Q186447
+2022 |  | techniek | 3 | ChatGPT | Generatieve AI breekt door bij het grote publiek. | Q115564437
 
 # ---------------------------------------------------------------- cultuur
-ca.73ka |  | cultuur | 2 | Oudste tekening | Kruisarcering op een steen in de Blombosgrot, Zuid-Afrika.
-ca.40ka |  | cultuur | 3 | Venus van Hohle Fels | Een van de oudste beeldjes van een mens.
-ca.36ka |  | cultuur | 3 | Grot van Chauvet | Schilderingen van paarden, leeuwen en neushoorns.
-ca.17ka |  | cultuur | 2 | Grot van Lascaux |
-ca.-9500 |  | cultuur | 3 | Göbekli Tepe | Monumentale stenen pijlers, ouder dan de eerste steden.
-ca.-3400 |  | cultuur | 2 | Hunebedden | Gebouwd door de eerste boeren in Drenthe.
-ca.-3000 | ca.-2000 | cultuur | 3 | Stonehenge |
-ca.-2560 |  | cultuur | 4 | Piramide van Cheops |
-ca.-2100 |  | cultuur | 2 | Gilgamesj-epos | De oudste verhalen; een van de vroegste literaire werken.
-ca.-1500 | ca.-1200 | cultuur | 2 | Rigveda | Oudste heilige teksten van het hindoeïsme.
--776 |  | cultuur | 2 | Eerste Olympische Spelen | Volgens de overlevering.
-ca.-750 |  | cultuur | 2 | Ilias en Odyssee | Toegeschreven aan Homerus.
-ca.-500 |  | cultuur | 3 | Begin van het boeddhisme |
--447 | -432 | cultuur | 2 | Parthenon |
-ca.30 |  | cultuur | 4 | Begin van het christendom |
-537 |  | cultuur | 2 | Hagia Sophia |
-610 |  | cultuur | 4 | Begin van de islam | Volgens de overlevering ontvangt Mohammed de eerste openbaring.
-ca.1113 | ca.1150 | cultuur | 2 | Angkor Wat |
-ca.1400 | ca.1600 | cultuur | 4 | Renaissance |
-ca.1503 | ca.1519 | cultuur | 2 | Mona Lisa |
-1508 | 1512 | cultuur | 1 | Plafond van de Sixtijnse Kapel |
-1517 |  | cultuur | 4 | Reformatie | Luther publiceert zijn 95 stellingen.
-1588 | 1672 | cultuur | 3 | Nederlandse Gouden Eeuw |
-ca.1600 | ca.1750 | cultuur | 2 | Barok |
-1605 |  | cultuur | 1 | Don Quichot |
-1642 |  | cultuur | 3 | De Nachtwacht |
-ca.1685 | ca.1815 | cultuur | 3 | Verlichting |
-1824 |  | cultuur | 1 | Negende symfonie | Beethoven.
-1874 |  | cultuur | 2 | Impressionisme | Eerste tentoonstelling in Parijs.
-1895 |  | cultuur | 3 | Eerste filmvoorstelling | De gebroeders Lumière.
-1896 |  | cultuur | 2 | Eerste moderne Olympische Spelen | In Athene.
-ca.1954 |  | cultuur | 1 | Rock-'n-roll |
-1974 |  | cultuur | 1 | Waterloo | ABBA wint het Eurovisiesongfestival.
-2004 |  | cultuur | 1 | Sociale media | Facebook wordt opgericht.
+ca.73ka |  | cultuur | 2 | Oudste tekening | Kruisarcering op een steen in de Blombosgrot, Zuid-Afrika. | Q884971
+ca.40ka |  | cultuur | 3 | Venus van Hohle Fels | Een van de oudste beeldjes van een mens. | Q312522
+ca.36ka |  | cultuur | 3 | Grot van Chauvet | Schilderingen van paarden, leeuwen en neushoorns. | Q374096
+ca.17ka |  | cultuur | 2 | Grot van Lascaux | | Q172125
+ca.-9500 |  | cultuur | 3 | Göbekli Tepe | Monumentale stenen pijlers, ouder dan de eerste steden. | Q214944
+ca.-3400 |  | cultuur | 2 | Hunebedden | Gebouwd door de eerste boeren in Drenthe. | Q101659
+ca.-3000 | ca.-2000 | cultuur | 3 | Stonehenge | | Q39671
+ca.-2560 |  | cultuur | 4 | Piramide van Cheops | | Q37200
+ca.-2100 |  | cultuur | 2 | Gilgamesj-epos | De oudste verhalen; een van de vroegste literaire werken. | Q8272
+ca.-1500 | ca.-1200 | cultuur | 2 | Rigveda | Oudste heilige teksten van het hindoeïsme. | Q727413
+-776 |  | cultuur | 2 | Eerste Olympische Spelen | Volgens de overlevering. | Q188468
+ca.-750 |  | cultuur | 2 | Ilias en Odyssee | Toegeschreven aan Homerus. | Q8275
+ca.-500 |  | cultuur | 3 | Begin van het boeddhisme | | Q748
+-447 | -432 | cultuur | 2 | Parthenon | | Q10288
+ca.30 |  | cultuur | 4 | Begin van het christendom | | Q51644
+537 |  | cultuur | 2 | Hagia Sophia | | Q12506
+610 |  | cultuur | 4 | Begin van de islam | Volgens de overlevering ontvangt Mohammed de eerste openbaring. | Q4115424
+ca.1113 | ca.1150 | cultuur | 2 | Angkor Wat | | Q43473
+ca.1400 | ca.1600 | cultuur | 4 | Renaissance | | Q4692
+ca.1503 | ca.1519 | cultuur | 2 | Mona Lisa | | Q12418
+1508 | 1512 | cultuur | 1 | Plafond van de Sixtijnse Kapel | | Q844675
+1517 |  | cultuur | 4 | Reformatie | Luther publiceert zijn 95 stellingen. | Q12562
+1588 | 1672 | cultuur | 3 | Nederlandse Gouden Eeuw | | Q661566
+ca.1600 | ca.1750 | cultuur | 2 | Barok | | Q37853
+1605 |  | cultuur | 1 | Don Quichot | | Q480
+1642 |  | cultuur | 3 | De Nachtwacht | | Q219831
+ca.1685 | ca.1815 | cultuur | 3 | Verlichting | | Q12539
+1824 |  | cultuur | 1 | Negende symfonie | Beethoven. | Q11989
+1874 |  | cultuur | 2 | Impressionisme | Eerste tentoonstelling in Parijs. | Q40415
+1895 |  | cultuur | 3 | Eerste filmvoorstelling | De gebroeders Lumière. | Q55965
+1896 |  | cultuur | 2 | Eerste moderne Olympische Spelen | In Athene. | Q8080
+ca.1954 |  | cultuur | 1 | Rock-'n-roll | | Q7749
+1974 |  | cultuur | 1 | Waterloo | ABBA wint het Eurovisiesongfestival. | Q32503
+2004 |  | cultuur | 1 | Sociale media | Facebook wordt opgericht. | Q202833
 
 # ---------------------------------------------------------------- personen (geboorte | overlijden)
-ca.-1810 | -1750 | personen | 2 | Hammurabi | Koning van Babylon, bekend van zijn wetten.
-ca.-1341 | -1323 | personen | 2 | Toetanchamon |
-ca.-1303 | -1213 | personen | 2 | Ramses II |
-ca.-563 | ca.-483 | personen | 4 | Boeddha | Jaartallen onzeker; mogelijk leefde hij een eeuw later.
--551 | -479 | personen | 3 | Confucius |
-ca.-470 | -399 | personen | 3 | Socrates |
-ca.-428 | -348 | personen | 3 | Plato |
--384 | -322 | personen | 4 | Aristoteles |
--356 | -323 | personen | 4 | Alexander de Grote |
-ca.-287 | -212 | personen | 2 | Archimedes |
--100 | -44 | personen | 4 | Julius Caesar |
--69 | -30 | personen | 3 | Cleopatra |
--63 | 14 | personen | 3 | Augustus |
-ca.-4 | ca.30 | personen | 4 | Jezus van Nazareth |
-ca.570 | 632 | personen | 4 | Mohammed |
-ca.748 | 814 | personen | 3 | Karel de Grote |
-ca.1162 | 1227 | personen | 3 | Dzjengis Khan |
-1254 | 1324 | personen | 2 | Marco Polo |
-ca.1280 | ca.1337 | personen | 2 | Mansa Musa | Koning van Mali, mogelijk de rijkste mens ooit.
-1304 | ca.1369 | personen | 2 | Ibn Battuta | Reisde zo'n 120.000 km door de islamitische wereld en verder.
-1452 | 1519 | personen | 4 | Leonardo da Vinci |
-ca.1451 | 1506 | personen | 3 | Christoffel Columbus |
-ca.1466 | 1536 | personen | 2 | Erasmus |
-1473 | 1543 | personen | 2 | Copernicus |
-1475 | 1564 | personen | 2 | Michelangelo |
-1483 | 1546 | personen | 3 | Maarten Luther |
-1533 | 1584 | personen | 3 | Willem van Oranje |
-1564 | 1616 | personen | 3 | William Shakespeare |
-1564 | 1642 | personen | 3 | Galileo Galilei |
-1583 | 1645 | personen | 2 | Hugo de Groot |
-1606 | 1669 | personen | 3 | Rembrandt |
-1629 | 1695 | personen | 2 | Christiaan Huygens |
-1632 | 1723 | personen | 2 | Antoni van Leeuwenhoek |
-1632 | 1677 | personen | 2 | Spinoza |
-1643 | 1727 | personen | 4 | Isaac Newton |
-1685 | 1750 | personen | 2 | Johann Sebastian Bach |
-1756 | 1791 | personen | 3 | Mozart |
-1769 | 1821 | personen | 4 | Napoleon |
-1770 | 1827 | personen | 2 | Beethoven |
-1809 | 1882 | personen | 4 | Charles Darwin |
-1815 | 1852 | personen | 2 | Ada Lovelace | Schreef het eerste computerprogramma.
-1853 | 1890 | personen | 3 | Vincent van Gogh |
-1856 | 1943 | personen | 2 | Nikola Tesla |
-1867 | 1934 | personen | 3 | Marie Curie |
-1869 | 1948 | personen | 3 | Mahatma Gandhi |
+ca.-1810 | -1750 | personen | 2 | Hammurabi | Koning van Babylon, bekend van zijn wetten. | Q36359
+ca.-1341 | -1323 | personen | 2 | Toetanchamon | | Q12154
+ca.-1303 | -1213 | personen | 2 | Ramses II | | Q1523
+ca.-563 | ca.-483 | personen | 4 | Boeddha | Jaartallen onzeker; mogelijk leefde hij een eeuw later. | Q9441
+-551 | -479 | personen | 3 | Confucius | | Q4604
+ca.-470 | -399 | personen | 3 | Socrates | | Q913
+ca.-428 | -348 | personen | 3 | Plato | | Q859
+-384 | -322 | personen | 4 | Aristoteles | | Q868
+-356 | -323 | personen | 4 | Alexander de Grote | | Q8409
+ca.-287 | -212 | personen | 2 | Archimedes | | Q8739
+-100 | -44 | personen | 4 | Julius Caesar | | Q1048
+-69 | -30 | personen | 3 | Cleopatra | | Q635
+-63 | 14 | personen | 3 | Augustus | | Q1405
+ca.-4 | ca.30 | personen | 4 | Jezus van Nazareth | | Q302
+ca.570 | 632 | personen | 4 | Mohammed | | Q9458
+ca.748 | 814 | personen | 3 | Karel de Grote | | Q3044
+ca.1162 | 1227 | personen | 3 | Dzjengis Khan | | Q720
+1254 | 1324 | personen | 2 | Marco Polo | | Q6101
+ca.1280 | ca.1337 | personen | 2 | Mansa Musa | Koning van Mali, mogelijk de rijkste mens ooit. | Q309333
+1304 | ca.1369 | personen | 2 | Ibn Battuta | Reisde zo'n 120.000 km door de islamitische wereld en verder. | Q7331
+1452 | 1519 | personen | 4 | Leonardo da Vinci | | Q762
+ca.1451 | 1506 | personen | 3 | Christoffel Columbus | | Q7322
+ca.1466 | 1536 | personen | 2 | Erasmus | | Q43499
+1473 | 1543 | personen | 2 | Copernicus | | Q619
+1475 | 1564 | personen | 2 | Michelangelo | | Q5592
+1483 | 1546 | personen | 3 | Maarten Luther | | Q9554
+1533 | 1584 | personen | 3 | Willem van Oranje | | Q78454
+1564 | 1616 | personen | 3 | William Shakespeare | | Q692
+1564 | 1642 | personen | 3 | Galileo Galilei | | Q307
+1583 | 1645 | personen | 2 | Hugo de Groot | | Q154959
+1606 | 1669 | personen | 3 | Rembrandt | | Q5598
+1629 | 1695 | personen | 2 | Christiaan Huygens | | Q39599
+1632 | 1723 | personen | 2 | Antoni van Leeuwenhoek | | Q43522
+1632 | 1677 | personen | 2 | Spinoza | | Q35802
+1643 | 1727 | personen | 4 | Isaac Newton | | Q935
+1685 | 1750 | personen | 2 | Johann Sebastian Bach | | Q1339
+1756 | 1791 | personen | 3 | Mozart | | Q254
+1769 | 1821 | personen | 4 | Napoleon | | Q517
+1770 | 1827 | personen | 2 | Beethoven | | Q255
+1809 | 1882 | personen | 4 | Charles Darwin | | Q1035
+1815 | 1852 | personen | 2 | Ada Lovelace | Schreef het eerste computerprogramma. | Q7259
+1853 | 1890 | personen | 3 | Vincent van Gogh | | Q5582
+1856 | 1943 | personen | 2 | Nikola Tesla | | Q9036
+1867 | 1934 | personen | 3 | Marie Curie | | Q7186
+1869 | 1948 | personen | 3 | Mahatma Gandhi | | Q1001
 1879 | 1955 | personen | 4 | Albert Einstein |  | Q937
-1912 | 1954 | personen | 2 | Alan Turing |
-1918 | 2013 | personen | 3 | Nelson Mandela |
-1929 | 1945 | personen | 3 | Anne Frank |
-1929 | 1968 | personen | 2 | Martin Luther King |
-1930 | 2012 | personen | 2 | Neil Armstrong |
-1942 | 2018 | personen | 2 | Stephen Hawking |
-1947 | 2016 | personen | 1 | Johan Cruijff |
+1912 | 1954 | personen | 2 | Alan Turing | | Q7251
+1918 | 2013 | personen | 3 | Nelson Mandela | | Q8023
+1929 | 1945 | personen | 3 | Anne Frank | | Q4583
+1929 | 1968 | personen | 2 | Martin Luther King | | Q8027
+1930 | 2012 | personen | 2 | Neil Armstrong | | Q1615
+1942 | 2018 | personen | 2 | Stephen Hawking | | Q17714
+1947 | 2016 | personen | 1 | Johan Cruijff | | Q17163
