@@ -261,7 +261,10 @@
             let x = 21 + w;
             const parts = [];
             for (const it of L.crumbs) {
-                const s = (parts.length ? '›  ' : '·  ') + it.naam;
+                // '›' only where crumbs really nest (geological time); elsewhere they
+                // are just overlapping periods, so a neutral separator.
+                const sep = parts.length && L.lane.hierarchy ? '›  ' : '·  ';
+                const s = sep + it.naam;
                 const sw = textW(s, F_ITEM);
                 if (x + 10 + sw > W - 60) break;
                 parts.push({ it, s, x: x + 10, w: sw });
@@ -617,24 +620,45 @@
     }
 
     // ------------------------------------------------------------ lanes, presets, search
+    // Lane filter. "Alle lagen" shows everything. From there, clicking a lane
+    // shows only that lane; further clicks add or remove lanes. Removing the
+    // last one, or selecting every lane, returns to "Alle lagen".
+    function setLanes(ids) {
+        hidden.clear();
+        if (ids) for (const l of LANES) if (!ids.has(l.id)) hidden.add(l.id);
+        save('tk.lagen', [...hidden]);
+        renderChips();
+        changed();
+    }
+    function toggleLane(id) {
+        const shown = new Set(LANES.filter((l) => !hidden.has(l.id)).map((l) => l.id));
+        if (!hidden.size) setLanes(new Set([id]));
+        else if (shown.has(id)) { shown.delete(id); setLanes(shown.size ? shown : null); }
+        else { shown.add(id); setLanes(shown.size === LANES.length ? null : shown); }
+    }
     function renderChips() {
         const box = $('#lagen');
+        const all = !hidden.size;
         box.innerHTML = '';
+        box.classList.toggle('gefilterd', !all);
+        const a = document.createElement('button');
+        a.type = 'button';
+        a.className = 'chip chip-alles';
+        a.setAttribute('aria-pressed', String(all));
+        a.textContent = 'Alle lagen';
+        a.addEventListener('click', () => setLanes(null));
+        box.append(a);
         for (const l of LANES) {
+            const on = !hidden.has(l.id);
             const b = document.createElement('button');
             b.type = 'button';
             b.className = 'chip';
             b.style.setProperty('--stip', `var(--laag-${l.id})`);
-            b.setAttribute('aria-pressed', String(!hidden.has(l.id)));
+            b.setAttribute('aria-pressed', String(on));
+            b.title = all ? 'Alleen deze laag tonen' : on ? 'Laag weghalen' : 'Laag toevoegen';
             b.innerHTML = '<span class="stip" aria-hidden="true"></span>';
             b.append(l.naam);
-            b.addEventListener('click', () => {
-                if (hidden.has(l.id)) hidden.delete(l.id);
-                else if (hidden.size < LANES.length - 1) hidden.add(l.id);
-                save('tk.lagen', [...hidden]);
-                renderChips();
-                changed();
-            });
+            b.addEventListener('click', () => toggleLane(l.id));
             box.append(b);
         }
     }

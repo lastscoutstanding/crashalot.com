@@ -23,7 +23,8 @@ Live op crashalot.com/tijdkaart/. Vanilla HTML/CSS/JS, geen build-stap.
 - Detailniveau zoals bij kaarttegels: per laag worden items gesorteerd op belang en daarna op breedte,
   en greedy in rijen geplaatst. Wat niet past wordt een streepje onderaan de laag ("zoom in voor meer").
 - Periodes die het hele beeld bedekken (bijv. Fanerozoïcum als je op Rome inzoomt) gaan niet in een rij
-  maar in het kruimelpad naast de laagnaam.
+  maar in het kruimelpad naast de laagnaam. Alleen bij Geologische tijd staat er `›` tussen (die nesten echt);
+  bij de andere lagen `·`, want daar zijn het gewoon overlappende periodes.
 - Laag `tijdvak` houdt een vaste hiërarchie: belang 5 = eon (rij 1), 4 = era, 3 = periode, 2 = epoch.
 - Laaghoogtes schalen mee met wat er in beeld is, maar rustig: het doel verandert pas bij een duidelijke
   verandering (hysterese, `HYSTERESIS`) en de hoogtes glijden er in de tijd naartoe (`EASE_MS`).
@@ -54,6 +55,8 @@ en als melding op de pagina; de rest laadt gewoon.
 ## Bediening
 
 Scroll/knijp = zoomen, slepen = schuiven, dubbelklik = inzoomen, klik = details.
+Laagfilter: "Alle lagen" toont alles. Klik dan een laag = alleen die laag; volgende klikken voegen lagen
+toe of halen ze weg. De laatste weghalen, of alle lagen aanzetten, geeft weer "Alle lagen".
 Toetsen: `+` `-` `←` `→`, `0` = alles, `/` = zoeken, `Esc` = paneel sluiten.
 De view staat in de URL (`#v=a,b`), dus een link deelt precies wat je ziet.
 
