@@ -66,6 +66,8 @@
             bg: v('--kaart-bg'), laneA: v('--baan-a'), laneB: v('--baan-b'),
             grid: v('--raster'), axis: v('--as-bg'), text: v('--tekst'), soft: v('--tekst-zacht'),
             muted: v('--gedempt'), select: v('--selectie'), dim: v('--mini-dim'),
+            tint: parseFloat(v('--baan-tint')) || 0, tintHead: parseFloat(v('--baan-kop-tint')) || 0,
+            tintLine: parseFloat(v('--baan-lijn')) || 0,
             laag: Object.fromEntries(LANES.map((l) => [l.id, v(`--laag-${l.id}`)])),
         };
     }
@@ -151,8 +153,16 @@
         scheduleHash();
     }
 
-    // Lane heights follow how much is in view, eased so zooming doesn't jump.
-    const laneWeight = {};
+    // Lane heights follow how much is in view. Two things keep this calm:
+    // the target only moves when demand changes noticeably (hysteresis), and
+    // pixel heights ease towards it over time instead of per frame.
+    const laneCount = {};
+    const laneTarget = {};   // demand weight, only updated on real change
+    const laneH = {};        // eased pixel height per lane
+    let lastLayout = 0;
+    const EASE_MS = 320;     // time constant of the height easing
+    const HYSTERESIS = 0.25; // relative demand change needed to move a lane
+
     function laneDemand(l) {
         let n = 0;
         for (const it of byLane[l.id] || []) {
@@ -162,31 +172,60 @@
             n++;
         }
         laneCount[l.id] = n;
-        return n ? l.w * Math.min(2.2, 0.45 + Math.sqrt(n) * 0.32) : 0.05;
+        return n ? l.w * Math.min(2.2, 0.45 + Math.sqrt(n) * 0.32) : 0;
     }
-    const laneCount = {};
     function lanesLayout() {
+        const now = performance.now();
+        const dt = lastLayout ? Math.min(100, now - lastLayout) : 0;
+        lastLayout = now;
         const vis = LANES.filter((l) => !hidden.has(l.id));
-        let moving = false;
+
         for (const l of vis) {
-            const target = laneDemand(l);
-            const prev = laneWeight[l.id] ?? target;
-            const next = prev + (target - prev) * 0.3;
-            if (Math.abs(next - target) > 0.01) moving = true;
-            laneWeight[l.id] = Math.abs(next - target) > 0.01 ? next : target;
+            const d = laneDemand(l);
+            const p = laneTarget[l.id];
+            if (p === undefined || (d === 0) !== (p === 0) || Math.abs(d - p) > HYSTERESIS * Math.max(d, p)) {
+                laneTarget[l.id] = d;
+            }
+        }
+        const weight = (l) => laneTarget[l.id] || 0.05;
+        const total = vis.reduce((s, l) => s + weight(l), 0) || 1;
+        // Minimum: title + one row, or only the title strip when the lane is empty.
+        const minH = (l) => (laneTarget[l.id] ? LANE_HEAD + ROW_H + 8 : LANE_HEAD + 8);
+        const space = Math.max(0, H - AXIS_H);
+        const avail = Math.max(0, space - vis.reduce((s, l) => s + minH(l), 0));
+
+        const k = 1 - Math.exp(-dt / EASE_MS);
+        let moving = false, sum = 0;
+        for (const l of vis) {
+            const t = minH(l) + (avail * weight(l)) / total;
+            const prev = laneH[l.id] ?? t;
+            let next = prev + (t - prev) * k;
+            if (Math.abs(next - t) < 0.5) next = t; else moving = true;
+            laneH[l.id] = next;
+            sum += next;
         }
         if (moving && !dirty) { dirty = true; requestAnimationFrame(draw); }
-        const total = vis.reduce((s, l) => s + laneWeight[l.id], 0) || 1;
-        // Minimum: title + one row, or only the title strip when nothing is in view.
-        const minH = (l) => (laneCount[l.id] ? LANE_HEAD + ROW_H + 8 : LANE_HEAD + 8);
-        const avail = Math.max(0, H - AXIS_H - vis.reduce((s, l) => s + minH(l), 0));
+
+        // Eased heights may not add up exactly while moving: scale to fit.
+        const scale = sum ? space / sum : 1;
         let y = AXIS_H;
         return vis.map((l, i) => {
-            const h = i === vis.length - 1 ? H - y : minH(l) + Math.round((avail * laneWeight[l.id]) / total);
+            const h = i === vis.length - 1 ? H - y : Math.round(laneH[l.id] * scale);
             const out = { lane: l, top: y, h, idx: i };
             y += h;
             return out;
         });
+    }
+
+    // Lane background: alternating base plus a faint tint of the lane colour,
+    // a stronger tint for the title strip and a thin line on top.
+    function fillLane(L, y, h, alpha) {
+        ctx.fillStyle = L.idx % 2 ? col.laneB : col.laneA;
+        ctx.fillRect(0, y, W, h);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = col.laag[L.lane.id];
+        ctx.fillRect(0, y, W, h);
+        ctx.globalAlpha = 1;
     }
 
     function draw() {
@@ -200,8 +239,8 @@
         const tks = T.ticks(view.a, view.b, W);
 
         for (const L of layout) {
-            ctx.fillStyle = L.idx % 2 ? col.laneB : col.laneA;
-            ctx.fillRect(0, L.top, W, L.h);
+            fillLane(L, L.top, L.h, col.tint);
+            fillLane(L, L.top, LANE_HEAD, col.tintHead);
         }
         ctx.strokeStyle = col.grid;
         ctx.lineWidth = 1;
@@ -228,9 +267,10 @@
                 parts.push({ it, s, x: x + 10, w: sw });
                 x += 10 + sw;
             }
-            ctx.fillStyle = L.idx % 2 ? col.laneB : col.laneA;
-            ctx.globalAlpha = 0.9;
-            ctx.fillRect(0, L.top, x + 10, LANE_HEAD - 1);
+            fillLane(L, L.top, LANE_HEAD, col.tintHead);
+            ctx.globalAlpha = col.tintLine;
+            ctx.fillStyle = col.laag[L.lane.id];
+            ctx.fillRect(0, L.top, W, 1);
             ctx.globalAlpha = 1;
             ctx.font = F_HEAD;
             ctx.fillStyle = col.laag[L.lane.id];

@@ -25,7 +25,10 @@ Live op crashalot.com/tijdkaart/. Vanilla HTML/CSS/JS, geen build-stap.
 - Periodes die het hele beeld bedekken (bijv. Fanerozoïcum als je op Rome inzoomt) gaan niet in een rij
   maar in het kruimelpad naast de laagnaam.
 - Laag `tijdvak` houdt een vaste hiërarchie: belang 5 = eon (rij 1), 4 = era, 3 = periode, 2 = epoch.
-- Laaghoogtes schalen mee met wat er in beeld is (met easing).
+- Laaghoogtes schalen mee met wat er in beeld is, maar rustig: het doel verandert pas bij een duidelijke
+  verandering (hysterese, `HYSTERESIS`) en de hoogtes glijden er in de tijd naartoe (`EASE_MS`).
+- Elke laag (swimlane) heeft een lichte tint van de laagkleur, de titelstrook een sterkere
+  (`--baan-tint`, `--baan-kop-tint`, `--baan-lijn` in `theme.css`).
 - `ca.`-datums: gestippelde rand (periodes) of open rondje (momenten).
 
 ## Data toevoegen

@@ -16,6 +16,10 @@
     --kaart-bg: #0e1014;
     --baan-a: #111318;
     --baan-b: #0d0f13;
+    /* lane tint: opacity of the lane colour over the lane background */
+    --baan-tint: 0.045;
+    --baan-kop-tint: 0.12;
+    --baan-lijn: 0.35;
     --raster: rgba(255, 255, 255, 0.06);
     --as-bg: #15171c;
     --mini-dim: rgba(0, 0, 0, 0.55);
