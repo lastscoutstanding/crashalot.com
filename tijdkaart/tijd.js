@@ -82,7 +82,12 @@
                 const laag = f[2].toLowerCase();
                 const belang = parseInt(f[3], 10);
                 const naam = f[4];
-                const beschrijving = f.slice(5).join('|').trim();
+                // Optional last field: Wikidata id (Q123). Only when there are 7+ fields,
+                // so a description containing | still works.
+                let rest = f.slice(5);
+                let qid = '';
+                if (rest.length >= 2 && /^Q\d+$/i.test(rest[rest.length - 1])) qid = rest.pop().toUpperCase();
+                const beschrijving = rest.join('|').trim();
                 if (!start || start.now) throw new Error('start ontbreekt');
                 if (!LAGEN.includes(laag)) throw new Error(`onbekende laag "${f[2]}"`);
                 if (!(belang >= 1 && belang <= 5)) throw new Error('belang moet 1 t/m 5 zijn');
@@ -91,7 +96,7 @@
                 const tS = Math.max(start.t, T_MIN);
                 const tE = end ? Math.max(end.t, T_MIN) : tS;
                 items.push({
-                    id: items.length, start, end, laag, belang, naam, beschrijving,
+                    id: items.length, start, end, laag, belang, naam, beschrijving, qid,
                     uS: Math.log10(tS), uE: Math.log10(tE),
                     zoek: normalize(naam + ' ' + beschrijving),
                     zoekNaam: normalize(naam),

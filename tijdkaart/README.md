@@ -37,6 +37,20 @@ Eén regel per item in `gebeurtenissen.txt`; het formaat staat bovenin dat besta
 Een item toevoegen = een regel toevoegen, geen codewijziging. Fouten verschijnen in de console
 en als melding op de pagina; de rest laadt gewoon.
 
+## Wikipedia in het infopaneel
+
+- Klik op een item: het paneel haalt een samenvatting en afbeelding op uit Wikipedia (`fetchWiki` in `app.js`).
+- Met een Wikidata-ID (7e veld, bijv. `Q937`): via `wbgetentities` het gekoppelde nl-artikel, anders het en-artikel,
+  daarna de samenvatting via de REST-API (`/api/rest_v1/page/summary/`).
+- Zonder ID: alleen een nl-artikel met precies de naam als titel (redirects mogen). Geen zoekgok,
+  zodat het paneel nooit tekst over iets anders toont. Doorverwijspagina's worden overgeslagen.
+- Niets gevonden: het blok blijft weg en de knop zoekt op Wikipedia, zoals voorheen.
+- Resultaten worden per sessie in het geheugen gecachet; niets in localStorage.
+- Let op bij het opzoeken van ID's: een nl-titel kan een doorverwijspagina zijn met een eigen item
+  (zo is Q1361212 de doorverwijspagina "Val van Constantinopel"; de gebeurtenis van 1453 is Q160077).
+- De browser van de bezoeker praat hierbij met wikidata.org, wikipedia.org en upload.wikimedia.org.
+- Bronvermelding (CC BY-SA) staat onder het blok; die moet blijven.
+
 ## Bediening
 
 Scroll/knijp = zoomen, slepen = schuiven, dubbelklik = inzoomen, klik = details.

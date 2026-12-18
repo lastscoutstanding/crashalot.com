@@ -1,7 +1,7 @@
 # Tijdkaart: gebeurtenissen, tijdvakken en levens
 #
 # Eén item per regel, velden gescheiden door |
-#   start | eind | laag | belang | naam | beschrijving
+#   start | eind | laag | belang | naam | beschrijving | wikidata
 #
 # start/eind:
 #   1453        jaartal (n.Chr.)
@@ -17,6 +17,10 @@
 #         techniek, cultuur, personen
 # belang: 5 = altijd zichtbaar, 1 = alleen als je ver inzoomt.
 #         Bij te weinig ruimte wint het hoogste belang.
+# wikidata: optioneel, het Wikidata-ID (bijv. Q937). Dan toont het infopaneel de samenvatting
+#         en afbeelding van het bijbehorende Wikipedia-artikel (nl, anders en).
+#         Zonder ID wordt alleen een nl-artikel met precies de naam als titel gebruikt.
+#         Laat beschrijving leeg met "|  |" als je wel een ID maar geen tekst hebt.
 # Regels die met # beginnen worden overgeslagen.
 
 # ---------------------------------------------------------------- kosmos
@@ -180,7 +184,7 @@ ca.1235 | ca.1670 | mens | 3 | Malirijk | Rijk aan goud, met Timboektoe als leer
 1368 | 1644 | mens | 3 | Ming-dynastie |
 ca.1428 | 1521 | mens | 3 | Aztekenrijk |
 ca.1438 | 1533 | mens | 3 | Incarijk |
-1453 |  | mens | 3 | Val van Constantinopel |
+1453 |  | mens | 3 | Val van Constantinopel |  | Q160077
 1492 |  | mens | 5 | Columbus bereikt Amerika |
 1498 |  | mens | 2 | Vasco da Gama bereikt India | Over zee, rond Afrika.
 1519 | 1522 | mens | 2 | Eerste reis rond de wereld | De expeditie van Magellaan.
@@ -350,7 +354,7 @@ ca.1466 | 1536 | personen | 2 | Erasmus |
 1856 | 1943 | personen | 2 | Nikola Tesla |
 1867 | 1934 | personen | 3 | Marie Curie |
 1869 | 1948 | personen | 3 | Mahatma Gandhi |
-1879 | 1955 | personen | 4 | Albert Einstein |
+1879 | 1955 | personen | 4 | Albert Einstein |  | Q937
 1912 | 1954 | personen | 2 | Alan Turing |
 1918 | 2013 | personen | 3 | Nelson Mandela |
 1929 | 1945 | personen | 3 | Anne Frank |

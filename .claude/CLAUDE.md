@@ -66,11 +66,12 @@ localStorage-keys:
   - Geen kleur buiten `tijdkaart/theme.css`; `app.css` is alleen layout. Laagkleuren: `--laag-<id>`.
   - `tijd.js` heeft geen DOM-afhankelijkheid.
   - Alleen donker thema (geen lichte variant).
-- `gebeurtenissen.txt`: `start | eind | laag | belang | naam | beschrijving`. Datums: jaartal (`-44` = 44 v.Chr.), of `12ka` / `66Ma` / `4.54Ga`; `ca.` = onzeker; `nu` als eind. Lagen: kosmos, tijdvak (geologisch), periode (historisch), leven, mens, techniek, cultuur, personen. Belang 1-5.
+- `gebeurtenissen.txt`: `start | eind | laag | belang | naam | beschrijving | wikidata` (wikidata optioneel, bijv. `Q937`; voedt de Wikipedia-samenvatting in het infopaneel). Datums: jaartal (`-44` = 44 v.Chr.), of `12ka` / `66Ma` / `4.54Ga`; `ca.` = onzeker; `nu` als eind. Lagen: kosmos, tijdvak (geologisch), periode (historisch), leven, mens, techniek, cultuur, personen. Belang 1-5.
 - Tegel op de homepage (`PROJECTEN` in `index.html`), status "Prototype", kleur oranje, niet in de nav.
 
 ## Open punten
 
 - [ ] De root-`README.md` is vrijwel leeg.
 - [ ] Tijdkaart: data aanvullen, eventueel via een Wikidata-script.
+- [ ] Tijdkaart: Wikidata-ID's invullen voor de bestaande items (nu alleen Einstein en Val van Constantinopel).
 - [ ] Telefooncentrale: de KPN-bron (Haarlem 1925) gaf een 403 bij automatisch ophalen en is niet zelf nagelezen.

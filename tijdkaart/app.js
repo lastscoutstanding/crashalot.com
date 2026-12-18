@@ -529,8 +529,83 @@
         $('#info-tekst').hidden = !it.beschrijving;
         const q = it.naam.replace(/^'|'$/g, '');
         $('#info-wiki').href = `https://nl.wikipedia.org/w/index.php?search=${encodeURIComponent(q)}`;
+        $('#info-wiki').textContent = 'Zoek op Wikipedia ↗';
+        showWiki(it, 'laden');
         info.hidden = false;
         changed();
+        wikiSummary(it).then((w) => { if (selected === it) showWiki(it, w); });
+    }
+
+    // ------------------------------------------------------------ Wikipedia
+    // With a Wikidata id: the linked nl article, else the en one.
+    // Without an id: only an exact nl title match (redirects allowed), never a
+    // search guess, so the panel doesn't show text about something else.
+    const wikiCache = new Map();
+    const WIKI_LANGS = ['nl', 'en'];
+    async function getJSON(url) {
+        const r = await fetch(url, { headers: { Accept: 'application/json' } });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+    }
+    async function summary(lang, title) {
+        const url = `https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, '_'))}`;
+        const s = await getJSON(url);
+        if (s.type === 'disambiguation' || !s.extract) return null;
+        return {
+            lang, extract: s.extract,
+            img: s.thumbnail && s.thumbnail.source,
+            url: s.content_urls && s.content_urls.desktop && s.content_urls.desktop.page,
+        };
+    }
+    async function fetchWiki(it) {
+        if (it.qid) {
+            const sites = WIKI_LANGS.map((l) => l + 'wiki').join('|');
+            const d = await getJSON(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${it.qid}&props=sitelinks&sitefilter=${sites}&format=json&origin=*`);
+            const links = (d.entities && d.entities[it.qid] && d.entities[it.qid].sitelinks) || {};
+            for (const l of WIKI_LANGS) {
+                const sl = links[l + 'wiki'];
+                if (sl) { const s = await summary(l, sl.title).catch(() => null); if (s) return s; }
+            }
+            return null;
+        }
+        return summary('nl', it.naam.replace(/^'|'$/g, '')).catch(() => null);
+    }
+    function wikiSummary(it) {
+        if (!wikiCache.has(it.id)) {
+            wikiCache.set(it.id, fetchWiki(it).catch((e) => {
+                console.warn(`Tijdkaart: Wikipedia voor "${it.naam}" niet geladen (${e.message})`);
+                wikiCache.delete(it.id); // try again on the next click
+                return null;
+            }));
+        }
+        return wikiCache.get(it.id);
+    }
+    // w: 'laden' while loading, null when nothing was found, else a summary.
+    function showWiki(it, w) {
+        const box = $('#info-wikipedia');
+        const img = $('#info-wiki-img');
+        const loading = w === 'laden';
+        box.hidden = !w;
+        $('#info-bron').hidden = !w || loading;
+        if (!w || loading) {
+            img.removeAttribute('src'); img.hidden = true;
+            $('#info-wiki-kop').textContent = 'Wikipedia laden…';
+            $('#info-wiki-tekst').textContent = '';
+            return;
+        }
+        $('#info-wiki-tekst').textContent = w.extract;
+        $('#info-wiki-kop').textContent = w.lang === 'nl' ? 'Uit Wikipedia' : 'Uit Wikipedia (Engels)';
+        img.hidden = !w.img;
+        if (w.img) { img.src = w.img; img.alt = ''; } else img.removeAttribute('src');
+        if (w.url) {
+            $('#info-wiki').href = w.url;
+            $('#info-wiki').textContent = 'Lees verder op Wikipedia ↗';
+        }
+        $('#info-qid').hidden = !it.qid;
+        if (it.qid) {
+            $('#info-qid').href = `https://www.wikidata.org/wiki/${it.qid}`;
+            $('#info-qid').textContent = `Wikidata ${it.qid}`;
+        }
     }
     $('#info-sluit').addEventListener('click', () => showInfo(null));
     $('#info-zoom').addEventListener('click', () => selected && animateTo(itemView(selected)));
