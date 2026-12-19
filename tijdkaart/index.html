@@ -54,6 +54,7 @@
             <h2 id="info-naam"></h2>
             <p id="info-datum"></p>
             <p id="info-tekst"></p>
+            <dl id="info-familie" class="info-familie" hidden></dl>
             <div id="info-wikipedia" class="info-wikipedia" hidden>
                 <img id="info-wiki-img" alt="" hidden>
                 <div>
@@ -65,7 +66,18 @@
                 <button id="info-zoom" type="button" data-t="zoomHier">Zoom hierheen</button>
                 <a id="info-wiki" href="#" target="_blank" rel="noopener">Zoek op Wikipedia ↗</a>
             </div>
+            <p id="info-prive" class="info-bron" hidden data-t="prive">Eigen data: alleen in deze browser opgeslagen.</p>
             <p id="info-bron" class="info-bron" hidden><span data-t="bron">Samenvatting en afbeelding: Wikipedia,</span> <a id="info-licentie" href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl" target="_blank" rel="noopener">CC BY-SA</a><a id="info-qid" href="#" target="_blank" rel="noopener" hidden></a></p>
+        </aside>
+        <aside id="eigen" class="info eigen" hidden aria-labelledby="eigen-kop">
+            <button id="eigen-sluit" type="button" class="sluit" aria-label="Sluiten" data-t-aria-label="sluit">×</button>
+            <h2 id="eigen-kop" data-t="eigenKop">Eigen data</h2>
+            <p class="eigen-uitleg" data-t="eigenUitleg">Een GEDCOM-bestand (.ged, bijvoorbeeld uit Gramps) of een txt in het formaat van gebeurtenissen.txt.</p>
+            <label class="eigen-knop"><input id="eigen-bestand" type="file" accept=".ged,.txt,text/plain" hidden><span data-t="kiesBestand">Bestand kiezen</span></label>
+            <p id="eigen-status" class="eigen-status"></p>
+            <label id="eigen-ik-wrap" class="eigen-ik" hidden><span data-t="ikBen">Ik ben</span> <select id="eigen-ik"></select></label>
+            <p class="eigen-prive" data-t="eigenPrive">Blijft in deze browser. Niets gaat naar internet of GitHub.</p>
+            <button id="eigen-weg" type="button" class="eigen-knop" hidden data-t="verwijder">Verwijderen</button>
         </aside>
         <p id="melding" class="melding" hidden></p>
     </main>

@@ -28,6 +28,22 @@
             niet: 'De gegevens (lagen.txt of gebeurtenissen.txt) konden niet worden geladen. Open de pagina via een webserver, niet als los bestand.',
             mini10: '10 mld', mini9: '1 mld jaar', mini6: '1 mln', mini3: '1000 jaar', mini0: '1 jaar', miniNu: 'nu',
             taal: 'Taal / Language',
+            familie: 'Familie', eigenKnop: 'Eigen data', eigenKop: 'Eigen data',
+            eigenUitleg: 'Een GEDCOM-bestand (.ged, bijvoorbeeld uit Gramps) of een txt in het formaat van gebeurtenissen.txt.',
+            kiesBestand: 'Bestand kiezen', ikBen: 'Ik ben', verwijder: 'Verwijderen',
+            eigenPrive: 'Blijft in deze browser. Niets gaat naar internet of GitHub.',
+            prive: 'Eigen data: alleen in deze browser opgeslagen.',
+            geen: 'Nog geen eigen data geladen.',
+            status: (b, n, h, z) => `${b} · ${n} personen, ${h} huwelijken` + (z ? ` · ${z} zonder datum (niet getoond)` : ''),
+            statusTxt: (b, n) => `${b} · ${n} items`,
+            overgeslagen: (n) => `${n} regel(s) overgeslagen, zie de console`,
+            leesFout: (b) => `${b} kon niet worden gelezen.`,
+            teGroot: 'Te groot om in deze browser te bewaren; het staat er tot je de pagina herlaadt.',
+            vraagWeg: 'Eigen data uit deze browser verwijderen?',
+            ouders: 'Ouders', partner: 'Partner', kinderen: 'Kinderen', broersZussen: 'Broers en zussen',
+            huwelijk: (a, b) => `Huwelijk ${a} & ${b}`, huwelijkVan: 'Huwelijk',
+            zoon: 'zoon van', dochter: 'dochter van', kind: 'kind van', en: 'en',
+            ovlOnbekend: 'overlijdensdatum onbekend', alleenOvl: 'geboortedatum onbekend, overleden',
         },
         en: {
             titel: 'Time map · CrashALot', kop: 'Time map',
@@ -48,6 +64,22 @@
             niet: 'The data (lagen.txt or gebeurtenissen.txt) could not be loaded. Open the page through a web server, not as a local file.',
             mini10: '10 billion', mini9: '1 billion years', mini6: '1 million', mini3: '1000 years', mini0: '1 year', miniNu: 'now',
             taal: 'Taal / Language',
+            familie: 'Family', eigenKnop: 'Own data', eigenKop: 'Own data',
+            eigenUitleg: 'A GEDCOM file (.ged, for example from Gramps) or a txt in the format of gebeurtenissen.txt.',
+            kiesBestand: 'Choose file', ikBen: 'I am', verwijder: 'Remove',
+            eigenPrive: 'Stays in this browser. Nothing goes to the internet or GitHub.',
+            prive: 'Own data: stored in this browser only.',
+            geen: 'No own data loaded yet.',
+            status: (b, n, h, z) => `${b} · ${n} people, ${h} marriages` + (z ? ` · ${z} without a date (not shown)` : ''),
+            statusTxt: (b, n) => `${b} · ${n} items`,
+            overgeslagen: (n) => `${n} line(s) skipped, see the console`,
+            leesFout: (b) => `${b} could not be read.`,
+            teGroot: 'Too large to keep in this browser; it stays until you reload the page.',
+            vraagWeg: 'Remove your own data from this browser?',
+            ouders: 'Parents', partner: 'Partner', kinderen: 'Children', broersZussen: 'Siblings',
+            huwelijk: (a, b) => `Marriage of ${a} & ${b}`, huwelijkVan: 'Marriage',
+            zoon: 'son of', dochter: 'daughter of', kind: 'child of', en: 'and',
+            ovlOnbekend: 'date of death unknown', alleenOvl: 'date of birth unknown, died',
         },
     };
     const TAAL_SLEUTEL = 'crashalot-taal';   // shared with the domains page
@@ -65,8 +97,12 @@
     const tx = () => TEKSTEN[taal];
     let vertaling = { en: null };          // Map naam -> {naam, beschrijving}, loaded on demand
     // Item and lane texts in the current language, Dutch as fallback.
-    const nm = (it) => (taal !== 'nl' && vertaling[taal] && vertaling[taal].get(it.naam)?.naam) || it.naam;
+    const nm = (it) => {
+        if (it.fam) return famName(it);
+        return (taal !== 'nl' && vertaling[taal] && vertaling[taal].get(it.naam)?.naam) || it.naam;
+    };
     const ds = (it) => {
+        if (it.fam) return famDesc(it);
         if (taal === 'nl') return it.beschrijving;
         const v = vertaling[taal] && vertaling[taal].get(it.naam);
         return (v && v.beschrijving) || it.beschrijving;
@@ -105,6 +141,11 @@
     let hits = [];
     let col = {};
     const hidden = new Set(load('tk.lagen', []));
+    let baseItems = [];      // from gebeurtenissen.txt
+    let baseLanes = [];      // from lagen.txt
+    let eigen = null;        // own data: { bestand, people, fams, ik } or { bestand, tekst }
+    let fam = null;          // { people: Map, fams: Map } for GEDCOM data
+    let famItem = new Map(); // person id -> map item
 
     const canvas = $('#kaart');
     const ctx = canvas.getContext('2d');
@@ -589,7 +630,10 @@
         $('#info-laag').textContent = laneName(LANE_BY_ID[it.laag]);
         info.style.setProperty('--stip', col.laag[it.laag]);
         $('#info-naam').textContent = nm(it);
-        let datum = it.end ? `${T.label(it.start)} – ${T.label(it.end)}` : T.label(it.start);
+        const dl = it.fam ? T.formatDate : T.label;
+        // A living family member: "12 mei 1956 · 70 jaar", not "12 mei 1956 – nu".
+        let datum = it.end && !(it.fam && it.end.now) ? `${dl(it.start)} – ${dl(it.end)}` : dl(it.start);
+        if (it.fam && it.fam.alleenOvl) datum = `${tx().alleenOvl} ${datum}`;
         if (!it.end && it.start.year) {
             const ago = T.agoYears(it.start.t);
             datum += ago ? ` · ${ago}` : '';
@@ -600,6 +644,18 @@
         const tekst = ds(it);
         $('#info-tekst').textContent = tekst || '';
         $('#info-tekst').hidden = !tekst;
+        const own = it.eigen || it.laag === FAM_LANE.id || !!it.fam;
+        $('#info-wiki').hidden = own;
+        $('#info-prive').hidden = !own;
+        showFamily(it);
+        if (own) {
+            // Own data never goes to Wikipedia.
+            showWiki(it, null);
+            $('#info-qid').hidden = true;
+            info.hidden = false;
+            changed();
+            return;
+        }
         const q = nm(it).replace(/^'|'$/g, '');
         $('#info-wiki').href = `https://${taal}.wikipedia.org/w/index.php?search=${encodeURIComponent(q)}`;
         $('#info-wiki').textContent = tx().zoekWiki;
@@ -607,6 +663,188 @@
         info.hidden = false;
         changed();
         wikiSummary(it).then((w) => { if (selected === it) showWiki(it, w); });
+    }
+
+    // ------------------------------------------------------------ own data (family lane)
+    // Loaded from a local file, kept in localStorage (tk.eigen), never sent anywhere.
+    const FAM_LANE = { id: 'familie', naam: 'Familie', naamEn: 'Family', w: 1.2, hierarchy: false, eigen: true };
+    const EIGEN_KEY = 'tk.eigen';
+    const person = (id) => fam && fam.people.get(id);
+    function famName(it) {
+        if (it.fam.soort === 'persoon') return it.naam;
+        const f = fam && fam.fams.get(it.fam.id);
+        const a = f && person(f.man), b = f && person(f.vrouw);
+        if (a && b) return tx().huwelijk(a.voornaam, b.voornaam);
+        return `${tx().huwelijkVan} ${(a || b || { naam: '?' }).naam}`;
+    }
+    function famDesc(it) {
+        if (it.fam.soort === 'huwelijk') {
+            const f = fam && fam.fams.get(it.fam.id);
+            return (f && f.huw && f.huw.plaats) || '';
+        }
+        const p = person(it.fam.id);
+        if (!p) return '';
+        const parts = [];
+        const plaats = (p.geb && p.geb.plaats) || (p.doop && p.doop.plaats);
+        if (plaats) parts.push(plaats);
+        const ouders = T.relatives(fam, p.id).ouders.map(person).filter(Boolean);
+        if (ouders.length) {
+            const rel = p.geslacht === 'M' ? tx().zoon : p.geslacht === 'F' ? tx().dochter : tx().kind;
+            parts.push(`${rel} ${ouders.map((o) => o.voornaam).join(` ${tx().en} `)}`);
+        }
+        if (!it.end && !it.fam.alleenOvl && (p.ovl || p.begr || T.NOW - it.start.year >= 105)) parts.push(tx().ovlOnbekend);
+        return parts.join(' · ');
+    }
+    // Relatives in the info panel, each one a jump to that person.
+    function showFamily(it) {
+        const box = $('#info-familie');
+        box.innerHTML = '';
+        box.hidden = true;
+        if (!it.fam || !fam) return;
+        let rows;
+        if (it.fam.soort === 'persoon') {
+            const r = T.relatives(fam, it.fam.id);
+            rows = [['ouders', r.ouders], ['partner', r.partners], ['kinderen', r.kinderen], ['broersZussen', r.broersZussen]];
+        } else {
+            const f = fam.fams.get(it.fam.id);
+            rows = [['partner', [f.man, f.vrouw].filter(Boolean)], ['kinderen', f.kinderen]];
+        }
+        for (const [key, ids] of rows) {
+            const people = ids.map(person).filter(Boolean);
+            if (!people.length) continue;
+            const dt = document.createElement('dt');
+            dt.textContent = tx()[key];
+            const dd = document.createElement('dd');
+            people.forEach((p, i) => {
+                if (i) dd.append(', ');
+                const target = famItem.get(p.id);
+                if (!target) { dd.append(p.naam); return; }
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.textContent = key === 'ouders' || key === 'partner' ? p.naam : p.voornaam;
+                b.addEventListener('click', () => choose(target));
+                dd.append(b);
+            });
+            box.append(dt, dd);
+        }
+        box.hidden = !box.children.length;
+    }
+
+    // Rebuild items and lanes from the base data plus own data.
+    function applyEigen() {
+        const own = [];
+        famItem = new Map();
+        fam = null;
+        let status = tx().geen, skipped = 0;
+        if (eigen && eigen.people) {
+            fam = { people: new Map(eigen.people.map((p) => [p.id, p])), fams: new Map(eigen.fams.map((f) => [f.id, f])) };
+            const r = T.familyItems(fam, eigen.ik, FAM_LANE.id, baseItems.length);
+            for (const it of r.items) {
+                it.eigen = true;
+                if (it.fam.soort === 'persoon') famItem.set(it.fam.id, it);
+                else it.zoekNaam = it.zoek = T.normalize(`${famNameBoth(it)}`);
+                own.push(it);
+            }
+            skipped = r.skipped.length;
+            status = tx().status(eigen.bestand, fam.people.size, [...fam.fams.values()].filter((f) => f.huw && f.huw.datum).length, skipped);
+        } else if (eigen && eigen.tekst) {
+            const p = T.parseData(eigen.tekst, [...baseLanes.map((l) => l.id), FAM_LANE.id]);
+            p.items.forEach((it, i) => { it.id = baseItems.length + i; it.eigen = true; own.push(it); });
+            if (p.errors.length) console.warn(`Tijdkaart: fouten in ${eigen.bestand}\n` + p.errors.join('\n'));
+            status = tx().statusTxt(eigen.bestand, p.items.length) + (p.errors.length ? ` · ${tx().overgeslagen(p.errors.length)}` : '');
+        }
+        const hasLane = own.some((it) => it.laag === FAM_LANE.id);
+        LANES = hasLane ? [...baseLanes, FAM_LANE] : [...baseLanes];
+        LANE_NAME = Object.fromEntries(LANES.map((l) => [l.id, l.naam]));
+        LANE_BY_ID = Object.fromEntries(LANES.map((l) => [l.id, l]));
+        for (const id of [...hidden]) if (!LANE_NAME[id]) hidden.delete(id);
+        if (hidden.size >= LANES.length) hidden.clear();
+        // Keep the open info panel on the same item where it still exists.
+        const sel = selected;
+        items = [...baseItems, ...own];
+        byLane = {};
+        for (const it of items) (byLane[it.laag] = byLane[it.laag] || []).push(it);
+        if (sel && !items.includes(sel)) {
+            const again = sel.fam && own.find((it) => it.fam && it.fam.soort === sel.fam.soort && it.fam.id === sel.fam.id);
+            if (again) showInfo(again); else showInfo(null);
+        }
+        readColours();
+        renderChips();
+        $('#eigen-status').textContent = status;
+        $('#eigen-weg').hidden = !eigen;
+        renderIk();
+        if (items.length) $('#aantal').textContent = tx().aantal(items.length);
+        changed();
+    }
+    // Marriage names in both languages, so search finds them either way.
+    function famNameBoth(it) {
+        const keep = taal, out = [];
+        for (const l of ['nl', 'en']) { taal = l; out.push(famName(it)); }
+        taal = keep;
+        return out.join(' ');
+    }
+    function renderIk() {
+        const wrap = $('#eigen-ik-wrap'), sel = $('#eigen-ik');
+        wrap.hidden = !fam;
+        if (!fam) return;
+        sel.innerHTML = '';
+        const people = [...fam.people.values()].sort((a, b) => a.naam.localeCompare(b.naam, taal));
+        for (const p of people) {
+            const o = document.createElement('option');
+            o.value = p.id;
+            o.textContent = p.naam;
+            sel.append(o);
+        }
+        sel.value = eigen.ik || '';
+    }
+    function storeEigen() {
+        try { localStorage.setItem(EIGEN_KEY, JSON.stringify(eigen)); return true; } catch { return false; }
+    }
+    async function readFile(file) {
+        const text = await file.text();
+        const isGedcom = /^\uFEFF?\s*0\s+HEAD/.test(text) || /\.ged$/i.test(file.name);
+        if (isGedcom) {
+            const g = T.parseGedcom(text);
+            if (!g.people.size) throw new Error(g.errors.join('; '));
+            if (g.errors.length) console.warn(`Tijdkaart: ${file.name}\n` + g.errors.join('\n'));
+            const people = [...g.people.values()];
+            // Default "ik": the first person in the file (Gramps writes the home person's tree from I-numbers).
+            const prev = eigen && eigen.people && eigen.ik;
+            const ik = prev && g.people.has(prev) ? prev : people[0].id;
+            return { bestand: file.name, people, fams: [...g.fams.values()], ik };
+        }
+        return { bestand: file.name, tekst: text };
+    }
+    $('#eigen-bestand').addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        try {
+            eigen = await readFile(file);
+        } catch (err) {
+            console.warn(`Tijdkaart: ${file.name} niet gelezen (${err.message})`);
+            $('#eigen-status').textContent = tx().leesFout(file.name);
+            return;
+        }
+        const kept = storeEigen();
+        applyEigen();
+        if (!kept) $('#eigen-status').textContent += ` · ${tx().teGroot}`;
+    });
+    $('#eigen-ik').addEventListener('change', (e) => {
+        eigen.ik = e.target.value;
+        storeEigen();
+        applyEigen();
+    });
+    $('#eigen-weg').addEventListener('click', () => {
+        if (!confirm(tx().vraagWeg)) return;
+        eigen = null;
+        try { localStorage.removeItem(EIGEN_KEY); } catch { /* private mode */ }
+        applyEigen();
+    });
+    $('#eigen-sluit').addEventListener('click', () => { $('#eigen').hidden = true; });
+    function toggleEigen() {
+        const box = $('#eigen');
+        box.hidden = !box.hidden;
     }
 
     // ------------------------------------------------------------ Wikipedia
@@ -734,6 +972,12 @@
             b.addEventListener('click', () => toggleLane(l.id));
             box.append(b);
         }
+        const e = document.createElement('button');
+        e.type = 'button';
+        e.className = 'chip chip-eigen';
+        e.textContent = `${eigen ? '' : '+ '}${tx().eigenKnop}`;
+        e.addEventListener('click', toggleEigen);
+        box.append(e);
     }
     function renderPresets() {
         const box = $('#sprongen');
@@ -992,7 +1236,7 @@
         T.setLang(taal);
         vasteTeksten();
         renderPresets();
-        renderChips();
+        applyEigen();   // chips, own-data status and marriage names
         updateRange();
         if (selected) showInfo(selected);
         changed();
@@ -1040,26 +1284,18 @@
             warn(`${pl.errors.length} regel(s) in lagen.txt overgeslagen; zie de console.`);
         }
         if (!pl.lanes.length) { warn('lagen.txt bevat geen geldige lagen.'); return; }
-        LANES = pl.lanes;
-        LANE_NAME = Object.fromEntries(LANES.map((l) => [l.id, l.naam]));
-        LANE_BY_ID = Object.fromEntries(LANES.map((l) => [l.id, l]));
-        // Forget saved hidden lanes that no longer exist; never hide everything.
-        for (const id of [...hidden]) if (!LANE_NAME[id]) hidden.delete(id);
-        if (hidden.size >= LANES.length) hidden.clear();
-        readColours();
-        renderChips();
+        baseLanes = pl.lanes.filter((l) => l.id !== FAM_LANE.id);
+        const parsed = T.parseData(text, baseLanes.map((l) => l.id));
+        baseItems = parsed.items;
+        eigen = load(EIGEN_KEY, null);
+        // Also forgets saved hidden lanes that no longer exist; never hides everything.
+        applyEigen();
         resize();
-
-        const parsed = T.parseData(text, LANES.map((l) => l.id));
-        items = parsed.items;
-        byLane = {};
-        for (const it of items) (byLane[it.laag] = byLane[it.laag] || []).push(it);
         if (parsed.errors.length) {
             console.warn('Tijdkaart: fouten in gebeurtenissen.txt\n' + parsed.errors.join('\n'));
             warn(`${parsed.errors.length} regel(s) in gebeurtenissen.txt overgeslagen; zie de console.`);
         }
         indexTranslations(taal);
-        $('#aantal').textContent = tx().aantal(items.length);
         setView(view);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { widthCache.clear(); changed(); });
         window.addEventListener('hashchange', () => { const hv = viewFromHash(); if (hv) setView(hv); });

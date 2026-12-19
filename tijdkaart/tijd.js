@@ -27,14 +27,14 @@
             agoBn: 'miljard jaar geleden', agoM: 'miljoen jaar geleden', agoY: 'jaar geleden', agoD: 'dagen geleden',
             bn: 'miljard jaar', m: 'miljoen jaar', y: 'jaar', d: 'dagen',
             shortBn: 'mld jaar', shortM: 'mln jaar', era: 'jaartelling',
-            log: 'logaritmisch', linear: 'vrijwel lineair', aged: (n) => `werd ${n} jaar`,
+            log: 'logaritmisch', linear: 'vrijwel lineair', aged: (n) => `werd ${n} jaar`, age: (n) => `${n} jaar`,
         },
         en: {
             locale: 'en-GB', bc: 'BC', ad: 'AD', ca: 'c. ', now: 'now', bigBang: 'Big Bang',
             agoBn: 'billion years ago', agoM: 'million years ago', agoY: 'years ago', agoD: 'days ago',
             bn: 'billion years', m: 'million years', y: 'years', d: 'days',
             shortBn: 'billion yrs', shortM: 'million yrs', era: 'AD 1',
-            log: 'logarithmic', linear: 'nearly linear', aged: (n) => `lived to ${n}`,
+            log: 'logarithmic', linear: 'nearly linear', aged: (n) => `lived to ${n}`, age: (n) => `aged ${n}`,
         },
     };
     let W = WORDS.nl;
@@ -285,9 +285,210 @@
         const d = item.start.t - (item.end.now ? 0 : item.end.t);
         if (d < 1.5) return null;
         if (item.laag === 'personen') return W.aged(fmtInt.format(Math.round(d)));
+        // Own (family) people: completed years, "aged" while still alive.
+        if (item.fam && item.fam.soort === 'persoon') {
+            const n = fmtInt.format(Math.floor(d));
+            return item.end.now ? W.age(n) : W.aged(n);
+        }
         if (d >= 1e9) return `${fmt3.format(d / 1e9)} ${W.bn}`;
         if (d >= 1e6) return `${fmt3.format(d / 1e6)} ${W.m}`;
         return `${fmt3.format(Math.round(d))} ${W.y}`;
+    }
+
+    // ------------------------------------------------------------ GEDCOM
+    // Own data, e.g. a GEDCOM 5.5.1 export from Gramps. Only what the map
+    // needs is kept: names, sex, birth/death/marriage dates and places, and
+    // who is whose parent or partner. Notes, sources and media are dropped.
+    const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
+    // GEDCOM date -> { year, month, day, ca } (historical year, -44 = 44 BC), or null.
+    // ABT/EST/CAL/BEF/AFT/BET..AND/FROM..TO all become "ca."; ranges take the middle.
+    function parseGedcomDate(raw) {
+        let s = (raw || '').toUpperCase().replace(/@#D[A-Z ]+@/g, '').replace(/\(.*?\)/g, '').trim();
+        if (!s) return null;
+        let ca = false;
+        const range = s.match(/^(?:BET|FROM)\s+(.+?)\s+(?:AND|TO)\s+(.+)$/);
+        if (range) {
+            const a = parseGedcomDate(range[1]), b = parseGedcomDate(range[2]);
+            if (!a || !b) return a || b ? { ...(a || b), ca: true } : null;
+            return { year: Math.round((a.year + b.year) / 2) || a.year, ca: true };
+        }
+        const pre = s.match(/^(ABT|EST|CAL|BEF|AFT|FROM|TO|INT)\s+(.*)$/);
+        if (pre) { ca = true; s = pre[2]; }
+        let bc = false;
+        if (/\s*B\.?C\.?$/.test(s)) { bc = true; s = s.replace(/\s*B\.?C\.?$/, ''); }
+        const m = s.match(/^(?:(\d{1,2})\s+)?(?:([A-Z]{3})\s+)?(\d{1,4})(?:\/\d{1,2})?$/);
+        if (!m) return null;
+        const month = m[2] ? MONTHS.indexOf(m[2]) + 1 : 0;
+        if (m[2] && !month) return null;
+        let year = parseInt(m[3], 10);
+        if (!year) return null;
+        if (bc) year = -year;
+        return { year, month: month || undefined, day: m[1] && month ? parseInt(m[1], 10) : undefined, ca };
+    }
+
+    // GEDCOM date -> the same token shape parseToken returns, plus month/day.
+    function gedcomToken(d) {
+        if (!d) return null;
+        const a = histToAstro(d.year);
+        let frac = 0.5;
+        if (d.month && d.day) {
+            const start = Date.UTC(2001, d.month - 1, d.day) - Date.UTC(2001, 0, 1);
+            frac = (start / 864e5 + 0.5) / 365;
+        } else if (d.month) frac = (d.month - 0.5) / 12;
+        const t = NOW - (a + frac);
+        if (t <= 0) return null;
+        return { t, ca: d.ca, year: d.year, month: d.month, day: d.day };
+    }
+
+    // "12 mei 1956", "mei 1956" or the usual year label.
+    function formatDate(p) {
+        if (!p || !p.month || p.year < 1) return label(p);
+        const date = new Date(Date.UTC(2001, p.month - 1, p.day || 1));
+        date.setUTCFullYear(p.year);
+        const opts = p.day ? { day: 'numeric', month: 'long', year: 'numeric' } : { month: 'long', year: 'numeric' };
+        return (p.ca ? W.ca : '') + new Intl.DateTimeFormat(W.locale, { ...opts, timeZone: 'UTC' }).format(date);
+    }
+
+    // Returns { people: Map(id -> person), fams: Map(id -> family), errors }.
+    function parseGedcom(text) {
+        const people = new Map(), fams = new Map(), errors = [];
+        let rec = null, ev = null, sub1 = '';
+        const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/);
+        lines.forEach((line, i) => {
+            if (!line.trim()) return;
+            const m = line.trim().match(/^(\d+)\s+(?:(@[^@]+@)\s+)?([A-Za-z0-9_]+)(?:\s(.*))?$/);
+            if (!m) { errors.push(`regel ${i + 1}: niet te lezen`); return; }
+            const level = +m[1], tag = m[3].toUpperCase(), val = (m[4] || '').trim();
+            if (level === 0) {
+                ev = null;
+                if (tag === 'INDI') { rec = { id: m[2], naam: '', voornaam: '', geslacht: '', ouderGezin: [], gezinnen: [] }; people.set(m[2], rec); }
+                else if (tag === 'FAM') { rec = { id: m[2], man: '', vrouw: '', kinderen: [] }; fams.set(m[2], rec); }
+                else rec = null;
+                return;
+            }
+            if (!rec) return;
+            if (level === 1) {
+                sub1 = tag; ev = null;
+                const isPerson = 'ouderGezin' in rec;
+                if (isPerson && tag === 'NAME' && !rec.naam) {
+                    rec.naam = val.replace(/\//g, '').replace(/\s+/g, ' ').trim();
+                    rec.voornaam = (val.split('/')[0].trim().split(/\s+/)[0]) || rec.naam.split(' ')[0];
+                } else if (isPerson && tag === 'SEX') rec.geslacht = val.toUpperCase();
+                else if (isPerson && tag === 'FAMC') rec.ouderGezin.push(val);
+                else if (isPerson && tag === 'FAMS') rec.gezinnen.push(val);
+                else if (!isPerson && tag === 'HUSB') rec.man = val;
+                else if (!isPerson && tag === 'WIFE') rec.vrouw = val;
+                else if (!isPerson && tag === 'CHIL') rec.kinderen.push(val);
+                const evKey = { BIRT: 'geb', CHR: 'doop', BAPM: 'doop', DEAT: 'ovl', BURI: 'begr', MARR: 'huw', DIV: 'scheiding' }[tag];
+                if (evKey && !rec[evKey]) { ev = rec[evKey] = { datum: null, plaats: '' }; if (/^Y$/i.test(val)) ev.ja = true; }
+                return;
+            }
+            if (level === 2 && ev) {
+                if (tag === 'DATE') ev.datum = parseGedcomDate(val);
+                else if (tag === 'PLAC') ev.plaats = val.split(',')[0].trim();
+            } else if (level === 2 && sub1 === 'NAME' && 'ouderGezin' in rec && !rec.naam) {
+                // NAME without a value: build it from GIVN/SURN.
+                if (tag === 'GIVN') rec.voornaam = val.split(/\s+/)[0];
+                if (tag === 'GIVN' || tag === 'SURN') rec._n = ((rec._n || '') + ' ' + val).trim();
+            }
+        });
+        for (const p of people.values()) {
+            if (!p.naam) p.naam = p._n || '?';
+            if (!p.voornaam) p.voornaam = p.naam.split(' ')[0];
+            delete p._n;
+        }
+        // Families list people the persons don't (or the other way round): link both ways.
+        for (const f of fams.values()) {
+            for (const id of [f.man, f.vrouw]) { const p = people.get(id); if (p && !p.gezinnen.includes(f.id)) p.gezinnen.push(f.id); }
+            for (const id of f.kinderen) { const p = people.get(id); if (p && !p.ouderGezin.includes(f.id)) p.ouderGezin.push(f.id); }
+        }
+        for (const p of people.values()) {
+            for (const fid of p.ouderGezin) { const f = fams.get(fid); if (f && !f.kinderen.includes(p.id)) f.kinderen.push(p.id); }
+        }
+        if (!people.size) errors.push('geen personen (INDI) gevonden');
+        return { people, fams, errors };
+    }
+
+    // Relatives of one person, as ids.
+    function relatives(data, id) {
+        const p = data.people.get(id);
+        const r = { ouders: [], partners: [], kinderen: [], broersZussen: [] };
+        if (!p) return r;
+        for (const fid of p.ouderGezin) {
+            const f = data.fams.get(fid);
+            if (!f) continue;
+            for (const o of [f.man, f.vrouw]) if (o && !r.ouders.includes(o)) r.ouders.push(o);
+        }
+        // Siblings, half-siblings included: other children of either parent.
+        for (const o of r.ouders) {
+            for (const fid of (data.people.get(o) || { gezinnen: [] }).gezinnen) {
+                const f = data.fams.get(fid);
+                if (f) for (const k of f.kinderen) if (k !== id && !r.broersZussen.includes(k)) r.broersZussen.push(k);
+            }
+        }
+        for (const fid of p.gezinnen) {
+            const f = data.fams.get(fid);
+            if (!f) continue;
+            const partner = f.man === id ? f.vrouw : f.man;
+            if (partner && !r.partners.includes(partner)) r.partners.push(partner);
+            for (const k of f.kinderen) if (!r.kinderen.includes(k)) r.kinderen.push(k);
+        }
+        return r;
+    }
+
+    // Importance 1-5 seen from one person ("ik"): ik 5; direct ancestors,
+    // descendants and partners 4; their siblings and partners 3; the rest 2.
+    function kinship(data, ik) {
+        const belang = new Map();
+        for (const id of data.people.keys()) belang.set(id, 2);
+        if (!ik || !data.people.has(ik)) { for (const id of data.people.keys()) belang.set(id, 3); return belang; }
+        const line = new Set([ik]);
+        const up = [ik], down = [ik];
+        while (up.length) for (const o of relatives(data, up.pop()).ouders) if (!line.has(o)) { line.add(o); up.push(o); }
+        while (down.length) for (const k of relatives(data, down.pop()).kinderen) if (!line.has(k)) { line.add(k); down.push(k); }
+        for (const id of line) {
+            const r = relatives(data, id);
+            for (const x of [...r.broersZussen, ...r.partners]) if (!line.has(x)) belang.set(x, 3);
+        }
+        for (const id of line) belang.set(id, 4);
+        for (const x of relatives(data, ik).partners) belang.set(x, 4);
+        belang.set(ik, 5);
+        return belang;
+    }
+
+    // Map items for the family lane: a life bar (or point) per person and a
+    // point per marriage. Names are built by the caller (they depend on language).
+    function familyItems(data, ik, laag, firstId) {
+        const items = [];
+        const belang = kinship(data, ik);
+        const skipped = [];
+        const mk = (start, end, b, naam, fam) => {
+            const tS = Math.max(start.t, T_MIN);
+            const tE = end ? Math.max(end.now ? T_MIN : end.t, T_MIN) : tS;
+            items.push({
+                id: firstId + items.length, start, end, laag, belang: b, naam, beschrijving: '', qid: '',
+                uS: Math.log10(tS), uE: Math.log10(tE), zoek: normalize(naam), zoekNaam: normalize(naam), fam,
+            });
+        };
+        for (const p of data.people.values()) {
+            const geb = gedcomToken(p.geb && p.geb.datum) || gedcomToken(p.doop && p.doop.datum);
+            let ovl = gedcomToken(p.ovl && p.ovl.datum) || gedcomToken(p.begr && p.begr.datum);
+            const dood = !!(p.ovl || p.begr);
+            if (!geb && !ovl) { skipped.push(p.naam); continue; }
+            if (geb && ovl && ovl.t > geb.t) ovl = null;          // death before birth: ignore
+            const b = belang.get(p.id);
+            if (geb && ovl) mk(geb, ovl, b, p.naam, { soort: 'persoon', id: p.id });
+            else if (geb && !dood && NOW - geb.year < 105) mk(geb, { t: 0, ca: false, now: true }, b, p.naam, { soort: 'persoon', id: p.id });
+            else mk(geb || ovl, null, b, p.naam, { soort: 'persoon', id: p.id, alleenOvl: !geb });
+        }
+        for (const f of data.fams.values()) {
+            const huw = gedcomToken(f.huw && f.huw.datum);
+            if (!huw) continue;
+            const b = Math.min(belang.get(f.man) || 2, belang.get(f.vrouw) || 2) - 1;
+            mk(huw, null, Math.max(1, b), '', { soort: 'huwelijk', id: f.id });
+        }
+        return { items, skipped };
     }
 
     // Convert a preset token ('66Ma', '1453', 'nu') to u.
@@ -300,5 +501,6 @@
         NOW, T_MIN, T_MAX, U_MIN, U_MAX,
         parseToken, parseLanes, parseData, parseTranslations, ticks, describeRange, duration, tokenToU,
         formatYear, formatAgo, label, agoYears, normalize, setLang,
+        parseGedcomDate, gedcomToken, formatDate, parseGedcom, relatives, kinship, familyItems,
     };
 })(typeof window !== 'undefined' ? window : globalThis);

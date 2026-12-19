@@ -34,6 +34,7 @@
     --laag-cultuur: #f27bb5;
     --laag-personen: #e8d84f;
 
+    --laag-familie: #9db0ff;   /* own data, loaded locally */
     /* spare colours for lanes in lagen.txt without their own --laag-<id> */
     --laag-reserve-1: #f2a65a;
     --laag-reserve-2: #7bb5f2;
@@ -73,6 +74,13 @@ input[type="search"]::placeholder { color: var(--gedempt); }
 
 .info { background: rgba(21, 23, 28, 0.96); border: 1px solid var(--paneel-rand); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55); }
 .info-laag { color: var(--tekst-zacht); }
+.info-familie dt, .eigen-uitleg, .eigen-status, .eigen-prive, #info-prive { color: var(--gedempt); }
+.info-familie button { color: var(--tekst); }
+.eigen-knop, .eigen .sluit, .eigen-ik select {
+    background: var(--paneel); color: var(--tekst-zacht); border: 1px solid var(--paneel-rand);
+}
+.eigen-knop:hover, .eigen .sluit:hover { color: var(--tekst); border-color: #3a3f4a; }
+.chip-eigen { color: var(--tekst-zacht); }
 .taalkeuze { background: var(--paneel); border: 1px solid var(--paneel-rand); }
 .taalkeuze .schuif { background: var(--tekst); }
 .taalkeuze button { color: var(--gedempt); }

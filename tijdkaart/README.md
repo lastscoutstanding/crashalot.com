@@ -59,6 +59,24 @@ en als melding op de pagina; de rest laadt gewoon.
 - Wikipedia: eerst het artikel in de gekozen taal, dan de andere.
 - Foutmeldingen over de databestanden blijven Nederlands (die zijn voor wie de data bijhoudt).
 
+## Eigen data (familielaag)
+
+- Knop "Eigen data" achter de laagchips. Je kiest een bestand op je eigen computer; het wordt in de browser
+  gelezen en als items opgeslagen in localStorage `tk.eigen`. Er gaat niets naar internet of GitHub,
+  en eigen items krijgen nooit een Wikipedia-opvraging (in welke laag ze ook staan).
+- **GEDCOM** (`.ged`, bijv. export uit Gramps): per persoon een levensbalk (geboorte of doop tot overlijden
+  of begrafenis; zonder overlijden en jonger dan 105 jaar tot nu, anders alleen een punt), per huwelijk
+  een punt. `ABT`, `EST`, `BEF`, `AFT`, `BET … AND …` worden "ca.". Bewaard worden alleen naam, geslacht,
+  datums, plaatsen en wie ouder/partner van wie is; notities, bronnen en media niet.
+  Laag: `familie` ("Familie"/"Family"), kleur `--laag-familie`. Die id is daarvoor gereserveerd in `lagen.txt`.
+- **Ik ben**: het belang wordt berekend vanaf die persoon: ik 5; voorouders, nakomelingen en partner 4;
+  hun broers en zussen (ook half) en partners 3; de rest 2; huwelijken één lager. Standaard de eerste
+  persoon in het bestand.
+- **txt** in het formaat van `gebeurtenissen.txt`: lagen uit `lagen.txt` plus `familie`.
+- Infopaneel: volledige datum, plaats, ouders, partner, kinderen en broers/zussen; namen springen naar die persoon.
+- Testbestand: `_voorbeeld/simpsons.ged` (fictief). Mappen met `_` publiceert GitHub Pages niet.
+- Later: een versleutelde versie in de repo (zelfde opslag, met wachtwoord geopend).
+
 ## Wikipedia in het infopaneel
 
 - Klik op een item: het paneel haalt een samenvatting en afbeelding op uit Wikipedia (`fetchWiki` in `app.js`).
@@ -81,7 +99,7 @@ toe of halen ze weg. De laatste weghalen, of alle lagen aanzetten, geeft weer "A
 Toetsen: `+` `-` `←` `→`, `0` = hele tijdlijn, `/` = zoeken, `Esc` = paneel sluiten.
 De view staat in de URL (`#v=a,b`), dus een link deelt precies wat je ziet.
 
-localStorage: `tk.lagen` (verborgen lagen), `crashalot-taal` (taal).
+localStorage: `tk.lagen` (verborgen lagen), `tk.eigen` (eigen data), `crashalot-taal` (taal).
 
 ## Ideeën voor later
 
