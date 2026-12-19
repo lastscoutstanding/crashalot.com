@@ -15,8 +15,9 @@
 #
 # laag:   een id uit lagen.txt: kosmos, tijdvak (geologisch), periode (historisch), leven,
 #         mens, techniek, cultuur, personen. Een nieuwe laag zet je eerst in lagen.txt.
-# belang: 5 = altijd zichtbaar, 1 = alleen als je ver inzoomt.
-#         Bij te weinig ruimte wint het hoogste belang.
+# belang: 1 t/m 5, een rangorde binnen de laag, geen vaste zoomgrens. Per laag komt eerst
+#         het hoogste belang aan de beurt; wat niet meer past valt weg tot je verder inzoomt.
+#         In de laag tijdvak bepaalt het ook de rij: 5 = eon, 4 = era, 3 = periode, 2 = epoch.
 # wikidata: optioneel, het Wikidata-ID (bijv. Q937). Dan toont het infopaneel de samenvatting
 #         en afbeelding van het bijbehorende Wikipedia-artikel (nl, anders en).
 #         Zonder ID wordt alleen een nl-artikel met precies de naam als titel gebruikt.
