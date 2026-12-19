@@ -683,14 +683,18 @@
         $('#bereik').textContent = r.text;
         $('#schaal').textContent = r.kind;
     }
-    // The hash holds the view and the open item: #i=romeinse-rijk&v=3.2,1.1.
+    // The hash holds the view and the open item: #i=albert-einstein&j=1836,1951.
+    // j= gives the edges as calendar years (-44 = 44 BC), so a link shows the same
+    // stretch of time years later. "nu" = the right end of the map (T_MIN, ~18 days
+    // ago), written only when the view really ends there.
+    // Older links with v= (log10 of years ago, relative to now) still work.
     // Opening or closing an item adds a history entry, so Back closes it again;
     // panning and zooming only replace the current entry. Own items never get an i=.
     let hashTimer = 0;
     const BY_SLUG = new Map();
     const linkable = (it) => it && !it.eigen && it.slug;
     function hashFor() {
-        const v = `v=${view.a.toFixed(6)},${view.b.toFixed(6)}`;
+        const v = `j=${edgeYears(view.a, view.b)}`;
         return linkable(selected) ? `#i=${selected.slug}&${v}` : `#${v}`;
     }
     function writeHash(push) {
@@ -740,8 +744,34 @@
         if (hv) setView(hv);
         else if (want) animateTo(itemView(want));
     }
+    // Astronomical decimal year <-> the year people write (no year 0: -44 = 44 BC).
+    const toHist = (y) => (y < 1 ? y - 1 : y);
+    const fromHist = (y) => (y < 0 ? y + 1 : y);
+    // Round an edge to what the zoom level needs: whole years around Einstein,
+    // thousands of years with the dinosaurs. Error stays well under a pixel or few.
+    function roundYear(y, ago, spanYears) {
+        const step = Math.min(spanYears / 200, ago * 5e-3);
+        const unit = Math.pow(10, Math.round(Math.log10(Math.max(step, 1e-4))));
+        if (unit >= 1) return String(Math.round(y / unit) * unit);
+        const dec = Math.min(4, Math.round(-Math.log10(unit)));
+        return y.toFixed(dec).replace(/\.?0+$/, '');
+    }
+    function edgeYears(a, b) {
+        const agoA = Math.pow(10, a), agoB = Math.pow(10, b);
+        const span = agoA - agoB;
+        const left = roundYear(toHist(T.NOW - agoA), agoA, span);
+        const right = agoB <= T.T_MIN * 1.02 ? 'nu' : roundYear(toHist(T.NOW - agoB), agoB, span);
+        return `${left},${right}`;
+    }
     function viewFromHash() {
-        const m = location.hash.match(/v=(-?[\d.]+),(-?[\d.]+)/);
+        const j = location.hash.match(/[#&]j=(-?[\d.]+),(nu|-?[\d.]+)/);
+        if (j) {
+            const agoA = T.NOW - fromHist(parseFloat(j[1]));
+            const agoB = j[2] === 'nu' ? T.T_MIN : T.NOW - fromHist(parseFloat(j[2]));
+            if (!(agoA > agoB) || agoB <= 0) return null;
+            return { a: Math.log10(agoA), b: Math.log10(Math.max(agoB, T.T_MIN)) };
+        }
+        const m = location.hash.match(/[#&]v=(-?[\d.]+),(-?[\d.]+)/);
         if (!m) return null;
         const a = parseFloat(m[1]), b = parseFloat(m[2]);
         return a > b ? { a, b } : null;
