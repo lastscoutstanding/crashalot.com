@@ -22,6 +22,7 @@
             voet2: 'Logaritmische tijdas: ver uitgezoomd is elke stap naar rechts tien keer dichter bij nu.',
             aantal: (n) => `${n} items`,
             inBeeld: (n, t) => `${n} van ${t} in beeld ›`,
+            schuif: (t) => `${t} items · sleep omhoog of omlaag`,
             alleLagen: 'Alle lagen', alleen: 'Alleen deze laag tonen', weg: 'Laag weghalen', erbij: 'Laag toevoegen',
             zoomHier: 'Zoom hierheen', zoekWiki: 'Zoek op Wikipedia ↗', leesWiki: 'Lees verder op Wikipedia ↗',
             wikiLaden: 'Wikipedia laden…', uitWiki: 'Uit Wikipedia', uitWikiAnder: 'Uit Wikipedia (Engels)',
@@ -61,6 +62,7 @@
             voet2: 'Logarithmic time axis: zoomed out, each step to the right is ten times closer to now.',
             aantal: (n) => `${n} items`,
             inBeeld: (n, t) => `${n} of ${t} in view ›`,
+            schuif: (t) => `${t} items · drag up or down`,
             alleLagen: 'All layers', alleen: 'Show only this layer', weg: 'Remove layer', erbij: 'Add layer',
             zoomHier: 'Zoom here', zoekWiki: 'Search Wikipedia ↗', leesWiki: 'Read more on Wikipedia ↗',
             wikiLaden: 'Loading Wikipedia…', uitWiki: 'From Wikipedia', uitWikiAnder: 'From Wikipedia (Dutch)',
@@ -156,6 +158,11 @@
     let famItem = new Map(); // person id -> map item
     let extraItems = [];     // automatic lists from extra/bronnen.txt
     let extraOn = load('tk.extra', true);
+    // Vertical scrolling when one lane is shown: it then gets all the rows it needs.
+    const MAX_ROWS = 3000;  // more than all people together, so a click never reorders
+    let scrollY = 0;
+    let revealSel = false;   // scroll the selected item into view (after search or a link)
+    const singleLane = () => LANES.filter((l) => !hidden.has(l.id)).length === 1;
 
     const canvas = $('#kaart');
     const ctx = canvas.getContext('2d');
@@ -372,7 +379,7 @@
         ctx.globalAlpha = 1;
 
         headHits = [];
-        for (const L of layout) Object.assign(L, drawLane(L));
+        for (const L of layout) { L.single = layout.length === 1; Object.assign(L, drawLane(L)); }
 
         // Lane titles, plus a breadcrumb of the periods that cover the whole
         // view (like the country/province line on a map when zoomed in).
@@ -381,7 +388,8 @@
             const w = textW(label, F_HEAD);
             let x = 21 + w;
             // Counter when not everything fits: "22 van 312 in beeld ›" (click: only this lane).
-            const more = L.total > L.shown ? tx().inBeeld(L.shown, L.total) : '';
+            const more = L.total > L.shown ? tx().inBeeld(L.shown, L.total)
+                : L.single && L.scrollable ? tx().schuif(L.total) : '';
             const cw = more ? textW(more, F_ITEM) : 0;
             const parts = [];
             for (const it of L.crumbs) {
@@ -448,9 +456,7 @@
 
     function drawLane(L) {
         const color = col.laag[L.lane.id];
-        const rows = Math.max(1, Math.floor((L.h - LANE_HEAD - 8) / ROW_H));
-        const occ = Array.from({ length: rows }, () => []);
-        const free = (r, o0, o1) => occ[r].every(([p, q]) => o1 + GAP <= p || o0 >= q + GAP);
+        const single = L.single;
         const overflow = [];
         const crumbs = [];
 
@@ -468,8 +474,19 @@
         crumbs.sort((p, q) => (q.uS - q.uE) - (p.uS - p.uE));
         // The selected item always gets a place (first). Then importance; own
         // (curated) items win from automatic extras of equal importance.
-        cand.sort((p, q) => (q.it === selected) - (p.it === selected) || q.it.belang - p.it.belang || (p.it.extra ? 1 : 0) - (q.it.extra ? 1 : 0)
+        // (Not when one lane scrolls: everything gets a place there, and moving the
+        // clicked item to the top would pull the list away under the pointer.)
+        const selFirst = !single || cand.length > MAX_ROWS;
+        cand.sort((p, q) => (selFirst ? (q.it === selected) - (p.it === selected) : 0)
+            || q.it.belang - p.it.belang || (p.it.extra ? 1 : 0) - (q.it.extra ? 1 : 0)
             || (q.x2 - q.x1) - (p.x2 - p.x1) || p.it.id - q.it.id);
+        const visRows = Math.max(1, Math.floor((L.h - LANE_HEAD - 8) / ROW_H));
+        const rows = single ? Math.max(visRows, Math.min(MAX_ROWS, cand.length)) : visRows;
+        const occ = Array.from({ length: rows }, () => []);
+        const free = (r, o0, o1) => occ[r].every(([p, q]) => o1 + GAP <= p || o0 >= q + GAP);
+        const top0 = L.top + LANE_HEAD, bottom = L.top + L.h;
+        let usedRows = 0, selRow = -1;
+        if (single) { ctx.save(); ctx.beginPath(); ctx.rect(0, top0, W, L.h - LANE_HEAD); ctx.clip(); }
 
         ctx.font = F_ITEM;
         for (const c of cand) {
@@ -498,9 +515,13 @@
                 for (let r = minRow; r < rows && !done; r++) {
                     if (!free(r, tr.o0, tr.o1)) continue;
                     occ[r].push([tr.o0, tr.o1]);
-                    const y = L.top + LANE_HEAD + r * ROW_H;
-                    if (isBar) drawBar(it, x1, x2, y, tr.mode, color, lw);
-                    else drawPoint(it, (x1 + x2) / 2, y, color, tr.mode === 'ptl');
+                    const y = top0 + r * ROW_H - (single ? scrollY : 0);
+                    if (!single || (y + ROW_H > top0 && y < bottom)) {
+                        if (isBar) drawBar(it, x1, x2, y, tr.mode, color, lw);
+                        else drawPoint(it, (x1 + x2) / 2, y, color, tr.mode === 'ptl');
+                    }
+                    usedRows = Math.max(usedRows, r + 1);
+                    if (it === selected) selRow = r;
                     done = true;
                 }
                 if (done) break;
@@ -508,6 +529,29 @@
             if (!done) overflow.push(c);
         }
         const total = cand.length, shown = total - overflow.length;
+        let scrollable = false;
+        if (single) {
+            ctx.restore();
+            const viewH = L.h - LANE_HEAD - 8;
+            const maxS = Math.max(0, usedRows * ROW_H - viewH);
+            let ns = Math.min(Math.max(scrollY, 0), maxS);
+            if (revealSel && selRow >= 0) {
+                const y = selRow * ROW_H;
+                if (y < ns || y + ROW_H > ns + viewH) ns = Math.max(0, Math.min(maxS, y - viewH / 3));
+            }
+            if (ns !== scrollY) { scrollY = ns; if (!dirty) { dirty = true; requestAnimationFrame(draw); } }
+            scrollable = maxS > 0;
+            if (scrollable) {
+                // Thin scrollbar along the right edge of the lane.
+                const trackH = L.h - LANE_HEAD - 6;
+                const th = Math.max(24, (trackH * viewH) / (usedRows * ROW_H));
+                const ty = top0 + 3 + ((trackH - th) * scrollY) / maxS;
+                ctx.fillStyle = color;
+                ctx.globalAlpha = 0.45;
+                roundRect(W - 6, ty, 3, th, 1.5); ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+        }
 
         // Items without room: small ticks along the bottom of the lane,
         // a hint that zooming in reveals more.
@@ -521,7 +565,7 @@
             }
             ctx.globalAlpha = 1;
         }
-        return { crumbs, shown, total };
+        return { crumbs, shown, total, scrollable };
     }
 
     function drawBar(it, x1, x2, y, mode, color, lw) {
@@ -690,7 +734,7 @@
         const want = BY_SLUG.get(slugFromHash()) || null;
         const hv = viewFromHash();
         if (want !== selected && !(selected && selected.eigen && !want)) {
-            if (want) revealLane(want);
+            if (want) { revealLane(want); revealSel = true; }
             showInfo(want, true);
         }
         if (hv) setView(hv);
@@ -1011,6 +1055,7 @@
 
     function choose(it) {
         revealLane(it);
+        revealSel = true;
         showInfo(it);
         animateTo(itemView(it));
     }
@@ -1020,6 +1065,7 @@
     // shows only that lane; further clicks add or remove lanes. Removing the
     // last one, or selecting every lane, returns to "Alle lagen".
     function setLanes(ids) {
+        scrollY = 0;
         hidden.clear();
         if (ids) for (const l of LANES) if (!ids.has(l.id)) hidden.add(l.id);
         save('tk.lagen', [...hidden]);
@@ -1173,7 +1219,8 @@
         anim = null;
         const pts = [...pointers.values()];
         if (pts.length === 1) {
-            gesture = { kind: 'pan', x0: pts[0].x, y0: pts[0].y, v0: { ...view }, moved: false };
+            gesture = { kind: 'pan', x0: pts[0].x, y0: pts[0].y, v0: { ...view }, sy0: scrollY, moved: false };
+            revealSel = false;
         } else if (pts.length === 2) {
             const cx = (pts[0].x + pts[1].x) / 2;
             gesture = { kind: 'pinch', d0: Math.abs(pts[0].x - pts[1].x) || 1, cx0: cx, uc: U(cx), v0: { ...view }, moved: true };
@@ -1199,6 +1246,7 @@
             if (gesture.moved) {
                 canvas.style.cursor = 'grabbing';
                 const du = (dx / W) * (gesture.v0.a - gesture.v0.b);
+                if (singleLane()) scrollY = gesture.sy0 - (p.y - gesture.y0);   // clamped in drawLane
                 setView({ a: gesture.v0.a + du, b: gesture.v0.b + du });
             }
         } else if (gesture.kind === 'pinch' && pts.length >= 2) {
@@ -1224,7 +1272,7 @@
         if (pointers.size === 0) { gesture = null; canvas.style.cursor = hover ? 'pointer' : 'grab'; }
         else if (pointers.size === 1) {
             const q = [...pointers.values()][0];
-            gesture = { kind: 'pan', x0: q.x, y0: q.y, v0: { ...view }, moved: true };
+            gesture = { kind: 'pan', x0: q.x, y0: q.y, v0: { ...view }, sy0: scrollY, moved: true };
         }
     }
     canvas.addEventListener('pointerup', endPointer);
@@ -1442,6 +1490,7 @@
         const linked = BY_SLUG.get(slugFromHash());
         if (linked) {
             revealLane(linked);
+            revealSel = true;
             if (!fromHash) { const iv = itemView(linked); view.a = iv.a; view.b = iv.b; }
             showInfo(linked, true);
         }

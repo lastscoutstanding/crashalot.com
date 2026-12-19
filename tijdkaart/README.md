@@ -24,6 +24,11 @@ Live op crashalot.com/tijdkaart/. Vanilla HTML/CSS/JS, geen build-stap.
   en nooit smaller dan ~3 jaar (de data heeft jaarprecisie).
 - Detailniveau zoals bij kaarttegels: per laag worden items gesorteerd op belang en daarna op breedte,
   en greedy in rijen geplaatst. Wat niet past wordt een streepje onderaan de laag ("zoom in voor meer").
+- Het geselecteerde item (klik, zoeken, deeplink) gaat altijd vóór, zodat het zichtbaar is in een volle laag.
+- Past niet alles, dan staat rechts in de laagkop "22 van 312 in beeld ›"; een klik toont alleen die laag.
+- Staat er maar één laag aan, dan krijgt die alle rijen die nodig zijn (tot `MAX_ROWS`) en schuif je met
+  slepen omhoog/omlaag (scrollwiel blijft zoomen). Daar gaat het geselecteerde item niet naar boven, anders
+  verspringt de lijst onder je klik; na zoeken of een deeplink schuift de lijst naar het item.
 - Periodes die het hele beeld bedekken (bijv. Fanerozoïcum als je op Rome inzoomt) gaan niet in een rij
   maar in het kruimelpad naast de laagnaam. Alleen bij Geologische tijd staat er `›` tussen (die nesten echt);
   bij de andere lagen `·`, want daar zijn het gewoon overlappende periodes.
