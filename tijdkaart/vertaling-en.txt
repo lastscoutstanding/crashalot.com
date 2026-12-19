@@ -202,6 +202,14 @@ Aanslagen van 11 september | September 11 attacks |
 COVID-19-pandemie | COVID-19 pandemic |
 Rusland valt Oekraïne binnen | Russia invades Ukraine |
 8 miljard mensen | 8 billion people | World population passes 8 billion.
+Zijderoute | Silk Road | Trade routes between China and the Mediterranean.
+Islamitische Gouden Eeuw | Islamic Golden Age | Baghdad as a centre of learning.
+Ontdekkingsreizen | Age of Discovery | European seafarers map the world.
+Britse Rijk | British Empire | The largest empire in history.
+Amerikaanse Revolutie | American Revolution | Thirteen colonies break away from Great Britain.
+Wedloop om Afrika | Scramble for Africa | European powers divide Africa among themselves.
+Sovjet-Unie | Soviet Union |
+Grote Depressie | Great Depression | Worldwide economic crisis.
 
 # ---------------------------------------------------------------- techniek
 Eerste stenen werktuigen | First stone tools | Found at Lomekwi in Kenya.
@@ -257,6 +265,11 @@ Higgs-deeltje | Higgs boson | Discovered at CERN.
 CRISPR | CRISPR | The 'genetic scissors' are described.
 James Webb-telescoop | James Webb Space Telescope | Launched on Christmas Day.
 ChatGPT | ChatGPT | Generative AI breaks through to the general public.
+Wetenschappelijke revolutie | Scientific Revolution | From Copernicus to Newton.
+Elektromotor | Electric motor |
+Radio | Radio | First experiments with wireless telegraphy; Marconi follows in 1895.
+Laser | Laser |
+Mobiele telefoon | Mobile phone | First call on a handheld phone.
 
 # ---------------------------------------------------------------- cultuur
 Oudste tekening | Oldest drawing | Cross-hatching on a stone in Blombos Cave, South Africa.
@@ -293,6 +306,9 @@ Eerste moderne Olympische Spelen | First modern Olympic Games | In Athens.
 Rock-'n-roll | Rock and roll |
 Waterloo | Waterloo | ABBA wins the Eurovision Song Contest.
 Sociale media | Social media | Facebook is founded.
+Romantiek | Romanticism | Feeling and nature above reason.
+Jazz | Jazz | Emerges in New Orleans.
+Sikhisme | Sikhism | Founded by Guru Nanak in the Punjab.
 
 # ---------------------------------------------------------------- personen
 Hammurabi | Hammurabi | King of Babylon, known for his laws.
@@ -348,3 +364,31 @@ Martin Luther King | Martin Luther King |
 Neil Armstrong | Neil Armstrong |
 Stephen Hawking | Stephen Hawking |
 Johan Cruijff | Johan Cruyff |
+Qin Shi Huangdi | Qin Shi Huang | First emperor of a unified China.
+Asoka | Ashoka | Maurya emperor who spreads Buddhism.
+Laozi | Laozi | Legendary founder of Taoism.
+Euclides | Euclid | Writes the Elements, the mathematics textbook for 2000 years.
+Avicenna | Avicenna | Persian physician and philosopher.
+Murasaki Shikibu | Murasaki Shikibu | Writes The Tale of Genji.
+Dante Alighieri | Dante Alighieri | Writes the Divine Comedy.
+Elizabeth I van Engeland | Elizabeth I of England | Queen of England.
+Miguel de Cervantes | Miguel de Cervantes | Writes Don Quixote.
+René Descartes | René Descartes | Lives for years in the Dutch Republic; "I think, therefore I am".
+Immanuel Kant | Immanuel Kant | Philosopher of the Enlightenment.
+George Washington | George Washington | First president of the United States.
+Simón Bolívar | Simón Bolívar | Liberator of much of South America.
+Michael Faraday | Michael Faraday | Electromagnetic induction.
+Abraham Lincoln | Abraham Lincoln | President during the American Civil War; abolishes slavery.
+Karl Marx | Karl Marx | Writes the Communist Manifesto and Das Kapital.
+Florence Nightingale | Florence Nightingale | Founder of modern nursing.
+Louis Pasteur | Louis Pasteur | Vaccines and pasteurisation.
+Dmitri Mendelejev | Dmitri Mendeleev | Periodic table of the elements.
+Lev Tolstoj | Leo Tolstoy | Writes War and Peace.
+Sigmund Freud | Sigmund Freud | Founder of psychoanalysis.
+Henry Ford | Henry Ford | The assembly line and the Model T.
+Jozef Stalin | Joseph Stalin | Dictator of the Soviet Union.
+Adolf Hitler | Adolf Hitler | Dictator of Nazi Germany.
+Pablo Picasso | Pablo Picasso | Co-founder of Cubism.
+Charlie Chaplin | Charlie Chaplin | Comedian of the silent film era.
+Mao Zedong | Mao Zedong | Leader of the People's Republic of China.
+Michael Jackson | Michael Jackson | "King of Pop".

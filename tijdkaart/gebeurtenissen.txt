@@ -160,6 +160,7 @@ ca.-1200 | ca.-400 | mens | 2 | Olmeken | Vroege beschaving in Mexico. | Q135364
 ca.-322 | ca.-185 | mens | 2 | Mauryarijk | | Q62943
 -221 |  | mens | 4 | China verenigd | Qin Shi Huang wordt de eerste keizer. | Q2986801
 -202 | 220 | mens | 3 | Han-dynastie | | Q7209
+ca.-130 | 1453 | mens | 2 | Zijderoute | Handelsroutes tussen China en het Middellandse Zeegebied. | Q36288
 -27 | 476 | mens | 5 | Romeinse Keizerrijk | Tot de val van West-Rome. | Q2277
 ca.47 | ca.275 | mens | 2 | Romeinse limes in Nederland | De Rijn is de noordgrens van het rijk. | Q1265889
 224 | 651 | mens | 2 | Sassanidische Rijk | | Q83891
@@ -173,6 +174,7 @@ ca.320 | ca.550 | mens | 2 | Guptarijk | | Q11774
 750 | 1258 | mens | 3 | Abbasiden | Bagdad als centrum van wetenschap. | Q12536
 800 | 888 | mens | 3 | Karolingische Rijk | Karel de Grote wordt in 800 tot keizer gekroond. | Q31929
 793 | 1066 | mens | 3 | Vikingtijd | | Q213649
+800 | 1258 | mens | 2 | Islamitische Gouden Eeuw | Bagdad als centrum van wetenschap. | Q745799
 962 | 1806 | mens | 3 | Heilige Roomse Rijk | | Q12548
 960 | 1279 | mens | 2 | Song-dynastie | | Q7462
 1096 | 1291 | mens | 3 | Kruistochten | | Q12546
@@ -182,6 +184,7 @@ ca.1235 | ca.1670 | mens | 3 | Malirijk | Rijk aan goud, met Timboektoe als leer
 1337 | 1453 | mens | 2 | Honderdjarige Oorlog | | Q12551
 1347 | 1351 | mens | 4 | Zwarte Dood | De pest doodt naar schatting een derde tot de helft van Europa. | Q42005
 1368 | 1644 | mens | 3 | Ming-dynastie | | Q9903
+1418 | 1620 | mens | 2 | Ontdekkingsreizen | Europese zeevaarders brengen de wereld in kaart. | Q133641
 ca.1428 | 1521 | mens | 3 | Aztekenrijk | | Q2608489
 ca.1438 | 1533 | mens | 3 | Incarijk | | Q28573
 1453 |  | mens | 3 | Val van Constantinopel |  | Q160077
@@ -191,21 +194,26 @@ ca.1438 | 1533 | mens | 3 | Incarijk | | Q28573
 1526 | 1857 | mens | 3 | Mogolrijk | | Q33296
 ca.1526 | 1867 | mens | 3 | Trans-Atlantische slavenhandel | Ruim 12 miljoen Afrikanen worden naar Amerika verscheept. | Q10701282
 1568 | 1648 | mens | 4 | Tachtigjarige Oorlog | Opstand van de Nederlanden tegen Spanje. | Q164432
+1583 | 1997 | mens | 2 | Britse Rijk | Het grootste rijk uit de geschiedenis. | Q8680
 1588 | 1795 | mens | 4 | Republiek der Zeven Verenigde Nederlanden | | Q170072
 1602 | 1799 | mens | 4 | VOC | | Q159766
 1618 | 1648 | mens | 2 | Dertigjarige Oorlog | | Q2487
 1644 | 1912 | mens | 3 | Qing-dynastie | | Q8733
 1648 |  | mens | 2 | Vrede van Westfalen | Spanje erkent de Republiek; begin van de moderne statenwereld. | Q150995
+1775 | 1783 | mens | 2 | Amerikaanse Revolutie | Dertien koloniën maken zich los van Groot-Brittannië. | Q192769
 1776 |  | mens | 4 | Onafhankelijkheid VS | | Q127912
 1789 | 1799 | mens | 4 | Franse Revolutie | | Q6534
 1803 | 1815 | mens | 3 | Napoleontische oorlogen | | Q15053704
 1804 |  | mens | 1 | 1 miljard mensen | De wereldbevolking passeert het miljard. | Q11188
 1815 |  | mens | 2 | Koninkrijk der Nederlanden | | Q29999
 1863 |  | mens | 2 | Afschaffing slavernij | In Suriname en op de Antillen; door het staatstoezicht pas echt in 1873. | Q1835902
+1885 | 1914 | mens | 2 | Wedloop om Afrika | Europese mogendheden verdelen Afrika. | Q179848
 1914 | 1918 | mens | 5 | Eerste Wereldoorlog | | Q361
 1917 |  | mens | 3 | Russische Revolutie | | Q8729
 1918 | 1920 | mens | 2 | Spaanse griep | | Q178275
+1922 | 1991 | mens | 4 | Sovjet-Unie |  | Q15180
 1929 |  | mens | 2 | Beurskrach Wall Street | Begin van de Grote Depressie. | Q201684
+1929 | 1939 | mens | 2 | Grote Depressie | Wereldwijde economische crisis. | Q8698
 1939 | 1945 | mens | 5 | Tweede Wereldoorlog | | Q362
 1945 |  | mens | 3 | Verenigde Naties | | Q1065
 1945 | ca.1975 | mens | 3 | Dekolonisatie | | Q230533
@@ -235,6 +243,7 @@ ca.-100 |  | techniek | 2 | Mechanisme van Antikythera | Griekse 'analoge comput
 ca.850 |  | techniek | 2 | Buskruit | Uitgevonden in China. | Q12861
 ca.1450 |  | techniek | 5 | Boekdrukkunst | Johannes Gutenberg drukt met losse letters. | Q11034
 1543 |  | techniek | 3 | De zon in het midden | Copernicus publiceert zijn heliocentrische wereldbeeld. | Q3984081
+1543 | 1687 | techniek | 2 | Wetenschappelijke revolutie | Van Copernicus tot Newton. | Q214078
 1608 |  | techniek | 3 | Telescoop | Hans Lipperhey uit Middelburg vraagt octrooi aan. | Q2530956
 1676 |  | techniek | 2 | Micro-organismen ontdekt | Antoni van Leeuwenhoek ziet 'diertjes' in een waterdruppel. | Q39833
 1687 |  | techniek | 4 | Principia van Newton | Zwaartekracht en bewegingswetten. | Q205921
@@ -243,6 +252,7 @@ ca.1760 | ca.1840 | techniek | 5 | Industriële Revolutie | Machines, fabrieken 
 1796 |  | techniek | 2 | Eerste vaccin | Edward Jenner vaccineert tegen pokken. | Q1037810
 1800 |  | techniek | 2 | Batterij | Alessandro Volta. | Q663273
 1825 |  | techniek | 2 | Eerste openbare spoorlijn | Stockton-Darlington in Engeland. | Q375044
+1834 |  | techniek | 2 | Elektromotor |  | Q72313
 1839 |  | techniek | 2 | Fotografie | De daguerreotypie wordt openbaar gemaakt. | Q11633
 1839 |  | techniek | 1 | Eerste trein in Nederland | Amsterdam-Haarlem. | Q801843
 1859 |  | techniek | 4 | Evolutietheorie | Darwin publiceert On the Origin of Species. | Q11640129
@@ -250,6 +260,7 @@ ca.1760 | ca.1840 | techniek | 5 | Industriële Revolutie | Machines, fabrieken 
 1876 |  | techniek | 3 | Telefoon | | Q13443401
 1879 |  | techniek | 2 | Gloeilamp | Edison maakt een praktisch bruikbare gloeilamp. | Q47616
 1886 |  | techniek | 3 | Automobiel | Carl Benz. | Q1420
+1894 |  | techniek | 2 | Radio | Eerste proeven met draadloze telegrafie; Marconi volgt in 1895. | Q872
 1895 |  | techniek | 2 | Röntgenstraling | Wilhelm Röntgen. | Q34777
 1903 |  | techniek | 4 | Eerste gemotoriseerde vlucht | De gebroeders Wright. | Q688605
 1905 |  | techniek | 3 | Relativiteitstheorie | Einstein publiceert de speciale relativiteitstheorie; de algemene volgt in 1915. | Q43514
@@ -260,9 +271,11 @@ ca.1760 | ca.1840 | techniek | 5 | Industriële Revolutie | Machines, fabrieken 
 1947 |  | techniek | 3 | Transistor | | Q5339
 1953 |  | techniek | 4 | DNA-dubbele helix | Watson, Crick, Franklin en Wilkins. | Q60535862
 1957 |  | techniek | 3 | Spoetnik | De eerste kunstmaan. | Q80811
+1960 |  | techniek | 2 | Laser |  | Q38867
 1969 |  | techniek | 5 | Maanlanding | Apollo 11. | Q43653
 1969 |  | techniek | 2 | ARPANET | Voorloper van het internet. | Q177524
 1971 |  | techniek | 2 | Microprocessor | Intel 4004. | Q5297
+1973 |  | techniek | 2 | Mobiele telefoon | Eerste gesprek met een draagbare telefoon. | Q17517
 1981 |  | techniek | 2 | IBM PC | | Q202712
 1991 |  | techniek | 4 | World Wide Web | Tim Berners-Lee (CERN) maakt het web openbaar. | Q466
 1998 | 2025 | techniek | 2 | K2 Electronics | K2 Electronics ontwikkelt een moderne versie van de VETAG transponder voor openbaar vervoer.
@@ -293,6 +306,7 @@ ca.30 |  | cultuur | 4 | Begin van het christendom | | Q51644
 610 |  | cultuur | 4 | Begin van de islam | Volgens de overlevering ontvangt Mohammed de eerste openbaring. | Q4115424
 ca.1113 | ca.1150 | cultuur | 2 | Angkor Wat | | Q43473
 ca.1400 | ca.1600 | cultuur | 4 | Renaissance | | Q4692
+ca.1500 |  | cultuur | 2 | Sikhisme | Gesticht door Goeroe Nanak in de Punjab. | Q9316
 ca.1503 | ca.1519 | cultuur | 2 | Mona Lisa | | Q12418
 1508 | 1512 | cultuur | 1 | Plafond van de Sixtijnse Kapel | | Q844675
 1517 |  | cultuur | 4 | Reformatie | Luther publiceert zijn 95 stellingen. | Q12562
@@ -301,10 +315,12 @@ ca.1600 | ca.1750 | cultuur | 2 | Barok | | Q37853
 1605 |  | cultuur | 1 | Don Quichot | | Q480
 1642 |  | cultuur | 3 | De Nachtwacht | | Q219831
 ca.1685 | ca.1815 | cultuur | 3 | Verlichting | | Q12539
+ca.1800 | ca.1900 | cultuur | 2 | Romantiek | Gevoel en natuur boven de rede. | Q37068
 1824 |  | cultuur | 1 | Negende symfonie | Beethoven. | Q11989
 1874 |  | cultuur | 2 | Impressionisme | Eerste tentoonstelling in Parijs. | Q40415
 1895 |  | cultuur | 3 | Eerste filmvoorstelling | De gebroeders Lumière. | Q55965
 1896 |  | cultuur | 2 | Eerste moderne Olympische Spelen | In Athene. | Q8080
+ca.1917 |  | cultuur | 2 | Jazz | Ontstaat in New Orleans. | Q8341
 ca.1954 |  | cultuur | 1 | Rock-'n-roll | | Q7749
 1974 |  | cultuur | 1 | Waterloo | ABBA wint het Eurovisiesongfestival. | Q32503
 2004 |  | cultuur | 1 | Sociale media | Facebook wordt opgericht. | Q202833
@@ -313,21 +329,28 @@ ca.1954 |  | cultuur | 1 | Rock-'n-roll | | Q7749
 ca.-1810 | -1750 | personen | 2 | Hammurabi | Koning van Babylon, bekend van zijn wetten. | Q36359
 ca.-1341 | -1323 | personen | 2 | Toetanchamon | | Q12154
 ca.-1303 | -1213 | personen | 2 | Ramses II | | Q1523
+ca.-604 | ca.-500 | personen | 3 | Laozi | Legendarische grondlegger van het taoïsme. | Q9333
 ca.-563 | ca.-483 | personen | 4 | Boeddha | Jaartallen onzeker; mogelijk leefde hij een eeuw later. | Q9441
 -551 | -479 | personen | 3 | Confucius | | Q4604
 ca.-470 | -399 | personen | 3 | Socrates | | Q913
 ca.-428 | -348 | personen | 3 | Plato | | Q859
 -384 | -322 | personen | 4 | Aristoteles | | Q868
 -356 | -323 | personen | 4 | Alexander de Grote | | Q8409
+ca.-333 | ca.-285 | personen | 3 | Euclides | Schrijft de Elementen, het wiskundeboek voor 2000 jaar. | Q8747
+-304 | -232 | personen | 2 | Asoka | Maurya-keizer die het boeddhisme verspreidt. | Q8589
 ca.-287 | -212 | personen | 2 | Archimedes | | Q8739
+-259 | -210 | personen | 3 | Qin Shi Huangdi | Eerste keizer van een verenigd China. | Q7192
 -100 | -44 | personen | 4 | Julius Caesar | | Q1048
 -69 | -30 | personen | 3 | Cleopatra | | Q635
 -63 | 14 | personen | 3 | Augustus | | Q1405
 ca.-4 | ca.30 | personen | 4 | Jezus van Nazareth | | Q302
 ca.570 | 632 | personen | 4 | Mohammed | | Q9458
 ca.748 | 814 | personen | 3 | Karel de Grote | | Q3044
+ca.978 | ca.1014 | personen | 2 | Murasaki Shikibu | Schrijft het Verhaal van Genji. | Q81731
+980 | 1037 | personen | 2 | Avicenna | Perzisch arts en filosoof. | Q8011
 ca.1162 | 1227 | personen | 3 | Dzjengis Khan | | Q720
 1254 | 1324 | personen | 2 | Marco Polo | | Q6101
+1265 | 1321 | personen | 3 | Dante Alighieri | Schrijft de Goddelijke Komedie. | Q1067
 ca.1280 | ca.1337 | personen | 2 | Mansa Musa | Koning van Mali, mogelijk de rijkste mens ooit. | Q309333
 1304 | ca.1369 | personen | 2 | Ibn Battuta | Reisde zo'n 120.000 km door de islamitische wereld en verder. | Q7331
 1452 | 1519 | personen | 4 | Leonardo da Vinci | | Q762
@@ -337,25 +360,45 @@ ca.1466 | 1536 | personen | 2 | Erasmus | | Q43499
 1475 | 1564 | personen | 2 | Michelangelo | | Q5592
 1483 | 1546 | personen | 3 | Maarten Luther | | Q9554
 1533 | 1584 | personen | 3 | Willem van Oranje | | Q78454
+1533 | 1603 | personen | 2 | Elizabeth I van Engeland | Koningin van Engeland. | Q7207
+1547 | 1616 | personen | 3 | Miguel de Cervantes | Schrijft Don Quichot. | Q5682
 1564 | 1616 | personen | 3 | William Shakespeare | | Q692
 1564 | 1642 | personen | 3 | Galileo Galilei | | Q307
 1583 | 1645 | personen | 2 | Hugo de Groot | | Q154959
+1596 | 1650 | personen | 3 | René Descartes | Woont lang in de Republiek; "Ik denk, dus ik ben". | Q9191
 1606 | 1669 | personen | 3 | Rembrandt | | Q5598
 1629 | 1695 | personen | 2 | Christiaan Huygens | | Q39599
 1632 | 1723 | personen | 2 | Antoni van Leeuwenhoek | | Q43522
 1632 | 1677 | personen | 2 | Spinoza | | Q35802
 1643 | 1727 | personen | 4 | Isaac Newton | | Q935
 1685 | 1750 | personen | 2 | Johann Sebastian Bach | | Q1339
+1724 | 1804 | personen | 3 | Immanuel Kant | Filosoof van de Verlichting. | Q9312
+1732 | 1799 | personen | 3 | George Washington | Eerste president van de Verenigde Staten. | Q23
 1756 | 1791 | personen | 3 | Mozart | | Q254
 1769 | 1821 | personen | 4 | Napoleon | | Q517
 1770 | 1827 | personen | 2 | Beethoven | | Q255
+1783 | 1830 | personen | 2 | Simón Bolívar | Bevrijder van een groot deel van Zuid-Amerika. | Q8605
+1791 | 1867 | personen | 2 | Michael Faraday | Elektromagnetische inductie. | Q8750
 1809 | 1882 | personen | 4 | Charles Darwin | | Q1035
+1809 | 1865 | personen | 3 | Abraham Lincoln | President tijdens de Amerikaanse Burgeroorlog; schaft de slavernij af. | Q91
 1815 | 1852 | personen | 2 | Ada Lovelace | Schreef het eerste computerprogramma. | Q7259
+1818 | 1883 | personen | 3 | Karl Marx | Schrijft het Communistisch Manifest en Das Kapital. | Q9061
+1820 | 1910 | personen | 2 | Florence Nightingale | Grondlegger van de moderne verpleging. | Q37103
+1822 | 1895 | personen | 3 | Louis Pasteur | Vaccins en pasteurisatie. | Q529
+1828 | 1910 | personen | 3 | Lev Tolstoj | Schrijft Oorlog en vrede. | Q7243
+1834 | 1907 | personen | 2 | Dmitri Mendelejev | Periodiek systeem der elementen. | Q9106
 1853 | 1890 | personen | 3 | Vincent van Gogh | | Q5582
 1856 | 1943 | personen | 2 | Nikola Tesla | | Q9036
+1856 | 1939 | personen | 3 | Sigmund Freud | Grondlegger van de psychoanalyse. | Q9215
+1863 | 1947 | personen | 3 | Henry Ford | Lopende band en de T-Ford. | Q8768
 1867 | 1934 | personen | 3 | Marie Curie | | Q7186
 1869 | 1948 | personen | 3 | Mahatma Gandhi | | Q1001
+1878 | 1953 | personen | 3 | Jozef Stalin | Dictator van de Sovjet-Unie. | Q855
 1879 | 1955 | personen | 4 | Albert Einstein |  | Q937
+1881 | 1973 | personen | 3 | Pablo Picasso | Medegrondlegger van het kubisme. | Q5593
+1889 | 1945 | personen | 3 | Adolf Hitler | Dictator van nazi-Duitsland. | Q352
+1889 | 1977 | personen | 2 | Charlie Chaplin | Komiek van de stomme film. | Q882
+1893 | 1976 | personen | 3 | Mao Zedong | Leider van de Volksrepubliek China. | Q5816
 1912 | 1954 | personen | 2 | Alan Turing | | Q7251
 1918 | 2013 | personen | 3 | Nelson Mandela | | Q8023
 1929 | 1945 | personen | 3 | Anne Frank | | Q4583
@@ -363,3 +406,4 @@ ca.1466 | 1536 | personen | 2 | Erasmus | | Q43499
 1930 | 2012 | personen | 2 | Neil Armstrong | | Q1615
 1942 | 2018 | personen | 2 | Stephen Hawking | | Q17714
 1947 | 2016 | personen | 1 | Johan Cruijff | | Q17163
+1958 | 2009 | personen | 2 | Michael Jackson | "King of Pop". | Q2831
