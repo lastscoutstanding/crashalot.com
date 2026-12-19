@@ -104,12 +104,34 @@ Een naam wijzigen in `gebeurtenissen.txt` breekt oude links naar dat item. Zonde
 naar het item; staat het in een verborgen laag, dan gaat die laag aan. Openen en sluiten van een item
 maakt een stap in de geschiedenis, zodat Terug werkt; schuiven en zoomen niet. Eigen items krijgen nooit een `i=`.
 
-localStorage: `tk.lagen` (verborgen lagen), `tk.eigen` (eigen data), `crashalot-taal` (taal).
+localStorage: `tk.lagen` (verborgen lagen), `tk.eigen` (eigen data), `tk.extra` (extra lijsten aan/uit), `crashalot-taal` (taal).
+
+## Extra lijsten (`extra/`)
+
+Automatisch gemaakte items, los van `gebeurtenissen.txt`, zodat ze in één keer weg kunnen.
+
+- `extra/bronnen.txt`: welke lijsten de kaart laadt, één bestand per regel; `#` ervoor zet een lijst uit.
+- Formaat per lijst (vast, Engels in dezelfde regel, dus niet in `vertaling-en.txt`):
+  `start | eind | laag | belang | naam | beschrijving | wikidata | name-en | description-en`.
+- Eigen items gaan voor: een extra item met een Wikidata-ID dat al op de kaart staat wordt overgeslagen,
+  bij gelijk belang krijgt het eigen item de ruimte, extra items hebben hoogstens belang 3 en komen niet
+  in de kruimels (context) van een laag.
+- Chip "Extra (n)" zet alles aan of uit (`tk.extra`, standaard aan). Het infopaneel meldt "niet nagekeken".
+- Een extra item houden: zet het (met eigen beschrijving) in `gebeurtenissen.txt`; dan valt het uit de extra lijst.
+- Slugs (deeplinks) van extra items komen ná die van eigen items, zodat eigen links nooit verschuiven.
 
 ## Nieuwe items zoeken (`_kandidaten/`)
 
-`_kandidaten/kandidaten.py` maakt een controlelijst uit Wikipedia's *Vital articles*. Het verandert de kaart niet:
-aangevinkte items worden met de hand overgenomen, na controle. Alleen standaardbibliotheek, Python 3.9+.
+`_kandidaten/kandidaten.py` maakt een controlelijst uit Wikipedia's *Vital articles*. Zonder `--extra` verandert het
+de kaart niet: aangevinkte items worden met de hand overgenomen, na controle. Met `--extra` schrijft het alle veilige
+kandidaten naar `extra/<thema>.txt` en de rest, met reden, naar `_kandidaten/<thema>-uitgesloten.txt` (lokaal).
+Uitgesloten worden: mogelijke dubbels, "hetzelfde als" volgens Wikidata, onwaarschijnlijke levensduur, legendarische
+figuren, zeer onzekere datums en onbekende laag. `_kandidaten/toestaan.tsv` (in git) noemt ID's die na controle
+toch mogen. Alleen standaardbibliotheek, Python 3.9+.
+
+```
+python3 tijdkaart/_kandidaten/kandidaten.py History --extra
+```
 
 ```
 python3 tijdkaart/_kandidaten/kandidaten.py History

@@ -28,6 +28,8 @@
             niet: 'De gegevens (lagen.txt of gebeurtenissen.txt) konden niet worden geladen. Open de pagina via een webserver, niet als los bestand.',
             mini10: '10 mld', mini9: '1 mld jaar', mini6: '1 mln', mini3: '1000 jaar', mini0: '1 jaar', miniNu: 'nu',
             taal: 'Taal / Language',
+            extraKnop: (n) => `Extra (${n})`, extraTitel: 'Automatisch toegevoegde items uit Wikidata aan of uit',
+            extraBron: 'Automatisch uit Wikidata toegevoegd, niet nagekeken.',
             familie: 'Familie', eigenKnop: 'Eigen data', eigenKop: 'Eigen data',
             eigenUitleg: 'Een GEDCOM-bestand (.ged, bijvoorbeeld uit Gramps) of een txt in het formaat van gebeurtenissen.txt.',
             kiesBestand: 'Bestand kiezen', ikBen: 'Ik ben', verwijder: 'Verwijderen',
@@ -64,6 +66,8 @@
             niet: 'The data (lagen.txt or gebeurtenissen.txt) could not be loaded. Open the page through a web server, not as a local file.',
             mini10: '10 billion', mini9: '1 billion years', mini6: '1 million', mini3: '1000 years', mini0: '1 year', miniNu: 'now',
             taal: 'Taal / Language',
+            extraKnop: (n) => `Extra (${n})`, extraTitel: 'Show or hide items added automatically from Wikidata',
+            extraBron: 'Added automatically from Wikidata, not reviewed.',
             familie: 'Family', eigenKnop: 'Own data', eigenKop: 'Own data',
             eigenUitleg: 'A GEDCOM file (.ged, for example from Gramps) or a txt in the format of gebeurtenissen.txt.',
             kiesBestand: 'Choose file', ikBen: 'I am', verwijder: 'Remove',
@@ -99,10 +103,12 @@
     // Item and lane texts in the current language, Dutch as fallback.
     const nm = (it) => {
         if (it.fam) return famName(it);
+        if (it.extra) return (taal === 'en' && it.naamEn) || it.naam;
         return (taal !== 'nl' && vertaling[taal] && vertaling[taal].get(it.naam)?.naam) || it.naam;
     };
     const ds = (it) => {
         if (it.fam) return famDesc(it);
+        if (it.extra) return (taal === 'en' && it.beschrijvingEn) || it.beschrijving;
         if (taal === 'nl') return it.beschrijving;
         const v = vertaling[taal] && vertaling[taal].get(it.naam);
         return (v && v.beschrijving) || it.beschrijving;
@@ -146,6 +152,8 @@
     let eigen = null;        // own data: { bestand, people, fams, ik } or { bestand, tekst }
     let fam = null;          // { people: Map, fams: Map } for GEDCOM data
     let famItem = new Map(); // person id -> map item
+    let extraItems = [];     // automatic lists from extra/bronnen.txt
+    let extraOn = load('tk.extra', true);
 
     const canvas = $('#kaart');
     const ctx = canvas.getContext('2d');
@@ -434,11 +442,16 @@
             const x1 = X(it.uS), x2 = X(it.uE);
             if (x2 < -40 || x1 > W + 40) continue;
             // Covers the whole view: context, not content. Goes in the breadcrumb.
-            if (it.end && x1 < -W * 0.25 && x2 > W * 1.25) { crumbs.push(it); continue; }
+            if (it.end && x1 < -W * 0.25 && x2 > W * 1.25) {
+                if (!it.extra) crumbs.push(it);   // context comes from own items only
+                continue;
+            }
             cand.push({ it, x1, x2 });
         }
         crumbs.sort((p, q) => (q.uS - q.uE) - (p.uS - p.uE));
-        cand.sort((p, q) => q.it.belang - p.it.belang || (q.x2 - q.x1) - (p.x2 - p.x1) || p.it.id - q.it.id);
+        // Own (curated) items win from automatic extras of equal importance.
+        cand.sort((p, q) => q.it.belang - p.it.belang || (p.it.extra ? 1 : 0) - (q.it.extra ? 1 : 0)
+            || (q.x2 - q.x1) - (p.x2 - p.x1) || p.it.id - q.it.id);
 
         ctx.font = F_ITEM;
         for (const c of cand) {
@@ -635,7 +648,8 @@
     }
     function assignSlugs() {
         BY_SLUG.clear();
-        for (const it of baseItems) {
+        // Own items first, so their links never change when extra lists come or go.
+        for (const it of [...baseItems, ...extraItems]) {
             const base = T.slug(it.naam) || `item-${it.id}`;
             let s = base, n = 2;
             while (BY_SLUG.has(s)) s = `${base}-${n++}`;
@@ -643,7 +657,13 @@
             BY_SLUG.set(s, it);
         }
     }
+    function setExtra(on) {
+        extraOn = on;
+        save('tk.extra', on);
+        applyEigen();   // rebuilds items, chips and count; closes an extra item that is now hidden
+    }
     function revealLane(it) {
+        if (it.extra && !extraOn) setExtra(true);
         if (hidden.has(it.laag)) { hidden.delete(it.laag); save('tk.lagen', [...hidden]); renderChips(); }
     }
     // Apply the hash after Back/Forward or a pasted link: item first, then view.
@@ -692,6 +712,7 @@
         const own = it.eigen || it.laag === FAM_LANE.id || !!it.fam;
         $('#info-wiki').hidden = own;
         $('#info-prive').hidden = !own;
+        $('#info-extra').hidden = !it.extra;
         showFamily(it);
         if (own) {
             // Own data never goes to Wikipedia.
@@ -783,7 +804,7 @@
         let status = tx().geen, skipped = 0;
         if (eigen && eigen.people) {
             fam = { people: new Map(eigen.people.map((p) => [p.id, p])), fams: new Map(eigen.fams.map((f) => [f.id, f])) };
-            const r = T.familyItems(fam, eigen.ik, FAM_LANE.id, baseItems.length);
+            const r = T.familyItems(fam, eigen.ik, FAM_LANE.id, baseItems.length + extraItems.length);
             for (const it of r.items) {
                 it.eigen = true;
                 if (it.fam.soort === 'persoon') famItem.set(it.fam.id, it);
@@ -794,7 +815,7 @@
             status = tx().status(eigen.bestand, fam.people.size, [...fam.fams.values()].filter((f) => f.huw && f.huw.datum).length, skipped);
         } else if (eigen && eigen.tekst) {
             const p = T.parseData(eigen.tekst, [...baseLanes.map((l) => l.id), FAM_LANE.id]);
-            p.items.forEach((it, i) => { it.id = baseItems.length + i; it.eigen = true; own.push(it); });
+            p.items.forEach((it, i) => { it.id = baseItems.length + extraItems.length + i; it.eigen = true; own.push(it); });
             if (p.errors.length) console.warn(`Tijdkaart: fouten in ${eigen.bestand}\n` + p.errors.join('\n'));
             status = tx().statusTxt(eigen.bestand, p.items.length) + (p.errors.length ? ` · ${tx().overgeslagen(p.errors.length)}` : '');
         }
@@ -806,7 +827,7 @@
         if (hidden.size >= LANES.length) hidden.clear();
         // Keep the open info panel on the same item where it still exists.
         const sel = selected;
-        items = [...baseItems, ...own];
+        items = [...baseItems, ...(extraOn ? extraItems : []), ...own];
         byLane = {};
         for (const it of items) (byLane[it.laag] = byLane[it.laag] || []).push(it);
         if (sel && !items.includes(sel)) {
@@ -1023,6 +1044,16 @@
         e.textContent = `${eigen ? '' : '+ '}${tx().eigenKnop}`;
         e.addEventListener('click', toggleEigen);
         box.append(e);
+        if (extraItems.length) {
+            const x = document.createElement('button');
+            x.type = 'button';
+            x.className = 'chip chip-extra';
+            x.setAttribute('aria-pressed', String(extraOn));
+            x.title = tx().extraTitel;
+            x.textContent = tx().extraKnop(extraItems.length);
+            x.addEventListener('click', () => setExtra(!extraOn));
+            box.append(x);
+        }
     }
     function renderPresets() {
         const box = $('#sprongen');
@@ -1262,6 +1293,7 @@
         const stale = [...map.keys()].filter((k) => !names.has(k));
         if (stale.length) console.warn(`Tijdkaart: vertaling-${lang}.txt noemt items die niet (meer) bestaan:\n` + stale.join('\n'));
         for (const it of items) {
+            if (it.extra) continue;   // English text is in the extra list itself
             const v = map.get(it.naam);
             it.zoekVert = v ? T.normalize(`${v.naam} ${v.beschrijving}`) : '';
             it.zoekNaamVert = v ? T.normalize(v.naam) : '';
@@ -1305,6 +1337,32 @@
         m.textContent = m.textContent && m.textContent !== msg ? `${m.textContent} ${msg}` : msg;
     }
 
+    // Automatic lists (extra/bronnen.txt): optional, removable as a whole.
+    // An item whose Wikidata id is already on the map, or in an earlier list, is skipped.
+    async function loadExtra() {
+        let list;
+        try { list = await loadText('extra/bronnen.txt', 'extra-inline'); } catch { return []; }
+        const files = list.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+        const texts = await Promise.all(files.map((f) => loadText(`extra/${f}`, '').catch(() => null)));
+        const seen = new Set(baseItems.map((it) => it.qid).filter(Boolean));
+        const out = [];
+        texts.forEach((text, n) => {
+            if (text === null) { console.warn(`Tijdkaart: extra/${files[n]} niet gevonden`); return; }
+            const p = T.parseData(text, baseLanes.map((l) => l.id), { extra: true });
+            if (p.errors.length) console.warn(`Tijdkaart: fouten in extra/${files[n]}\n` + p.errors.join('\n'));
+            for (const it of p.items) {
+                if (it.qid && seen.has(it.qid)) continue;
+                if (it.qid) seen.add(it.qid);
+                it.id = baseItems.length + out.length;
+                it.zoek = T.normalize(`${it.naam} ${it.beschrijving}`);
+                it.zoekVert = T.normalize(`${it.naamEn} ${it.beschrijvingEn}`);
+                it.zoekNaamVert = T.normalize(it.naamEn);
+                out.push(it);
+            }
+        });
+        return out;
+    }
+
     async function start() {
         readColours(); // base colours; lane colours follow once lagen.txt is in
         vasteTeksten();
@@ -1332,6 +1390,7 @@
         baseLanes = pl.lanes.filter((l) => l.id !== FAM_LANE.id);
         const parsed = T.parseData(text, baseLanes.map((l) => l.id));
         baseItems = parsed.items;
+        extraItems = await loadExtra();
         assignSlugs();
         eigen = load(EIGEN_KEY, null);
         // Also forgets saved hidden lanes that no longer exist; never hides everything.

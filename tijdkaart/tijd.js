@@ -126,7 +126,9 @@
 
     // Parse the whole data file. laneIds: the ids from lagen.txt.
     // Returns { items, errors }.
-    function parseData(text, laneIds) {
+    // opts.extra: an automatic list from extra/ with fixed fields
+    //   start | eind | laag | belang | naam | beschrijving | wikidata | name-en | description-en
+    function parseData(text, laneIds, opts = {}) {
         const LAGEN = laneIds;
         const items = [];
         const errors = [];
@@ -144,8 +146,13 @@
                 // Optional last field: Wikidata id (Q123). Only when there are 7+ fields,
                 // so a description containing | still works.
                 let rest = f.slice(5);
-                let qid = '';
-                if (rest.length >= 2 && /^Q\d+$/i.test(rest[rest.length - 1])) qid = rest.pop().toUpperCase();
+                let qid = '', naamEn = '', beschrijvingEn = '';
+                if (opts.extra) {
+                    qid = (rest[1] || '').toUpperCase();
+                    naamEn = rest[2] || '';
+                    beschrijvingEn = rest[3] || '';
+                    rest = [rest[0] || ''];
+                } else if (rest.length >= 2 && /^Q\d+$/i.test(rest[rest.length - 1])) qid = rest.pop().toUpperCase();
                 const beschrijving = rest.join('|').trim();
                 if (!start || start.now) throw new Error('start ontbreekt');
                 if (!LAGEN.includes(laag)) throw new Error(`onbekende laag "${f[2]}"`);
@@ -156,6 +163,7 @@
                 const tE = end ? Math.max(end.t, T_MIN) : tS;
                 items.push({
                     id: items.length, start, end, laag, belang, naam, beschrijving, qid,
+                    ...(opts.extra ? { extra: true, naamEn, beschrijvingEn } : {}),
                     uS: Math.log10(tS), uE: Math.log10(tE),
                     zoek: normalize(naam + ' ' + beschrijving),
                     zoekNaam: normalize(naam),
