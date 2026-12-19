@@ -1,0 +1,22 @@
+# Wikidata-ID's die toch in een extra lijst mogen, ondanks een waarschuwing (met de hand nagekeken).
+# Eén per regel: ID, tab of spaties, reden. Wordt gelezen door kandidaten.py --extra.
+Q5086	Berlijnse Muur: het bouwwerk, naast de gebeurtenis Val van de Berlijnse Muur
+Q16869	Constantinopel: de stad, naast het Byzantijnse Rijk en de Val van Constantinopel
+Q43287	Duitse Keizerrijk: lijkt alleen op Romeinse Keizerrijk
+Q126065	Iraanse Revolutie: lijkt alleen op Franse Revolutie
+Q7183	Qin-dynastie: andere dynastie dan Qing en Ming
+Q201038	Romeins Koninkrijk: periode vóór de Romeinse Republiek
+Q7352	Jin-dynastie (266-420): andere dynastie dan Qing en Ming
+Q5066	Jin-dynastie (1115-1234): andere dynastie dan Qing en Ming
+Q214426	Mexicaanse Revolutie: lijkt alleen op andere revoluties
+Q217200	Tweede industriële revolutie: volgt op de Industriële Revolutie
+Q3111454	Tran-dynastie: andere dynastie dan Tang en Han
+Q8413	Constantijn de Grote: persoon, naast de Val van Constantinopel
+Q39829	Stephen King: andere persoon dan Stephen Hawking
+Q7721	Napoleon III: andere persoon dan Napoleon
+Q164047	Alexander Pope: andere persoon dan Alexander de Grote
+Q108316	Paus Alexander VI: andere persoon dan Alexander de Grote
+Q129987	Willem III van Oranje: andere persoon dan Willem van Oranje
+Q1528	Ramses III: andere persoon dan Ramses II
+Q351345	Shang Yang: persoon, niet de Shang-dynastie
+Q51672	Herodes I: historische koning, jaartallen redelijk bekend

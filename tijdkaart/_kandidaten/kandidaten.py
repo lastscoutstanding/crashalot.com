@@ -291,6 +291,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('thema', nargs='?', default='', help='deelpagina van Vital articles, bijv. History')
     ap.add_argument('--niveau', type=int, default=4, choices=(3, 4, 5))
+    ap.add_argument('--extra', action='store_true',
+                    help='schrijf alle veilige kandidaten naar tijdkaart/extra/<thema>.txt (automatische lijst)')
     ap.add_argument('--max', type=int, default=150, help='hoeveel kandidaten (meeste taalversies eerst); 0 = alle')
     args = ap.parse_args()
     if args.niveau != 3 and not args.thema:
@@ -421,17 +423,90 @@ def main():
                       'sl': e['sl'], 'start': token(*start), 'eind': eind, 'dnl': e['dnl'], 'den': e['den'],
                       'flags': flags})
 
+    # Named after the page actually read (a theme may redirect to its parent).
+    slug = re.sub(r'[^a-z0-9]+', '-', norm(page or f'niveau-{args.niveau}')).strip('-')
+    if args.extra:
+        write_extra(slug, title, cands, lanes)
+        return
     total = len(cands)
     if args.max and total > args.max:
         cands = sorted(cands, key=lambda x: -x['sl'])[:args.max]
     stats['totaal'] = total
     order = {l: i for i, l in enumerate(lanes + ['?'])}
     cands.sort(key=lambda x: (order.get(x['lane'], 99), -x['belang'], -x['sl']))
-    # Named after the page actually read (a theme may redirect to its parent).
-    slug = re.sub(r'[^a-z0-9]+', '-', norm(page or f'niveau-{args.niveau}')).strip('-')
     out_path = os.path.join(HERE, f'{slug}.txt')
     write_list(out_path, title, stats, cands, skipped)
     print(f'{len(cands)} kandidaten → {os.path.relpath(out_path)}', file=sys.stderr)
+
+
+# Flags that keep a candidate out of an automatic list (it goes to the exclusion list instead).
+EXCLUDE = [('lijkt op:', 'mogelijk dubbel'), ('hetzelfde als', 'volgens Wikidata hetzelfde als een item op de kaart'),
+           ('jaar; klopt dat?', 'onwaarschijnlijke levensduur'), ('legendarisch', 'legendarisch'),
+           ('datum zeer onzeker', 'datum zeer onzeker'), ('laag onbekend', 'laag onbekend')]
+EXTRA_MAX_BELANG = 3   # own items keep the top
+
+
+def token_year(tok):
+    """Date token back to a year, for sorting: '1356', 'ca.-600', '66Ma'."""
+    m = re.fullmatch(r'(?:ca\.)?(-?[\d.]+)(ka|Ma|Ga)?', tok)
+    if not m:
+        return 0
+    v = float(m.group(1))
+    return NOW - v * {'ka': 1e3, 'Ma': 1e6, 'Ga': 1e9}[m.group(2)] if m.group(2) else v
+
+
+def clean(s):
+    s = re.sub(r'\s+', ' ', (s or '').replace('|', '/')).strip()
+    return s[:1].upper() + s[1:]
+
+
+def write_extra(slug, title, cands, lanes):
+    """Automatic list for the map: tijdkaart/extra/<slug>.txt. Excluded items: _kandidaten/<slug>-uitgesloten.txt."""
+    extra_dir = os.path.join(MAP, 'extra')
+    os.makedirs(extra_dir, exist_ok=True)
+    path = os.path.join(extra_dir, f'{slug}.txt')
+    # Items already in another extra list stay there.
+    elsewhere = set()
+    for f in os.listdir(extra_dir):
+        if f.endswith('.txt') and f not in (f'{slug}.txt', 'bronnen.txt'):
+            elsewhere |= set(re.findall(r'\|\s*(Q\d+)\s*\|', open(os.path.join(extra_dir, f), encoding='utf-8').read()))
+    # toestaan.tsv: Wikidata ids that may go in despite a warning, checked by hand.
+    allow = set()
+    allow_path = os.path.join(HERE, 'toestaan.tsv')
+    if os.path.exists(allow_path):
+        allow = set(re.findall(r'^(Q\d+)', open(allow_path, encoding='utf-8').read(), re.M))
+    keep, out = [], []
+    for c in cands:
+        why = None if c['q'] in allow else next((label for key, label in EXCLUDE for f in c['flags'] if key in f), None)
+        if why:
+            out.append((why, c))
+        elif c['q'] not in elsewhere:
+            keep.append(c)
+    order = {l: i for i, l in enumerate(lanes)}
+    keep.sort(key=lambda x: (order.get(x['lane'], 99), token_year(x['start'])))
+    lines = [f'# Tijdkaart: automatische lijst uit {title}, gemaakt op {date.today().isoformat()}',
+             '# met tijdkaart/_kandidaten/kandidaten.py --extra. Niet nagekeken; niet met de hand bewerken,',
+             '# want opnieuw draaien overschrijft dit bestand. Een item houden? Zet het in gebeurtenissen.txt:',
+             '# dan wint dat (zelfde Wikidata-ID) en valt het hier vanzelf weg.',
+             '# Uitzetten: een # voor de regel in bronnen.txt.',
+             '#',
+             '# start | eind | laag | belang | naam | beschrijving | wikidata | name-en | description-en', '']
+    for c in keep:
+        b = min(c['belang'], EXTRA_MAX_BELANG)
+        lines.append(' | '.join([c['start'], c['eind'], c['lane'], str(b), clean(c['nl']), clean(c['dnl']), c['q'],
+                                 clean(c['en']), clean(c['den'])]))
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(lines) + '\n')
+    excl = os.path.join(HERE, f'{slug}-uitgesloten.txt')
+    with open(excl, 'w', encoding='utf-8') as f:
+        f.write(f'# Niet in extra/{slug}.txt gezet ({len(out)}), met de reden. Ter controle; verandert niets.\n\n')
+        for why, c in sorted(out, key=lambda x: (x[0], -x[1]['sl'])):
+            f.write(f"{why:<28} {c['nl']} ({c['start']}) {c['q']}\n")
+            for fl in c['flags']:
+                f.write(f'{"":<28}   ! {fl}\n')
+    print(f'{len(keep)} items → {os.path.relpath(path)}; {len(out)} uitgesloten → {os.path.relpath(excl)}'
+          + (f'; {len([c for c in cands if c["q"] in elsewhere])} staan al in een andere extra lijst' if elsewhere else ''),
+          file=sys.stderr)
 
 
 def write_list(path, title, stats, cands, skipped):
