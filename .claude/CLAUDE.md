@@ -75,7 +75,7 @@ localStorage-keys:
 ## Open punten
 
 - [ ] De root-`README.md` is vrijwel leeg.
-- [ ] Tijdkaart: data aanvullen, eventueel via een Wikidata-script.
+- [ ] Tijdkaart: data aanvullen. Kandidatenscript `tijdkaart/_kandidaten/kandidaten.py` maakt een controlelijst (Vital articles, per thema); Bas vinkt aan, Claude neemt met de hand over en controleert. Het script schrijft bewust niet zelf in de data (wens van Bas, 19 december 2026). Eerste lijst: History.
 - [ ] Tijdkaart: familielaag werkt lokaal (GEDCOM uit Gramps of txt, `tk.eigen`, test met `_voorbeeld/simpsons.ged`). Wacht op de echte GEDCOM van Bas' broer. Later eventueel versleuteld in de repo. Nooit Wikipedia-opvragingen voor eigen items.
 - [ ] Tijdkaart: Wikidata-ID's zijn ingevuld (18 december 2026); nog na te kijken door Bas. Leeg: Eerste sterren, Atlantische Oceaan opent, K2 Electronics. IJzerbewerking = Q964257 (laagoven), 19 december.
 - [ ] Telefooncentrale: de KPN-bron (Haarlem 1925) gaf een 403 bij automatisch ophalen en is niet zelf nagelezen.

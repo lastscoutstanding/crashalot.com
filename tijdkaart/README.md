@@ -106,10 +106,31 @@ maakt een stap in de geschiedenis, zodat Terug werkt; schuiven en zoomen niet. E
 
 localStorage: `tk.lagen` (verborgen lagen), `tk.eigen` (eigen data), `crashalot-taal` (taal).
 
+## Nieuwe items zoeken (`_kandidaten/`)
+
+`_kandidaten/kandidaten.py` maakt een controlelijst uit Wikipedia's *Vital articles*. Het verandert de kaart niet:
+aangevinkte items worden met de hand overgenomen, na controle. Alleen standaardbibliotheek, Python 3.9+.
+
+```
+python3 tijdkaart/_kandidaten/kandidaten.py History
+python3 tijdkaart/_kandidaten/kandidaten.py "People/Scientists, inventors, and mathematicians"
+python3 tijdkaart/_kandidaten/kandidaten.py --niveau 3          # de 1000 kernonderwerpen
+python3 tijdkaart/_kandidaten/kandidaten.py History --max 0     # alle kandidaten, niet alleen de top 150
+```
+
+- Thema = deelpagina van `Wikipedia:Vital articles/Level/4/…` (History, Technology, Arts, People/…).
+- Valt weg: zelfde Wikidata-ID of zelfde naam (NL of EN) als een item op de kaart, geen datum, onmogelijke datum.
+- Waarschuwingen (`!`): lijkt op een bestaande naam, naam komt voor in een bestaande beschrijving,
+  Wikidata-verband (deel van, volgt op, …) met een bestaand item, onzekere of legendarische datum,
+  geen Nederlandse naam, laag onbekend. Het blijven hints; Qin- naast Qing-dynastie is bijvoorbeeld terecht.
+- Belang: rangvergelijking op het aantal taalversies met de items in dezelfde laag, hoogstens 4.
+- Laag: uit het thema van de bronpagina (`LANE_RULES`); personen altijd `personen`.
+- De lijsten (`*.txt`) en de Wikidata-cache (`.cache/`, 30 dagen) staan in `.gitignore`. De map begint met `_`,
+  dus GitHub Pages publiceert hem niet.
+- Wikipedia en Wikidata remmen af bij veel verzoeken (HTTP 429); het script wacht dan vanzelf.
+
 ## Ideeën voor later
 
-- Wikidata-pijplijn: script dat via SPARQL items met datum + aantal taalversies (sitelinks, als maat voor belang)
-  ophaalt en naar hetzelfde tekstformaat schrijft.
 - Kaartlaag: wereldkaart met tijdschuif (OpenHistoricalMap voor grenzen).
 - Toekomst: geplande en voorspelde gebeurtenissen, visueel duidelijk anders.
 - Correctie voor westerse/recente vertekening in de data.

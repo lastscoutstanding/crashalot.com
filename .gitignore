@@ -1,0 +1,3 @@
+# Tijdkaart: generated candidate lists and the Wikidata cache stay local
+tijdkaart/_kandidaten/*.txt
+tijdkaart/_kandidaten/.cache/
