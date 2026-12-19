@@ -76,5 +76,5 @@ localStorage-keys:
 - [ ] De root-`README.md` is vrijwel leeg.
 - [ ] Tijdkaart: data aanvullen, eventueel via een Wikidata-script.
 - [ ] Tijdkaart: familielaag, lokaal ingeladen (niet in de repo: die is openbaar); later eventueel versleuteld. Geen Wikipedia-opvragingen voor familie-items.
-- [ ] Tijdkaart: Wikidata-ID's zijn ingevuld (18 december 2026, 321 van 324); nog na te kijken door Bas. Leeg: Eerste sterren, Atlantische Oceaan opent, IJzerbewerking.
+- [ ] Tijdkaart: Wikidata-ID's zijn ingevuld (18 december 2026); nog na te kijken door Bas. Leeg: Eerste sterren, Atlantische Oceaan opent, K2 Electronics. IJzerbewerking = Q964257 (laagoven), 19 december.
 - [ ] Telefooncentrale: de KPN-bron (Haarlem 1925) gaf een 403 bij automatisch ophalen en is niet zelf nagelezen.

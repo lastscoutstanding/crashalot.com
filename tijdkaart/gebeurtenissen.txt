@@ -226,7 +226,7 @@ ca.-5000 |  | techniek | 2 | Koper smelten | | Q130253
 ca.-3500 |  | techniek | 3 | Het wiel | | Q446
 ca.-3300 |  | techniek | 3 | Brons | | Q34095
 ca.-3200 |  | techniek | 5 | Schrift | Spijkerschrift in Mesopotamië; kort daarna hiërogliefen in Egypte. | Q8192
-ca.-1200 |  | techniek | 3 | IJzerbewerking |
+ca.-1200 |  | techniek | 3 | IJzerbewerking | | Q964257
 ca.-1050 |  | techniek | 3 | Fenicisch alfabet | Voorloper van het Griekse en Latijnse alfabet. | Q26752
 ca.-300 |  | techniek | 2 | Elementen van Euclides | Leerboek meetkunde dat ruim 2000 jaar gebruikt wordt. | Q172891
 ca.-100 |  | techniek | 2 | Mechanisme van Antikythera | Griekse 'analoge computer' voor de stand van zon en maan. | Q182324
