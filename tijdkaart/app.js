@@ -5,17 +5,9 @@
     const T = window.Tijd;
     const $ = (sel) => document.querySelector(sel);
 
-    const LANES = [
-        { id: 'kosmos', naam: 'Kosmos & aarde', w: 0.9 },
-        { id: 'tijdvak', naam: 'Geologische tijd', w: 1.6, hierarchy: true },
-        { id: 'periode', naam: 'Historische perioden', w: 1.0 },
-        { id: 'leven', naam: 'Leven', w: 1.0 },
-        { id: 'mens', naam: 'Mens & beschaving', w: 1.5 },
-        { id: 'techniek', naam: 'Wetenschap & techniek', w: 1.0 },
-        { id: 'cultuur', naam: 'Cultuur & religie', w: 0.9 },
-        { id: 'personen', naam: 'Personen', w: 1.1 },
-    ];
-    const LANE_NAME = Object.fromEntries(LANES.map((l) => [l.id, l.naam]));
+    // Lanes come from lagen.txt (see start()).
+    let LANES = [];
+    let LANE_NAME = {};
     const LAST_YEAR = String(Math.floor(T.NOW) - 1);
     const PRESETS = [
         { naam: 'Hele tijdlijn', van: '13.9Ga', tot: 'nu', pad: 0.006 },
@@ -68,7 +60,15 @@
             muted: v('--gedempt'), select: v('--selectie'), dim: v('--mini-dim'),
             tint: parseFloat(v('--baan-tint')) || 0, tintHead: parseFloat(v('--baan-kop-tint')) || 0,
             tintLine: parseFloat(v('--baan-lijn')) || 0,
-            laag: Object.fromEntries(LANES.map((l) => [l.id, v(`--laag-${l.id}`)])),
+            // Own colour --laag-<id>, else the next spare colour --laag-reserve-N.
+            laag: (() => {
+                let spare = 0;
+                return Object.fromEntries(LANES.map((l) => {
+                    let c = v(`--laag-${l.id}`);
+                    while (!c) { spare++; c = v(`--laag-reserve-${spare}`) || (spare > 20 ? v('--tekst-zacht') : ''); }
+                    return [l.id, c];
+                }));
+            })(),
         };
     }
 
@@ -653,7 +653,7 @@
             const b = document.createElement('button');
             b.type = 'button';
             b.className = 'chip';
-            b.style.setProperty('--stip', `var(--laag-${l.id})`);
+            b.style.setProperty('--stip', col.laag[l.id]);
             b.setAttribute('aria-pressed', String(on));
             b.title = all ? 'Alleen deze laag tonen' : on ? 'Laag weghalen' : 'Laag toevoegen';
             b.innerHTML = '<span class="stip" aria-hidden="true"></span>';
@@ -703,7 +703,7 @@
             const li = document.createElement('li');
             li.setAttribute('role', 'option');
             li.setAttribute('aria-selected', String(i === active));
-            li.style.setProperty('--stip', `var(--laag-${it.laag})`);
+            li.style.setProperty('--stip', col.laag[it.laag]);
             li.innerHTML = '<span class="stip" aria-hidden="true"></span><span class="r-naam"></span><span class="r-datum"></span>';
             li.querySelector('.r-naam').textContent = it.naam;
             li.querySelector('.r-datum').textContent = it.start.label;
@@ -860,38 +860,57 @@
     new ResizeObserver(resize).observe(canvas.parentElement);
 
     // ------------------------------------------------------------ start
-    async function loadText() {
-        const inline = document.getElementById('data-inline');
+    async function loadText(file, inlineId) {
+        const inline = document.getElementById(inlineId);
         if (inline) return inline.textContent;
-        const r = await fetch('gebeurtenissen.txt', { cache: 'no-cache' });
+        const r = await fetch(file, { cache: 'no-cache' });
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.text();
     }
+    function warn(msg) {
+        const m = $('#melding');
+        m.hidden = false;
+        m.textContent = m.textContent && m.textContent !== msg ? `${m.textContent} ${msg}` : msg;
+    }
 
     async function start() {
-        readColours();
-        renderChips();
+        readColours(); // base colours; lane colours follow once lagen.txt is in
         renderPresets();
         const fromHash = viewFromHash();
         const v = fromHash || presetView(PRESETS[0]);
         view.a = v.a; view.b = v.b;
-        resize();
-        let text;
+        let laneText, text;
         try {
-            text = await loadText();
+            [laneText, text] = await Promise.all([
+                loadText('lagen.txt', 'lagen-inline'),
+                loadText('gebeurtenissen.txt', 'data-inline'),
+            ]);
         } catch (e) {
-            $('#melding').hidden = false;
-            $('#melding').textContent = 'De gegevens (gebeurtenissen.txt) konden niet worden geladen. Open de pagina via een webserver, niet als los bestand.';
+            warn('De gegevens (lagen.txt of gebeurtenissen.txt) konden niet worden geladen. Open de pagina via een webserver, niet als los bestand.');
             return;
         }
-        const parsed = T.parseData(text);
+        const pl = T.parseLanes(laneText);
+        if (pl.errors.length) {
+            console.warn('Tijdkaart: fouten in lagen.txt\n' + pl.errors.join('\n'));
+            warn(`${pl.errors.length} regel(s) in lagen.txt overgeslagen; zie de console.`);
+        }
+        if (!pl.lanes.length) { warn('lagen.txt bevat geen geldige lagen.'); return; }
+        LANES = pl.lanes;
+        LANE_NAME = Object.fromEntries(LANES.map((l) => [l.id, l.naam]));
+        // Forget saved hidden lanes that no longer exist; never hide everything.
+        for (const id of [...hidden]) if (!LANE_NAME[id]) hidden.delete(id);
+        if (hidden.size >= LANES.length) hidden.clear();
+        readColours();
+        renderChips();
+        resize();
+
+        const parsed = T.parseData(text, LANES.map((l) => l.id));
         items = parsed.items;
         byLane = {};
         for (const it of items) (byLane[it.laag] = byLane[it.laag] || []).push(it);
         if (parsed.errors.length) {
             console.warn('Tijdkaart: fouten in gebeurtenissen.txt\n' + parsed.errors.join('\n'));
-            $('#melding').hidden = false;
-            $('#melding').textContent = `${parsed.errors.length} regel(s) in gebeurtenissen.txt overgeslagen; zie de console.`;
+            warn(`${parsed.errors.length} regel(s) in gebeurtenissen.txt overgeslagen; zie de console.`);
         }
         $('#aantal').textContent = `${items.length} items`;
         setView(view);

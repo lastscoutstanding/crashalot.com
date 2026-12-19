@@ -13,8 +13,8 @@
 #   ca. ervoor  datum is onzeker, bijvoorbeeld ca.-3100 of ca.1.9Ma
 #   Eind leeg = een moment in plaats van een periode.
 #
-# laag:   kosmos, tijdvak (geologisch), periode (historisch), leven, mens,
-#         techniek, cultuur, personen
+# laag:   een id uit lagen.txt: kosmos, tijdvak (geologisch), periode (historisch), leven,
+#         mens, techniek, cultuur, personen. Een nieuwe laag zet je eerst in lagen.txt.
 # belang: 5 = altijd zichtbaar, 1 = alleen als je ver inzoomt.
 #         Bij te weinig ruimte wint het hoogste belang.
 # wikidata: optioneel, het Wikidata-ID (bijv. Q937). Dan toont het infopaneel de samenvatting

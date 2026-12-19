@@ -65,10 +65,33 @@
         throw new Error(`onbekende datum "${raw.trim()}"`);
     }
 
-    const LAGEN = ['kosmos', 'tijdvak', 'periode', 'leven', 'mens', 'techniek', 'cultuur', 'personen'];
+    // Parse lagen.txt: id | naam | naam-en | gewicht | opties.
+    // Returns { lanes, errors }, lanes in file order.
+    function parseLanes(text) {
+        const lanes = [];
+        const errors = [];
+        const seen = new Set();
+        text.split(/\r?\n/).forEach((line, i) => {
+            const trimmed = line.trim();
+            if (!trimmed || trimmed.startsWith('#')) return;
+            const f = line.split('|').map((x) => x.trim());
+            const id = (f[0] || '').toLowerCase();
+            if (!/^[a-z0-9-]+$/.test(id)) { errors.push(`regel ${i + 1}: ongeldige id "${f[0] || ''}"`); return; }
+            if (seen.has(id)) { errors.push(`regel ${i + 1}: laag "${id}" staat er dubbel in`); return; }
+            if (!f[1]) { errors.push(`regel ${i + 1}: naam ontbreekt`); return; }
+            const w = f[3] ? parseFloat(f[3].replace(',', '.')) : 1;
+            if (!(w > 0)) { errors.push(`regel ${i + 1}: gewicht moet een getal boven 0 zijn`); return; }
+            const opties = (f[4] || '').toLowerCase().split(/[\s,]+/).filter(Boolean);
+            seen.add(id);
+            lanes.push({ id, naam: f[1], naamEn: f[2] || '', w, hierarchy: opties.includes('hierarchie') });
+        });
+        return { lanes, errors };
+    }
 
-    // Parse the whole data file. Returns { items, errors }.
-    function parseData(text) {
+    // Parse the whole data file. laneIds: the ids from lagen.txt.
+    // Returns { items, errors }.
+    function parseData(text, laneIds) {
+        const LAGEN = laneIds;
         const items = [];
         const errors = [];
         text.split(/\r?\n/).forEach((line, i) => {
@@ -222,8 +245,8 @@
     }
 
     global.Tijd = {
-        NOW, T_MIN, T_MAX, U_MIN, U_MAX, LAGEN,
-        parseToken, parseData, ticks, describeRange, duration, tokenToU,
+        NOW, T_MIN, T_MAX, U_MIN, U_MAX,
+        parseToken, parseLanes, parseData, ticks, describeRange, duration, tokenToU,
         formatYear, formatAgo, normalize,
     };
 })(typeof window !== 'undefined' ? window : globalThis);

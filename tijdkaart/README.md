@@ -12,6 +12,7 @@ Live op crashalot.com/tijdkaart/. Vanilla HTML/CSS/JS, geen build-stap.
 | `app.css` | Alleen layout |
 | `tijd.js` | Tijdmodel zonder DOM: datums parsen, as-ticks, opmaak |
 | `app.js` | Canvas tekenen, zoomen/schuiven, zoeken, infopaneel, minimap |
+| `lagen.txt` | De lagen (swimlanes): volgorde, naam NL/EN, gewicht, opties. Formaat bovenin het bestand |
 | `gebeurtenissen.txt` | De data. Wordt met `fetch` geladen, dus testen via `python3 -m http.server` |
 
 ## Hoe het werkt
@@ -31,6 +32,13 @@ Live op crashalot.com/tijdkaart/. Vanilla HTML/CSS/JS, geen build-stap.
 - Elke laag (swimlane) heeft een lichte tint van de laagkleur, de titelstrook een sterkere
   (`--baan-tint`, `--baan-kop-tint`, `--baan-lijn` in `theme.css`).
 - `ca.`-datums: gestippelde rand (periodes) of open rondje (momenten).
+
+## Lagen toevoegen
+
+Een regel in `lagen.txt` (`id | naam | naam-en | gewicht | opties`), geen codewijziging.
+Kleur: `--laag-<id>` in `theme.css`; zonder eigen kleur krijgt de laag de eerstvolgende
+reservekleur (`--laag-reserve-1` t/m `-4`). Optie `hierarchie` = vaste rij per belang
+(alleen zinvol voor geologische tijd). Verborgen lagen in `tk.lagen` die niet meer bestaan worden genegeerd.
 
 ## Data toevoegen
 
