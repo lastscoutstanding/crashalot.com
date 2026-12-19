@@ -607,13 +607,55 @@
         $('#bereik').textContent = r.text;
         $('#schaal').textContent = r.kind;
     }
+    // The hash holds the view and the open item: #i=romeinse-rijk&v=3.2,1.1.
+    // Opening or closing an item adds a history entry, so Back closes it again;
+    // panning and zooming only replace the current entry. Own items never get an i=.
     let hashTimer = 0;
+    const BY_SLUG = new Map();
+    const linkable = (it) => it && !it.eigen && it.slug;
+    function hashFor() {
+        const v = `v=${view.a.toFixed(6)},${view.b.toFixed(6)}`;
+        return linkable(selected) ? `#i=${selected.slug}&${v}` : `#${v}`;
+    }
+    function writeHash(push) {
+        clearTimeout(hashTimer);
+        try {
+            if (push) history.pushState(null, '', hashFor());
+            else history.replaceState(null, '', hashFor());
+        } catch { /* sandboxed preview */ }
+    }
     function scheduleHash() {
         clearTimeout(hashTimer);
-        hashTimer = setTimeout(() => {
-            const h = `#v=${view.a.toFixed(6)},${view.b.toFixed(6)}`;
-            try { history.replaceState(null, '', h); } catch { /* sandboxed preview */ }
-        }, 300);
+        hashTimer = setTimeout(() => writeHash(false), 300);
+    }
+    function slugFromHash() {
+        const m = location.hash.match(/[#&]i=([^&]+)/);
+        if (!m) return '';
+        try { return decodeURIComponent(m[1]); } catch { return ''; }
+    }
+    function assignSlugs() {
+        BY_SLUG.clear();
+        for (const it of baseItems) {
+            const base = T.slug(it.naam) || `item-${it.id}`;
+            let s = base, n = 2;
+            while (BY_SLUG.has(s)) s = `${base}-${n++}`;
+            it.slug = s;
+            BY_SLUG.set(s, it);
+        }
+    }
+    function revealLane(it) {
+        if (hidden.has(it.laag)) { hidden.delete(it.laag); save('tk.lagen', [...hidden]); renderChips(); }
+    }
+    // Apply the hash after Back/Forward or a pasted link: item first, then view.
+    function applyHash() {
+        const want = BY_SLUG.get(slugFromHash()) || null;
+        const hv = viewFromHash();
+        if (want !== selected && !(selected && selected.eigen && !want)) {
+            if (want) revealLane(want);
+            showInfo(want, true);
+        }
+        if (hv) setView(hv);
+        else if (want) animateTo(itemView(want));
     }
     function viewFromHash() {
         const m = location.hash.match(/v=(-?[\d.]+),(-?[\d.]+)/);
@@ -624,8 +666,11 @@
 
     // ------------------------------------------------------------ info panel
     const info = $('#info');
-    function showInfo(it) {
+    function showInfo(it, fromHash) {
+        const was = linkable(selected) ? selected.slug : '';
         selected = it;
+        const now = linkable(it) ? it.slug : '';
+        if (!fromHash && was !== now) writeHash(true);
         if (!it) { info.hidden = true; changed(); return; }
         $('#info-laag').textContent = laneName(LANE_BY_ID[it.laag]);
         info.style.setProperty('--stip', col.laag[it.laag]);
@@ -925,7 +970,7 @@
     $('#info-zoom').addEventListener('click', () => selected && animateTo(itemView(selected)));
 
     function choose(it) {
-        if (hidden.has(it.laag)) { hidden.delete(it.laag); save('tk.lagen', [...hidden]); renderChips(); }
+        revealLane(it);
         showInfo(it);
         animateTo(itemView(it));
     }
@@ -1287,6 +1332,7 @@
         baseLanes = pl.lanes.filter((l) => l.id !== FAM_LANE.id);
         const parsed = T.parseData(text, baseLanes.map((l) => l.id));
         baseItems = parsed.items;
+        assignSlugs();
         eigen = load(EIGEN_KEY, null);
         // Also forgets saved hidden lanes that no longer exist; never hides everything.
         applyEigen();
@@ -1296,9 +1342,16 @@
             warn(`${parsed.errors.length} regel(s) in gebeurtenissen.txt overgeslagen; zie de console.`);
         }
         indexTranslations(taal);
+        const linked = BY_SLUG.get(slugFromHash());
+        if (linked) {
+            revealLane(linked);
+            if (!fromHash) { const iv = itemView(linked); view.a = iv.a; view.b = iv.b; }
+            showInfo(linked, true);
+        }
         setView(view);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { widthCache.clear(); changed(); });
-        window.addEventListener('hashchange', () => { const hv = viewFromHash(); if (hv) setView(hv); });
+        window.addEventListener('popstate', applyHash);
+        window.addEventListener('hashchange', applyHash);
     }
     start();
 

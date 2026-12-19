@@ -98,6 +98,11 @@ Laagfilter: "Alle lagen" toont alles. Klik dan een laag = alleen die laag; volge
 toe of halen ze weg. De laatste weghalen, of alle lagen aanzetten, geeft weer "Alle lagen".
 Toetsen: `+` `-` `←` `→`, `0` = hele tijdlijn, `/` = zoeken, `Esc` = paneel sluiten.
 De view staat in de URL (`#v=a,b`), dus een link deelt precies wat je ziet.
+Een geopend item staat er ook in: `#i=romeinse-keizerrijk&v=a,b`. De slug komt uit de Nederlandse
+naam (`Tijd.slug`), dus NL en EN delen dezelfde link; bij dubbele namen krijgt de tweede `-2`.
+Een naam wijzigen in `gebeurtenissen.txt` breekt oude links naar dat item. Zonder `v=` zoomt de kaart
+naar het item; staat het in een verborgen laag, dan gaat die laag aan. Openen en sluiten van een item
+maakt een stap in de geschiedenis, zodat Terug werkt; schuiven en zoomen niet. Eigen items krijgen nooit een `i=`.
 
 localStorage: `tk.lagen` (verborgen lagen), `tk.eigen` (eigen data), `crashalot-taal` (taal).
 

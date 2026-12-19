@@ -187,6 +187,10 @@
     function normalize(s) {
         return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     }
+    // URL-safe id from a (Dutch) item name: "Zuid-Afrikaanse Republiek" -> "zuid-afrikaanse-republiek".
+    function slug(s) {
+        return normalize(s).replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    }
 
     function niceStep(x) {
         const p = Math.pow(10, Math.floor(Math.log10(x)));
@@ -500,7 +504,7 @@
     global.Tijd = {
         NOW, T_MIN, T_MAX, U_MIN, U_MAX,
         parseToken, parseLanes, parseData, parseTranslations, ticks, describeRange, duration, tokenToU,
-        formatYear, formatAgo, label, agoYears, normalize, setLang,
+        formatYear, formatAgo, label, agoYears, normalize, slug, setLang,
         parseGedcomDate, gedcomToken, formatDate, parseGedcom, relatives, kinship, familyItems,
     };
 })(typeof window !== 'undefined' ? window : globalThis);
