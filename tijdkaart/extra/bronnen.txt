@@ -1,0 +1,7 @@
+# Tijdkaart: automatische lijsten (extra items uit Wikidata), in deze volgorde geladen.
+#
+# Gemaakt met _kandidaten/kandidaten.py --extra. Eén bestand per regel.
+# Uitzetten: zet een # voor de regel. Helemaal weg: regel en bestand verwijderen.
+# Je eigen gebeurtenissen.txt blijft daarbij onaangeroerd.
+history.txt
+people.txt
