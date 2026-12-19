@@ -442,15 +442,16 @@
             const x1 = X(it.uS), x2 = X(it.uE);
             if (x2 < -40 || x1 > W + 40) continue;
             // Covers the whole view: context, not content. Goes in the breadcrumb.
-            if (it.end && x1 < -W * 0.25 && x2 > W * 1.25) {
+            if (it.end && x1 < -W * 0.25 && x2 > W * 1.25 && !(it.extra && it === selected)) {
                 if (!it.extra) crumbs.push(it);   // context comes from own items only
                 continue;
             }
             cand.push({ it, x1, x2 });
         }
         crumbs.sort((p, q) => (q.uS - q.uE) - (p.uS - p.uE));
-        // Own (curated) items win from automatic extras of equal importance.
-        cand.sort((p, q) => q.it.belang - p.it.belang || (p.it.extra ? 1 : 0) - (q.it.extra ? 1 : 0)
+        // The selected item always gets a place (first). Then importance; own
+        // (curated) items win from automatic extras of equal importance.
+        cand.sort((p, q) => (q.it === selected) - (p.it === selected) || q.it.belang - p.it.belang || (p.it.extra ? 1 : 0) - (q.it.extra ? 1 : 0)
             || (q.x2 - q.x1) - (p.x2 - p.x1) || p.it.id - q.it.id);
 
         ctx.font = F_ITEM;
