@@ -21,6 +21,7 @@
             voet1: 'Scroll of knijp om te zoomen · sleep om te schuiven · klik voor details · <kbd>/</kbd> zoeken · <kbd>0</kbd> hele tijdlijn',
             voet2: 'Logaritmische tijdas: ver uitgezoomd is elke stap naar rechts tien keer dichter bij nu.',
             aantal: (n) => `${n} items`,
+            inBeeld: (n, t) => `${n} van ${t} in beeld ›`,
             alleLagen: 'Alle lagen', alleen: 'Alleen deze laag tonen', weg: 'Laag weghalen', erbij: 'Laag toevoegen',
             zoomHier: 'Zoom hierheen', zoekWiki: 'Zoek op Wikipedia ↗', leesWiki: 'Lees verder op Wikipedia ↗',
             wikiLaden: 'Wikipedia laden…', uitWiki: 'Uit Wikipedia', uitWikiAnder: 'Uit Wikipedia (Engels)',
@@ -59,6 +60,7 @@
             voet1: 'Scroll or pinch to zoom · drag to pan · click for details · <kbd>/</kbd> search · <kbd>0</kbd> whole timeline',
             voet2: 'Logarithmic time axis: zoomed out, each step to the right is ten times closer to now.',
             aantal: (n) => `${n} items`,
+            inBeeld: (n, t) => `${n} of ${t} in view ›`,
             alleLagen: 'All layers', alleen: 'Show only this layer', weg: 'Remove layer', erbij: 'Add layer',
             zoomHier: 'Zoom here', zoekWiki: 'Search Wikipedia ↗', leesWiki: 'Read more on Wikipedia ↗',
             wikiLaden: 'Loading Wikipedia…', uitWiki: 'From Wikipedia', uitWikiAnder: 'From Wikipedia (Dutch)',
@@ -369,7 +371,8 @@
         }
         ctx.globalAlpha = 1;
 
-        for (const L of layout) L.crumbs = drawLane(L);
+        headHits = [];
+        for (const L of layout) Object.assign(L, drawLane(L));
 
         // Lane titles, plus a breadcrumb of the periods that cover the whole
         // view (like the country/province line on a map when zoomed in).
@@ -377,6 +380,9 @@
             const label = laneName(L.lane);
             const w = textW(label, F_HEAD);
             let x = 21 + w;
+            // Counter when not everything fits: "22 van 312 in beeld ›" (click: only this lane).
+            const more = L.total > L.shown ? tx().inBeeld(L.shown, L.total) : '';
+            const cw = more ? textW(more, F_ITEM) : 0;
             const parts = [];
             for (const it of L.crumbs) {
                 // '›' only where crumbs really nest (geological time); elsewhere they
@@ -384,7 +390,7 @@
                 const sep = parts.length && L.lane.hierarchy ? '›  ' : '·  ';
                 const s = sep + nm(it);
                 const sw = textW(s, F_ITEM);
-                if (x + 10 + sw > W - 60) break;
+                if (x + 10 + sw > W - 60 - cw) break;
                 parts.push({ it, s, x: x + 10, w: sw });
                 x += 10 + sw;
             }
@@ -402,6 +408,17 @@
                 ctx.fillStyle = p.it === selected || p.it === hover ? col.text : col.soft;
                 ctx.fillText(p.s, p.x, L.top + 14);
                 hits.push({ it: p.it, x0: p.x + 14, y0: L.top + 2, x1: p.x + p.w, y1: L.top + LANE_HEAD });
+            }
+            if (more) {
+                // Keep clear of the zoom buttons that float over the bottom right.
+                let right = W - 12;
+                const zr = zoomBox();
+                if (zr && L.top + LANE_HEAD > zr.top && L.top < zr.bottom) right = Math.min(right, zr.left - 10);
+                const cx = right - cw;
+                const onlyThis = layout.length > 1;
+                ctx.fillStyle = onlyThis && headHover === L.lane.id ? col.text : col.soft;
+                ctx.fillText(more, cx, L.top + 14);
+                if (onlyThis) headHits.push({ lane: L.lane.id, x0: cx - 4, y0: L.top, x1: right + 4, y1: L.top + LANE_HEAD });
             }
         }
 
@@ -490,6 +507,7 @@
             }
             if (!done) overflow.push(c);
         }
+        const total = cand.length, shown = total - overflow.length;
 
         // Items without room: small ticks along the bottom of the lane,
         // a hint that zooming in reveals more.
@@ -503,7 +521,7 @@
             }
             ctx.globalAlpha = 1;
         }
-        return crumbs;
+        return { crumbs, shown, total };
     }
 
     function drawBar(it, x1, x2, y, mode, color, lw) {
@@ -1126,6 +1144,18 @@
     // ------------------------------------------------------------ pointer input (map)
     const pointers = new Map();
     let gesture = null;
+    function zoomBox() {
+        const z = document.querySelector('.zoomknoppen');
+        if (!z) return null;
+        const r = z.getBoundingClientRect(), c = canvas.getBoundingClientRect();
+        return { left: r.left - c.left, top: r.top - c.top, bottom: r.bottom - c.top };
+    }
+    let headHits = [];   // lane counters in the lane titles
+    let headHover = null;
+    function headAt(x, y) {
+        const h = headHits.find((h) => x >= h.x0 && x <= h.x1 && y >= h.y0 && y <= h.y1);
+        return h ? h.lane : null;
+    }
     function hitAt(x, y) {
         for (let i = hits.length - 1; i >= 0; i--) {
             const h = hits[i];
@@ -1154,7 +1184,12 @@
         if (pointers.has(e.pointerId)) pointers.set(e.pointerId, p);
         if (!gesture) {
             const h = hitAt(p.x, p.y);
-            if (h !== hover) { hover = h; canvas.style.cursor = h ? 'pointer' : 'grab'; changed(); }
+            const hh = h ? null : headAt(p.x, p.y);
+            if (h !== hover || hh !== headHover) {
+                hover = h; headHover = hh;
+                canvas.style.cursor = h || hh ? 'pointer' : 'grab';
+                changed();
+            }
             return;
         }
         const pts = [...pointers.values()];
@@ -1182,7 +1217,9 @@
         pointers.delete(e.pointerId);
         if (gesture && gesture.kind === 'pan' && !gesture.moved && e.type === 'pointerup') {
             const it = hitAt(p.x, p.y);
-            showInfo(it);
+            const lane = it ? null : headAt(p.x, p.y);
+            if (lane) { headHover = null; setLanes(new Set([lane])); }
+            else showInfo(it);
         }
         if (pointers.size === 0) { gesture = null; canvas.style.cursor = hover ? 'pointer' : 'grab'; }
         else if (pointers.size === 1) {
