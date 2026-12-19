@@ -19,25 +19,61 @@
     }
     const NOW = decimalYear(new Date());   // e.g. 2026.96
 
-    const nf = (opts) => new Intl.NumberFormat('nl-NL', opts);
-    const fmt3 = nf({ maximumSignificantDigits: 3 });
-    const fmtInt = nf({ maximumFractionDigits: 0 });
+    // Language of all generated text (dates, axis, durations). Data-file
+    // error messages stay Dutch: they are for whoever edits the data.
+    const WORDS = {
+        nl: {
+            locale: 'nl-NL', bc: 'v.Chr.', ad: 'n.Chr.', ca: 'ca. ', now: 'nu', bigBang: 'oerknal',
+            agoBn: 'miljard jaar geleden', agoM: 'miljoen jaar geleden', agoY: 'jaar geleden', agoD: 'dagen geleden',
+            bn: 'miljard jaar', m: 'miljoen jaar', y: 'jaar', d: 'dagen',
+            shortBn: 'mld jaar', shortM: 'mln jaar', era: 'jaartelling',
+            log: 'logaritmisch', linear: 'vrijwel lineair', aged: (n) => `werd ${n} jaar`,
+        },
+        en: {
+            locale: 'en-GB', bc: 'BC', ad: 'AD', ca: 'c. ', now: 'now', bigBang: 'Big Bang',
+            agoBn: 'billion years ago', agoM: 'million years ago', agoY: 'years ago', agoD: 'days ago',
+            bn: 'billion years', m: 'million years', y: 'years', d: 'days',
+            shortBn: 'billion yrs', shortM: 'million yrs', era: 'AD 1',
+            log: 'logarithmic', linear: 'nearly linear', aged: (n) => `lived to ${n}`,
+        },
+    };
+    let W = WORDS.nl;
+    let fmt3, fmtInt;
+    function setLang(lang) {
+        W = WORDS[lang] || WORDS.nl;
+        fmt3 = new Intl.NumberFormat(W.locale, { maximumSignificantDigits: 3 });
+        fmtInt = new Intl.NumberFormat(W.locale, { maximumFractionDigits: 0 });
+    }
+    setLang('nl');
 
     // Historical year (no year 0; -44 = 44 BC) <-> astronomical year (0 = 1 BC)
     const histToAstro = (h) => (h < 0 ? h + 1 : h);
     const astroToHist = (a) => (a <= 0 ? a - 1 : a);
 
     function formatYear(h) {
-        if (h < 0) return `${-h} v.Chr.`;
-        if (h < 1000) return `${h} n.Chr.`;
+        if (h < 0) return `${-h} ${W.bc}`;
+        if (h < 1000) return `${h} ${W.ad}`;
         return String(h);
     }
 
     function formatAgo(t) {
-        if (t >= 1e9) return `${fmt3.format(t / 1e9)} miljard jaar geleden`;
-        if (t >= 1e6) return `${fmt3.format(t / 1e6)} miljoen jaar geleden`;
-        if (t >= 1) return `${fmt3.format(t)} jaar geleden`;
-        return `${Math.max(1, Math.round(t * 365))} dagen geleden`;
+        if (t >= 1e9) return `${fmt3.format(t / 1e9)} ${W.agoBn}`;
+        if (t >= 1e6) return `${fmt3.format(t / 1e6)} ${W.agoM}`;
+        if (t >= 1) return `${fmt3.format(t)} ${W.agoY}`;
+        return `${Math.max(1, Math.round(t * 365))} ${W.agoD}`;
+    }
+
+    // Label for a parsed date token, in the current language.
+    function label(p) {
+        if (!p) return '';
+        if (p.now) return W.now;
+        const ca = p.ca ? W.ca : '';
+        return ca + (p.year !== undefined ? formatYear(p.year) : formatAgo(p.t));
+    }
+    // "123 jaar geleden" for an item date, '' below one year.
+    function agoYears(t) {
+        const n = Math.round(t);
+        return n >= 1 ? `${fmtInt.format(n)} ${W.agoY}` : '';
     }
 
     // Parse one date token from gebeurtenissen.txt.
@@ -46,13 +82,13 @@
         if (!s) return null;
         let ca = false;
         if (/^ca\./i.test(s)) { ca = true; s = s.slice(3).trim(); }
-        if (/^nu$/i.test(s)) return { t: 0, ca: false, now: true, label: 'nu' };
+        if (/^nu$/i.test(s)) return { t: 0, ca: false, now: true };
 
         let m = s.match(/^(\d+(?:[.,]\d+)?)\s*(ga|ma|ka)$/i);
         if (m) {
             const v = parseFloat(m[1].replace(',', '.'));
             const t = v * { ga: 1e9, ma: 1e6, ka: 1e3 }[m[2].toLowerCase()];
-            return { t, ca, deep: true, label: (ca ? 'ca. ' : '') + formatAgo(t) };
+            return { t, ca, deep: true };
         }
         m = s.match(/^-?\d+$/);
         if (m) {
@@ -60,7 +96,7 @@
             if (h === 0) throw new Error('jaar 0 bestaat niet');
             const t = NOW - (histToAstro(h) + 0.5);   // middle of that year
             if (t <= 0) throw new Error('datum ligt in de toekomst');
-            return { t, ca, year: h, label: (ca ? 'ca. ' : '') + formatYear(h) };
+            return { t, ca, year: h };
         }
         throw new Error(`onbekende datum "${raw.trim()}"`);
     }
@@ -132,6 +168,22 @@
         return { items, errors };
     }
 
+    // Parse vertaling-<taal>.txt: naam | name | description.
+    // Returns { map: Map(naam -> {naam, beschrijving}), errors }.
+    function parseTranslations(text) {
+        const map = new Map();
+        const errors = [];
+        text.split(/\r?\n/).forEach((line, i) => {
+            const trimmed = line.trim();
+            if (!trimmed || trimmed.startsWith('#')) return;
+            const f = line.split('|').map((x) => x.trim());
+            if (f.length < 2 || !f[0]) { errors.push(`regel ${i + 1}: te weinig velden`); return; }
+            if (map.has(f[0])) { errors.push(`regel ${i + 1}: "${f[0]}" staat er dubbel in`); return; }
+            map.set(f[0], { naam: f[1] || '', beschrijving: f.slice(2).join('|').trim() });
+        });
+        return { map, errors };
+    }
+
     function normalize(s) {
         return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     }
@@ -145,10 +197,10 @@
     function shortAgo(t, step) {
         // Decimals follow the tick step so 66,00 / 66,01 Ma stay distinguishable.
         const unit = t >= 1e9 ? 1e9 : t >= 1e6 ? 1e6 : 1;
-        const name = unit === 1e9 ? 'mld jaar' : unit === 1e6 ? 'mln jaar' : 'jaar';
+        const name = unit === 1e9 ? W.shortBn : unit === 1e6 ? W.shortM : W.y;
         const dec = step ? Math.max(0, Math.min(6, -Math.floor(Math.log10(step / unit) + 1e-9))) : 0;
-        const v = new Intl.NumberFormat('nl-NL', { maximumFractionDigits: dec }).format(t / unit);
-        if (t < 1) return `${Math.max(1, Math.round(t * 365))} dagen`;
+        const v = new Intl.NumberFormat(W.locale, { maximumFractionDigits: dec }).format(t / unit);
+        if (t < 1) return `${Math.max(1, Math.round(t * 365))} ${W.d}`;
         return `${v} ${name}`;
     }
 
@@ -204,7 +256,7 @@
                 const hh = h === 0 ? 1 : h;
                 const t = NOW - histToAstro(hh);
                 if (t <= 0) continue;
-                out.push({ u: Math.log10(t), label: h === 0 ? 'jaartelling' : formatYear(hh) });
+                out.push({ u: Math.log10(t), label: h === 0 ? W.era : formatYear(hh) });
             }
             return out;
         }
@@ -218,10 +270,10 @@
     // Human readable description of the visible range.
     function describeRange(a, b) {
         const tOld = Math.pow(10, a), tNew = Math.pow(10, b);
-        const kind = a - b > 1.3 ? 'logaritmisch' : 'vrijwel lineair';
+        const kind = a - b > 1.3 ? W.log : W.linear;
         const end = (t) => {
-            if (t <= 0.2) return 'nu';
-            if (t >= 13.8e9) return 'oerknal';
+            if (t <= 0.2) return W.now;
+            if (t >= 13.8e9) return W.bigBang;
             if (t < 30000) return formatYear(astroToHist(Math.floor(NOW - t)));
             return formatAgo(t);
         };
@@ -232,10 +284,10 @@
         if (!item.end) return null;
         const d = item.start.t - (item.end.now ? 0 : item.end.t);
         if (d < 1.5) return null;
-        if (item.laag === 'personen') return `werd ${fmtInt.format(Math.round(d))} jaar`;
-        if (d >= 1e9) return `${fmt3.format(d / 1e9)} miljard jaar`;
-        if (d >= 1e6) return `${fmt3.format(d / 1e6)} miljoen jaar`;
-        return `${fmt3.format(Math.round(d))} jaar`;
+        if (item.laag === 'personen') return W.aged(fmtInt.format(Math.round(d)));
+        if (d >= 1e9) return `${fmt3.format(d / 1e9)} ${W.bn}`;
+        if (d >= 1e6) return `${fmt3.format(d / 1e6)} ${W.m}`;
+        return `${fmt3.format(Math.round(d))} ${W.y}`;
     }
 
     // Convert a preset token ('66Ma', '1453', 'nu') to u.
@@ -246,7 +298,7 @@
 
     global.Tijd = {
         NOW, T_MIN, T_MAX, U_MIN, U_MAX,
-        parseToken, parseLanes, parseData, ticks, describeRange, duration, tokenToU,
-        formatYear, formatAgo, normalize,
+        parseToken, parseLanes, parseData, parseTranslations, ticks, describeRange, duration, tokenToU,
+        formatYear, formatAgo, label, agoYears, normalize, setLang,
     };
 })(typeof window !== 'undefined' ? window : globalThis);

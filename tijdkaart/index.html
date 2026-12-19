@@ -17,32 +17,39 @@
     <header class="kop">
         <div class="titel">
             <a class="terug" href="../">← CrashALot</a>
-            <h1>Tijdkaart</h1>
-            <p class="sub">De geschiedenis van alles, van de oerknal tot nu</p>
+            <h1 data-t="kop">Tijdkaart</h1>
+            <p class="sub" data-t="sub">De geschiedenis van alles, van de oerknal tot nu</p>
         </div>
-        <div class="zoekbox">
-            <input id="zoek" type="search" autocomplete="off" spellcheck="false"
-                   placeholder="Zoek, bijvoorbeeld Romeinen, Darwin of Jura"
-                   role="combobox" aria-expanded="false" aria-controls="resultaten" aria-autocomplete="list"
-                   aria-label="Zoek in de tijdkaart">
-            <ul id="resultaten" role="listbox" hidden></ul>
+        <div class="kop-rechts">
+            <div class="zoekbox">
+                <input id="zoek" type="search" autocomplete="off" spellcheck="false"
+                       placeholder="Zoek, bijvoorbeeld Romeinen, Darwin of Jura" data-t-placeholder="zoek" data-t-aria-label="zoekLabel"
+                       role="combobox" aria-expanded="false" aria-controls="resultaten" aria-autocomplete="list"
+                       aria-label="Zoek in de tijdkaart">
+                <ul id="resultaten" role="listbox" hidden></ul>
+            </div>
+            <span class="taalkeuze" id="taalkeuze" data-taal="nl" role="group" aria-label="Taal / Language">
+                <span class="schuif" aria-hidden="true"></span>
+                <button type="button" data-taal="nl" aria-pressed="true" lang="nl">NL</button>
+                <button type="button" data-taal="en" aria-pressed="false" lang="en">EN</button>
+            </span>
         </div>
     </header>
 
-    <nav class="balk" aria-label="Navigatie">
-        <div id="sprongen" class="sprongen" aria-label="Spring naar"></div>
+    <nav class="balk" aria-label="Navigatie" data-t-aria-label="navLabel">
+        <div id="sprongen" class="sprongen" aria-label="Spring naar" data-t-aria-label="sprongen"></div>
         <div class="bereik" aria-live="polite"><span id="bereik"></span><span id="schaal" class="schaal"></span></div>
     </nav>
-    <div id="lagen" class="lagen" aria-label="Lagen kiezen"></div>
+    <div id="lagen" class="lagen" aria-label="Lagen kiezen" data-t-aria-label="lagenLabel"></div>
 
     <main class="kaart-wrap">
-        <canvas id="kaart" role="img" aria-label="Interactieve tijdkaart. Scroll om te zoomen, sleep om te schuiven."></canvas>
+        <canvas id="kaart" role="img" aria-label="Interactieve tijdkaart. Scroll om te zoomen, sleep om te schuiven." data-t-aria-label="kaart"></canvas>
         <div class="zoomknoppen">
-            <button id="zoom-in" type="button" aria-label="Inzoomen">+</button>
-            <button id="zoom-uit" type="button" aria-label="Uitzoomen">−</button>
+            <button id="zoom-in" type="button" aria-label="Inzoomen" data-t-aria-label="zoomIn">+</button>
+            <button id="zoom-uit" type="button" aria-label="Uitzoomen" data-t-aria-label="zoomUit">−</button>
         </div>
         <aside id="info" class="info" hidden aria-live="polite">
-            <button id="info-sluit" type="button" aria-label="Sluiten">×</button>
+            <button id="info-sluit" type="button" aria-label="Sluiten" data-t-aria-label="sluit">×</button>
             <p class="info-laag"><span class="stip" aria-hidden="true"></span><span id="info-laag"></span></p>
             <h2 id="info-naam"></h2>
             <p id="info-datum"></p>
@@ -55,19 +62,19 @@
                 </div>
             </div>
             <div class="info-acties">
-                <button id="info-zoom" type="button">Zoom hierheen</button>
+                <button id="info-zoom" type="button" data-t="zoomHier">Zoom hierheen</button>
                 <a id="info-wiki" href="#" target="_blank" rel="noopener">Zoek op Wikipedia ↗</a>
             </div>
-            <p id="info-bron" class="info-bron" hidden>Samenvatting en afbeelding: Wikipedia, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl" target="_blank" rel="noopener">CC BY-SA</a><a id="info-qid" href="#" target="_blank" rel="noopener" hidden></a></p>
+            <p id="info-bron" class="info-bron" hidden><span data-t="bron">Samenvatting en afbeelding: Wikipedia,</span> <a id="info-licentie" href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl" target="_blank" rel="noopener">CC BY-SA</a><a id="info-qid" href="#" target="_blank" rel="noopener" hidden></a></p>
         </aside>
         <p id="melding" class="melding" hidden></p>
     </main>
 
-    <div class="mini-wrap"><canvas id="minimap" aria-label="Overzicht van de hele tijdlijn; klik om erheen te gaan"></canvas></div>
+    <div class="mini-wrap"><canvas id="minimap" aria-label="Overzicht van de hele tijdlijn; klik om erheen te gaan" data-t-aria-label="mini"></canvas></div>
 
     <footer class="voet">
-        <span>Scroll of knijp om te zoomen · sleep om te schuiven · klik voor details · <kbd>/</kbd> zoeken · <kbd>0</kbd> hele tijdlijn</span>
-        <span>Logaritmische tijdas: ver uitgezoomd is elke stap naar rechts tien keer dichter bij nu. <span id="aantal"></span></span>
+        <span data-t-html="voet1">Scroll of knijp om te zoomen · sleep om te schuiven · klik voor details · <kbd>/</kbd> zoeken · <kbd>0</kbd> hele tijdlijn</span>
+        <span><span data-t="voet2">Logaritmische tijdas: ver uitgezoomd is elke stap naar rechts tien keer dichter bij nu.</span> <span id="aantal"></span></span>
     </footer>
 
     <script src="tijd.js"></script>

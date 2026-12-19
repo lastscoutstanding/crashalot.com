@@ -5,19 +5,88 @@
     const T = window.Tijd;
     const $ = (sel) => document.querySelector(sel);
 
+    // ------------------------------------------------------------ language
+    // Fixed UI texts. Item names/descriptions: gebeurtenissen.txt (NL) and
+    // vertaling-en.txt (EN, falls back to NL). Lane names: lagen.txt.
+    const TEKSTEN = {
+        nl: {
+            titel: 'Tijdkaart · CrashALot', kop: 'Tijdkaart',
+            omschrijving: 'Zoom door de geschiedenis van alles, van de oerknal tot nu, zoals je door een kaart zoomt.',
+            terug: '← CrashALot', sub: 'De geschiedenis van alles, van de oerknal tot nu',
+            zoek: 'Zoek, bijvoorbeeld Romeinen, Darwin of Jura', zoekLabel: 'Zoek in de tijdkaart',
+            sprongen: 'Spring naar', lagenLabel: 'Lagen kiezen', navLabel: 'Navigatie',
+            kaart: 'Interactieve tijdkaart. Scroll om te zoomen, sleep om te schuiven.',
+            zoomIn: 'Inzoomen', zoomUit: 'Uitzoomen', sluit: 'Sluiten',
+            mini: 'Overzicht van de hele tijdlijn; klik om erheen te gaan',
+            voet1: 'Scroll of knijp om te zoomen · sleep om te schuiven · klik voor details · <kbd>/</kbd> zoeken · <kbd>0</kbd> hele tijdlijn',
+            voet2: 'Logaritmische tijdas: ver uitgezoomd is elke stap naar rechts tien keer dichter bij nu.',
+            aantal: (n) => `${n} items`,
+            alleLagen: 'Alle lagen', alleen: 'Alleen deze laag tonen', weg: 'Laag weghalen', erbij: 'Laag toevoegen',
+            zoomHier: 'Zoom hierheen', zoekWiki: 'Zoek op Wikipedia ↗', leesWiki: 'Lees verder op Wikipedia ↗',
+            wikiLaden: 'Wikipedia laden…', uitWiki: 'Uit Wikipedia', uitWikiAnder: 'Uit Wikipedia (Engels)',
+            bron: 'Samenvatting en afbeelding: Wikipedia,', licentie: 'https://creativecommons.org/licenses/by-sa/4.0/deed.nl',
+            niet: 'De gegevens (lagen.txt of gebeurtenissen.txt) konden niet worden geladen. Open de pagina via een webserver, niet als los bestand.',
+            mini10: '10 mld', mini9: '1 mld jaar', mini6: '1 mln', mini3: '1000 jaar', mini0: '1 jaar', miniNu: 'nu',
+            taal: 'Taal / Language',
+        },
+        en: {
+            titel: 'Time map · CrashALot', kop: 'Time map',
+            omschrijving: 'Zoom through the history of everything, from the Big Bang to now, the way you zoom through a map.',
+            terug: '← CrashALot', sub: 'The history of everything, from the Big Bang to now',
+            zoek: 'Search, for example Romans, Darwin or Jurassic', zoekLabel: 'Search the time map',
+            sprongen: 'Jump to', lagenLabel: 'Choose layers', navLabel: 'Navigation',
+            kaart: 'Interactive time map. Scroll to zoom, drag to pan.',
+            zoomIn: 'Zoom in', zoomUit: 'Zoom out', sluit: 'Close',
+            mini: 'Overview of the whole timeline; click to go there',
+            voet1: 'Scroll or pinch to zoom · drag to pan · click for details · <kbd>/</kbd> search · <kbd>0</kbd> whole timeline',
+            voet2: 'Logarithmic time axis: zoomed out, each step to the right is ten times closer to now.',
+            aantal: (n) => `${n} items`,
+            alleLagen: 'All layers', alleen: 'Show only this layer', weg: 'Remove layer', erbij: 'Add layer',
+            zoomHier: 'Zoom here', zoekWiki: 'Search Wikipedia ↗', leesWiki: 'Read more on Wikipedia ↗',
+            wikiLaden: 'Loading Wikipedia…', uitWiki: 'From Wikipedia', uitWikiAnder: 'From Wikipedia (Dutch)',
+            bron: 'Summary and image: Wikipedia,', licentie: 'https://creativecommons.org/licenses/by-sa/4.0/deed.en',
+            niet: 'The data (lagen.txt or gebeurtenissen.txt) could not be loaded. Open the page through a web server, not as a local file.',
+            mini10: '10 billion', mini9: '1 billion years', mini6: '1 million', mini3: '1000 years', mini0: '1 year', miniNu: 'now',
+            taal: 'Taal / Language',
+        },
+    };
+    const TAAL_SLEUTEL = 'crashalot-taal';   // shared with the domains page
+    function beginTaal() {
+        const uitUrl = (new URLSearchParams(location.search).get('taal') || '').toLowerCase();
+        if (uitUrl === 'nl' || uitUrl === 'en') return uitUrl;
+        try {
+            const bewaard = localStorage.getItem(TAAL_SLEUTEL);
+            if (bewaard === 'nl' || bewaard === 'en') return bewaard;
+        } catch { /* private mode */ }
+        return (navigator.language || 'nl').toLowerCase().startsWith('nl') ? 'nl' : 'en';
+    }
+    let taal = beginTaal();
+    T.setLang(taal);
+    const tx = () => TEKSTEN[taal];
+    let vertaling = { en: null };          // Map naam -> {naam, beschrijving}, loaded on demand
+    // Item and lane texts in the current language, Dutch as fallback.
+    const nm = (it) => (taal !== 'nl' && vertaling[taal] && vertaling[taal].get(it.naam)?.naam) || it.naam;
+    const ds = (it) => {
+        if (taal === 'nl') return it.beschrijving;
+        const v = vertaling[taal] && vertaling[taal].get(it.naam);
+        return (v && v.beschrijving) || it.beschrijving;
+    };
+    const laneName = (l) => (taal === 'en' && l.naamEn) || l.naam;
+
     // Lanes come from lagen.txt (see start()).
     let LANES = [];
     let LANE_NAME = {};
+    let LANE_BY_ID = {};
     const LAST_YEAR = String(Math.floor(T.NOW) - 1);
     const PRESETS = [
-        { naam: 'Hele tijdlijn', van: '13.9Ga', tot: 'nu', pad: 0.006 },
-        { naam: 'Leven', van: '4Ga', tot: '10ka' },
-        { naam: 'Dinosauriërs', van: '260Ma', tot: '50Ma' },
-        { naam: 'Mensheid', van: '8Ma', tot: 'nu' },
-        { naam: 'Oudheid', van: '-3500', tot: '600' },
-        { naam: 'Middeleeuwen', van: '400', tot: '1560' },
-        { naam: 'Gouden Eeuw', van: '1560', tot: '1700' },
-        { naam: '20e eeuw', van: '1895', tot: LAST_YEAR },
+        { naam: 'Hele tijdlijn', en: 'Whole timeline', van: '13.9Ga', tot: 'nu', pad: 0.006 },
+        { naam: 'Leven', en: 'Life', van: '4Ga', tot: '10ka' },
+        { naam: 'Dinosauriërs', en: 'Dinosaurs', van: '260Ma', tot: '50Ma' },
+        { naam: 'Mensheid', en: 'Humankind', van: '8Ma', tot: 'nu' },
+        { naam: 'Oudheid', en: 'Antiquity', van: '-3500', tot: '600' },
+        { naam: 'Middeleeuwen', en: 'Middle Ages', van: '400', tot: '1560' },
+        { naam: 'Gouden Eeuw', en: 'Dutch Golden Age', van: '1560', tot: '1700' },
+        { naam: '20e eeuw', en: '20th century', van: '1895', tot: LAST_YEAR },
     ];
 
     const AXIS_H = 30;      // tick labels at the top of the map
@@ -256,7 +325,7 @@
         // Lane titles, plus a breadcrumb of the periods that cover the whole
         // view (like the country/province line on a map when zoomed in).
         for (const L of layout) {
-            const label = L.lane.naam;
+            const label = laneName(L.lane);
             const w = textW(label, F_HEAD);
             let x = 21 + w;
             const parts = [];
@@ -264,7 +333,7 @@
                 // '›' only where crumbs really nest (geological time); elsewhere they
                 // are just overlapping periods, so a neutral separator.
                 const sep = parts.length && L.lane.hierarchy ? '›  ' : '·  ';
-                const s = sep + it.naam;
+                const s = sep + nm(it);
                 const sw = textW(s, F_ITEM);
                 if (x + 10 + sw > W - 60) break;
                 parts.push({ it, s, x: x + 10, w: sw });
@@ -333,7 +402,7 @@
         ctx.font = F_ITEM;
         for (const c of cand) {
             const { it, x1, x2 } = c;
-            const lw = textW(it.naam, F_ITEM);
+            const lw = textW(nm(it), F_ITEM);
             const isBar = it.end && x2 - x1 >= 4;
             const tries = [];
             if (isBar) {
@@ -402,12 +471,12 @@
                 ctx.save();
                 ctx.beginPath(); ctx.rect(a, top, b - a, h); ctx.clip();
                 const tx = Math.min(Math.max(x1, 0) + 7, x2 - lw - 7);
-                ctx.fillText(it.naam, tx, top + h / 2 + 4);
+                ctx.fillText(nm(it), tx, top + h / 2 + 4);
                 ctx.restore();
             } else if (mode === 'left') {
-                ctx.fillText(it.naam, x1 - 6 - lw, top + h / 2 + 4);
+                ctx.fillText(nm(it), x1 - 6 - lw, top + h / 2 + 4);
             } else {
-                ctx.fillText(it.naam, x2 + 6, top + h / 2 + 4);
+                ctx.fillText(nm(it), x2 + 6, top + h / 2 + 4);
             }
         }
         hits.push({
@@ -432,9 +501,9 @@
             ctx.strokeStyle = col.select; ctx.lineWidth = 1.5; ctx.stroke();
         }
         ctx.fillStyle = active ? col.text : it.belang <= 2 ? col.soft : col.text;
-        const lw = textW(it.naam, F_ITEM);
+        const lw = textW(nm(it), F_ITEM);
         const lx = labelLeft ? x - 9 - lw : x + 9;
-        ctx.fillText(it.naam, lx, cy + 4);
+        ctx.fillText(nm(it), lx, cy + 4);
         hits.push({ it, x0: Math.min(lx, x - r - 3), y0: y, x1: Math.max(lx + lw, x + r + 3), y1: y + ROW_H });
     }
 
@@ -472,12 +541,12 @@
         mctx.font = `500 10px ${FONT}`;
         mctx.fillStyle = col.muted;
         mctx.textAlign = 'center';
-        for (const [u, s] of [[10, '10 mld'], [9, '1 mld jaar'], [6, '1 mln'], [3, '1000 jaar'], [0, '1 jaar']]) {
+        for (const [u, s] of [[10, tx().mini10], [9, tx().mini9], [6, tx().mini6], [3, tx().mini3], [0, tx().mini0]]) {
             const x = MX(u);
             if (x > 24 && x < MW - 24) mctx.fillText(s, x, MH - 4);
         }
         mctx.textAlign = 'right';
-        mctx.fillText('nu', MW - 4, MH - 4);
+        mctx.fillText(tx().miniNu, MW - 4, MH - 4);
         mctx.textAlign = 'left';
 
         // Viewport
@@ -517,22 +586,23 @@
     function showInfo(it) {
         selected = it;
         if (!it) { info.hidden = true; changed(); return; }
-        $('#info-laag').textContent = LANE_NAME[it.laag];
+        $('#info-laag').textContent = laneName(LANE_BY_ID[it.laag]);
         info.style.setProperty('--stip', col.laag[it.laag]);
-        $('#info-naam').textContent = it.naam;
-        let datum = it.end ? `${it.start.label} – ${it.end.now ? 'nu' : it.end.label}` : it.start.label;
+        $('#info-naam').textContent = nm(it);
+        let datum = it.end ? `${T.label(it.start)} – ${T.label(it.end)}` : T.label(it.start);
         if (!it.end && it.start.year) {
-            const ago = Math.round(it.start.t);
-            datum += ago >= 1 ? ` · ${ago.toLocaleString('nl-NL')} jaar geleden` : '';
+            const ago = T.agoYears(it.start.t);
+            datum += ago ? ` · ${ago}` : '';
         }
         const dur = T.duration(it);
         if (dur) datum += ` · ${dur}`;
         $('#info-datum').textContent = datum;
-        $('#info-tekst').textContent = it.beschrijving || '';
-        $('#info-tekst').hidden = !it.beschrijving;
-        const q = it.naam.replace(/^'|'$/g, '');
-        $('#info-wiki').href = `https://nl.wikipedia.org/w/index.php?search=${encodeURIComponent(q)}`;
-        $('#info-wiki').textContent = 'Zoek op Wikipedia ↗';
+        const tekst = ds(it);
+        $('#info-tekst').textContent = tekst || '';
+        $('#info-tekst').hidden = !tekst;
+        const q = nm(it).replace(/^'|'$/g, '');
+        $('#info-wiki').href = `https://${taal}.wikipedia.org/w/index.php?search=${encodeURIComponent(q)}`;
+        $('#info-wiki').textContent = tx().zoekWiki;
         showWiki(it, 'laden');
         info.hidden = false;
         changed();
@@ -544,7 +614,8 @@
     // Without an id: only an exact nl title match (redirects allowed), never a
     // search guess, so the panel doesn't show text about something else.
     const wikiCache = new Map();
-    const WIKI_LANGS = ['nl', 'en'];
+    // Current language first, the other one as fallback.
+    const wikiLangs = () => (taal === 'en' ? ['en', 'nl'] : ['nl', 'en']);
     async function getJSON(url) {
         const r = await fetch(url, { headers: { Accept: 'application/json' } });
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -562,26 +633,28 @@
     }
     async function fetchWiki(it) {
         if (it.qid) {
-            const sites = WIKI_LANGS.map((l) => l + 'wiki').join('|');
+            const langs = wikiLangs();
+            const sites = langs.map((l) => l + 'wiki').join('|');
             const d = await getJSON(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${it.qid}&props=sitelinks&sitefilter=${sites}&format=json&origin=*`);
             const links = (d.entities && d.entities[it.qid] && d.entities[it.qid].sitelinks) || {};
-            for (const l of WIKI_LANGS) {
+            for (const l of langs) {
                 const sl = links[l + 'wiki'];
                 if (sl) { const s = await summary(l, sl.title).catch(() => null); if (s) return s; }
             }
             return null;
         }
-        return summary('nl', it.naam.replace(/^'|'$/g, '')).catch(() => null);
+        return summary(taal, nm(it).replace(/^'|'$/g, '')).catch(() => null);
     }
     function wikiSummary(it) {
-        if (!wikiCache.has(it.id)) {
-            wikiCache.set(it.id, fetchWiki(it).catch((e) => {
+        const key = `${taal}:${it.id}`;
+        if (!wikiCache.has(key)) {
+            wikiCache.set(key, fetchWiki(it).catch((e) => {
                 console.warn(`Tijdkaart: Wikipedia voor "${it.naam}" niet geladen (${e.message})`);
-                wikiCache.delete(it.id); // try again on the next click
+                wikiCache.delete(key); // try again on the next click
                 return null;
             }));
         }
-        return wikiCache.get(it.id);
+        return wikiCache.get(key);
     }
     // w: 'laden' while loading, null when nothing was found, else a summary.
     function showWiki(it, w) {
@@ -592,17 +665,17 @@
         $('#info-bron').hidden = !w || loading;
         if (!w || loading) {
             img.removeAttribute('src'); img.hidden = true;
-            $('#info-wiki-kop').textContent = 'Wikipedia laden…';
+            $('#info-wiki-kop').textContent = tx().wikiLaden;
             $('#info-wiki-tekst').textContent = '';
             return;
         }
         $('#info-wiki-tekst').textContent = w.extract;
-        $('#info-wiki-kop').textContent = w.lang === 'nl' ? 'Uit Wikipedia' : 'Uit Wikipedia (Engels)';
+        $('#info-wiki-kop').textContent = w.lang === taal ? tx().uitWiki : tx().uitWikiAnder;
         img.hidden = !w.img;
         if (w.img) { img.src = w.img; img.alt = ''; } else img.removeAttribute('src');
         if (w.url) {
             $('#info-wiki').href = w.url;
-            $('#info-wiki').textContent = 'Lees verder op Wikipedia ↗';
+            $('#info-wiki').textContent = tx().leesWiki;
         }
         $('#info-qid').hidden = !it.qid;
         if (it.qid) {
@@ -645,7 +718,7 @@
         a.type = 'button';
         a.className = 'chip chip-alles';
         a.setAttribute('aria-pressed', String(all));
-        a.textContent = 'Alle lagen';
+        a.textContent = tx().alleLagen;
         a.addEventListener('click', () => setLanes(null));
         box.append(a);
         for (const l of LANES) {
@@ -655,20 +728,21 @@
             b.className = 'chip';
             b.style.setProperty('--stip', col.laag[l.id]);
             b.setAttribute('aria-pressed', String(on));
-            b.title = all ? 'Alleen deze laag tonen' : on ? 'Laag weghalen' : 'Laag toevoegen';
+            b.title = all ? tx().alleen : on ? tx().weg : tx().erbij;
             b.innerHTML = '<span class="stip" aria-hidden="true"></span>';
-            b.append(l.naam);
+            b.append(laneName(l));
             b.addEventListener('click', () => toggleLane(l.id));
             box.append(b);
         }
     }
     function renderPresets() {
         const box = $('#sprongen');
+        box.innerHTML = '';
         for (const p of PRESETS) {
             const b = document.createElement('button');
             b.type = 'button';
             b.className = 'sprong';
-            b.textContent = p.naam;
+            b.textContent = (taal === 'en' && p.en) || p.naam;
             b.addEventListener('click', () => animateTo(presetView(p)));
             box.append(b);
         }
@@ -683,9 +757,10 @@
         matches = items
             .map((it) => {
                 let s = -1;
-                if (it.zoekNaam.startsWith(q)) s = 20;
-                else if (it.zoekNaam.includes(q)) s = 10;
-                else if (it.zoek.includes(q)) s = 2;
+                const nv = it.zoekNaamVert || '', zv = it.zoekVert || '';
+                if (it.zoekNaam.startsWith(q) || nv.startsWith(q)) s = 20;
+                else if (it.zoekNaam.includes(q) || nv.includes(q)) s = 10;
+                else if (it.zoek.includes(q) || zv.includes(q)) s = 2;
                 return s < 0 ? null : { it, s: s + it.belang };
             })
             .filter(Boolean)
@@ -705,8 +780,8 @@
             li.setAttribute('aria-selected', String(i === active));
             li.style.setProperty('--stip', col.laag[it.laag]);
             li.innerHTML = '<span class="stip" aria-hidden="true"></span><span class="r-naam"></span><span class="r-datum"></span>';
-            li.querySelector('.r-naam').textContent = it.naam;
-            li.querySelector('.r-datum').textContent = it.start.label;
+            li.querySelector('.r-naam').textContent = nm(it);
+            li.querySelector('.r-datum').textContent = T.label(it.start);
             li.addEventListener('mousedown', (e) => { e.preventDefault(); pick(it); });
             res.append(li);
         });
@@ -859,6 +934,74 @@
     }
     new ResizeObserver(resize).observe(canvas.parentElement);
 
+    // ------------------------------------------------------------ language switch
+    // Fixed texts in index.html carry data-t (text), data-t-html (own markup,
+    // from TEKSTEN only) and data-t-<attribute>.
+    function vasteTeksten() {
+        const t = tx();
+        document.documentElement.lang = taal;
+        document.title = t.titel;
+        document.querySelector('meta[name="description"]').setAttribute('content', t.omschrijving);
+        for (const el of document.querySelectorAll('[data-t]')) el.textContent = t[el.dataset.t];
+        for (const el of document.querySelectorAll('[data-t-html]')) el.innerHTML = t[el.dataset.tHtml];
+        for (const el of document.querySelectorAll('[data-t-placeholder]')) el.placeholder = t[el.dataset.tPlaceholder];
+        for (const el of document.querySelectorAll('[data-t-aria-label]')) el.setAttribute('aria-label', t[el.dataset.tAriaLabel]);
+        $('#info-licentie').href = t.licentie;
+        const keuze = $('#taalkeuze');
+        keuze.dataset.taal = taal;
+        keuze.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.taal === taal)));
+        if (items.length) $('#aantal').textContent = t.aantal(items.length);
+    }
+    async function loadVertaling(lang) {
+        if (lang === 'nl' || vertaling[lang]) return;
+        try {
+            const text = await loadText(`vertaling-${lang}.txt`, `vertaling-${lang}-inline`);
+            const p = T.parseTranslations(text);
+            vertaling[lang] = p.map;
+            if (p.errors.length) console.warn(`Tijdkaart: fouten in vertaling-${lang}.txt\n` + p.errors.join('\n'));
+            if (items.length) indexTranslations(lang);
+        } catch (e) {
+            console.warn(`Tijdkaart: vertaling-${lang}.txt niet geladen (${e.message}); Nederlandse teksten blijven staan.`);
+            vertaling[lang] = new Map();
+        }
+    }
+    // Search also finds items by their translated name; report stale keys.
+    function indexTranslations(lang) {
+        const map = vertaling[lang];
+        if (!map) return;
+        const names = new Set(items.map((it) => it.naam));
+        const stale = [...map.keys()].filter((k) => !names.has(k));
+        if (stale.length) console.warn(`Tijdkaart: vertaling-${lang}.txt noemt items die niet (meer) bestaan:\n` + stale.join('\n'));
+        for (const it of items) {
+            const v = map.get(it.naam);
+            it.zoekVert = v ? T.normalize(`${v.naam} ${v.beschrijving}`) : '';
+            it.zoekNaamVert = v ? T.normalize(v.naam) : '';
+        }
+    }
+    async function zetTaal(nieuw) {
+        if (nieuw === taal) return;
+        await loadVertaling(nieuw);
+        taal = nieuw;
+        try { localStorage.setItem(TAAL_SLEUTEL, taal); } catch { /* private mode */ }
+        // A ?taal= in the URL wins on reload, so keep it in step with the choice.
+        const url = new URL(location.href);
+        if (url.searchParams.has('taal')) {
+            url.searchParams.set('taal', taal);
+            try { history.replaceState(null, '', url); } catch { /* sandboxed preview */ }
+        }
+        T.setLang(taal);
+        vasteTeksten();
+        renderPresets();
+        renderChips();
+        updateRange();
+        if (selected) showInfo(selected);
+        changed();
+    }
+    $('#taalkeuze').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-taal]');
+        if (b) zetTaal(b.dataset.taal);
+    });
+
     // ------------------------------------------------------------ start
     async function loadText(file, inlineId) {
         const inline = document.getElementById(inlineId);
@@ -875,6 +1018,7 @@
 
     async function start() {
         readColours(); // base colours; lane colours follow once lagen.txt is in
+        vasteTeksten();
         renderPresets();
         const fromHash = viewFromHash();
         const v = fromHash || presetView(PRESETS[0]);
@@ -884,9 +1028,10 @@
             [laneText, text] = await Promise.all([
                 loadText('lagen.txt', 'lagen-inline'),
                 loadText('gebeurtenissen.txt', 'data-inline'),
+                loadVertaling(taal),
             ]);
         } catch (e) {
-            warn('De gegevens (lagen.txt of gebeurtenissen.txt) konden niet worden geladen. Open de pagina via een webserver, niet als los bestand.');
+            warn(tx().niet);
             return;
         }
         const pl = T.parseLanes(laneText);
@@ -897,6 +1042,7 @@
         if (!pl.lanes.length) { warn('lagen.txt bevat geen geldige lagen.'); return; }
         LANES = pl.lanes;
         LANE_NAME = Object.fromEntries(LANES.map((l) => [l.id, l.naam]));
+        LANE_BY_ID = Object.fromEntries(LANES.map((l) => [l.id, l]));
         // Forget saved hidden lanes that no longer exist; never hide everything.
         for (const id of [...hidden]) if (!LANE_NAME[id]) hidden.delete(id);
         if (hidden.size >= LANES.length) hidden.clear();
@@ -912,7 +1058,8 @@
             console.warn('Tijdkaart: fouten in gebeurtenissen.txt\n' + parsed.errors.join('\n'));
             warn(`${parsed.errors.length} regel(s) in gebeurtenissen.txt overgeslagen; zie de console.`);
         }
-        $('#aantal').textContent = `${items.length} items`;
+        indexTranslations(taal);
+        $('#aantal').textContent = tx().aantal(items.length);
         setView(view);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { widthCache.clear(); changed(); });
         window.addEventListener('hashchange', () => { const hv = viewFromHash(); if (hv) setView(hv); });

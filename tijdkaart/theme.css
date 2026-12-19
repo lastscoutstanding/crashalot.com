@@ -73,6 +73,10 @@ input[type="search"]::placeholder { color: var(--gedempt); }
 
 .info { background: rgba(21, 23, 28, 0.96); border: 1px solid var(--paneel-rand); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55); }
 .info-laag { color: var(--tekst-zacht); }
+.taalkeuze { background: var(--paneel); border: 1px solid var(--paneel-rand); }
+.taalkeuze .schuif { background: var(--tekst); }
+.taalkeuze button { color: var(--gedempt); }
+.taalkeuze button[aria-pressed="true"] { color: var(--pagina); }
 .info-wikipedia { border-top: 1px solid var(--paneel-rand); }
 #info-wiki-img { background: var(--pagina); }
 .info-wiki-kop, .info-bron, .info-bron a { color: var(--gedempt); }

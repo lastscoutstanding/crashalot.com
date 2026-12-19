@@ -7,12 +7,13 @@ Live op crashalot.com/tijdkaart/. Vanilla HTML/CSS/JS, geen build-stap.
 
 | Bestand | Rol |
 | --- | --- |
-| `index.html` | Structuur en alle vaste teksten (NL) |
+| `index.html` | Structuur; vaste teksten krijgen hun tekst uit `TEKSTEN` in `app.js` (via `data-t`) |
 | `theme.css` | Alle kleuren, ook de laagkleuren die het canvas gebruikt (`--laag-<id>`) |
 | `app.css` | Alleen layout |
-| `tijd.js` | Tijdmodel zonder DOM: datums parsen, as-ticks, opmaak |
+| `tijd.js` | Tijdmodel zonder DOM: datums parsen, as-ticks, opmaak per taal (`WORDS`, `setLang`) |
 | `app.js` | Canvas tekenen, zoomen/schuiven, zoeken, infopaneel, minimap |
 | `lagen.txt` | De lagen (swimlanes): volgorde, naam NL/EN, gewicht, opties. Formaat bovenin het bestand |
+| `vertaling-en.txt` | Engelse namen en beschrijvingen per item (`naam | name | description`) |
 | `gebeurtenissen.txt` | De data. Wordt met `fetch` geladen, dus testen via `python3 -m http.server` |
 
 ## Hoe het werkt
@@ -46,6 +47,18 @@ Eén regel per item in `gebeurtenissen.txt`; het formaat staat bovenin dat besta
 Een item toevoegen = een regel toevoegen, geen codewijziging. Fouten verschijnen in de console
 en als melding op de pagina; de rest laadt gewoon.
 
+## Taal (NL/EN)
+
+- Schuifknop NL/EN in de kop. Keuze in localStorage `crashalot-taal` (gedeeld met de domeinenpagina),
+  ook via `?taal=nl` / `?taal=en`; anders de browsertaal.
+- Vaste teksten: `TEKSTEN` in `app.js`. Datums, as en duur: `WORDS` in `tijd.js`.
+  Laagnamen: kolom `naam-en` in `lagen.txt`. Tijdsprongen: `en` in `PRESETS`.
+- Items: `vertaling-en.txt`, sleutel is de Nederlandse naam (uniek; een Wikidata-ID is dat niet altijd,
+  bijv. Q11188 voor zowel 1 als 8 miljard mensen). Ontbreekt iets, dan staat de Nederlandse tekst er.
+  Wordt alleen geladen als Engels gekozen is. Zoeken vindt items ook op hun vertaalde naam.
+- Wikipedia: eerst het artikel in de gekozen taal, dan de andere.
+- Foutmeldingen over de databestanden blijven Nederlands (die zijn voor wie de data bijhoudt).
+
 ## Wikipedia in het infopaneel
 
 - Klik op een item: het paneel haalt een samenvatting en afbeelding op uit Wikipedia (`fetchWiki` in `app.js`).
@@ -68,7 +81,7 @@ toe of halen ze weg. De laatste weghalen, of alle lagen aanzetten, geeft weer "A
 Toetsen: `+` `-` `←` `→`, `0` = hele tijdlijn, `/` = zoeken, `Esc` = paneel sluiten.
 De view staat in de URL (`#v=a,b`), dus een link deelt precies wat je ziet.
 
-localStorage: `tk.lagen` (verborgen lagen).
+localStorage: `tk.lagen` (verborgen lagen), `crashalot-taal` (taal).
 
 ## Ideeën voor later
 

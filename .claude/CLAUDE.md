@@ -19,7 +19,7 @@ Vanilla HTML/CSS/JS, geen build-stap. Elke pagina is grotendeels zelfstandig (CS
 | --- | --- |
 | `index.html` | Homepage "Projecten": tegels uit de `PROJECTEN`-array in het script (titel, tekst, url, kleur, hoog, nav). Taal: NL |
 | `centrale/` | Telefooncentrale: interactieve uitleg over de analoge (hefdraaikiezer-)centrale. NL |
-| `tijdkaart/` | Tijdkaart: zoombare tijdlijn van de oerknal tot nu, met lagen. Eigen `README.md`. NL |
+| `tijdkaart/` | Tijdkaart: zoombare tijdlijn van de oerknal tot nu, met lagen. Eigen `README.md`. NL/EN |
 | `rangecard/` | Range Card: ballistiek/holdover-calculator voor luchtdruk. Eigen `README.md` met alle details |
 | `domeinen/index.html` + `domeinen.txt` | Domeinnamen te koop: nep-websiteje per domein met verkooptekst en contactformulier. NL/EN |
 | `hoofdkwartier/index.html` | Archief: eerdere homepage in spionagestijl (UV-lamp, codewoord) |
@@ -30,7 +30,7 @@ Gelinkte externe projecten: wijnkelder.eu en watchcafe.eu (eigen repo).
 
 localStorage-keys:
 - `rc.theme`, `rc.view`, `rc.state`: Range Card (alles met prefix `rc.`).
-- `crashalot-taal`: taalkeuze op de domeinenpagina.
+- `crashalot-taal`: taalkeuze, gedeeld door de domeinenpagina en de Tijdkaart.
 - `crashalot-toegang`: ontgrendeld-status van het hoofdkwartier.
 - `centrale.theme`, `centrale.geluid`: Telefooncentrale (licht/donker, geluid aan/uit).
 - `tk.lagen`: Tijdkaart (verborgen lagen).
@@ -66,6 +66,7 @@ localStorage-keys:
   - Geen kleur buiten `tijdkaart/theme.css`; `app.css` is alleen layout. Laagkleuren: `--laag-<id>`.
   - `tijd.js` heeft geen DOM-afhankelijkheid.
   - Alleen donker thema (geen lichte variant).
+- Taal NL/EN: vaste teksten in `TEKSTEN` (`app.js`), datums in `WORDS` (`tijd.js`), items in `vertaling-en.txt` (sleutel = Nederlandse naam). Nieuw item in `gebeurtenissen.txt` = ook een regel in `vertaling-en.txt`, anders toont de Engelse versie de Nederlandse tekst.
 - `lagen.txt`: de lagen, `id | naam | naam-en | gewicht | opties`. Een laag toevoegen = een regel; kleur `--laag-<id>` in `theme.css`, anders een reservekleur.
 - `gebeurtenissen.txt`: `start | eind | laag | belang | naam | beschrijving | wikidata` (wikidata optioneel, bijv. `Q937`; voedt de Wikipedia-samenvatting in het infopaneel). Datums: jaartal (`-44` = 44 v.Chr.), of `12ka` / `66Ma` / `4.54Ga`; `ca.` = onzeker; `nu` als eind. Lagen: de id's uit `lagen.txt`. Belang 1-5.
 - Tegel op de homepage (`PROJECTEN` in `index.html`), status "Prototype", kleur oranje, niet in de nav.
@@ -75,6 +76,5 @@ localStorage-keys:
 - [ ] De root-`README.md` is vrijwel leeg.
 - [ ] Tijdkaart: data aanvullen, eventueel via een Wikidata-script.
 - [ ] Tijdkaart: familielaag, lokaal ingeladen (niet in de repo: die is openbaar); later eventueel versleuteld. Geen Wikipedia-opvragingen voor familie-items.
-- [ ] Tijdkaart: taalkeuze NL/EN (`naam-en` in `lagen.txt` staat al klaar).
 - [ ] Tijdkaart: Wikidata-ID's zijn ingevuld (18 december 2026, 321 van 324); nog na te kijken door Bas. Leeg: Eerste sterren, Atlantische Oceaan opent, IJzerbewerking.
 - [ ] Telefooncentrale: de KPN-bron (Haarlem 1925) gaf een 403 bij automatisch ophalen en is niet zelf nagelezen.
