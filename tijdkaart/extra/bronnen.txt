@@ -5,3 +5,12 @@
 # Je eigen gebeurtenissen.txt blijft daarbij onaangeroerd.
 history.txt
 people.txt
+technology.txt
+physical-sciences-zonder-astronomy-chemistry.txt
+philosophy-and-religion.txt
+arts-music.txt
+arts-zonder-music.txt
+# Uit, wel gemaakt: deze plaatsen dingen op hun ontdekkingsjaar (Adelaarsnevel 1745, Thulium 1879),
+# en de elementen krijgen bijna allemaal belang 3. Weghalen van de # zet ze aan.
+# physical-sciences-astronomy.txt
+# physical-sciences-chemistry.txt

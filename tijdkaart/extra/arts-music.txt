@@ -1,0 +1,81 @@
+# Tijdkaart: automatische lijst uit Wikipedia:Vital articles/Level 4/Arts, gemaakt op 2026-12-20
+# met tijdkaart/_kandidaten/kandidaten.py --extra. Niet nagekeken; niet met de hand bewerken,
+# want opnieuw draaien overschrijft dit bestand. Een item houden? Zet het in gebeurtenissen.txt:
+# dan wint dat (zelfde Wikidata-ID) en valt het hier vanzelf weg.
+# Uitzetten: een # voor de regel in bronnen.txt.
+#
+# start | eind | laag | belang | naam | beschrijving | wikidata | name-en | description-en
+
+ca.-3200 |  | cultuur | 2 | Lier | Muziekinstrument | Q201129 | Lyre | String instrument from Greek classical antiquity, origin attributed to the god Hermes
+ca.-300 |  | cultuur | 2 | Muzieknotatie | Schrijfwijze van muziekstukken | Q233861 | Musical notation | Graphic writing of musical parameters
+ca.-300 |  | cultuur | 2 | Toetsinstrument | Type muziekinstrument dat bespeeld wordt met toetsen | Q52954 | Keyboard instrument | Class of musical instrument which is played using a musical keyboard
+ca.500 |  | cultuur | 3 | Klassieke muziek | Muziekstijl | Q9730 | Classical music | Broad tradition of Western art music
+ca.500 |  | cultuur | 2 | Middeleeuwse muziek | Westerse muziek gemaakt in de middeleeuwen | Q163775 | Medieval music | Western music written during the Middle Ages
+ca.900 |  | cultuur | 2 | Gregoriaans gezang | Liturgisch gezang in het Latijn van de rooms-katholieke kerk | Q26473 | Gregorian chant | Form of song
+ca.1100 |  | cultuur | 1 | Carnatische muziek | Muziekgenre | Q956883 | Carnatic music | Music genre originating in southern India
+ca.1400 |  | cultuur | 2 | Contrabas | Snaarinstrument uit de strijkinstrumentenfamilie | Q80019 | Double bass | Acoustic stringed instrument of the violin family
+1400 |  | cultuur | 2 | Renaissancemuziek | Muziekgenre | Q201405 | Renaissance music | Musical period between the 15th and 17th centuries
+ca.1500 |  | cultuur | 2 | Klavecimbel | Snaarinstrument dat met toetsen bespeeld wordt | Q81982 | Harpsichord | Plucked-string keyboard instrument
+ca.1600 |  | cultuur | 3 | Opera | Genre van muziek en theater | Q1344 | Opera | Artform combining sung text and musical score in a theatrical setting
+ca.1600 |  | cultuur | 2 | Sonate | Muziekstuk met meestal een vaste opbouw uit meerdere delen | Q131269 | Sonata | Type of musical composition, usually for a solo instrument or a small instrumental ensemble
+ca.1600 |  | cultuur | 2 | Symfonie | Uitgebreide muziekcompositie | Q9734 | Symphony | Extended musical composition
+1600 |  | cultuur | 2 | Barokmuziek | Muziekperiode tussen ca. 1600 en 1750 | Q8361 | Baroque music | Style of Western classical music
+1720 |  | cultuur | 3 | Piano | Instrument, zowel huiskamerpiano als vleugel | Q5994 | Piano | Musical keyboard instrument
+1725 |  | cultuur | 2 | De vier jaargetijden | Vioolconcert van Antonio Vivaldi | Q12016 | The Four Seasons | Set of four violin concertos by Antonio Vivaldi
+ca.1730 |  | cultuur | 2 | Classicisme | Muziekgenre | Q17723 | Classical period | Genre of Western music (c. 1730–1820)
+1741 |  | cultuur | 1 | Messiah | Oratorium van Georg Friedrich Händel | Q207732 | Messiah | 1741 sacred oratorio by Handel
+1744 |  | cultuur | 1 | Das wohltemperierte Klavier | Compositie van Johann Sebastian Bach | Q211971 | The Well-Tempered Clavier | Collection of solo keyboard music by J.S. Bach
+1785 |  | cultuur | 2 | Le nozze di Figaro | Opera buffa van Wolfgang Amadeus Mozart | Q201873 | The Marriage of Figaro | Opera by Wolfgang Amadeus Mozart
+1787 |  | cultuur | 2 | Don Giovanni | Opera van Wolfgang Amadeus Mozart | Q192039 | Don Giovanni | Opera by Wolfgang Amadeus Mozart
+1788 |  | cultuur | 1 | Symfonie nr. 41 | Mozart | Q232367 | Symphony No. 41 | Musical work; symphony in four movements composed by Wolfgang Amadeus Mozart
+1791 |  | cultuur | 2 | Die Zauberflöte | Singspiel van Wolfgang Amadeus Mozart | Q5064 | The Magic Flute | 1791 opera by Wolfgang Amadeus Mozart
+1803 |  | cultuur | 1 | Symfonie nr. 3 | Symfonie van Ludwig van Beethoven | Q157489 | Symphony No. 3 | Symphony by Ludwig van Beethoven
+1807 |  | cultuur | 2 | Symfonie nr. 5 | Symfonie van Ludwig van Beethoven (±1806) | Q188709 | Symphony No. 5 | Symphony by Ludwig van Beethoven
+1821 |  | cultuur | 2 | Mondharmonica | Muziekinstrument | Q51290 | Harmonica | Free reed wind musical instrument
+1829 |  | cultuur | 2 | Accordeon | Muziekinstrument | Q79838 | Accordion | Musical instrument
+1840 |  | cultuur | 2 | Saxofoon | Blaasinstrument | Q9798 | Saxophone | Single-reed woodwind instrument
+1848 |  | cultuur | 2 | Der Ring des Nibelungen |  | Q190237 | Der Ring des Nibelungen | Cycle of four operas by Richard Wagner
+1852 |  | cultuur | 2 | La traviata | Opera van Giuseppe Verdi | Q186162 | La traviata | Opera by Giuseppe Verdi
+1857 |  | cultuur | 2 | Tristan und Isolde | Opera | Q1324254 | Tristan und Isolde | Opera by Richard Wagner
+1875 |  | cultuur | 2 | Carmen | Opera van Georges Bizet | Q185968 | Carmen | Opera in four acts by French composer Georges Bizet
+ca.1890 |  | cultuur | 2 | Ragtime | Muziekgenre | Q185652 | Ragtime | Music genre
+ca.1890 |  | cultuur | 3 | Blues | Muziekgenre | Q9759 | Blues | Vocal and instrumental music form
+1892 |  | cultuur | 2 | Notenkraker | Ballet van Tsjaikovski | Q193705 | The Nutcracker | Tchaikovsky ballet
+1895 |  | cultuur | 1 | Symfonie nr. 2 | Mahler | Q210549 | Symphony No. 2 | Symphony by Gustav Mahler
+1896 |  | cultuur | 2 | La bohème | Opera van Giacomo Puccini | Q188621 | La bohème | 1896 opera by Giacomo Puccini
+1900 |  | cultuur | 1 | Klassieke muziek uit de 20e eeuw | Kunstbeweging van Theodor Adorno | Q1338153 | 20th-century classical music | Art movement
+1913 |  | cultuur | 1 | Le Sacre du printemps | Compositie van Igor Stravinsky | Q206015 | The Rite of Spring | Ballet music by Igor Stravinsky, composed for the ballet of the same title by Vaslav Nijinsky
+1914 |  | cultuur | 2 | Samba | Braziliaans muziekgenre | Q11403 | Samba | Brazilian music genre
+1920 |  | cultuur | 2 | Countrymuziek | Amerikaanse muziekstijl | Q83440 | Country music | Genre of American popular music
+ca.1920 |  | cultuur | 2 | Elektronische muziek | Muziekgenre | Q9778 | Electronic music | Music that mainly employs electronic musical instruments, digital instruments and circuitry-based music technology
+ca.1920 |  | cultuur | 1 | Salsa | Latijns-Amerikaans muziekgenre | Q208239 | Salsa music | Latin American dance music genre
+1924 |  | cultuur | 1 | Rhapsody in Blue | Compositie van George Gershwin | Q722599 | Rhapsody in Blue | 1924 composition by George Gershwin
+1927 |  | cultuur | 2 | The Jazz Singer | Film van Alan Crosland | Q465087 | The Jazz Singer | 1927 film by Alan Crosland
+1932 |  | cultuur | 2 | Elektrische gitaar | Elektrisch snaarinstrument | Q78987 | Electric guitar | Electrified guitar; fretted stringed instrument with a neck and body that uses a pickup to convert the vibration of its strings into electrical signals
+1938 |  | cultuur | 2 | Rhythm-and-blues | Muziekstijl | Q45981 | Rhythm and blues | Genre of popular music that originated within African-American communities in the 1940s
+1945 |  | cultuur | 1 | Eigentijdse klassieke muziek | Muziekgenre | Q612024 | Contemporary classical music | Post-1945 period in classical music
+1948 |  | cultuur | 3 | Rock | Muziekgenre | Q11399 | Rock music | Popular music genre
+1950 |  | cultuur | 2 | Popmuziek | Muziekstijl | Q37073 | Pop music | Popular music genre originating in the mid-1950s in the US and UK; initially overlapping with rock and roll, later becoming associated with more commercial, accessible, and ephemeral styles distinct from rock
+1952 |  | cultuur | 2 | Singin' in the Rain | Film uit 1952 van Gene Kelly en Stanley Donen | Q309153 | Singin' in the Rain | 1952 film directed by Gene Kelly and Stanley Donen
+1955 |  | cultuur | 2 | Soul | Muziekgenre | Q131272 | Soul music | Genre of popular music
+1958 |  | cultuur | 2 | Bossanova | Braziliaanse muziekstijl ontstaan vanuit de samba en door jazz beïnvloed | Q486263 | Bossa nova | Style of Brazilian music
+1958 |  | cultuur | 1 | Johnny B. Goode | Nummer van Chuck Berry | Q931481 | Johnny B. Goode | 1958 song by Chuck Berry
+1959 |  | cultuur | 1 | Kind of Blue | Muziekalbum van Miles Davis | Q283221 | Kind of Blue | 1959 studio album by Miles Davis
+1961 |  | cultuur | 2 | Reggae | Muziekgenre uit Jamaica | Q9794 | Reggae | Music genre that originated in Jamaica in the late 1960s
+1962 |  | cultuur | 1 | Garota de Ipanema | Lied van Antônio Carlos Jobim | Q830576 | The Girl from Ipanema | Original bossa nova song composed by Antônio Carlos Jobim, lyrics by Vinícius de Moraes
+1965 |  | cultuur | 2 | Funk | Muziekgenre | Q164444 | Funk | Music genre that emerged in the 1960s, blending soul, jazz, and R&B, known for its syncopated basslines, groovy rhythms, and danceable energy
+1965 |  | cultuur | 1 | Like a Rolling Stone | Nummer van Bob Dylan | Q214430 | Like a Rolling Stone | Original song written, composed, and performed by Bob Dylan
+1965 |  | cultuur | 2 | The Sound of Music | Film uit 1965 van Robert Wise | Q60072 | The Sound of Music | 1965 film by Robert Wise
+1967 |  | cultuur | 2 | Sgt. Pepper's Lonely Hearts Club Band | Muziekalbum van The Beatles | Q169226 | Sgt. Pepper's Lonely Hearts Club Band | 1967 studio album by The Beatles
+ca.1970 |  | cultuur | 2 | Rap | Muziekstijl | Q6010 | Rapping | Artistic form of vocal delivery and emotive expression that incorporates "rhyme, rhythmic speech, and [commonly] street vernacular"
+1970 |  | cultuur | 2 | Heavy metal | Muziekgenre | Q38848 | Heavy metal music | Genre of rock music
+1972 |  | cultuur | 2 | Disco | Muziekgenre | Q58339 | Disco | Genre of dance music and a subculture that emerged in the 1970s from the United States' urban nightlife scene
+1973 |  | cultuur | 2 | Hiphop | Muziekstijl | Q11401 | Hip-hop | Rhythmic music accompanied by rhyming speech
+1975 |  | cultuur | 2 | Punk | Muziekgenre | Q3071 | Punk rock | Genre of rock music
+1975 |  | cultuur | 2 | Bohemian Rhapsody | Nummer van Queen | Q187745 | Bohemian Rhapsody | 1975 Queen song written and composed by Freddie Mercury
+1977 |  | cultuur | 2 | Dance | Muziekgenre | Q851213 | Electronic dance music | Broad genre of electronic music
+1978 |  | cultuur | 2 | Alternatieve rock | Muziekstijl | Q11366 | Alternative rock | Subgenre of rock music
+1982 |  | cultuur | 2 | Thriller | Album uit 1982 van Michael Jackson | Q44320 | Thriller | 1982 studio album by Michael Jackson
+1988 |  | cultuur | 2 | J-pop | Muziekgenre | Q131578 | J-pop | Japanese popular music genre
+1990 |  | cultuur | 2 | K-pop | Koreaanse muzieksoort | Q213665 | K-pop | Popular music originating in South Korea
+2012 |  | cultuur | 2 | Gangnam Style | Single van PSY (2012) | Q890 | Gangnam Style | 2012 single by Psy

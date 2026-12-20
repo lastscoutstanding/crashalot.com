@@ -1,0 +1,104 @@
+# Tijdkaart: automatische lijst uit Wikipedia:Vital articles/Level 4/Physical sciences, gemaakt op 2026-12-20
+# met tijdkaart/_kandidaten/kandidaten.py --extra. Niet nagekeken; niet met de hand bewerken,
+# want opnieuw draaien overschrijft dit bestand. Een item houden? Zet het in gebeurtenissen.txt:
+# dan wint dat (zelfde Wikidata-ID) en valt het hier vanzelf weg.
+# Uitzetten: een # voor de regel in bronnen.txt.
+#
+# start | eind | laag | belang | naam | beschrijving | wikidata | name-en | description-en
+
+ca.300 |  | techniek | 2 | Destillatie | Scheidingsproces van vloeibare stoffen | Q101017 | Distillation | Method of separating mixtures based on differences in volatility of components in a boiling liquid mixture
+ca.1300 |  | techniek | 3 | Arseen | Scheikundig element met symbool As en atoomnummer 33 | Q871 | Arsenic | Chemical element with symbol As and atomic number 33
+1557 |  | techniek | 3 | Platina | Scheikundig element met symbool Pt en atoomnummer 78 | Q880 | Platinum | Chemical element with symbol Pt and atomic number 78
+1669 |  | techniek | 3 | Fosfor | Scheikundig element met symbool P en atoomnummer 15 | Q674 | Phosphorus | Chemical element with symbol P and atomic number 15
+1735 |  | techniek | 3 | Kobalt | Scheikundig element met symbool Co en atoomnummer 27 | Q740 | Cobalt | Chemical element with symbol Co and atomic number 27
+1751 |  | techniek | 3 | Nikkel | Scheikundig element met symbool Ni en atoomnummer 28 | Q744 | Nickel | Chemical element with symbol Ni and atomic number 28
+1755 |  | techniek | 3 | Magnesium | Scheikundig element met symbool Mg en atoomnummer 12 | Q660 | Magnesium | Chemical element, symbol Mg and atomic number 12
+1766 |  | techniek | 3 | Waterstof | Scheikundig element met symbool H en atoomnummer 1 | Q556 | Hydrogen | Chemical element with symbol H and atomic number 1
+1772 |  | techniek | 3 | Stikstof | Scheikundig element met symbool N en atoomnummer 7 | Q627 | Nitrogen | Chemical element, symbol N and atomic number 7; most abundant element in Earth atmosphere
+1774 |  | techniek | 3 | Zuurstof | Scheikundig element met symbool O en atoomnummer 8 | Q629 | Oxygen | Chemical element with symbol O and atomic number 8
+1774 |  | techniek | 3 | Chloor | Scheikundig element met symbool Cl en atoomnummer 17 | Q688 | Chlorine | Chemical element with symbol Cl and atomic number 17
+1774 |  | techniek | 3 | Mangaan | Scheikundig element met symbool Mn en atoomnummer 25 | Q731 | Manganese | Chemical element, symbol Mn and atomic number 25
+1777 |  | techniek | 3 | Zwavel | Scheikundig element met symbool S en atoomnummer 16 | Q682 | Sulfur | Chemical element with symbol S and atomic number 16
+1777 |  | techniek | 3 | Methaan | Kleinste koolwaterstofverbinding | Q37129 | Methane | Simplest organic molecule with one carbon atom and four hydrogen
+1778 |  | techniek | 3 | Molybdeen | Scheikundig element met symbool Mo en atoomnummer 42 | Q1053 | Molybdenum | Chemical element with symbol Mo and atomic number 42
+1783 |  | techniek | 3 | Telluur | Scheikundig element met symbool Te en atoomnummer 52 | Q1100 | Tellurium | Chemical element with symbol Te and atomic number 52
+1783 |  | techniek | 3 | Wolfraam | Scheikundig element met symbool W en atoomnummer 74 | Q743 | Tungsten | Chemical element with symbol W and atomic number 74
+1784 |  | techniek | 2 | Citroenzuur | Chemische verbinding | Q159683 | Citric acid | Weak organic acid
+1787 |  | techniek | 2 | Elektrolyse |  | Q64403 | Electrolysis | Technique that uses a direct electric current to drive an otherwise non-spontaneous chemical reaction
+1787 |  | techniek | 3 | Strontium | Scheikundig element met symbool Sr en atoomnummer 38 | Q938 | Strontium | Chemical element with symbol Sr and atomic number 38
+1787 |  | techniek | 3 | Yttrium | Scheikundig element met symbool Y en atoomnummer 39 | Q941 | Yttrium | Chemical element with symbol Y and atomic number 39
+1789 |  | techniek | 3 | Koolstof | Scheikundig element met symbool C en atoomnummer 6 | Q623 | Carbon | Chemical element with symbol C and atomic number 6; common element of all known life
+1789 |  | techniek | 3 | Zirkonium | Scheikundig element met symbool Zr en atoomnummer 40 | Q1038 | Zirconium | Chemical element with symbol Zr and atomic number 40
+1789 |  | techniek | 3 | Uraan | Scheikundig element met symbool U en atoomnummer 92 | Q1098 | Uranium | Radioactive, metallic chemical element with symbol U and atomic number 92
+1791 |  | techniek | 3 | Titaan | Scheikundig element met symbool Ti en atoomnummer 22 | Q716 | Titanium | Chemical element with symbol Ti and atomic number 22
+1797 |  | techniek | 3 | Chroom | Scheikundig element met symbool Cr en atoomnummer 24 | Q725 | Chromium | Chemical element with symbol Cr and atomic number 24
+1798 |  | techniek | 3 | Beryllium | Scheikundig element met symbool Be en atoomnummer 4 | Q569 | Beryllium | Chemical element with symbol Be and atomic number 4
+1801 |  | techniek | 3 | Vanadium | Scheikundig element, overgangsmetaal | Q722 | Vanadium | Chemical element with symbol V and atomic number 23
+1801 |  | techniek | 3 | Niobium | Scheikundig element met symbool Nb en atoomnummer 41 | Q1046 | Niobium | Chemical element with symbol Nb and atomic number 41
+1802 |  | techniek | 3 | Tantaal | Scheikundig element met symbool Ta en atoomnummer 73 | Q1123 | Tantalum | Chemical element with symbol Ta and atomic number 73
+1803 |  | techniek | 3 | Rodium | Scheikundig element met symbool Rh en atoomnummer 45 | Q1087 | Rhodium | Chemical element with symbol Rh and atomic number 45
+1803 |  | techniek | 3 | Palladium | Scheikundig element met symbool Pd en atoomnummer 46 | Q1089 | Palladium | Chemical element with symbol Pd and atomic number 46
+1803 |  | techniek | 3 | Iridium | Scheikundig element met symbool Ir en atoomnummer 77 | Q877 | Iridium | Chemical element with symbol Ir and atomic number 77
+1804 |  | techniek | 3 | Cerium | Scheikundig element met symbool Ce en atoomnummer 58 | Q1385 | Cerium | Chemical element with symbol Ce and atomic number 58
+1804 |  | techniek | 3 | Osmium | Blauwgrijs overgangsmetaal met atoomnummer 76 | Q751 | Osmium | Chemical element with symbol Os and atomic number 76
+1807 |  | techniek | 3 | Natrium | Scheikundig element met symbool Na en atoomnummer 11 | Q658 | Sodium | Chemical element with symbol Na and atomic number 11
+1807 |  | techniek | 3 | Kalium | Scheikundig element met symbool K en atoomnummer 19 | Q703 | Potassium | Chemical element with symbol K and atomic number 19
+1808 |  | techniek | 3 | Calcium | Scheikundig element met symbool Ca en atoomnummer 20 | Q706 | Calcium | Chemical element with symbol Ca and atomic number 20
+1808 |  | techniek | 3 | Barium | Scheikundig element met symbool Ba en atoomnummer 56 | Q1112 | Barium | Chemical element with symbol Ba and atomic number 56
+1810 |  | techniek | 3 | Fluor | Scheikundig element met symbool F en atoomnummer 9 | Q650 | Fluorine | Chemical element with symbol F and atomic number 9
+1811 |  | techniek | 3 | Jood | Scheikundig element met symbool I en atoomnummer 53 | Q1103 | Iodine | Chemical element with symbol I and atomic number 53
+1817 |  | techniek | 3 | Lithium | Scheikundig element met symbool Li en atoomnummer 3 | Q568 | Lithium | Chemical element with symbol Li and atomic number 3
+1817 |  | techniek | 3 | Seleen | Scheikundig element met symbool Se en atoomnummer 34 | Q876 | Selenium | Chemical element with symbol Se and atomic number 34
+1817 |  | techniek | 3 | Cadmium | Scheikundig element met symbool Cd en atoomnummer 48 | Q1091 | Cadmium | Chemical element with symbol Cd and atomic number of 48
+1823 |  | techniek | 3 | Silicium | Scheikundig element met symbool Si en atoomnummer 14 | Q670 | Silicon | Chemical element with symbol Si and atomic number 14
+1825 |  | techniek | 3 | Aluminium | Scheikundig element met symbool Al en atoomnummer 13 | Q663 | Aluminium | Metallic chemical element of silvery appearance with symbol Al and atomic number 13
+1825 |  | techniek | 3 | Broom | Scheikundig element met symbool Br en atoomnummer 35 | Q879 | Bromine | Chemical element with symbol Br and atomic number 35
+1825 |  | techniek | 2 | Benzeen | Chemische verbinding | Q2270 | Benzene | Hydrocarbon compound consisting of a 6-sided ring
+1828 |  | techniek | 3 | Thorium | Scheikundig element met symbool Th en atoomnummer 90 | Q1115 | Thorium | Chemical element with symbol Th and atomic number 90
+1839 |  | techniek | 3 | Lanthaan | Scheikundig element met symbool La en atoomnummer 57 | Q1801 | Lanthanum | Chemical element with symbol La and atomic number 57
+1841 |  | techniek | 3 | Praseodymium | Scheikundig element met symbool Pr en atoomnummer 59 | Q1386 | Praseodymium | Chemical element with symbol Pr and atomic number 59
+1843 |  | techniek | 3 | Terbium | Scheikundig element met symbool Tb en atoomnummer 65 | Q1838 | Terbium | Chemical element with symbol Tb and atomic number 65
+1843 |  | techniek | 3 | Erbium | Scheikundig element met symbool Er en atoomnummer 68 | Q1849 | Erbium | Chemical element with symbol Er and atomic number 68
+1844 |  | techniek | 3 | Ruthenium | Scheikundig element met symbool Ru en atoomnummer 44 | Q1086 | Ruthenium | Chemical element with symbol Ru and atomic number 44
+1860 |  | techniek | 3 | Cesium | Scheikundig element met symbool Cs en atoomnummer 55 | Q1108 | Caesium | Chemical element with symbol Cs and atomic number 55
+1861 |  | techniek | 3 | Rubidium | Scheikundig element met symbool Rb en atoomnummer 37 | Q895 | Rubidium | Chemical element with symbol Rb and atomic number 37
+1861 |  | techniek | 3 | Thallium | Scheikundig element met symbool Tl en atoomnummer 81 | Q932 | Thallium | Chemical element with symbol Tl and atomic number 81
+1863 |  | techniek | 3 | Indium | Scheikundig element met symbool In en atoomnummer 49 | Q1094 | Indium | Chemical element with symbol In and atomic number 49
+1865 |  | techniek | 3 | Staal | Legering met als basis ijzer en daarbij andere elementen | Q11427 | Steel | Alloy made by combining iron and other elements
+1868 |  | techniek | 3 | Helium | Scheikundig element met symbool He en atoomnummer 2 | Q560 | Helium | Chemical element with symbol He and atomic number 2; rare gas; noble gas
+1872 |  | techniek | 2 | Roestvast staal | Staal dat beter bestand is tegen corrosie | Q172587 | Stainless steel | Chromium-containing steel alloy resistant to corrosion
+1875 |  | techniek | 3 | Gallium | Scheikundig element met symbool Ga en atoomnummer 31 | Q861 | Gallium | Chemical element with symbol Ga and atomic number 31
+1878 |  | techniek | 3 | Holmium | Scheikundig element met symbool Ho en atoomnummer 67 | Q1846 | Holmium | Chemical element with symbol Ho and atomic number 67
+1878 |  | techniek | 3 | Ytterbium | Scheikundig element met symbool Yb en atoomnummer 70 | Q1855 | Ytterbium | Chemical element with symbol Yb and atomic number 70
+1879 |  | techniek | 3 | Scandium | Scheikundig element met symbool Sc en atoomnummer 21 | Q713 | Scandium | Chemical element with symbol Sc and atomic number 21
+1879 |  | techniek | 3 | Samarium | Scheikundig element met symbool Sm en atoomnummer 62 | Q1819 | Samarium | Chemical element with symbol Sm and atomic number 62
+1879 |  | techniek | 3 | Thulium | Scheikundig element met symbool Tm en atoomnummer 69 | Q1853 | Thulium | Chemical element with symbol Tm and atomic number 69
+1880 |  | techniek | 3 | Gadolinium | Scheikundig element met symbool Gd en atoomnummer 64 | Q1832 | Gadolinium | Chemical element with symbol H and atomic number 64
+1885 |  | techniek | 3 | Neodymium | Scheikundig element met symbool Nd en atoomnummer 60 | Q1388 | Neodymium | Chemical element with symbol Nd and atomic number 60
+1886 |  | techniek | 3 | Germanium | Scheikundig element met symbool Ge en atoomnummer 32 | Q867 | Germanium | Chemical element with symbol Ge and atomic number 32
+1886 |  | techniek | 3 | Dysprosium | Scheikundig element met symbool Dy en atoomnummer 66 | Q1843 | Dysprosium | Chemical element with symbol Dy and atomic number 66
+1892 |  | techniek | 3 | Boor | Scheikundig element met symbool B en atoomnummer 5 | Q618 | Boron | Chemical element with symbol B and atomic number 5
+1894 |  | techniek | 3 | Argon | Scheikundig element met symbool Ar en atoomnummer 18 | Q696 | Argon | Chemical element with symbol Ar and atomic number 18; rare gas
+1898 |  | techniek | 3 | Neon | Scheikundig element met symbool Ne en atoomnummer 10 | Q654 | Neon | Chemical element with symbol Ne and atomic number 10; rare gas that glows reddish-orange in a vacuum discharge tube
+1898 |  | techniek | 3 | Krypton | Scheikundig element met symbool Kr en atoomnummer 36 | Q888 | Krypton | Chemical element with symbol Kr and atomic number 36; rare gas
+1898 |  | techniek | 3 | Xenon | Scheikundig element met symbool Xe en atoomnummer 54 | Q1106 | Xenon | Chemical element with atomic number of 54 and heaviest stable noble gas
+1898 |  | techniek | 3 | Polonium | Scheikundig element met symbool Po en atoomnummer 84 | Q979 | Polonium | Chemical element with symbol Po and atomic number 84
+1898 |  | techniek | 3 | Radium | Scheikundig element met symbool Ra en atoomnummer 88 | Q1128 | Radium | Chemical element with symbol Ra and atomic number 88
+1899 |  | techniek | 3 | Radon | Scheikundig element met symbool Rn en atoomnummer 86 | Q1133 | Radon | Chemical element with symbol Rn and atomic number 86; rare gas
+1899 |  | techniek | 3 | Actinium | Scheikundig element met symbool Ac en atoomnummer 89 | Q1121 | Actinium | Chemical element with symbol Ac and atomic number 89
+1901 |  | techniek | 3 | Europium | Scheikundig element met symbool Eu en atoomnummer 63 | Q1396 | Europium | Chemical element with symbol Eu and atomic number 63
+1906 |  | techniek | 3 | Lutetium | Scheikundig element met symbool Lu en atoomnummer 71 | Q1857 | Lutetium | Chemical element with symbol Lu and atomic number 71
+1909 |  | techniek | 2 | Haber-Boschproces | Industriële ammoniakproductie | Q213669 | Haber–Bosch process | Artificial nitrogen fixation process which is the main industrial procedure for the production of ammonia nowadays
+1917 |  | techniek | 3 | Protactinium | Scheikundig element met symbool Pa en atoomnummer 91 | Q1109 | Protactinium | Element with symbol Pa and atomic number of 91
+1922 |  | techniek | 3 | Hafnium | Scheikundig element met symbool Hf en atoomnummer 72 | Q1119 | Hafnium | Chemical element with symbol Hf and atomic number 72
+1925 |  | techniek | 3 | Renium | Scheikundig element met symbool Re en atoomnummer 75 | Q737 | Rhenium | Chemical element with symbol Re and atomic number 75
+1926 |  | techniek | 2 | Polyester | Polymeer, bestaande uit een keten van esterbindingen | Q188245 | Polyester | Category of polymers
+1933 |  | techniek | 2 | Polyetheen | Meest voorkomende thermoplastische polymeer | Q143429 | Polyethylene | Most common thermoplastic polymer
+1935 |  | techniek | 2 | Nylon | Synthetische polymeren uit de groep polyamiden | Q177941 | Nylon | Family of synthetic polymers originally developed as textile fibers
+1937 |  | techniek | 3 | Technetium | Scheikundig element met symbool Tc en atoomnummer 43 | Q1054 | Technetium | Chemical element with symbol Tc and atomic number 43
+1939 |  | techniek | 3 | Francium | Scheikundig element met symbool Fr en atoomnummer 87 | Q671 | Francium | Chemical element with symbol Fr and atomic number 87
+1940 |  | techniek | 3 | Astaat | Scheikundig element met symbool At en atoomnummer 85 | Q999 | Astatine | Chemical element with symbol At and atomic number 85
+1940 |  | techniek | 3 | Neptunium | Scheikundig element met symbool Np en atoomnummer 93 | Q1105 | Neptunium | Chemical element with symbol Np and atomic number 93
+1941 |  | techniek | 3 | Plutonium | Scheikundig element met symbool Pu en atoomnummer 94 | Q1102 | Plutonium | Radioactive chemical element with symbol Pu and atomic number 94
+1944 |  | techniek | 3 | Americium | Scheikundig element met symbool Am en atoomnummer 95 | Q1872 | Americium | Chemical element with symbol Am and atomic number 95
+1945 |  | techniek | 3 | Promethium | Scheikundig element met symbool Pm en atoomnummer 61 | Q1809 | Promethium | Chemical element with symbol Pm and atomic number 61

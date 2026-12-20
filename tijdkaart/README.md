@@ -140,7 +140,12 @@ toch mogen. Alleen standaardbibliotheek, Python 3.9+.
 
 ```
 python3 tijdkaart/_kandidaten/kandidaten.py History --extra
+python3 tijdkaart/_kandidaten/kandidaten.py Arts --sectie Music --extra     # alleen muziek → arts-music.txt
+python3 tijdkaart/_kandidaten/kandidaten.py Arts --zonder Music --extra     # de rest → arts-zonder-music.txt
 ```
+
+`--sectie` / `--zonder` filteren op het kopje van de sectie op de Wikipedia-pagina, zodat een deel een eigen,
+los uit te zetten lijst krijgt. Een item dat al in een andere extra lijst staat, komt niet nog eens.
 
 ```
 python3 tijdkaart/_kandidaten/kandidaten.py History

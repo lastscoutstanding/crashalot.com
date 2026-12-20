@@ -1,0 +1,46 @@
+# Tijdkaart: automatische lijst uit Wikipedia:Vital articles/Level 4/Philosophy and religion, gemaakt op 2026-12-20
+# met tijdkaart/_kandidaten/kandidaten.py --extra. Niet nagekeken; niet met de hand bewerken,
+# want opnieuw draaien overschrijft dit bestand. Een item houden? Zet het in gebeurtenissen.txt:
+# dan wint dat (zelfde Wikidata-ID) en valt het hier vanzelf weg.
+# Uitzetten: een # voor de regel in bronnen.txt.
+#
+# start | eind | laag | belang | naam | beschrijving | wikidata | name-en | description-en
+
+ca.102ka |  | cultuur | 2 | Graflegging | Rituele handeling, waarbij een dode de aarde wordt toevertrouwd | Q331055 | Burial | Ritual act of placing a dead person into the ground
+-2852 |  | cultuur | 2 | Traditionele Chinese opvatting over de oudste Chinese geschiedenis |  | Q201727 | Three Sovereigns and Five Emperors | Legendary rulers and culture heroes of prehistoric China, sometimes given regnal dates in the 3rd millennium BC
+-2717 | -2597 | cultuur | 2 | Huang Di | Legendarisch Chinees keizer | Q29201 | Yellow Emperor | Legendary Chinese ruler, one of the Five Emperors, later worshipped as a god
+-2000 |  | cultuur | 2 | Mantra | Woord of geluid gebruikt bij meditatie, vaak herhaald | Q131510 | Mantra | Sacred utterance or sound used in meditation, often repeated
+ca.-1500 |  | cultuur | 2 | Veda's |  | Q39950 | Vedas | Ancient sacred scriptures revealed in Sanskrit to Richi sages and on which Brahmanism, Hinduism, Buddhism and Jainism were based
+-1500 |  | cultuur | 3 | Zoroastrisme | Iraanse monotheïstische en dualistische religie gesticht door de profeet Zarathustra | Q9601 | Zoroastrianism | Iranian religion founded by Zoroaster
+ca.-1200 |  | cultuur | 2 | Magere Hein | Personificatie van de dood | Q161936 | Personifications of death | Personification of death
+ca.-500 |  | cultuur | 2 | Sofisten | Term voor een Oud-Griekse leraar | Q3750514 | Sophist | Teachers of 5th century BC Greece
+-500 |  | cultuur | 2 | Dialectiek | Manier om tot begrip te komen door zaken met behulp van tegenstellingen uit te leggen | Q9453 | Dialectic | Method of argument for resolving disagreement
+ca.-500 |  | cultuur | 3 | Jodendom | Abrahamistische en monotheïstische religie van het Joodse volk | Q9268 | Judaism | Abrahamic monotheistic ethnic religion of the Jews
+ca.-500 |  | cultuur | 3 | Jaïnisme | Indiase religie | Q9232 | Jainism | Indian religion
+ca.-400 |  | cultuur | 2 | Legalisme | Chinese filosofie | Q238344 | Legalism | One of the six classical schools of thought in Chinese philosophy
+ca.-300 |  | cultuur | 2 | Stoa | Filosofische stroming | Q48235 | Stoicism | School of Hellenistic philosophy who held that the practice of virtue suffices to attain eudaimonia
+ca.-300 |  | cultuur | 1 | Zhuangzi | Boek van Zhuangzi | Q1074987 | Zhuangzi | Ancient Chinese Taoist text from the Warring States period traditionally attributed to Zhuang Zhou
+ca.1 |  | cultuur | 3 | Rooms-Katholieke Kerk | Grootste christelijke geloofsgemeenschap geleid door de paus vanuit Rome | Q9592 | Catholic Church | Largest Christian Church, made up of 24 autonomous Churches in communion with the Pope, part of the Latin Church aka Latin Christianity a.k.a. western Christianity
+ca.33 |  | cultuur | 3 | Christendom | Monotheïstische religie | Q5043 | Christianity | Abrahamic monotheistic religion
+33 |  | cultuur | 3 | Paus | Hoofd van de Rooms-Katholieke Kerk en staatshoofd van Vaticaanstad | Q19546 | Pope | Bishop of Rome and head of the Roman Catholic church
+42 |  | cultuur | 2 | Koptisch-Orthodoxe Kerk | Oriëntaals-orthodoxe kerk | Q198998 | Coptic Orthodox Church | International Oriental Orthodox Christian church led by the Patriarch of Alexandria on the Holy See of St. Mark
+ca.100 |  | cultuur | 3 | Nieuwe Testament | Tweede gedeelte van de Bijbel | Q18813 | New Testament | Second division of the Christian biblical canon
+341 |  | cultuur | 2 | Ethiopisch-orthodoxe Kerk |  | Q179829 | Ethiopian Orthodox Tewahedo Church | Oriental Orthodox Church denomination of Ethiopia
+ca.601 |  | cultuur | 3 | Soennisme | De stroming binnen de islam met de meeste aanhangers en het grootste verspreidingsgebied | Q483654 | Sunni Islam | Largest branch of Islam
+631 |  | cultuur | 3 | Islam | Monotheïstische godsdienst | Q432 | Islam | Monotheistic Abrahamic religion founded by Muhammad
+631 |  | cultuur | 3 | Koran | Centrale religieuze tekst van de islam | Q428 | Quran | Foundational Islamic religious text
+631 |  | cultuur | 2 | Vijf zuilen van de islam | Vijf basisregels van de Islam | Q176770 | Five Pillars of Islam | Five basic acts in Islam
+712 |  | cultuur | 2 | Kojiki | Boek van Hieda no Are | Q813031 | Kojiki | 8th-century Japanese chronicle
+868 |  | cultuur | 2 | Diamantsoetra | Boeddhistische tekst | Q494235 | Diamond Sutra | Mahayana sutra
+1054 |  | cultuur | 3 | Oosters-orthodoxe Kerk | Gemeenschap van autocefale christelijke kerken die het orthodoxe christendom volgen | Q35032 | Eastern Orthodox Church | Second-largest Christian church
+1448 |  | cultuur | 2 | Russisch-orthodoxe Kerk |  | Q60995 | Russian Orthodox Church | Autocephalous Eastern Orthodox church
+1517 |  | cultuur | 3 | Protestantisme | Stroming binnen het christendom | Q23540 | Protestantism | Branch of Christianity that emerged following the Protestant Reformation of the 16th century in opposition to the Roman Catholic Church and rejects papal supremacy
+1517 |  | cultuur | 2 | Lutheranisme | Stroming binnen het protestantse christendom | Q75809 | Lutheranism | Form of Protestantism commonly associated with the teachings of Martin Luther
+1519 |  | cultuur | 2 | Gereformeerd protestantisme | Stroming binnen het protestantisme | Q101849 | Reformed Christianity | Branch of Protestantism
+1717 |  | cultuur | 2 | Vrijmetselarij | Internationaal verbreide en regionaal gestructureerde broederschap | Q41726 | Freemasonry | Fraternal organization
+ca.1800 |  | cultuur | 1 | Vodou |  | Q302729 | Haitian Vodou | Syncretic religion practiced chiefly in Haiti and the Haitian diaspora
+1863 |  | cultuur | 3 | Bahai | Monotheïstisch geloof gesticht door Bahá'u'lláh | Q22679 | Baháʼí Faith | Monotheistic religion revealed by Bahá’u’lláh
+1863 |  | cultuur | 2 | Zevendedagsadventisten | Internationaal christelijk kerkgenootschap | Q104319 | Seventh-day Adventist Church | Christian denomination
+ca.1900 |  | cultuur | 1 | Conservatief jodendom |  | Q205644 | Conservative Judaism | One of the three major Judaism movements
+ca.1900 |  | cultuur | 2 | Reformjodendom | Religieuze stroming binnen jodendom | Q1133485 | Reform Judaism | Denomination of Judaism
+1954 |  | cultuur | 2 | Wicca | Natuurreligie | Q59774 | Wicca | Modern syncretic pagan religion
