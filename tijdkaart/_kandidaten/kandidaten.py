@@ -271,7 +271,8 @@ def token(y, prec, ca):
 def lane_for(page, sec, is_human, lanes):
     if is_human and 'personen' in lanes:
         return 'personen', False
-    hay = f'{page} {sec}'.lower()
+    # "Science fiction" is a film genre (Arts), not science.
+    hay = f'{page} {sec}'.lower().replace('science fiction', '')
     for key, lane in LANE_RULES:
         if key in hay and lane in lanes:
             return lane, False
@@ -298,8 +299,13 @@ def main():
     ap.add_argument('--zonder', default='', help='alle secties behalve die waarvan het kopje dit bevat (meerdere: komma)')
     ap.add_argument('--extra', action='store_true',
                     help='schrijf alle veilige kandidaten naar tijdkaart/extra/<thema>.txt (automatische lijst)')
+    ap.add_argument('--opschonen', action='store_true',
+                    help='haal de ID\'s uit weglaten.tsv uit alle extra lijsten (zonder internet)')
     ap.add_argument('--max', type=int, default=150, help='hoeveel kandidaten (meeste taalversies eerst); 0 = alle')
     args = ap.parse_args()
+    if args.opschonen:
+        prune_extra()
+        return
     if args.niveau != 3 and not args.thema:
         ap.error('geef een thema, bijv. History of "People/Politicians and leaders"')
 
@@ -450,6 +456,8 @@ def main():
     if args.extra:
         write_extra(slug, title, cands, lanes)
         return
+    drop = read_ids('weglaten.tsv')
+    cands = [c for c in cands if c['q'] not in drop]
     total = len(cands)
     if args.max and total > args.max:
         cands = sorted(cands, key=lambda x: -x['sl'])[:args.max]
@@ -482,6 +490,32 @@ def clean(s):
     return s[:1].upper() + s[1:]
 
 
+def read_ids(name):
+    """Wikidata ids at the start of the lines of a hand-kept list (toestaan.tsv, weglaten.tsv)."""
+    path = os.path.join(HERE, name)
+    if not os.path.exists(path):
+        return set()
+    return set(re.findall(r'^(Q\d+)', open(path, encoding='utf-8').read(), re.M))
+
+
+def prune_extra():
+    """Remove the ids in weglaten.tsv from every extra list, without asking Wikipedia anything."""
+    drop = read_ids('weglaten.tsv')
+    extra_dir = os.path.join(MAP, 'extra')
+    total = 0
+    for f in sorted(os.listdir(extra_dir)):
+        if not f.endswith('.txt') or f == 'bronnen.txt':
+            continue
+        path = os.path.join(extra_dir, f)
+        lines = open(path, encoding='utf-8').read().split('\n')
+        keep = [l for l in lines if l.startswith('#') or not any(f'| {q} |' in l for q in drop)]
+        if len(keep) < len(lines):
+            open(path, 'w', encoding='utf-8').write('\n'.join(keep))
+            print(f'{len(lines) - len(keep)} weg uit extra/{f}', file=sys.stderr)
+            total += len(lines) - len(keep)
+    print(f'{total} items weggelaten ({len(drop)} ID\'s in weglaten.tsv)', file=sys.stderr)
+
+
 def write_extra(slug, title, cands, lanes):
     """Automatic list for the map: tijdkaart/extra/<slug>.txt. Excluded items: _kandidaten/<slug>-uitgesloten.txt."""
     extra_dir = os.path.join(MAP, 'extra')
@@ -492,14 +526,16 @@ def write_extra(slug, title, cands, lanes):
     for f in os.listdir(extra_dir):
         if f.endswith('.txt') and f not in (f'{slug}.txt', 'bronnen.txt'):
             elsewhere |= set(re.findall(r'\|\s*(Q\d+)\s*\|', open(os.path.join(extra_dir, f), encoding='utf-8').read()))
-    # toestaan.tsv: Wikidata ids that may go in despite a warning, checked by hand.
-    allow = set()
-    allow_path = os.path.join(HERE, 'toestaan.tsv')
-    if os.path.exists(allow_path):
-        allow = set(re.findall(r'^(Q\d+)', open(allow_path, encoding='utf-8').read(), re.M))
+    # toestaan.tsv: ids that may go in despite a warning; weglaten.tsv: ids that never go in.
+    # Both checked by hand; weglaten wins.
+    allow = read_ids('toestaan.tsv')
+    drop = read_ids('weglaten.tsv')
     keep, out = [], []
     for c in cands:
-        why = None if c['q'] in allow else next((label for key, label in EXCLUDE for f in c['flags'] if key in f), None)
+        if c['q'] in drop:
+            why = 'weggelaten (weglaten.tsv)'
+        else:
+            why = None if c['q'] in allow else next((label for key, label in EXCLUDE for f in c['flags'] if key in f), None)
         if why:
             out.append((why, c))
         elif c['q'] not in elsewhere:
