@@ -375,11 +375,16 @@
         }
         if (moving && !dirty) { dirty = true; requestAnimationFrame(draw); }
 
-        // Eased heights may not add up exactly while moving: scale to fit.
-        const scale = sum ? space / sum : 1;
+        // Eased heights may not add up exactly while moving: scale to fit. The
+        // selection lane keeps its height (its items must each get a row), so
+        // only the other lanes give way when the map is short.
+        const selL = vis.find((l) => l.sel);
+        const selH = selL ? Math.min(laneH[selL.id], space * 0.6) : 0;
+        const rest = sum - (selL ? laneH[selL.id] : 0);
+        const scale = rest > 0 ? Math.max(0, space - selH) / rest : 1;
         let y = AXIS_H;
         return vis.map((l, i) => {
-            const h = i === vis.length - 1 ? H - y : Math.round(laneH[l.id] * scale);
+            const h = i === vis.length - 1 ? H - y : Math.round(l.sel ? selH : laneH[l.id] * scale);
             const out = { lane: l, top: y, h, idx: i };
             y += h;
             return out;
