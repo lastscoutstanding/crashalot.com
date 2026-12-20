@@ -16,6 +16,8 @@ Overzicht in gewone taal (wie doet wat, hoe items gekozen worden): `OVERZICHT.md
 | `lagen.txt` | De lagen (swimlanes): volgorde, naam NL/EN, gewicht, opties. Formaat bovenin het bestand |
 | `vertaling-en.txt` | Engelse namen en beschrijvingen per item (`naam | name | description`) |
 | `gebeurtenissen.txt` | De data. Wordt met `fetch` geladen, dus testen via `python3 -m http.server` |
+| `categorieen.txt` | Categorieën (groepen om te vergelijken): `naam | naam-en | regel | +Q/-Q`. Uitleg bovenin het bestand |
+| `categorie-leden.txt` | Gegenereerd door `kandidaten.py --categorieen`: de Wikidata-ID's van de leden per categorie |
 
 ## Hoe het werkt
 
@@ -147,6 +149,23 @@ maakt een stap in de geschiedenis, zodat Terug werkt; schuiven en zoomen niet. E
 - In de link: `#s=albert-einstein,frank-sinatra,marilyn-monroe` (naast `i=` en `j=`). Niet in localStorage: een
   nieuw bezoek begint leeg. Eigen items kunnen in de vergelijking, maar komen niet in de link.
 - Kleine schermen: het kaartje verdwijnt zolang het infopaneel open is.
+
+## Categorieën
+
+- Bas houdt `categorieen.txt` bij: per regel een naam (NL en EN) en een regel. Regels zijn Wikidata-eigenschappen
+  (`P39=Q11696` functie, `P27=Q170072,Q29999` nationaliteit met een komma voor "of", `&` voor "en", bijv.
+  `P27=… & P106=Q1028181` voor Nederlandse schilders) of een kopje van Vital articles (`va=People:Explorers`).
+  Beroepen liever via Vital articles: Wikidata's P106 telt bijberoepen mee (Goethe en Leonardo als componist).
+  `+Q…` en `-Q…` aan het eind zetten een item erbij of eraf.
+- `python3 tijdkaart/_kandidaten/kandidaten.py --categorieen` zoekt de leden op en schrijft `categorie-leden.txt`
+  (leden met de meeste Wikipedia-taalversies eerst) plus een leesbare controlelijst
+  `_kandidaten/categorieen-controle.txt` (lokaal). Cache in `_kandidaten/.cache/`, 30 dagen.
+- De pagina leest alleen die twee bestanden; geen Wikidata tijdens het gebruik. Een categorie telt de items die nu
+  op de kaart staan, dus met Extra uit worden het er minder.
+- Zoeken vindt categorieën ("▦ Amerikaanse presidenten · categorie · 17"). In het infopaneel staat onder "Hoort bij"
+  een knop per categorie van het item. Kiezen zet de leden in de vergelijking en zoomt erop; het kaartje noemt de
+  categorie. Meer dan 20 leden: de belangrijkste 20 (belang, dan taalversies), met "de 20 belangrijkste van 150".
+- Eigen en familie-items hebben geen Wikidata-ID en vallen dus nooit in een categorie.
 
 ## Panelen (infopaneel, vergelijking)
 

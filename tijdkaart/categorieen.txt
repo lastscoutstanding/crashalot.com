@@ -1,0 +1,29 @@
+# Categorieën: groepen items die je in één keer in de vergelijking zet.
+# Een regel per categorie:   naam | naam-en | regel | met de hand erbij of eraf (optioneel)
+#
+# Regel: voorwaarden, met & ertussen als ze allemaal moeten gelden.
+#   P39=Q11696            Wikidata-eigenschap = waarde (P39 functie, P27 nationaliteit, P106 beroep);
+#                         meerdere waarden met een komma ertussen: een ervan is genoeg
+#   va=People:Explorers   in dat kopje van Wikipedia's Vital articles (niveau 4, pagina People);
+#                         zuiverder dan een beroep, want Wikidata telt ook bijberoepen mee
+# Met de hand: +Q123 zet een item erbij, -Q456 haalt het eruit.
+#
+# Na een wijziging: python3 tijdkaart/_kandidaten/kandidaten.py --categorieen
+# Dat schrijft categorie-leden.txt (gebruikt door de pagina) en _kandidaten/categorieen-controle.txt.
+
+Amerikaanse presidenten | US presidents | P39=Q11696
+Romeinse keizers | Roman emperors | P39=Q842606
+Keizers van het Heilige Roomse Rijk | Holy Roman Emperors | P39=Q181765
+Koningen van Engeland | Kings of England | P39=Q18810062
+Keizers van China | Emperors of China | P39=Q268218
+Farao's | Pharaohs | P39=Q37110
+Pausen | Popes | P39=Q19546
+Nederlanders | Dutch people | P27=Q170072,Q29999
+Nederlandse kunstschilders | Dutch painters | P27=Q170072,Q29999 & P106=Q1028181
+Musici en componisten | Musicians and composers | va=People:Musicians and composers
+Beeldend kunstenaars | Visual artists | va=People:Visual artists
+Schrijvers | Writers | va=People:Writers
+Denkers | Thinkers | va=People:Philosophers, historians, political and social scientists
+Wetenschappers en uitvinders | Scientists and inventors | va=People:Scientists, inventors and mathematicians
+Ontdekkingsreizigers | Explorers | va=People:Explorers
+Legeraanvoerders | Military leaders | va=People:Military leaders and theorists

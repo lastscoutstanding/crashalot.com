@@ -302,9 +302,14 @@ def main():
     ap.add_argument('--opschonen', action='store_true',
                     help='haal de ID\'s uit weglaten.tsv uit alle extra lijsten (zonder internet)')
     ap.add_argument('--max', type=int, default=150, help='hoeveel kandidaten (meeste taalversies eerst); 0 = alle')
+    ap.add_argument('--categorieen', action='store_true',
+                    help='zoek de leden van de categorieën in tijdkaart/categorieen.txt op en schrijf categorie-leden.txt')
     args = ap.parse_args()
     if args.opschonen:
         prune_extra()
+        return
+    if args.categorieen:
+        categories()
         return
     if args.niveau != 3 and not args.thema:
         ap.error('geef een thema, bijv. History of "People/Politicians and leaders"')
@@ -607,6 +612,139 @@ def write_list(path, title, stats, cands, skipped):
             w(f'# {label} ({len(lst)}): ' + ', '.join(lst[:40]) + more)
     with open(path, 'w', encoding='utf-8') as f:
         f.write('\n'.join(o) + '\n')
+
+
+# ------------------------------------------------------------ categories
+# tijdkaart/categorieen.txt (kept by hand) says which items belong together;
+# this writes tijdkaart/categorie-leden.txt (the Wikidata ids of the members that
+# are on the map) and a review list _kandidaten/categorieen-controle.txt.
+CAT_IN = os.path.join(MAP, 'categorieen.txt')
+CAT_OUT = os.path.join(MAP, 'categorie-leden.txt')
+CAT_REVIEW = os.path.join(HERE, 'categorieen-controle.txt')
+CLAIMS_CACHE = os.path.join(HERE, '.cache', 'categorie-claims.json')
+VA_CACHE = os.path.join(HERE, '.cache', 'vital-secties.json')
+
+
+def map_qids():
+    # Wikidata id -> name, for the own items and the extra lists that are switched on.
+    files = ['gebeurtenissen.txt']
+    for line in open(os.path.join(MAP, 'extra', 'bronnen.txt'), encoding='utf-8'):
+        line = line.strip()
+        if line and not line.startswith('#'):
+            files.append(os.path.join('extra', line))
+    out = {}
+    for f in files:
+        path = os.path.join(MAP, f)
+        if not os.path.exists(path):
+            continue
+        for line in open(path, encoding='utf-8'):
+            c = [x.strip() for x in line.split('|')]
+            if not line.startswith('#') and len(c) > 6 and re.fullmatch(r'Q\d+', c[6]) and c[6] not in out:
+                out[c[6]] = c[4]
+    return out
+
+
+def read_categories():
+    cats, errors = [], []
+    for n, line in enumerate(open(CAT_IN, encoding='utf-8'), 1):
+        line = line.split('#', 1)[0].strip()
+        if not line:
+            continue
+        f = [x.strip() for x in line.split('|')]
+        if len(f) < 3 or not f[0] or not f[2]:
+            errors.append(f'regel {n}: verwacht naam | naam-en | regel [| +Q.. -Q..]')
+            continue
+        terms = []
+        for t in f[2].split('&'):
+            t = t.strip()
+            m = re.fullmatch(r'(P\d+)=((?:Q\d+,?)+)', t.replace(' ', ''))
+            v = re.fullmatch(r'va=([^:]+):(.+)', t)
+            if m:
+                terms.append(('p', m.group(1), set(m.group(2).strip(',').split(','))))
+            elif v:
+                terms.append(('va', v.group(1).strip(), v.group(2).strip().lower()))
+            else:
+                errors.append(f'regel {n}: onbekende regel "{t}"')
+        hand = f[3].split() if len(f) > 3 else []
+        cats.append({'naam': f[0], 'en': f[1], 'terms': terms,
+                     'plus': {h[1:] for h in hand if h.startswith('+')}, 'min': {h[1:] for h in hand if h.startswith('-')}})
+    return cats, errors
+
+
+def fetch_claims(qids):
+    # All item-valued statements of the map items, cached for CACHE_DAYS.
+    try:
+        cache = json.load(open(CLAIMS_CACHE))
+    except (OSError, ValueError):
+        cache = {}
+    fresh = lambda q: q in cache and time.time() - cache[q].get('_t', 0) < CACHE_DAYS * 86400
+    todo = sorted(q for q in qids if not fresh(q))
+    for i in range(0, len(todo), 50):
+        d = get(WD, {'action': 'wbgetentities', 'ids': '|'.join(todo[i:i + 50]), 'props': 'claims'})
+        for q, e in d.get('entities', {}).items():
+            c = {}
+            for p, cs in e.get('claims', {}).items():
+                vals = [x['mainsnak']['datavalue']['value']['id'] for x in cs
+                        if isinstance(x.get('mainsnak', {}).get('datavalue', {}).get('value'), dict)
+                        and 'id' in x['mainsnak']['datavalue']['value']]
+                if vals:
+                    c[p] = vals
+            cache[q] = {'_t': time.time(), 'c': c}
+        print(f'  Wikidata {min(i + 50, len(todo))}/{len(todo)}', file=sys.stderr, flush=True)
+    os.makedirs(os.path.dirname(CLAIMS_CACHE), exist_ok=True)
+    json.dump(cache, open(CLAIMS_CACHE, 'w'))
+    return {q: cache[q]['c'] for q in qids if q in cache}
+
+
+def vital_section(page, heading, cache):
+    # Wikidata ids of the articles under a heading of a level-4 Vital articles page.
+    key = page
+    if key not in cache or time.time() - cache[key]['_t'] > CACHE_DAYS * 86400:
+        _, rows = read_vital(vital_page(4, page))
+        ids = resolve_titles(sorted({t for _, t in rows}))
+        cache[key] = {'_t': time.time(), 'rows': [[sec, ids.get(t)] for sec, t in rows]}
+    return {q for sec, q in cache[key]['rows'] if q and heading in sec.lower()}
+
+
+def categories():
+    cats, errors = read_categories()
+    for e in errors:
+        print('categorieen.txt ' + e, file=sys.stderr)
+    on_map = map_qids()
+    claims = fetch_claims(list(on_map))
+    try:
+        va = json.load(open(VA_CACHE))
+    except (OSError, ValueError):
+        va = {}
+    out = ['# Gegenereerd door kandidaten.py --categorieen op ' + date.today().isoformat() + '. Niet met de hand',
+           '# aanpassen: wijzig categorieen.txt en draai het script opnieuw.',
+           '# naam | Wikidata-ID\'s van de leden die op de kaart staan, meeste Wikipedia-taalversies eerst', '']
+    review = ['Categorieën: leden op de kaart (ter controle; niet gepubliceerd)', '']
+    found = []
+    for c in cats:
+        members = set(on_map)
+        for t in c['terms']:
+            if t[0] == 'p':
+                members = {q for q in members if t[2] & set(claims.get(q, {}).get(t[1], []))}
+            else:
+                members &= vital_section(t[1], t[2], va)
+        members = (members | (c['plus'] & set(on_map))) - c['min']
+        for q in sorted(c['plus'] - set(on_map)):
+            print(f'  {c["naam"]}: {q} staat niet op de kaart', file=sys.stderr)
+        found.append((c, members))
+    # Language versions decide which members the page shows first when not all fit.
+    ent = fetch_entities(sorted(set().union(*(m for _, m in found))), load_cache())
+    for c, members in found:
+        ids = sorted(members, key=lambda q: (-ent.get(q, {}).get('sl', 0), int(q[1:])))
+        out.append(f'{c["naam"]} | ' + ' '.join(ids))
+        review.append(f'{c["naam"]} ({len(ids)}): ' + ', '.join(on_map[q] for q in ids))
+        print(f'{len(ids):4}  {c["naam"]}', file=sys.stderr)
+    os.makedirs(os.path.dirname(VA_CACHE), exist_ok=True)
+    json.dump(va, open(VA_CACHE, 'w'))
+    open(CAT_OUT, 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+    open(CAT_REVIEW, 'w', encoding='utf-8').write('\n'.join(review) + '\n')
+    print(f'Geschreven: {os.path.relpath(CAT_OUT, os.path.dirname(MAP))} en {os.path.relpath(CAT_REVIEW, os.path.dirname(MAP))}',
+          file=sys.stderr)
 
 
 if __name__ == '__main__':

@@ -187,3 +187,12 @@ kbd { font: inherit; font-size: 11px; padding: 0 4px; border-radius: 4px; }
     /* Small screens: the info panel and the comparison card would cover the whole map. */
     .kaart-wrap:has(#info:not([hidden])) .vergelijking { display: none; }
 }
+
+/* Categories: chips in the info panel, a line in the comparison head, search results. */
+.info-cats { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 10px; }
+.info-cats[hidden] { display: none; }
+.info-cats-kop { flex-basis: 100%; font-size: 12px; }
+.info-cats button { padding: 3px 10px; border-radius: 999px; font: inherit; font-size: 12px; cursor: pointer; text-align: left; }
+.vg-titel { min-width: 0; }
+.vg-cat { margin: 1px 0 0; font-size: 12px; }
+.r-cat-teken { width: 9px; text-align: center; font-size: 12px; line-height: 1; }

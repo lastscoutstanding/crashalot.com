@@ -60,11 +60,11 @@ input[type="search"]::placeholder { color: var(--gedempt); }
 #resultaten { background: var(--paneel); border: 1px solid var(--paneel-rand); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
 #resultaten li[aria-selected="true"], #resultaten li:hover { background: #20242c; }
 
-.chip, .sprong, .zoomknoppen button, .info-acties button, .info-acties a, #info-sluit, .vg-acties button, #vg-vouw {
+.chip, .sprong, .zoomknoppen button, .info-acties button, .info-acties a, #info-sluit, .vg-acties button, #vg-vouw, .info-cats button {
     background: var(--paneel); color: var(--tekst-zacht);
     border: 1px solid var(--paneel-rand);
 }
-.chip:hover, .sprong:hover, .zoomknoppen button:hover, .info-acties button:hover, .info-acties a:hover, #info-sluit:hover, .vg-acties button:hover, #vg-vouw:hover {
+.chip:hover, .sprong:hover, .zoomknoppen button:hover, .info-acties button:hover, .info-acties a:hover, #info-sluit:hover, .vg-acties button:hover, #vg-vouw:hover, .info-cats button:hover {
     color: var(--tekst); border-color: #3a3f4a;
 }
 .chip[aria-pressed="false"] { color: var(--gedempt); opacity: 0.55; }
@@ -102,3 +102,4 @@ kbd { background: var(--paneel); border: 1px solid var(--paneel-rand); color: va
 .vg-weg:hover { color: var(--tekst); background: var(--paneel); }
 #info-vergelijk[aria-pressed="true"], #vg-alleen[aria-pressed="true"] { color: var(--tekst); border-color: var(--tekst-zacht); }
 .paneel-voet { border-top: 1px solid var(--paneel-rand); }
+.info-cats-kop, .vg-cat, .r-cat-teken { color: var(--tekst-zacht); }

@@ -20,6 +20,9 @@ streepje onderaan de laag en verschijnt als je verder inzoomt.
 - **Vergelijken**: "+ Vergelijk" in het infopaneel zet tot 20 items samen in de laag Selectie. Het kaartje zegt of ze
   tegelijk bestonden, hoeveel tijd ertussen zat en hoe oud iemand was ("Einstein was 47 toen Marilyn Monroe werd
   geboren"). Deelbaar via de link (`#s=…`).
+- **Categorieën**: groepen zoals Amerikaanse presidenten, farao's of Nederlandse schilders, via zoeken of
+  "Hoort bij" in het infopaneel in één keer in de vergelijking. Bas kiest ze in `categorieen.txt`; het script
+  zoekt de leden op in Wikidata en Vital articles.
 - **Infopaneel** met datum, beschrijving en een samenvatting plus afbeelding van Wikipedia.
 - **Deeplinks**: `#i=albert-einstein&j=1837,1952`. `i` = het item, `j` = de jaartallen van de randen.
   Een link toont jaren later nog hetzelfde. Terug-knop werkt.

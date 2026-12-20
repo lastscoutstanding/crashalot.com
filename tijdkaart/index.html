@@ -57,6 +57,7 @@
             <h2 id="info-naam"></h2>
             <p id="info-datum"></p>
             <p id="info-tekst"></p>
+            <div id="info-cats" class="info-cats" hidden><span class="info-cats-kop" data-t="catKop">Hoort bij</span></div>
             <dl id="info-familie" class="info-familie" hidden></dl>
             <div id="info-wikipedia" class="info-wikipedia" hidden>
                 <img id="info-wiki-img" alt="" hidden>
@@ -87,7 +88,7 @@
         </aside>
         <aside id="vergelijking" class="vergelijking paneel" hidden aria-labelledby="vg-kop" aria-live="polite">
             <div class="paneel-kop sleep">
-                <h2 id="vg-kop">Vergelijking</h2>
+                <div class="vg-titel"><h2 id="vg-kop">Vergelijking</h2><p id="vg-cat" class="vg-cat" hidden></p></div>
                 <button id="vg-vouw" type="button" aria-expanded="true">−</button>
             </div>
             <div id="vg-tekst" class="paneel-midden"></div>

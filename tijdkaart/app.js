@@ -24,6 +24,8 @@
             inBeeld: (n, t) => `${n} van ${t} in beeld ›`,
             vergelijk: '+ Vergelijk', uitVergelijk: '− Uit vergelijking', vergelijkVol: (n) => `Vergelijking vol (${n})`,
             selLaag: (n) => `Selectie (${n})`, alleenSel: 'alleen selectie ›', alleLagenTerug: 'alle lagen ›',
+            catSoort: 'categorie', catKies: (naam, n) => `${naam} (${n}) in de vergelijking`,
+            catMeer: (n, tot) => `de ${n} belangrijkste van ${tot}`, catKop: 'Hoort bij',
             vgKop: (n) => `Vergelijking (${n})`, vgEen: 'Kies nog een item met + Vergelijk om ze naast elkaar te zien.',
             vgTegelijk: (n, mensen) => (n === 2 ? 'Tegelijk' : `Alle ${n} ${mensen ? 'leefden' : 'bestonden'} tegelijk`),
             vgNiet: (n) => (n === 2 ? 'Niet tegelijk' : `Niet alle ${n} tegelijk`),
@@ -75,6 +77,8 @@
             inBeeld: (n, t) => `${n} of ${t} in view ›`,
             vergelijk: '+ Compare', uitVergelijk: '− Remove from comparison', vergelijkVol: (n) => `Comparison full (${n})`,
             selLaag: (n) => `Selection (${n})`, alleenSel: 'selection only ›', alleLagenTerug: 'all layers ›',
+            catSoort: 'category', catKies: (naam, n) => `${naam} (${n}) into the comparison`,
+            catMeer: (n, tot) => `the ${n} most important of ${tot}`, catKop: 'Part of',
             vgKop: (n) => `Comparison (${n})`, vgEen: 'Pick another item with + Compare to see them side by side.',
             vgTegelijk: (n, mensen) => (n === 2 ? 'At the same time' : `All ${n} ${mensen ? 'lived' : 'existed'} at the same time`),
             vgNiet: (n) => (n === 2 ? 'Not at the same time' : `Not all ${n} at the same time`),
@@ -1018,6 +1022,19 @@
         const tekst = ds(it);
         $('#info-tekst').textContent = tekst || '';
         $('#info-tekst').hidden = !tekst;
+        // Categories this item belongs to: a click puts the whole group in the comparison.
+        const ic = $('#info-cats');
+        ic.querySelectorAll('button').forEach((b) => b.remove());
+        const cs = catsOf(it);
+        ic.hidden = !cs.length;
+        for (const c of cs) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = `+ ${catName(c)} (${c.members.length})`;
+            b.title = tx().catKies(catName(c), Math.min(c.members.length, MAX_PICKS));
+            b.addEventListener('click', () => pickCategory(c));
+            ic.append(b);
+        }
         const own = it.eigen || it.laag === FAM_LANE.id || !!it.fam;
         $('#info-wiki').hidden = own;
         $('#info-prive').hidden = !own;
@@ -1049,7 +1066,45 @@
         b.textContent = inIt ? tx().uitVergelijk : picks.length >= MAX_PICKS ? tx().vergelijkVol(MAX_PICKS) : tx().vergelijk;
         b.setAttribute('aria-pressed', String(inIt));
     }
-    function setPicks(list, fromHash) {
+    // ------------------------------------------------------------ categories
+    // categorieen.txt (names) + categorie-leden.txt (members' Wikidata ids, made by
+    // kandidaten.py --categorieen). A category puts its members in the comparison.
+    let CATS = [];
+    let byQid = new Map();     // Wikidata id -> item on the map now
+    let catNote = null;        // { cat, total } while the picks are that category
+    const catName = (c) => (taal === 'en' && c.naamEn) || c.naam;
+    function parseCats(namesText, membersText) {
+        const en = new Map();
+        for (const line of namesText.split(/\r?\n/)) {
+            const f = line.split('#')[0].split('|').map((x) => x.trim());
+            if (f.length >= 2 && f[0]) en.set(f[0], f[1]);
+        }
+        const out = [];
+        for (const line of membersText.split(/\r?\n/)) {
+            if (line.startsWith('#') || !line.includes('|')) continue;
+            const [naam, ids] = line.split('|').map((x) => x.trim());
+            if (!naam || !en.has(naam)) continue;   // no longer in categorieen.txt
+            out.push({ naam, naamEn: en.get(naam), slug: T.slug(naam), qids: new Set(ids.split(/\s+/).filter((q) => /^Q\d+$/.test(q))) });
+        }
+        return out;
+    }
+    function indexCats() {
+        byQid = new Map();
+        for (const it of items) if (it.qid && !byQid.has(it.qid)) byQid.set(it.qid, it);
+        for (const c of CATS) c.members = [...c.qids].map((q) => byQid.get(q)).filter(Boolean);
+    }
+    const catsOf = (it) => (it && it.qid ? CATS.filter((c) => c.members.length > 1 && c.qids.has(it.qid)) : []);
+    function pickCategory(c) {
+        // More than fit: the most important ones; at equal importance the file's order
+        // (most Wikipedia language versions first). Shown in time order.
+        const list = c.members.map((it, i) => ({ it, i })).sort((p, q) => q.it.belang - p.it.belang || p.i - q.i)
+            .slice(0, MAX_PICKS).map((x) => x.it);
+        setPicks(list.sort((p, q) => q.uS - p.uS), false, { cat: c, total: c.members.length });
+        zoomToPicks();
+    }
+
+    function setPicks(list, fromHash, note) {
+        catNote = note || null;
         picks = list.slice(0, MAX_PICKS);
         if (!picks.length) selOnly = false;
         SEL.naam = TEKSTEN.nl.selLaag(picks.length);
@@ -1091,6 +1146,9 @@
         cmp.hidden = !picks.length;
         if (!picks.length) return;
         $('#vg-kop').textContent = tx().vgKop(picks.length);
+        const cn = $('#vg-cat');
+        cn.hidden = !catNote;
+        if (catNote) cn.textContent = catName(catNote.cat) + (catNote.total > picks.length ? ` · ${tx().catMeer(picks.length, catNote.total)}` : '');
         const fold = $('#vg-vouw');
         fold.textContent = cmpFolded ? '+' : '−';
         fold.setAttribute('aria-label', cmpFolded ? tx().vgOpen : tx().vgVouw);
@@ -1255,6 +1313,7 @@
         items = [...baseItems, ...(extraOn ? extraItems : []), ...own];
         byLane = {};
         for (const it of items) (byLane[it.laag] = byLane[it.laag] || []).push(it);
+        indexCats();
         const present = new Set(items);
         if (picks.some((it) => !present.has(it))) { setPicks(picks.filter((it) => present.has(it)), true); scheduleHash(); }
         if (sel && !items.includes(sel)) {
@@ -1573,6 +1632,9 @@
             .sort((p, q2) => q2.s - p.s)
             .slice(0, 8)
             .map((m) => m.it);
+        const cats = CATS.filter((c) => c.members.length > 1
+            && (T.normalize(c.naam).includes(q) || T.normalize(c.naamEn || '').includes(q))).slice(0, 3);
+        matches = [...cats.map((cat) => ({ cat })), ...matches].slice(0, 9);
         active = matches.length ? 0 : -1;
         renderResults();
     }
@@ -1584,6 +1646,15 @@
             const li = document.createElement('li');
             li.setAttribute('role', 'option');
             li.setAttribute('aria-selected', String(i === active));
+            if (it.cat) {
+                li.className = 'r-cat';
+                li.innerHTML = '<span class="r-cat-teken" aria-hidden="true">▦</span><span class="r-naam"></span><span class="r-datum"></span>';
+                li.querySelector('.r-naam').textContent = catName(it.cat);
+                li.querySelector('.r-datum').textContent = `${tx().catSoort} · ${it.cat.members.length}`;
+                li.addEventListener('mousedown', (e) => { e.preventDefault(); pick(it); });
+                res.append(li);
+                return;
+            }
             li.style.setProperty('--stip', col.laag[it.laag]);
             li.innerHTML = '<span class="stip" aria-hidden="true"></span><span class="r-naam"></span><span class="r-datum"></span>';
             li.querySelector('.r-naam').textContent = nm(it);
@@ -1597,7 +1668,7 @@
         matches = [];
         renderResults();
         zoek.blur();
-        choose(it);
+        if (it.cat) pickCategory(it.cat); else choose(it);
     }
     zoek.addEventListener('input', search);
     zoek.addEventListener('keydown', (e) => {
@@ -1900,6 +1971,10 @@
         const parsed = T.parseData(text, baseLanes.map((l) => l.id));
         baseItems = parsed.items;
         extraItems = await loadExtra();
+        try {
+            const [names, members] = await Promise.all([loadText('categorieen.txt', ''), loadText('categorie-leden.txt', '')]);
+            CATS = parseCats(names, members);
+        } catch { CATS = []; }   // optional
         assignSlugs();
         eigen = load(EIGEN_KEY, null);
         // Also forgets saved hidden lanes that no longer exist; never hides everything.

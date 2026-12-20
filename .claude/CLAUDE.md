@@ -74,6 +74,7 @@ localStorage-keys:
 - Tegel op de homepage (`PROJECTEN` in `index.html`), status "Prototype", kleur oranje, niet in de nav.
 - Tijdas (21 december 2026): meeschuivend, `log10(t + c)` met `c` uit de linkerrand (`axis()`, `zoomView`, `dragView`, `fitView` in `tijd.js`). Tot 2000 jaar terug vrijwel lineair, wijder logaritmisch; minimap blijft logaritmisch. Bewuste eigenschappen: binnen één scroll-/knijpbeweging blijft het doel vast (anders glijdt een recent punt weg), dubbelklik zoomt door tot het punt weer onder de muis staat, in- en uitzoomen is niet symmetrisch. Proefpagina `tijdkaart/_proef/as.html` (niet gepubliceerd). Knijpen op iPhone getest door Bas: werkt.
 - Vergelijken: laag Selectie (`s=` in de link, max. 20), kaartje `#vergelijking`, band met duur van de overlap, haaklijnen met de afstand tussen buren die niet overlappen (`drawGaps`). De Selectie-baan krijgt altijd een rij per item (max. 6).
+- Categorieën (21 december 2026): `categorieen.txt` (Bas, regels als `P39=Q11696` of `va=People:Explorers`) → `kandidaten.py --categorieen` → `categorie-leden.txt` (gegenereerd, niet met de hand). Pagina vraagt niets aan Wikidata. Te vinden via zoeken en "Hoort bij" in het infopaneel; meer dan 20 leden: belang, dan taalversies. Beroepen via Vital articles, niet P106 (ruis).
 - Infopaneel en vergelijkingskaartje: versleepbaar aan de kop (vaste kop en knoppen, midden scrolt), op ≤ 700 px alleen verticaal; plek niet bewaard.
 
 ## Open punten
