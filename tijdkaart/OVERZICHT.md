@@ -5,8 +5,9 @@ De technische details staan in `README.md`. Bijwerken als er iets verandert. Sta
 
 ## De kaart in één alinea
 
-Een zoombare tijdlijn van de oerknal tot nu. De tijdas is logaritmisch: ver uitgezoomd is elke stap naar
-rechts tien keer dichter bij nu; ingezoomd wordt het vanzelf gewoon lineair. De items staan in lagen
+Een zoombare tijdlijn van de oerknal tot nu. De tijdas schuift mee met het zoomen: ver uitgezoomd is
+hij logaritmisch (elke stap naar rechts tien keer dichter bij nu), ingezoomd op de laatste paar duizend jaar
+lineair, zodat verhoudingen kloppen (Trump 1946–nu is ruim twee keer zo breed als Monroe 1926–1962). De items staan in lagen
 (Kosmos, Leven, Personen, …). Per laag krijgt het belangrijkste item de ruimte; wat niet past wordt een
 streepje onderaan de laag en verschijnt als je verder inzoomt.
 

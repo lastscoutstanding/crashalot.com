@@ -1,8 +1,9 @@
 // tijd.js: time model for Tijdkaart. No DOM dependencies.
 //
 // Internally every moment is "t": years before now (always > 0).
-// The map axis is u = log10(t). Zoomed out this is logarithmic (each step
-// right is ten times closer to now); zoomed in it becomes practically linear.
+// Positions are stored as u = log10(t). The screen axis is log10(t + c), with c
+// following the zoom (see axis()): wide views are logarithmic (each step right is
+// ten times closer to now), views of the last few thousand years are linear.
 (function (global) {
     'use strict';
 
@@ -27,14 +28,14 @@
             agoBn: 'miljard jaar geleden', agoM: 'miljoen jaar geleden', agoY: 'jaar geleden', agoD: 'dagen geleden',
             bn: 'miljard jaar', m: 'miljoen jaar', y: 'jaar', d: 'dagen',
             shortBn: 'mld jaar', shortM: 'mln jaar', era: 'jaartelling',
-            log: 'logaritmisch', linear: 'vrijwel lineair', aged: (n) => `werd ${n} jaar`, age: (n) => `${n} jaar`,
+            log: 'logaritmisch', semi: 'half-logaritmisch', linear: 'vrijwel lineair', aged: (n) => `werd ${n} jaar`, age: (n) => `${n} jaar`,
         },
         en: {
             locale: 'en-GB', bc: 'BC', ad: 'AD', ca: 'c. ', now: 'now', bigBang: 'Big Bang',
             agoBn: 'billion years ago', agoM: 'million years ago', agoY: 'years ago', agoD: 'days ago',
             bn: 'billion years', m: 'million years', y: 'years', d: 'days',
             shortBn: 'billion yrs', shortM: 'million yrs', era: 'AD 1',
-            log: 'logarithmic', linear: 'nearly linear', aged: (n) => `lived to ${n}`, age: (n) => `aged ${n}`,
+            log: 'logarithmic', semi: 'semi-logarithmic', linear: 'nearly linear', aged: (n) => `lived to ${n}`, age: (n) => `aged ${n}`,
         },
     };
     let W = WORDS.nl;
@@ -216,73 +217,121 @@
         return `${v} ${name}`;
     }
 
-    // Axis ticks for view [a (older, left), b (newer, right)] in u.
-    function ticks(a, b, px) {
-        const span = a - b;
-        const target = Math.max(2, Math.floor(px / 130));
-        const out = [];
-        if (span > 1.3 && Math.pow(10, a) < 12000) {
-            // Log scale over recent history: label calendar years, not "50 jaar".
-            const xOf = (u) => ((a - u) / span) * px;
-            const placed = [];
-            for (const st of [1000, 500, 100, 50, 10, 5]) {
-                const hOld = astroToHist(Math.floor(NOW - Math.pow(10, a)));
-                const hNew = astroToHist(Math.floor(NOW - Math.pow(10, b)));
-                for (let h = Math.ceil(hOld / st) * st; h <= hNew; h += st) {
-                    if (h === 0) continue;
-                    const t = NOW - histToAstro(h);
-                    if (t <= Math.pow(10, b)) continue;
-                    const x = xOf(Math.log10(t));
-                    if (placed.some((p) => Math.abs(p - x) < 110)) continue;
-                    placed.push(x);
-                    out.push({ u: Math.log10(t), label: formatYear(h) });
-                }
-            }
-            return out;
+    // ---- The screen axis ----
+    // x ~ log10(t + c). c depends on the left edge tL: up to LIN_T0 years back
+    // c = 10 tL (practically linear), further back it shrinks quickly, so wide
+    // views stay logarithmic as before.
+    const LIN_T0 = 2000;
+    function axisC(a) {
+        const tL = Math.pow(10, a);
+        return tL <= LIN_T0 ? 10 * tL : 10 * LIN_T0 * Math.pow(tL / LIN_T0, -1.5);
+    }
+    const w = (t, c) => Math.log10(t + c);
+    // Axis for view {a, b}: frac(u) = 0 at the left edge, 1 at the right edge.
+    function axis(a, b) {
+        const c = axisC(a);
+        const wL = w(Math.pow(10, a), c), wR = w(Math.pow(10, b), c), span = wL - wR;
+        return {
+            c,
+            frac: (u) => (wL - w(Math.pow(10, u), c)) / span,
+            uAt: (f) => Math.log10(Math.max(T_MIN, Math.pow(10, wL - f * span) - c)),
+        };
+    }
+    const toView = (tL, tR) => ({ a: Math.log10(tL), b: Math.log10(tR) });
+    // Zoom by factor around moment uc, ending with uc at fraction fx of the width.
+    // Magnify on the current axis, then let c settle on the new left edge.
+    function zoomView(v, uc, fx, factor) {
+        const c0 = axisC(v.a), ta = Math.pow(10, uc);
+        const wa = w(ta, c0), wL = w(Math.pow(10, v.a), c0), wR = w(Math.pow(10, v.b), c0);
+        let tL = Math.pow(10, wa + (wL - wa) * factor) - c0;
+        let tR = Math.pow(10, wa - (wa - wR) * factor) - c0;
+        for (let i = 0; i < 8 && tR >= T_MIN && tL <= T_MAX; i++) {
+            const c = axisC(Math.log10(tL));
+            const ws = w(tL, c) - w(tR, c), nL = w(ta, c) + fx * ws;
+            tL = Math.pow(10, nL) - c; tR = Math.pow(10, nL - ws) - c;
         }
-        if (span > 1.3) {
-            let step = 1;
-            while (span / step > target) step++;
-            const k0 = Math.ceil(b), k1 = Math.floor(a);
-            for (let k = k0; k <= k1; k++) {
-                if (k % step !== 0) continue;
-                out.push({ u: k, label: shortAgo(Math.pow(10, k)) });
-            }
-            if (span < target * 0.45) {
-                for (let k = Math.floor(b); k <= k1; k++) {
-                    for (const m of [2, 5]) {
-                        const u = k + Math.log10(m);
-                        if (u > b && u < a) out.push({ u, label: shortAgo(m * Math.pow(10, k)), minor: true });
-                    }
-                }
-            }
-            return out;
+        // Zooming out against an edge keeps that edge ("now" stays on the right).
+        return toView(Math.min(Math.max(tL, T_MIN * 2), T_MAX), Math.max(tR, T_MIN));
+    }
+    // Dragging: a pure shift on the axis of v0 (the view when the drag began), so
+    // dragging back returns exactly. Moment uc ends at fraction fx; leans on the edges.
+    function dragView(v0, uc, fx) {
+        const c = axisC(v0.a);
+        const ws = w(Math.pow(10, v0.a), c) - w(Math.pow(10, v0.b), c);
+        const nL = w(Math.pow(10, uc), c) + fx * ws;
+        let tL = Math.pow(10, nL) - c, tR = Math.pow(10, nL - ws) - c;
+        if (tR < T_MIN) { tR = T_MIN; tL = Math.pow(10, w(T_MIN, c) + ws) - c; }
+        if (tL > T_MAX) { tL = T_MAX; tR = Math.max(T_MIN, Math.pow(10, w(T_MAX, c) - ws) - c); }
+        return toView(tL, tR);
+    }
+    // View in which [uOld, uNew] fills the width minus a margin of pad on each side
+    // (only on the left when it reaches now).
+    function fitView(uOld, uNew, pad = 0.05) {
+        const tO = Math.pow(10, uOld), tN = Math.pow(10, uNew);
+        let tL = tO * 1.2, tR = tN;
+        for (let i = 0; i < 12; i++) {
+            const c = axisC(Math.log10(tL));
+            const wO = w(tO, c), wN = w(tN, c);
+            const ws = (wO - wN) / (1 - 2 * pad);
+            let nL = wO + pad * ws, nR = wN - pad * ws;
+            if (Math.pow(10, nR) - c < T_MIN) { nR = w(T_MIN, c); nL = (wO - pad * nR) / (1 - pad); }
+            tL = Math.pow(10, nL) - c; tR = Math.max(T_MIN, Math.pow(10, nR) - c);
         }
-        const tOld = Math.pow(10, a), tNew = Math.pow(10, b);
-        if (tOld < 30000) {
-            // Calendar years, in historical numbering so ticks land on 500 v.Chr., 0, 500 ...
-            const aOld = NOW - tOld, aNew = NOW - tNew;
-            const step = Math.max(1, niceStep((aNew - aOld) / target));
-            const hOld = astroToHist(Math.floor(aOld)), hNew = astroToHist(Math.floor(aNew));
-            for (let h = Math.ceil(hOld / step) * step; h <= hNew; h += step) {
-                const hh = h === 0 ? 1 : h;
-                const t = NOW - histToAstro(hh);
-                if (t <= 0) continue;
-                out.push({ u: Math.log10(t), label: h === 0 ? W.era : formatYear(hh) });
-            }
-            return out;
-        }
-        const step = niceStep((tOld - tNew) / target);
-        for (let t = Math.ceil(tNew / step) * step; t <= tOld; t += step) {
-            out.push({ u: Math.log10(t), label: shortAgo(t, step) });
-        }
-        return out;
+        return toView(Math.min(tL, T_MAX), tR);
     }
 
-    // Human readable description of the visible range.
+    // Axis ticks for view [a (older, left), b (newer, right)] in u: candidates in
+    // order of roundness, each placed only where it keeps its distance.
+    function ticks(a, b, px) {
+        const ax = axis(a, b);
+        const tOld = Math.pow(10, a), tNew = Math.pow(10, b);
+        const out = [], placed = [];
+        const GAP = 104;
+        const add = (t, label, minor) => {
+            if (!(t < tOld && t > tNew)) return;
+            const u = Math.log10(t), x = ax.frac(u) * px;
+            if (x < 24 || x > px - 24 || placed.some((p) => Math.abs(p - x) < GAP)) return;
+            placed.push(x);
+            out.push(minor ? { u, label, minor } : { u, label });
+        };
+        const CAL = 12000;   // closer than this: calendar years
+        const curved = (tOld + ax.c) / (tNew + ax.c) > 20;
+        if (tOld > CAL) {
+            const deep = (t) => t >= CAL;
+            const k1 = Math.floor(a), k0 = Math.max(Math.ceil(b), 4);
+            for (let k = k1; k >= k0; k--) add(Math.pow(10, k), shortAgo(Math.pow(10, k)));
+            if (!curved) {
+                // Practically linear deep time (e.g. 66 to 60 Ma): round steps.
+                const step = niceStep((tOld - Math.max(tNew, CAL)) / Math.max(2, px / 130));
+                for (let t = Math.ceil(Math.max(tNew, CAL) / step) * step; t < tOld; t += step) if (deep(t)) add(t, shortAgo(t, step));
+            }
+            for (let k = k1; k >= k0 - 1; k--) for (const m of [5, 2]) {
+                const t = m * Math.pow(10, k);
+                if (deep(t)) add(t, shortAgo(t), true);
+            }
+        }
+        if (tNew < CAL) {
+            // Calendar years, historical numbering (no year 0): coarse steps first,
+            // each step dividing the one before.
+            const hOld = astroToHist(Math.floor(NOW - Math.min(tOld, CAL)));
+            const hNew = astroToHist(Math.floor(NOW - tNew));
+            for (const st of [1000, 500, 100, 50, 10, 5, 1]) {
+                if ((hNew - hOld) / st > 400) continue;
+                for (let h = Math.ceil(hOld / st) * st; h <= hNew; h += st) {
+                    const hh = h === 0 ? 1 : h;
+                    add(NOW - histToAstro(hh), h === 0 ? W.era : formatYear(hh));
+                }
+            }
+        }
+        return out.sort((p, q) => q.u - p.u);
+    }
+
+    // Human readable description of the visible range. The kind compares how many
+    // pixels a year gets at the right edge with the left edge.
     function describeRange(a, b) {
         const tOld = Math.pow(10, a), tNew = Math.pow(10, b);
-        const kind = a - b > 1.3 ? W.log : W.linear;
+        const c = axisC(a), r = (tOld + c) / (tNew + c);
+        const kind = r < 1.6 ? W.linear : r < 30 ? W.semi : W.log;
         const end = (t) => {
             if (t <= 0.2) return W.now;
             if (t >= 13.8e9) return W.bigBang;
@@ -571,6 +620,7 @@
     global.Tijd = {
         NOW, T_MIN, T_MAX, U_MIN, U_MAX,
         parseToken, parseLanes, parseData, parseTranslations, ticks, describeRange, duration, tokenToU,
+        axis, zoomView, dragView, fitView,
         compare, formatSpan,
         formatYear, formatAgo, label, agoYears, normalize, slug, setLang,
         parseGedcomDate, gedcomToken, formatDate, parseGedcom, relatives, kinship, familyItems,

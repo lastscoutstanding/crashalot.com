@@ -19,7 +19,7 @@
             zoomIn: 'Inzoomen', zoomUit: 'Uitzoomen', sluit: 'Sluiten',
             mini: 'Overzicht van de hele tijdlijn; klik om erheen te gaan',
             voet1: 'Scroll of knijp om te zoomen · sleep om te schuiven · klik voor details · <kbd>/</kbd> zoeken · <kbd>0</kbd> hele tijdlijn',
-            voet2: 'Logaritmische tijdas: ver uitgezoomd is elke stap naar rechts tien keer dichter bij nu.',
+            voet2: 'Meeschuivende tijdas: ver uitgezoomd is elke stap naar rechts tien keer dichter bij nu; ingezoomd op de laatste paar duizend jaar is hij lineair.',
             aantal: (n) => `${n} items`,
             inBeeld: (n, t) => `${n} van ${t} in beeld ›`,
             vergelijk: '+ Vergelijk', uitVergelijk: '− Uit vergelijking', vergelijkVol: (n) => `Vergelijking vol (${n})`,
@@ -70,7 +70,7 @@
             zoomIn: 'Zoom in', zoomUit: 'Zoom out', sluit: 'Close',
             mini: 'Overview of the whole timeline; click to go there',
             voet1: 'Scroll or pinch to zoom · drag to pan · click for details · <kbd>/</kbd> search · <kbd>0</kbd> whole timeline',
-            voet2: 'Logarithmic time axis: zoomed out, each step to the right is ten times closer to now.',
+            voet2: 'Adaptive time axis: zoomed out, each step to the right is ten times closer to now; zoomed in on the last few thousand years it is linear.',
             aantal: (n) => `${n} items`,
             inBeeld: (n, t) => `${n} of ${t} in view ›`,
             vergelijk: '+ Compare', uitVergelijk: '− Remove from comparison', vergelijkVol: (n) => `Comparison full (${n})`,
@@ -234,8 +234,11 @@
     }
 
     // ------------------------------------------------------------ view math
-    const X = (u) => ((view.a - u) / (view.a - view.b)) * W;
-    const U = (x) => view.a - (x / W) * (view.a - view.b);
+    // Screen axis log10(t + c), c following the zoom (T.axis); cached per view.
+    let axKey = '', ax = null;
+    const axNow = () => { const k = `${view.a},${view.b}`; if (k !== axKey) { axKey = k; ax = T.axis(view.a, view.b); } return ax; };
+    const X = (u) => axNow().frac(u) * W;
+    const U = (x) => axNow().uAt(x / W);
     const MX = (u) => ((T.U_MAX - u) / (T.U_MAX - T.U_MIN)) * MW;
     const MU = (x) => T.U_MAX - (x / MW) * (T.U_MAX - T.U_MIN);
 
@@ -258,13 +261,19 @@
         view.a = c.a; view.b = c.b;
         changed();
     }
+    // While zooming in one go (wheel ticks or key presses close together, pointer
+    // in the same place), the moment aimed at stays fixed. Otherwise it would slip:
+    // as the axis turns linear, recent moments first move to the right, and each
+    // tick would then pick an older moment under the pointer.
+    let zoomAim = null;
     function zoomAt(x, factor) {
-        const uc = U(x);
-        setView({ a: uc + (view.a - uc) * factor, b: uc + (view.b - uc) * factor });
+        const now = performance.now();
+        if (!zoomAim || Math.abs(zoomAim.x - x) > 6 || now - zoomAim.t > 400) zoomAim = { x, u: U(x) };
+        zoomAim.t = now;
+        setView(T.zoomView(view, zoomAim.u, x / W, factor));
     }
     function panBy(dx) {
-        const du = (dx / W) * (view.a - view.b);
-        setView({ a: view.a + du, b: view.b + du });
+        setView(T.dragView(view, U(W / 2), (W / 2 + dx) / W));
     }
     function animateTo(target, ms = 650) {
         const from = { a: view.a, b: view.b };
@@ -281,16 +290,13 @@
         };
         requestAnimationFrame(step);
     }
+    // Margins are measured on the screen axis (fitView), so they look the same
+    // whether the view ends up linear or logarithmic.
     function presetView(p) {
-        const a = T.tokenToU(p.van), b = T.tokenToU(p.tot);
-        const pad = (a - b) * (p.pad ?? 0.03);
-        return { a: a + pad, b: p.tot === 'nu' ? b : b - pad };
+        return T.fitView(T.tokenToU(p.van), T.tokenToU(p.tot), p.pad ?? 0.03);
     }
     function itemView(it) {
-        if (it.end && it.uS - it.uE > 1e-6) {
-            const pad = (it.uS - it.uE) * 0.15;
-            return { a: it.uS + pad, b: it.uE - pad };
-        }
+        if (it.end && it.uS - it.uE > 1e-6) return T.fitView(it.uS, it.uE, 0.12);
         return { a: it.uS + 0.08, b: it.uS - 0.08 };
     }
 
@@ -995,8 +1001,7 @@
     }
     function picksView() {
         const a = Math.max(...picks.map((it) => it.uS)), b = Math.min(...picks.map((it) => it.uE));
-        const pad = Math.max(0.01, (a - b) * 0.08);
-        return clamp({ a: a + pad, b: b - pad });
+        return clamp(a - b > 1e-6 ? T.fitView(a, b, 0.07) : { a: a + 0.08, b: b - 0.08 });
     }
     function zoomToPicks() { if (picks.length) animateTo(picksView()); }
     const dlFor = (it) => (it.fam ? T.formatDate : T.label);
@@ -1564,7 +1569,7 @@
         anim = null;
         const pts = [...pointers.values()];
         if (pts.length === 1) {
-            gesture = { kind: 'pan', x0: pts[0].x, y0: pts[0].y, v0: { ...view }, sy0: scrollY, moved: false };
+            gesture = { kind: 'pan', x0: pts[0].x, y0: pts[0].y, v0: { ...view }, uc: U(pts[0].x), sy0: scrollY, moved: false };
             revealSel = false;
         } else if (pts.length === 2) {
             const cx = (pts[0].x + pts[1].x) / 2;
@@ -1590,19 +1595,14 @@
             if (Math.abs(dx) > 3 || Math.abs(p.y - gesture.y0) > 3) gesture.moved = true;
             if (gesture.moved) {
                 canvas.style.cursor = 'grabbing';
-                const du = (dx / W) * (gesture.v0.a - gesture.v0.b);
                 if (singleLane()) scrollY = gesture.sy0 - (p.y - gesture.y0);   // clamped in drawLane
-                setView({ a: gesture.v0.a + du, b: gesture.v0.b + du });
+                setView(T.dragView(gesture.v0, gesture.uc, p.x / W));
             }
         } else if (gesture.kind === 'pinch' && pts.length >= 2) {
             const d = Math.abs(pts[0].x - pts[1].x) || 1;
             const cx = (pts[0].x + pts[1].x) / 2;
-            const f = gesture.d0 / d;
-            const v0 = gesture.v0;
-            let a = gesture.uc + (v0.a - gesture.uc) * f;
-            let b = gesture.uc + (v0.b - gesture.uc) * f;
-            const du = ((cx - gesture.cx0) / W) * (a - b);
-            setView({ a: a + du, b: b + du });
+            // The moment that was under the fingers stays under their middle.
+            setView(T.zoomView(gesture.v0, gesture.uc, cx / W, gesture.d0 / d));
         }
     });
     function endPointer(e) {
@@ -1618,7 +1618,7 @@
         if (pointers.size === 0) { gesture = null; canvas.style.cursor = hover ? 'pointer' : 'grab'; }
         else if (pointers.size === 1) {
             const q = [...pointers.values()][0];
-            gesture = { kind: 'pan', x0: q.x, y0: q.y, v0: { ...view }, sy0: scrollY, moved: true };
+            gesture = { kind: 'pan', x0: q.x, y0: q.y, v0: { ...view }, uc: U(q.x), sy0: scrollY, moved: true };
         }
     }
     canvas.addEventListener('pointerup', endPointer);
@@ -1636,17 +1636,22 @@
     canvas.addEventListener('dblclick', (e) => {
         const p = localXY(e, canvas);
         if (hitAt(p.x, p.y)) return;
-        const uc = U(p.x);
-        animateTo({ a: uc + (view.a - uc) * 0.35, b: uc + (view.b - uc) * 0.35 }, 450);
+        // Zoom in about three times, and further while the moment clicked on is not
+        // yet back under the pointer (in the change from logarithmic to linear).
+        const uc = U(p.x), fx = p.x / W;
+        let v = view;
+        for (let i = 0; i < 60; i++) {
+            v = T.zoomView(v, uc, fx, Math.pow(0.35, 1 / 8));
+            if (i >= 7 && Math.abs(T.axis(v.a, v.b).frac(uc) - fx) * W < 3) break;
+        }
+        animateTo(v, 450);
     });
 
     // Minimap: click or drag to move the view
     let miniDrag = false;
     function miniMove(e) {
         const { x } = localXY(e, mini);
-        const span = view.a - view.b;
-        const u = MU(x);
-        setView({ a: u + span / 2, b: u - span / 2 });
+        setView(T.dragView(view, MU(x), 0.5));   // that moment in the middle, same zoom
     }
     mini.addEventListener('pointerdown', (e) => { miniDrag = true; mini.setPointerCapture(e.pointerId); miniMove(e); });
     mini.addEventListener('pointermove', (e) => { if (miniDrag) miniMove(e); });

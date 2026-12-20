@@ -19,8 +19,20 @@ Overzicht in gewone taal (wie doet wat, hoe items gekozen worden): `OVERZICHT.md
 
 ## Hoe het werkt
 
-- Intern is elk moment `t` = jaren geleden. De as is `u = log10(t)`. Ver uitgezoomd is dat logaritmisch
-  (elke stap naar rechts is tien keer dichter bij nu); ingezoomd wordt het vanzelf vrijwel lineair.
+- Intern is elk moment `t` = jaren geleden, opgeslagen als `u = log10(t)`; het beeld is `{a, b}` in u.
+- Meeschuivende tijdas (`axis()` in `tijd.js`): op het scherm staat `log10(t + c)`, met `c` afhankelijk van
+  de linkerrand `tL`. Tot 2000 jaar terug (`LIN_T0`) is `c = 10·tL`, dus vrijwel lineair: 1946–nu is dan echt
+  ruim twee keer zo breed als 1926–1962. Verder terug krimpt `c` snel (`∝ tL^-1,5`), zodat brede beelden
+  logaritmisch blijven zoals vroeger (elke stap naar rechts tien keer dichter bij nu). De minimap blijft
+  zuiver logaritmisch. Proefpagina met de oude en nieuwe as onder elkaar: `_proef/as.html` (niet gepubliceerd).
+- Zoomen (`zoomView`): vergroten op de huidige as rond het punt onder de muis, daarna `c` laten meeschuiven.
+  Binnen één scroll- of knijpbeweging blijft het doel vast (`zoomAim`); anders zou een recent punt tijdens de
+  overgang naar lineair onder de muis wegglijden. Dubbelklik zoomt door tot het aangeklikte punt weer onder de
+  muis staat. Eigenschap: in- en uitzoomen is niet symmetrisch, en uitzoomen vanuit recente tijd kost meer
+  stappen; "Hele tijdlijn" en `0` blijven de snelle weg terug.
+- Slepen (`dragView`): een zuivere verschuiving op de as van het moment dat je begon, dus terugslepen komt
+  precies terug; onder de vinger kan het beeld een paar pixels glijden.
+- Inpassen van een item, selectie of sprong (`fitView`): de marge telt op de schermas.
   Zoomen en schuiven gebeuren in `u`. Grenzen: ~18 dagen geleden (rechts) tot 20 miljard jaar (links),
   en nooit smaller dan ~3 jaar (de data heeft jaarprecisie).
 - Detailniveau zoals bij kaarttegels: per laag worden items gesorteerd op belang en daarna op breedte,
