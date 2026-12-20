@@ -2,6 +2,7 @@
 
 Zoom door de geschiedenis van alles, van de oerknal tot nu, zoals je door een kaart zoomt.
 Live op crashalot.com/tijdkaart/. Vanilla HTML/CSS/JS, geen build-stap.
+Overzicht in gewone taal (wie doet wat, hoe items gekozen worden): `OVERZICHT.md`.
 
 ## Bestanden
 
