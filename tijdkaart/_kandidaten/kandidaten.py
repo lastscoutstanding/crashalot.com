@@ -79,6 +79,9 @@ def get(base, params):
             wait = int(e.headers.get('Retry-After') or 30)
             print(f'  HTTP {e.code}, wacht {wait} s', file=sys.stderr, flush=True)
             time.sleep(wait + 2)
+        except (TimeoutError, OSError) as e:   # socket.timeout, dropped connection
+            print(f'  {type(e).__name__}, wacht 30 s', file=sys.stderr, flush=True)
+            time.sleep(30)
     raise RuntimeError('te vaak afgewezen; probeer het later opnieuw')
 
 
@@ -291,6 +294,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('thema', nargs='?', default='', help='deelpagina van Vital articles, bijv. History')
     ap.add_argument('--niveau', type=int, default=4, choices=(3, 4, 5))
+    ap.add_argument('--sectie', default='', help='alleen secties waarvan het kopje dit bevat, bijv. Music (meerdere: komma)')
+    ap.add_argument('--zonder', default='', help='alle secties behalve die waarvan het kopje dit bevat (meerdere: komma)')
     ap.add_argument('--extra', action='store_true',
                     help='schrijf alle veilige kandidaten naar tijdkaart/extra/<thema>.txt (automatische lijst)')
     ap.add_argument('--max', type=int, default=150, help='hoeveel kandidaten (meeste taalversies eerst); 0 = alle')
@@ -311,6 +316,18 @@ def main():
     print(f'{title}: {len(rows)} artikelen', file=sys.stderr)
     if norm(title) != norm(asked.replace('/Level/', '/Level ')):
         print(f'Let op: {asked} verwijst door naar {title}; de lijst gaat over die pagina.', file=sys.stderr)
+    # Only (or all but) the sections whose heading contains the given text, e.g. Music in Arts.
+    # Comma-separated: --zonder Astronomy,Chemistry.
+    keep = [w.strip().lower() for w in args.sectie.split(',') if w.strip()]
+    drop = [w.strip().lower() for w in args.zonder.split(',') if w.strip()]
+    if keep:
+        rows = [r for r in rows if any(w in r[0].lower() for w in keep)]
+    if drop:
+        rows = [r for r in rows if not any(w in r[0].lower() for w in drop)]
+    if args.sectie or args.zonder:
+        print(f'  na sectiefilter: {len(rows)} artikelen', file=sys.stderr)
+        if not rows:
+            raise SystemExit('Geen artikelen in die sectie; kijk naar de kopjes op de Wikipedia-pagina.')
     qids = resolve_titles([t for _, t in rows])
     cache = fetch_entities(list(qids.values()) + list(have_q), load_cache())
     for k in items:
@@ -424,7 +441,12 @@ def main():
                       'flags': flags})
 
     # Named after the page actually read (a theme may redirect to its parent).
-    slug = re.sub(r'[^a-z0-9]+', '-', norm(page or f'niveau-{args.niveau}')).strip('-')
+    naam = page or f'niveau-{args.niveau}'
+    if args.sectie:
+        naam += f' {args.sectie}'
+    if args.zonder:
+        naam += f' zonder {args.zonder}'
+    slug = re.sub(r'[^a-z0-9]+', '-', norm(naam)).strip('-')
     if args.extra:
         write_extra(slug, title, cands, lanes)
         return
