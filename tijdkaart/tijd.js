@@ -287,10 +287,10 @@
         const tOld = Math.pow(10, a), tNew = Math.pow(10, b);
         const out = [], placed = [];
         const GAP = 104;
-        const add = (t, label, minor) => {
+        const add = (t, label, minor, gap = GAP) => {
             if (!(t < tOld && t > tNew)) return;
             const u = Math.log10(t), x = ax.frac(u) * px;
-            if (x < 24 || x > px - 24 || placed.some((p) => Math.abs(p - x) < GAP)) return;
+            if (x < 24 || x > px - 24 || placed.some((p) => Math.abs(p - x) < gap)) return;
             placed.push(x);
             out.push(minor ? { u, label, minor } : { u, label });
         };
@@ -311,15 +311,28 @@
             }
         }
         if (tNew < CAL) {
-            // Calendar years, historical numbering (no year 0): coarse steps first,
-            // each step dividing the one before.
+            // Calendar years, historical numbering (no year 0).
             const hOld = astroToHist(Math.floor(NOW - Math.min(tOld, CAL)));
             const hNew = astroToHist(Math.floor(NOW - tNew));
-            for (const st of [1000, 500, 100, 50, 10, 5, 1]) {
-                if ((hNew - hOld) / st > 400) continue;
-                for (let h = Math.ceil(hOld / st) * st; h <= hNew; h += st) {
-                    const hh = h === 0 ? 1 : h;
-                    add(NOW - histToAstro(hh), h === 0 ? W.era : formatYear(hh));
+            const tH = (h) => NOW - histToAstro(h === 0 ? 1 : h);
+            const xH = (h) => ax.frac(Math.log10(Math.max(tH(h), T_MIN))) * px;
+            const label = (h) => (h === 0 ? W.era : formatYear(h));
+            const tFrom = Math.min(tOld, CAL);
+            if ((tFrom + ax.c) / (tNew + ax.c) < 3) {
+                // Practically linear: one even step, as on a normal time line.
+                const step = Math.max(1, niceStep((hNew - hOld) / Math.max(2, px / 130)));
+                for (let h = Math.ceil(hOld / step) * step; h <= hNew; h += step) add(tH(h), label(h), false, 0);
+            } else {
+                // Curved: coarse steps first; a finer step only where it fits evenly
+                // (its neighbours at that step keep their distance).
+                for (const st of [10000, 5000, 1000, 500, 100, 50, 10, 5, 1]) {
+                    if ((hNew - hOld) / st > 400) continue;
+                    for (let h = Math.ceil(hOld / st) * st; h <= hNew; h += st) {
+                        const x = xH(h);
+                        if (Math.abs(x - xH(h - st)) < GAP * 0.8 || Math.abs(xH(h + st) - x) < GAP * 0.8) continue;
+                        if (placed.some((p) => Math.abs(p - x) < 1)) continue;   // there already from a coarser step
+                        add(tH(h), label(h), false, GAP * 0.6);
+                    }
                 }
             }
         }
