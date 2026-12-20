@@ -1,6 +1,8 @@
 /* app.css: layout only. Colours live in theme.css. */
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
+/* No double-tap zoom on controls (iOS): quick taps on + or a chip stay taps. Pinch still zooms. */
+button, a, input, select, label, .chip, .sprong { touch-action: manipulation; }
 body {
     display: flex; flex-direction: column;
     font-family: "Instrument Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
@@ -169,6 +171,8 @@ kbd { font: inherit; font-size: 11px; padding: 0 4px; border-radius: 4px; }
     .bereik { margin-left: 0; width: 100%; font-size: 12px; }
     .voet { padding: 6px 12px 8px; }
     .voet span:last-child { display: none; }
+    /* iOS Safari zooms into a field with text under 16px and does not zoom back. */
+    #zoek { font-size: 16px; }
     /* Small screens: the info panel and the comparison card would cover the whole map. */
     .kaart-wrap:has(#info:not([hidden])) .vergelijking { display: none; }
 }
