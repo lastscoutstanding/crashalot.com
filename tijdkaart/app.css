@@ -98,7 +98,7 @@ button { font: inherit; cursor: pointer; }
 }
 .info-bron { margin: 10px 0 0; font-size: 11px; }
 #info-qid { margin-left: 6px; }
-.info-acties { display: flex; gap: 8px; }
+.info-acties { display: flex; flex-wrap: wrap; gap: 8px; }
 .info-acties button, .info-acties a {
     padding: 6px 10px; border-radius: 8px; font-size: 13px; text-decoration: none;
 }
@@ -116,6 +116,31 @@ button { font: inherit; cursor: pointer; }
 .eigen-ik { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 13px; }
 .eigen-ik select { flex: 1; min-width: 0; padding: 4px 6px; border-radius: 6px; font: inherit; }
 .chip-eigen { border-style: dashed; }
+
+/* comparison card (selection lane), bottom left over the map */
+.vergelijking {
+    position: absolute; z-index: 9; left: 12px; bottom: 12px;
+    width: min(330px, calc(100% - 70px)); max-height: 45%; overflow-y: auto;
+    padding: 10px 14px 12px; border-radius: 12px;
+}
+.vergelijking[hidden] { display: none; }
+.vg-balk { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.vg-balk h2 { margin: 0; font-size: 14px; font-weight: 600; }
+#vg-vouw { width: 26px; height: 26px; border-radius: 6px; font-size: 15px; line-height: 1; }
+.vergelijking.gevouwen { padding-bottom: 10px; }
+.vergelijking.gevouwen .vg-inhoud { display: none; }
+#vg-tekst { font-size: 13px; line-height: 1.45; }
+#vg-tekst p { margin: 4px 0 0; }
+.vg-regel { font-size: 12px; }
+.vg-kern { font-weight: 600; }
+.vg-volgorde { list-style: none; margin: 6px 0 0; padding: 0; }
+.vg-volgorde li { display: flex; align-items: baseline; gap: 6px; margin: 2px 0; }
+.vg-volgorde .stip { flex: none; width: 7px; height: 7px; border-radius: 50%; align-self: center; }
+.vg-volgorde .vg-tussen { padding-left: 13px; font-size: 12px; }
+.vg-naam { padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.vg-weg { margin-left: auto; flex: none; width: 22px; height: 22px; border-radius: 6px; border: 0; background: none; font-size: 14px; line-height: 1; cursor: pointer; }
+.vg-acties { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.vg-acties button { padding: 5px 9px; border-radius: 8px; font-size: 12px; }
 
 .melding {
     position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
@@ -144,4 +169,6 @@ kbd { font: inherit; font-size: 11px; padding: 0 4px; border-radius: 4px; }
     .bereik { margin-left: 0; width: 100%; font-size: 12px; }
     .voet { padding: 6px 12px 8px; }
     .voet span:last-child { display: none; }
+    /* Small screens: the info panel and the comparison card would cover the whole map. */
+    .kaart-wrap:has(#info:not([hidden])) .vergelijking { display: none; }
 }

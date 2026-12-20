@@ -504,6 +504,65 @@
     }
 
     // Convert a preset token ('66Ma', '1453', 'nu') to u.
+    // ------------------------------------------------------------ comparing items
+    // Years ago of an item's start and end (a point ends where it starts; "nu" = 0).
+    function span(it) {
+        const a = it.start.t;
+        return { a, b: it.end ? (it.end.now ? 0 : it.end.t) : a };
+    }
+    // A length of time: "29 jaar", "2,34 miljoen jaar"; '' below half a year.
+    function formatSpan(d) {
+        if (d < 0.5) return '';
+        if (d >= 1e9) return `${fmt3.format(d / 1e9)} ${W.bn}`;
+        if (d >= 1e6) return `${fmt3.format(d / 1e6)} ${W.m}`;
+        return `${fmtInt.format(Math.round(d))} ${W.y}`;
+    }
+    const isPerson = (it) => it.laag === 'personen' || !!(it.fam && it.fam.soort === 'persoon');
+    // Relations between selected items (no text, the page words them).
+    //   order:  items oldest first, with the relation to the next one
+    //           ({ over: years at the same time } or { gap: years in between })
+    //   common: the stretch all of them share ({ from, to }: the items whose
+    //           start and end bound it), or null
+    //   pairs:  every pair that overlaps, longest overlap first
+    //   ages:   a person's age at the start of another item in their lifetime
+    function compare(list) {
+        const s = list.map((it) => ({ it, ...span(it) })).sort((p, q) => q.a - p.a || q.b - p.b);
+        const rel = (p, q) => {
+            const o = Math.min(p.a, q.a) - Math.max(p.b, q.b);
+            return o >= 0 ? { over: o } : { gap: -o };
+        };
+        const order = s.map((x, i) => ({ it: x.it, next: i < s.length - 1 ? rel(x, s[i + 1]) : null }));
+        let common = null;
+        if (s.length > 1) {
+            const from = s.reduce((m, x) => (x.a < m.a ? x : m));   // latest start
+            const to = s.reduce((m, x) => (x.b > m.b ? x : m));     // earliest end
+            if (from.a >= to.b) common = { from: from.it, to: to.it, years: from.a - to.b };
+        }
+        const pairs = [];
+        for (let i = 0; i < s.length; i++) {
+            for (let j = i + 1; j < s.length; j++) {
+                const r = rel(s[i], s[j]);
+                if (r.over !== undefined) pairs.push({ p: s[i].it, q: s[j].it, years: r.over });
+            }
+        }
+        pairs.sort((x, y) => y.years - x.years);
+        const ages = [];
+        for (const p of s) {
+            if (!isPerson(p.it)) continue;
+            for (const q of s) {
+                if (q === p || q.a > p.a || q.a < p.b) continue;
+                // Calendar years only: ages in deep time mean nothing.
+                const exact = p.it.fam && q.it.fam;
+                if (!exact && (p.it.start.year === undefined || q.it.start.year === undefined)) continue;
+                const age = exact ? Math.floor(p.a - q.a) : Math.round(p.a - q.a);
+                if (q.it === p.it || age < 0) continue;
+                ages.push({ person: p.it, other: q.it, age, born: isPerson(q.it), ca: !!(p.it.start.ca || q.it.start.ca) });
+            }
+        }
+        ages.sort((x, y) => y.other.start.t - x.other.start.t);   // in time order
+        return { order, common, pairs, ages, people: list.every(isPerson) };
+    }
+
     function tokenToU(tok) {
         const p = parseToken(tok);
         return Math.log10(Math.max(p.now ? T_MIN : p.t, T_MIN));
@@ -512,6 +571,7 @@
     global.Tijd = {
         NOW, T_MIN, T_MAX, U_MIN, U_MAX,
         parseToken, parseLanes, parseData, parseTranslations, ticks, describeRange, duration, tokenToU,
+        compare, formatSpan,
         formatYear, formatAgo, label, agoYears, normalize, slug, setLang,
         parseGedcomDate, gedcomToken, formatDate, parseGedcom, relatives, kinship, familyItems,
     };

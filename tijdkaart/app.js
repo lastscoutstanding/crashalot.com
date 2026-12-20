@@ -22,6 +22,17 @@
             voet2: 'Logaritmische tijdas: ver uitgezoomd is elke stap naar rechts tien keer dichter bij nu.',
             aantal: (n) => `${n} items`,
             inBeeld: (n, t) => `${n} van ${t} in beeld ›`,
+            vergelijk: '+ Vergelijk', uitVergelijk: '− Uit vergelijking', vergelijkVol: (n) => `Vergelijking vol (${n})`,
+            selLaag: (n) => `Selectie (${n})`, alleenSel: 'alleen selectie ›', alleLagenTerug: 'alle lagen ›',
+            vgKop: (n) => `Vergelijking (${n})`, vgEen: 'Kies nog een item met + Vergelijk om ze naast elkaar te zien.',
+            vgTegelijk: (n, mensen) => (n === 2 ? 'Tegelijk' : `Alle ${n} ${mensen ? 'leefden' : 'bestonden'} tegelijk`),
+            vgNiet: (n) => (n === 2 ? 'Niet tegelijk' : `Niet alle ${n} tegelijk`),
+            vgPaar: (a, b, d) => `${a} en ${b}: ${d ? `${d} ` : ''}tegelijk`,
+            vgTussen: (d) => `${d} ertussen`, vgSamen: (d) => (d ? `${d} tegelijk` : 'tegelijk'),
+            vgGeboren: (p, n, q) => `${p} was ${n} toen ${q} werd geboren`,
+            vgBij: (p, n, q, j) => `${p} was ${n} bij ${q} (${j})`,
+            vgZoom: 'Zoom op selectie', vgWis: 'Wissen', vgAlleen: 'Alleen selectie', vgAlles: 'Alle lagen',
+            ca: 'ca. ', kort: 'minder dan een jaar', vgVouw: 'Inklappen', vgOpen: 'Uitklappen', vgWeg: 'Uit vergelijking halen', tegelijkBand: (r) => `tegelijk ${r}`,
             schuif: (t) => `${t} items · sleep omhoog of omlaag`,
             alleLagen: 'Alle lagen', alleen: 'Alleen deze laag tonen', weg: 'Laag weghalen', erbij: 'Laag toevoegen',
             zoomHier: 'Zoom hierheen', zoekWiki: 'Zoek op Wikipedia ↗', leesWiki: 'Lees verder op Wikipedia ↗',
@@ -62,6 +73,17 @@
             voet2: 'Logarithmic time axis: zoomed out, each step to the right is ten times closer to now.',
             aantal: (n) => `${n} items`,
             inBeeld: (n, t) => `${n} of ${t} in view ›`,
+            vergelijk: '+ Compare', uitVergelijk: '− Remove from comparison', vergelijkVol: (n) => `Comparison full (${n})`,
+            selLaag: (n) => `Selection (${n})`, alleenSel: 'selection only ›', alleLagenTerug: 'all layers ›',
+            vgKop: (n) => `Comparison (${n})`, vgEen: 'Pick another item with + Compare to see them side by side.',
+            vgTegelijk: (n, mensen) => (n === 2 ? 'At the same time' : `All ${n} ${mensen ? 'lived' : 'existed'} at the same time`),
+            vgNiet: (n) => (n === 2 ? 'Not at the same time' : `Not all ${n} at the same time`),
+            vgPaar: (a, b, d) => (d ? `${a} and ${b}: ${d} overlap` : `${a} and ${b}: at the same time`),
+            vgTussen: (d) => `${d} in between`, vgSamen: (d) => (d ? `${d} overlap` : 'at the same time'),
+            vgGeboren: (p, n, q) => `${p} was ${n} when ${q} was born`,
+            vgBij: (p, n, q, j) => `${p} was ${n} at ${q} (${j})`,
+            vgZoom: 'Zoom to selection', vgWis: 'Clear', vgAlleen: 'Selection only', vgAlles: 'All layers',
+            ca: 'c. ', kort: 'less than a year', vgVouw: 'Collapse', vgOpen: 'Expand', vgWeg: 'Remove from comparison', tegelijkBand: (r) => `together ${r}`,
             schuif: (t) => `${t} items · drag up or down`,
             alleLagen: 'All layers', alleen: 'Show only this layer', weg: 'Remove layer', erbij: 'Add layer',
             zoomHier: 'Zoom here', zoekWiki: 'Search Wikipedia ↗', leesWiki: 'Read more on Wikipedia ↗',
@@ -162,7 +184,17 @@
     const MAX_ROWS = 3000;  // more than all people together, so a click never reorders
     let scrollY = 0;
     let revealSel = false;   // scroll the selected item into view (after search or a link)
-    const singleLane = () => LANES.filter((l) => !hidden.has(l.id)).length === 1;
+    // Comparison: items picked with "+ Vergelijk", shown together in their own lane on top.
+    // Kept in the link (#s=), not in localStorage.
+    const MAX_PICKS = 20;
+    let picks = [];
+    let selOnly = false;     // show only the selection lane
+    const SEL = { id: 'selectie', naam: 'Selectie', naamEn: 'Selection', w: 1.4, hierarchy: false, sel: true };
+    const isPicked = (it) => picks.includes(it);
+    const visibleLanes = () => [...(picks.length ? [SEL] : []),
+        ...(picks.length && selOnly ? [] : LANES.filter((l) => !hidden.has(l.id)))];
+    const laneItems = (id) => (id === SEL.id ? picks : byLane[id] || []);
+    const singleLane = () => visibleLanes().length === 1;
 
     const canvas = $('#kaart');
     const ctx = canvas.getContext('2d');
@@ -196,7 +228,9 @@
                     return [l.id, c];
                 }));
             })(),
+            band: v('--overlap-band'),
         };
+        col.laag[SEL.id] = v('--laag-selectie') || col.soft;
     }
 
     // ------------------------------------------------------------ view math
@@ -292,7 +326,7 @@
 
     function laneDemand(l) {
         let n = 0;
-        for (const it of byLane[l.id] || []) {
+        for (const it of laneItems(l.id)) {
             const x1 = X(it.uS), x2 = X(it.uE);
             if (x2 < 0 || x1 > W) continue;
             if (it.end && x1 < -W * 0.25 && x2 > W * 1.25) continue;
@@ -305,7 +339,7 @@
         const now = performance.now();
         const dt = lastLayout ? Math.min(100, now - lastLayout) : 0;
         lastLayout = now;
-        const vis = LANES.filter((l) => !hidden.has(l.id));
+        const vis = visibleLanes();
 
         for (const l of vis) {
             const d = laneDemand(l);
@@ -317,7 +351,9 @@
         const weight = (l) => laneTarget[l.id] || 0.05;
         const total = vis.reduce((s, l) => s + weight(l), 0) || 1;
         // Minimum: title + one row, or only the title strip when the lane is empty.
-        const minH = (l) => (laneTarget[l.id] ? LANE_HEAD + ROW_H + 8 : LANE_HEAD + 8);
+        // The selection lane always has room for its items (up to six rows).
+        const minH = (l) => (l.sel ? LANE_HEAD + 8 + ROW_H * Math.min(picks.length, 6)
+            : laneTarget[l.id] ? LANE_HEAD + ROW_H + 8 : LANE_HEAD + 8);
         const space = Math.max(0, H - AXIS_H);
         const avail = Math.max(0, space - vis.reduce((s, l) => s + minH(l), 0));
 
@@ -379,7 +415,7 @@
         ctx.globalAlpha = 1;
 
         headHits = [];
-        for (const L of layout) { L.single = layout.length === 1; Object.assign(L, drawLane(L)); }
+        for (const L of layout) { L.single = layout.length === 1; Object.assign(L, L.lane.sel ? drawSelLane(L) : drawLane(L)); }
 
         // Lane titles, plus a breadcrumb of the periods that cover the whole
         // view (like the country/province line on a map when zoomed in).
@@ -388,7 +424,8 @@
             const w = textW(label, F_HEAD);
             let x = 21 + w;
             // Counter when not everything fits: "22 van 312 in beeld ›" (click: only this lane).
-            const more = L.total > L.shown ? tx().inBeeld(L.shown, L.total)
+            const more = L.lane.sel ? (selOnly ? tx().alleLagenTerug : tx().alleenSel)
+                : L.total > L.shown ? tx().inBeeld(L.shown, L.total)
                 : L.single && L.scrollable ? tx().schuif(L.total) : '';
             const cw = more ? textW(more, F_ITEM) : 0;
             const parts = [];
@@ -423,7 +460,7 @@
                 const zr = zoomBox();
                 if (zr && L.top + LANE_HEAD > zr.top && L.top < zr.bottom) right = Math.min(right, zr.left - 10);
                 const cx = right - cw;
-                const onlyThis = layout.length > 1;
+                const onlyThis = layout.length > 1 || L.lane.sel;
                 ctx.fillStyle = onlyThis && headHover === L.lane.id ? col.text : col.soft;
                 ctx.fillText(more, cx, L.top + 14);
                 if (onlyThis) headHits.push({ lane: L.lane.id, x0: cx - 4, y0: L.top, x1: right + 4, y1: L.top + LANE_HEAD });
@@ -568,6 +605,80 @@
         return { crumbs, shown, total, scrollable };
     }
 
+    // The selection lane: picked items oldest first, one row each when there is room,
+    // each in its own lane colour, over a light band for the stretch they all share.
+    let inSelLane = false;
+    function drawSelLane(L) {
+        const top0 = L.top + LANE_HEAD, bottom = L.top + L.h;
+        const visRows = Math.max(1, Math.floor((L.h - LANE_HEAD - 8) / ROW_H));
+        const list = picks.slice().sort((p, q) => q.uS - p.uS || q.uE - p.uE);
+        const rel = list.length > 1 ? T.compare(list) : null;
+        if (rel && rel.common) {
+            const x1 = X(rel.common.from.uS), x2 = X(rel.common.to.end ? rel.common.to.uE : rel.common.to.uS);
+            const a = Math.max(x1, 0), b = Math.min(Math.max(x2, x1 + 3), W);
+            if (b > a) {
+                ctx.fillStyle = col.band;
+                ctx.fillRect(a, top0, b - a, L.h - LANE_HEAD);
+                const label = tx().tegelijkBand(commonRange(rel.common));
+                ctx.font = F_ITEM;
+                const lw = textW(label, F_ITEM);
+                if (b - a > lw + 12) {
+                    ctx.fillStyle = col.soft;
+                    ctx.fillText(label, (a + b) / 2 - lw / 2, bottom - 7);
+                }
+            }
+        }
+        const occ = Array.from({ length: visRows }, () => []);
+        const free = (r, o0, o1) => occ[r].every(([p, q]) => o1 + GAP <= p || o0 >= q + GAP);
+        const oneEach = list.length <= visRows;
+        let shown = 0;
+        ctx.font = F_ITEM;
+        inSelLane = true;
+        list.forEach((it, i) => {
+            const color = col.laag[it.laag] || col.soft;
+            const x1 = X(it.uS), x2 = X(it.uE);
+            const lw = textW(nm(it), F_ITEM);
+            const isBar = it.end && x2 - x1 >= 4;
+            // Off screen: a marker at the edge, so it is never lost.
+            if (x2 < 0 || x1 > W) {
+                const left = x2 < 0;
+                const s = left ? `‹ ${nm(it)}` : `${nm(it)} ›`;
+                const sw = textW(s, F_ITEM);
+                const r = oneEach ? i : occ.findIndex((o, k) => free(k, left ? 0 : W - sw - 8, left ? sw + 8 : W));
+                if (r < 0 || r >= visRows) return;
+                const y = top0 + r * ROW_H;
+                const x0 = left ? 8 : W - sw - 8;
+                occ[r].push([x0, x0 + sw]);
+                ctx.fillStyle = color;
+                ctx.fillText(s, x0, y + ROW_H / 2 + 4);
+                hits.push({ it, x0, y0: y, x1: x0 + sw, y1: y + ROW_H });
+                shown++;
+                return;
+            }
+            let o0, o1, mode;
+            if (isBar) {
+                const c0 = Math.max(x1, 0), c1 = Math.min(x2, W);
+                if (c1 - c0 >= lw + 14) { o0 = x1; o1 = x2; mode = 'in'; }
+                else if (x2 + 6 + lw <= W - 4 || x1 - 6 - lw < 4) { o0 = x1; o1 = x2 + 6 + lw; mode = 'out'; }
+                else { o0 = x1 - 6 - lw; o1 = x2; mode = 'left'; }
+            } else {
+                const x = (x1 + x2) / 2;
+                mode = x + 9 + lw <= W - 4 ? 'pt' : 'ptl';
+                o0 = mode === 'pt' ? x - 6 : x - 9 - lw; o1 = mode === 'pt' ? x + 9 + lw : x + 6;
+            }
+            let r = oneEach ? i : -1;
+            if (!oneEach) for (let k = 0; k < visRows && r < 0; k++) if (free(k, o0, o1)) r = k;
+            if (r < 0) return;
+            occ[r].push([o0, o1]);
+            const y = top0 + r * ROW_H;
+            if (isBar) drawBar(it, x1, x2, y, mode, color, lw);
+            else drawPoint(it, (x1 + x2) / 2, y, color, mode === 'ptl');
+            shown++;
+        });
+        inSelLane = false;
+        return { crumbs: [], shown, total: list.length, scrollable: false };
+    }
+
     function drawBar(it, x1, x2, y, mode, color, lw) {
         const top = y + 2, h = ROW_H - 5;
         const a = Math.max(x1, -4), b = Math.min(x2, W + 4);
@@ -582,6 +693,11 @@
         roundRect(a + 0.5, top + 0.5, b - a - 1, h - 1, 4); ctx.stroke();
         ctx.setLineDash([]);
         ctx.globalAlpha = 1;
+        if (!inSelLane && it !== selected && isPicked(it)) {
+            // In the comparison: a ring around the bar in its own lane.
+            ctx.strokeStyle = col.soft; ctx.lineWidth = 1;
+            roundRect(a - 2.5, top - 2.5, b - a + 5, h + 5, 6); ctx.stroke();
+        }
         if (mode !== 'bare') {
             ctx.fillStyle = it.belang <= 2 ? col.soft : col.text;
             if (mode === 'in') {
@@ -613,9 +729,10 @@
         } else {
             ctx.fillStyle = color; ctx.fill();
         }
-        if (it === selected) {
+        if (it === selected || (!inSelLane && isPicked(it))) {
             ctx.beginPath(); ctx.arc(x, cy, r + 3.5, 0, Math.PI * 2);
-            ctx.strokeStyle = col.select; ctx.lineWidth = 1.5; ctx.stroke();
+            ctx.strokeStyle = it === selected ? col.select : col.soft;
+            ctx.lineWidth = it === selected ? 1.5 : 1; ctx.stroke();
         }
         ctx.fillStyle = active ? col.text : it.belang <= 2 ? col.soft : col.text;
         const lw = textW(nm(it), F_ITEM);
@@ -647,7 +764,7 @@
             mctx.fillStyle = col.laag[L.lane.id];
             mctx.globalAlpha = 0.75;
             const y = top + i * rh + rh / 2;
-            for (const it of byLane[L.lane.id] || []) {
+            for (const it of laneItems(L.lane.id)) {
                 const x1 = MX(it.uS), x2 = MX(it.uE);
                 mctx.fillRect(x1, y - 1, Math.max(1.5, x2 - x1), 2);
             }
@@ -694,8 +811,24 @@
     const BY_SLUG = new Map();
     const linkable = (it) => it && !it.eigen && it.slug;
     function hashFor() {
-        const v = `j=${edgeYears(view.a, view.b)}`;
-        return linkable(selected) ? `#i=${selected.slug}&${v}` : `#${v}`;
+        const parts = [];
+        if (linkable(selected)) parts.push(`i=${selected.slug}`);
+        const ps = picks.filter(linkable);
+        if (ps.length) parts.push(`s=${ps.map((it) => it.slug).join(',')}`);
+        parts.push(`j=${edgeYears(view.a, view.b)}`);
+        return `#${parts.join('&')}`;
+    }
+    function picksFromHash() {
+        const m = location.hash.match(/[#&]s=([^&]+)/);
+        if (!m) return [];
+        let raw = '';
+        try { raw = decodeURIComponent(m[1]); } catch { return []; }
+        const out = [];
+        for (const sl of raw.split(',')) {
+            const it = BY_SLUG.get(sl.trim());
+            if (it && !out.includes(it) && out.length < MAX_PICKS) out.push(it);
+        }
+        return out;
     }
     function writeHash(push) {
         clearTimeout(hashTimer);
@@ -737,6 +870,12 @@
     function applyHash() {
         const want = BY_SLUG.get(slugFromHash()) || null;
         const hv = viewFromHash();
+        // Own items in the comparison are not in the link; keep those.
+        const hp = [...picks.filter((it) => !linkable(it)), ...picksFromHash()];
+        if (hp.length !== picks.length || hp.some((it, i) => it !== picks[i])) {
+            for (const it of hp) revealLane(it);
+            setPicks(hp, true);
+        }
         if (want !== selected && !(selected && selected.eigen && !want)) {
             if (want) { revealLane(want); revealSel = true; }
             showInfo(want, true);
@@ -806,6 +945,7 @@
         $('#info-wiki').hidden = own;
         $('#info-prive').hidden = !own;
         $('#info-extra').hidden = !it.extra;
+        updatePickButton();
         showFamily(it);
         if (own) {
             // Own data never goes to Wikipedia.
@@ -822,6 +962,122 @@
         info.hidden = false;
         changed();
         wikiSummary(it).then((w) => { if (selected === it) showWiki(it, w); });
+    }
+
+    // ------------------------------------------------------------ comparison (selection lane)
+    function updatePickButton() {
+        const b = $('#info-vergelijk');
+        if (!selected) return;
+        const inIt = isPicked(selected);
+        b.textContent = inIt ? tx().uitVergelijk : picks.length >= MAX_PICKS ? tx().vergelijkVol(MAX_PICKS) : tx().vergelijk;
+        b.setAttribute('aria-pressed', String(inIt));
+    }
+    function setPicks(list, fromHash) {
+        picks = list.slice(0, MAX_PICKS);
+        if (!picks.length) selOnly = false;
+        SEL.naam = TEKSTEN.nl.selLaag(picks.length);
+        SEL.naamEn = TEKSTEN.en.selLaag(picks.length);
+        if (!fromHash) writeHash(true);
+        updatePickButton();
+        renderCompare();
+        changed();
+    }
+    function togglePick(it) {
+        if (!it) return;
+        if (isPicked(it)) setPicks(picks.filter((x) => x !== it));
+        else if (picks.length < MAX_PICKS) setPicks([...picks, it]);
+    }
+    function setSelOnly(on) {
+        selOnly = on && picks.length > 0;
+        scrollY = 0;
+        renderCompare();
+        changed();
+    }
+    function picksView() {
+        const a = Math.max(...picks.map((it) => it.uS)), b = Math.min(...picks.map((it) => it.uE));
+        const pad = Math.max(0.01, (a - b) * 0.08);
+        return clamp({ a: a + pad, b: b - pad });
+    }
+    function zoomToPicks() { if (picks.length) animateTo(picksView()); }
+    const dlFor = (it) => (it.fam ? T.formatDate : T.label);
+    function itemRange(it) {
+        const dl = dlFor(it);
+        return it.end && !(it.fam && it.end.now) ? `${dl(it.start)}–${dl(it.end)}` : dl(it.start);
+    }
+    function commonRange(c) {
+        const from = dlFor(c.from)(c.from.start);
+        const to = dlFor(c.to)(c.to.end || c.to.start);
+        return from === to ? from : `${from}–${to}`;
+    }
+    const cmp = $('#vergelijking');
+    let cmpFolded = false;
+    function renderCompare() {
+        cmp.hidden = !picks.length;
+        if (!picks.length) return;
+        $('#vg-kop').textContent = tx().vgKop(picks.length);
+        const fold = $('#vg-vouw');
+        fold.textContent = cmpFolded ? '+' : '−';
+        fold.setAttribute('aria-label', cmpFolded ? tx().vgOpen : tx().vgVouw);
+        fold.setAttribute('aria-expanded', String(!cmpFolded));
+        cmp.classList.toggle('gevouwen', cmpFolded);
+        $('#vg-alleen').textContent = selOnly ? tx().vgAlles : tx().vgAlleen;
+        $('#vg-alleen').setAttribute('aria-pressed', String(selOnly));
+        $('#vg-zoom').textContent = tx().vgZoom;
+        $('#vg-wis').textContent = tx().vgWis;
+
+        const box = $('#vg-tekst');
+        box.textContent = '';
+        const line = (text, cls) => { const p = document.createElement('p'); if (cls) p.className = cls; p.textContent = text; box.append(p); return p; };
+        const name = (it) => {
+            const b = document.createElement('button');
+            b.type = 'button'; b.className = 'vg-naam'; b.textContent = nm(it);
+            b.addEventListener('click', () => choose(it));
+            return b;
+        };
+        if (picks.length === 1) {
+            const p = line('', 'vg-rij');
+            p.append(name(picks[0]), ` · ${itemRange(picks[0])}`);
+            line(tx().vgEen, 'vg-hint');
+            return;
+        }
+        const r = T.compare(picks);
+        const n = picks.length;
+        if (r.common) {
+            const d = T.formatSpan(r.common.years);
+            line(`${tx().vgTegelijk(n, r.people)}: ${commonRange(r.common)}${d ? ` (${d})` : ''}`, 'vg-kern');
+        } else {
+            line(tx().vgNiet(n), 'vg-kern');
+        }
+        // Oldest first, with what lies between each item and the next.
+        const ol = document.createElement('ol');
+        ol.className = 'vg-volgorde';
+        for (const o of r.order) {
+            const li = document.createElement('li');
+            const weg = document.createElement('button');
+            weg.type = 'button'; weg.className = 'vg-weg'; weg.textContent = '×';
+            weg.setAttribute('aria-label', `${tx().vgWeg}: ${nm(o.it)}`);
+            weg.addEventListener('click', () => togglePick(o.it));
+            const stip = document.createElement('span');
+            stip.className = 'stip'; stip.setAttribute('aria-hidden', 'true');
+            stip.style.setProperty('--stip', col.laag[o.it.laag] || col.soft);
+            li.append(stip, name(o.it), ` · ${itemRange(o.it)}`, weg);
+            ol.append(li);
+            if (o.next && !r.common) {
+                const tussen = document.createElement('li');
+                tussen.className = 'vg-tussen';
+                tussen.textContent = `↓ ${o.next.gap !== undefined ? tx().vgTussen(T.formatSpan(o.next.gap) || tx().kort) : tx().vgSamen(T.formatSpan(o.next.over))}`;
+                ol.append(tussen);
+            }
+        }
+        box.append(ol);
+        if (r.common && n > 2) {
+            for (const pr of r.pairs.slice(0, 3)) line(tx().vgPaar(nm(pr.p), nm(pr.q), T.formatSpan(pr.years)), 'vg-regel');
+        }
+        for (const a of r.ages.slice(0, 3)) {
+            const age = `${a.ca ? tx().ca : ''}${a.age}`;
+            line(a.born ? tx().vgGeboren(nm(a.person), age, nm(a.other))
+                : tx().vgBij(nm(a.person), age, nm(a.other), dlFor(a.other)(a.other.start)), 'vg-regel');
+        }
     }
 
     // ------------------------------------------------------------ own data (family lane)
@@ -923,6 +1179,8 @@
         items = [...baseItems, ...(extraOn ? extraItems : []), ...own];
         byLane = {};
         for (const it of items) (byLane[it.laag] = byLane[it.laag] || []).push(it);
+        const present = new Set(items);
+        if (picks.some((it) => !present.has(it))) { setPicks(picks.filter((it) => present.has(it)), true); scheduleHash(); }
         if (sel && !items.includes(sel)) {
             const again = sel.fam && own.find((it) => it.fam && it.fam.soort === sel.fam.soort && it.fam.id === sel.fam.id);
             if (again) showInfo(again); else showInfo(null);
@@ -1082,6 +1340,11 @@
     }
     $('#info-sluit').addEventListener('click', () => showInfo(null));
     $('#info-zoom').addEventListener('click', () => selected && animateTo(itemView(selected)));
+    $('#info-vergelijk').addEventListener('click', () => togglePick(selected));
+    $('#vg-vouw').addEventListener('click', () => { cmpFolded = !cmpFolded; renderCompare(); });
+    $('#vg-alleen').addEventListener('click', () => setSelOnly(!selOnly));
+    $('#vg-zoom').addEventListener('click', zoomToPicks);
+    $('#vg-wis').addEventListener('click', () => setPicks([]));
 
     function choose(it) {
         revealLane(it);
@@ -1296,7 +1559,8 @@
         if (gesture && gesture.kind === 'pan' && !gesture.moved && e.type === 'pointerup') {
             const it = hitAt(p.x, p.y);
             const lane = it ? null : headAt(p.x, p.y);
-            if (lane) { headHover = null; setLanes(new Set([lane])); }
+            if (lane === SEL.id) { headHover = null; setSelOnly(!selOnly); }
+            else if (lane) { headHover = null; setLanes(new Set([lane])); }
             else showInfo(it);
         }
         if (pointers.size === 0) { gesture = null; canvas.style.cursor = hover ? 'pointer' : 'grab'; }
@@ -1432,6 +1696,7 @@
         applyEigen();   // chips, own-data status and marriage names
         updateRange();
         if (selected) showInfo(selected);
+        renderCompare();
         changed();
     }
     $('#taalkeuze').addEventListener('click', (e) => {
@@ -1523,6 +1788,12 @@
             revealSel = true;
             if (!fromHash) { const iv = itemView(linked); view.a = iv.a; view.b = iv.b; }
             showInfo(linked, true);
+        }
+        const linkedPicks = picksFromHash();
+        if (linkedPicks.length) {
+            for (const it of linkedPicks) revealLane(it);
+            setPicks(linkedPicks, true);
+            if (!fromHash && !linked) { const pv = picksView(); view.a = pv.a; view.b = pv.b; }
         }
         setView(view);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { widthCache.clear(); changed(); });

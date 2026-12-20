@@ -64,6 +64,7 @@
             </div>
             <div class="info-acties">
                 <button id="info-zoom" type="button" data-t="zoomHier">Zoom hierheen</button>
+                <button id="info-vergelijk" type="button" aria-pressed="false">+ Vergelijk</button>
                 <a id="info-wiki" href="#" target="_blank" rel="noopener">Zoek op Wikipedia ↗</a>
             </div>
             <p id="info-prive" class="info-bron" hidden data-t="prive">Eigen data: alleen in deze browser opgeslagen.</p>
@@ -79,6 +80,20 @@
             <label id="eigen-ik-wrap" class="eigen-ik" hidden><span data-t="ikBen">Ik ben</span> <select id="eigen-ik"></select></label>
             <p class="eigen-prive" data-t="eigenPrive">Blijft in deze browser. Niets gaat naar internet of GitHub.</p>
             <button id="eigen-weg" type="button" class="eigen-knop" hidden data-t="verwijder">Verwijderen</button>
+        </aside>
+        <aside id="vergelijking" class="vergelijking" hidden aria-labelledby="vg-kop" aria-live="polite">
+            <div class="vg-balk">
+                <h2 id="vg-kop">Vergelijking</h2>
+                <button id="vg-vouw" type="button" aria-expanded="true">−</button>
+            </div>
+            <div class="vg-inhoud">
+                <div id="vg-tekst"></div>
+                <div class="vg-acties">
+                    <button id="vg-zoom" type="button">Zoom op selectie</button>
+                    <button id="vg-alleen" type="button" aria-pressed="false">Alleen selectie</button>
+                    <button id="vg-wis" type="button">Wissen</button>
+                </div>
+            </div>
         </aside>
         <p id="melding" class="melding" hidden></p>
     </main>

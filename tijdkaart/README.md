@@ -114,6 +114,23 @@ Een naam wijzigen in `gebeurtenissen.txt` breekt oude links naar dat item. Zonde
 naar het item; staat het in een verborgen laag, dan gaat die laag aan. Openen en sluiten van een item
 maakt een stap in de geschiedenis, zodat Terug werkt; schuiven en zoomen niet. Eigen items krijgen nooit een `i=`.
 
+## Vergelijken (laag Selectie)
+
+- "+ Vergelijk" in het infopaneel zet een item in de vergelijking (hoogstens 20, `MAX_PICKS`); je ziet dus eerst
+  wat het is. Bovenaan verschijnt de laag "Selectie (n)": de items oudste eerst, één rij per item als dat past,
+  in hun eigen laagkleur. Ze blijven ook in hun eigen laag staan, met een ring eromheen.
+- Delen ze allemaal een stuk tijd, dan ligt daar een lichte band achter (`--overlap-band`) met "tegelijk 1926–1955".
+  Items buiten beeld krijgen een pijltje aan de rand ("‹ Napoleon").
+- Kaartje linksonder (`renderCompare`): gezamenlijke periode en de paren met de langste overlap, of anders de
+  volgorde met wat er tussen elk item en het volgende zit ("58 jaar ertussen", "29 jaar tegelijk"). Plus leeftijden:
+  "Einstein was 47 toen Marilyn Monroe werd geboren", "… was 26 bij Speciale relativiteitstheorie (1905)". Alleen met
+  jaartallen (geen diepe tijd); de data heeft jaarprecisie, dus een leeftijd kan een jaar afwijken. Familie-items
+  met volledige datum rekenen exact. De berekening (`Tijd.compare`) staat in `tijd.js`, zonder DOM.
+- Knoppen: Zoom op selectie, Alleen selectie (ook via "alleen selectie ›" in de laagkop), Wissen; × per item.
+- In de link: `#s=albert-einstein,frank-sinatra,marilyn-monroe` (naast `i=` en `j=`). Niet in localStorage: een
+  nieuw bezoek begint leeg. Eigen items kunnen in de vergelijking, maar komen niet in de link.
+- Kleine schermen: het kaartje verdwijnt zolang het infopaneel open is.
+
 localStorage: `tk.lagen` (verborgen lagen), `tk.eigen` (eigen data), `tk.extra` (extra lijsten aan/uit), `crashalot-taal` (taal).
 
 ## Extra lijsten (`extra/`)

@@ -35,6 +35,8 @@
     --laag-personen: #e8d84f;
 
     --laag-familie: #9db0ff;   /* own data, loaded locally */
+    --laag-selectie: #ffffff;  /* comparison lane: faint white tint */
+    --overlap-band: rgba(255, 255, 255, 0.07);   /* stretch all picked items share */
     /* spare colours for lanes in lagen.txt without their own --laag-<id> */
     --laag-reserve-1: #f2a65a;
     --laag-reserve-2: #7bb5f2;
@@ -58,11 +60,11 @@ input[type="search"]::placeholder { color: var(--gedempt); }
 #resultaten { background: var(--paneel); border: 1px solid var(--paneel-rand); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
 #resultaten li[aria-selected="true"], #resultaten li:hover { background: #20242c; }
 
-.chip, .sprong, .zoomknoppen button, .info-acties button, .info-acties a, #info-sluit {
+.chip, .sprong, .zoomknoppen button, .info-acties button, .info-acties a, #info-sluit, .vg-acties button, #vg-vouw {
     background: var(--paneel); color: var(--tekst-zacht);
     border: 1px solid var(--paneel-rand);
 }
-.chip:hover, .sprong:hover, .zoomknoppen button:hover, .info-acties button:hover, .info-acties a:hover, #info-sluit:hover {
+.chip:hover, .sprong:hover, .zoomknoppen button:hover, .info-acties button:hover, .info-acties a:hover, #info-sluit:hover, .vg-acties button:hover, #vg-vouw:hover {
     color: var(--tekst); border-color: #3a3f4a;
 }
 .chip[aria-pressed="false"] { color: var(--gedempt); opacity: 0.55; }
@@ -72,7 +74,7 @@ input[type="search"]::placeholder { color: var(--gedempt); }
 .lagen.gefilterd .chip[aria-pressed="true"]:not(.chip-alles) { color: var(--tekst); border-color: var(--stip); }
 .stip { background: var(--stip); }
 
-.info { background: rgba(21, 23, 28, 0.96); border: 1px solid var(--paneel-rand); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55); }
+.info, .vergelijking { background: rgba(21, 23, 28, 0.96); border: 1px solid var(--paneel-rand); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55); }
 .info-laag { color: var(--tekst-zacht); }
 .info-familie dt, .eigen-uitleg, .eigen-status, .eigen-prive, #info-prive { color: var(--gedempt); }
 .info-familie button { color: var(--tekst); }
@@ -93,3 +95,9 @@ input[type="search"]::placeholder { color: var(--gedempt); }
 .mini-wrap, .balk, .lagen { border-color: var(--paneel-rand); }
 kbd { background: var(--paneel); border: 1px solid var(--paneel-rand); color: var(--tekst-zacht); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.vg-naam { color: var(--tekst); }
+.vg-tussen, .vg-regel, .vg-hint { color: var(--tekst-zacht); }
+.vg-weg { color: var(--gedempt); }
+.vg-weg:hover { color: var(--tekst); background: var(--paneel); }
+#info-vergelijk[aria-pressed="true"], #vg-alleen[aria-pressed="true"] { color: var(--tekst); border-color: var(--tekst-zacht); }
