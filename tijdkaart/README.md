@@ -131,6 +131,13 @@ maakt een stap in de geschiedenis, zodat Terug werkt; schuiven en zoomen niet. E
   nieuw bezoek begint leeg. Eigen items kunnen in de vergelijking, maar komen niet in de link.
 - Kleine schermen: het kaartje verdwijnt zolang het infopaneel open is.
 
+## Panelen (infopaneel, vergelijking)
+
+- Vaste kop (laag of titel, met × of −), een midden dat scrolt en een vaste knoppenbalk (`.paneel-kop`,
+  `.paneel-midden`, `.paneel-voet`).
+- Versleepbaar aan de kop, met muis of vinger, en altijd helemaal binnen de kaart; wat je het laatst pakt ligt
+  bovenop. Op kleine schermen (≤ 700 px) alleen omhoog en omlaag. De plek geldt zolang de pagina open is; niet bewaard.
+
 localStorage: `tk.lagen` (verborgen lagen), `tk.eigen` (eigen data), `tk.extra` (extra lijsten aan/uit), `crashalot-taal` (taal).
 
 ## Extra lijsten (`extra/`)

@@ -48,9 +48,12 @@
             <button id="zoom-in" type="button" aria-label="Inzoomen" data-t-aria-label="zoomIn">+</button>
             <button id="zoom-uit" type="button" aria-label="Uitzoomen" data-t-aria-label="zoomUit">−</button>
         </div>
-        <aside id="info" class="info" hidden aria-live="polite">
-            <button id="info-sluit" type="button" aria-label="Sluiten" data-t-aria-label="sluit">×</button>
-            <p class="info-laag"><span class="stip" aria-hidden="true"></span><span id="info-laag"></span></p>
+        <aside id="info" class="info paneel" hidden aria-live="polite">
+            <div class="paneel-kop sleep">
+                <p class="info-laag"><span class="stip" aria-hidden="true"></span><span id="info-laag"></span></p>
+                <button id="info-sluit" type="button" aria-label="Sluiten" data-t-aria-label="sluit">×</button>
+            </div>
+            <div class="paneel-midden">
             <h2 id="info-naam"></h2>
             <p id="info-datum"></p>
             <p id="info-tekst"></p>
@@ -62,14 +65,15 @@
                     <p id="info-wiki-tekst"></p>
                 </div>
             </div>
-            <div class="info-acties">
+            <p id="info-prive" class="info-bron" hidden data-t="prive">Eigen data: alleen in deze browser opgeslagen.</p>
+            <p id="info-extra" class="info-bron" hidden data-t="extraBron">Automatisch uit Wikidata toegevoegd, niet nagekeken.</p>
+            <p id="info-bron" class="info-bron" hidden><span data-t="bron">Samenvatting en afbeelding: Wikipedia,</span> <a id="info-licentie" href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl" target="_blank" rel="noopener">CC BY-SA</a><a id="info-qid" href="#" target="_blank" rel="noopener" hidden></a></p>
+            </div>
+            <div class="info-acties paneel-voet">
                 <button id="info-zoom" type="button" data-t="zoomHier">Zoom hierheen</button>
                 <button id="info-vergelijk" type="button" aria-pressed="false">+ Vergelijk</button>
                 <a id="info-wiki" href="#" target="_blank" rel="noopener">Zoek op Wikipedia ↗</a>
             </div>
-            <p id="info-prive" class="info-bron" hidden data-t="prive">Eigen data: alleen in deze browser opgeslagen.</p>
-            <p id="info-extra" class="info-bron" hidden data-t="extraBron">Automatisch uit Wikidata toegevoegd, niet nagekeken.</p>
-            <p id="info-bron" class="info-bron" hidden><span data-t="bron">Samenvatting en afbeelding: Wikipedia,</span> <a id="info-licentie" href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl" target="_blank" rel="noopener">CC BY-SA</a><a id="info-qid" href="#" target="_blank" rel="noopener" hidden></a></p>
         </aside>
         <aside id="eigen" class="info eigen" hidden aria-labelledby="eigen-kop">
             <button id="eigen-sluit" type="button" class="sluit" aria-label="Sluiten" data-t-aria-label="sluit">×</button>
@@ -81,18 +85,16 @@
             <p class="eigen-prive" data-t="eigenPrive">Blijft in deze browser. Niets gaat naar internet of GitHub.</p>
             <button id="eigen-weg" type="button" class="eigen-knop" hidden data-t="verwijder">Verwijderen</button>
         </aside>
-        <aside id="vergelijking" class="vergelijking" hidden aria-labelledby="vg-kop" aria-live="polite">
-            <div class="vg-balk">
+        <aside id="vergelijking" class="vergelijking paneel" hidden aria-labelledby="vg-kop" aria-live="polite">
+            <div class="paneel-kop sleep">
                 <h2 id="vg-kop">Vergelijking</h2>
                 <button id="vg-vouw" type="button" aria-expanded="true">−</button>
             </div>
-            <div class="vg-inhoud">
-                <div id="vg-tekst"></div>
-                <div class="vg-acties">
-                    <button id="vg-zoom" type="button">Zoom op selectie</button>
-                    <button id="vg-alleen" type="button" aria-pressed="false">Alleen selectie</button>
-                    <button id="vg-wis" type="button">Wissen</button>
-                </div>
+            <div id="vg-tekst" class="paneel-midden"></div>
+            <div class="vg-acties paneel-voet">
+                <button id="vg-zoom" type="button">Zoom op selectie</button>
+                <button id="vg-alleen" type="button" aria-pressed="false">Alleen selectie</button>
+                <button id="vg-wis" type="button">Wissen</button>
             </div>
         </aside>
         <p id="melding" class="melding" hidden></p>

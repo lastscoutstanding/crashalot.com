@@ -1341,6 +1341,58 @@
     $('#info-sluit').addEventListener('click', () => showInfo(null));
     $('#info-zoom').addEventListener('click', () => selected && animateTo(itemView(selected)));
     $('#info-vergelijk').addEventListener('click', () => togglePick(selected));
+
+    // Panels can be dragged by their head, within the map. Small screens: up and
+    // down only (the panels are nearly as wide as the screen). The place is kept
+    // while the page is open, not stored.
+    const narrow = () => matchMedia('(max-width: 700px)').matches;
+    function placePanel(panel, x, y) {
+        const wrap = panel.parentElement;
+        const W0 = wrap.clientWidth, H0 = wrap.clientHeight;
+        if (x !== null) {
+            x = Math.max(0, Math.min(x, W0 - panel.offsetWidth));
+            panel.style.left = `${x}px`; panel.style.right = 'auto';
+        }
+        // The whole panel stays inside the map.
+        y = Math.max(0, Math.min(y, H0 - Math.min(panel.offsetHeight, H0)));
+        panel.style.top = `${y}px`; panel.style.bottom = 'auto';
+        panel.dataset.moved = '1';
+    }
+    // After new content (a taller panel) or a resize: back inside if it was moved.
+    function keepInside(panel) {
+        if (panel.hidden || panel.dataset.moved !== '1') return;
+        if (narrow()) { panel.style.left = ''; panel.style.right = ''; }
+        placePanel(panel, narrow() ? null : panel.offsetLeft, panel.offsetTop);
+    }
+    let zTop = 11;   // the panel picked up last lies on top
+    function draggable(panel) {
+        const head = panel.querySelector('.sleep');
+        let d = null;
+        head.addEventListener('pointerdown', (e) => {
+            if (e.button || e.target.closest('button, a')) return;
+            const r = panel.getBoundingClientRect();
+            d = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top };
+            panel.style.zIndex = String(zTop++);
+            head.setPointerCapture(e.pointerId);
+            head.classList.add('sleept');
+            e.preventDefault();
+        });
+        head.addEventListener('pointermove', (e) => {
+            if (!d || e.pointerId !== d.id) return;
+            const wr = panel.parentElement.getBoundingClientRect();
+            placePanel(panel, narrow() ? null : e.clientX - d.dx - wr.left, e.clientY - d.dy - wr.top);
+        });
+        const end = (e) => { if (d && e.pointerId === d.id) { d = null; head.classList.remove('sleept'); } };
+        head.addEventListener('pointerup', end);
+        head.addEventListener('pointercancel', end);
+    }
+    draggable(info);
+    draggable(cmp);
+    window.addEventListener('resize', () => { keepInside(info); keepInside(cmp); });
+    if (window.ResizeObserver) {
+        new ResizeObserver(() => keepInside(info)).observe(info);
+        new ResizeObserver(() => keepInside(cmp)).observe(cmp);
+    }
     $('#vg-vouw').addEventListener('click', () => { cmpFolded = !cmpFolded; renderCompare(); });
     $('#vg-alleen').addEventListener('click', () => setSelOnly(!selOnly));
     $('#vg-zoom').addEventListener('click', zoomToPicks);
