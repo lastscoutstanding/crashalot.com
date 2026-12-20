@@ -72,6 +72,9 @@ localStorage-keys:
 - `lagen.txt`: de lagen, `id | naam | naam-en | gewicht | opties`. Een laag toevoegen = een regel; kleur `--laag-<id>` in `theme.css`, anders een reservekleur.
 - `gebeurtenissen.txt`: `start | eind | laag | belang | naam | beschrijving | wikidata` (wikidata optioneel, bijv. `Q937`; voedt de Wikipedia-samenvatting in het infopaneel). Datums: jaartal (`-44` = 44 v.Chr.), of `12ka` / `66Ma` / `4.54Ga`; `ca.` = onzeker; `nu` als eind. Lagen: de id's uit `lagen.txt`. Belang 1-5.
 - Tegel op de homepage (`PROJECTEN` in `index.html`), status "Prototype", kleur oranje, niet in de nav.
+- Tijdas (21 december 2026): meeschuivend, `log10(t + c)` met `c` uit de linkerrand (`axis()`, `zoomView`, `dragView`, `fitView` in `tijd.js`). Tot 2000 jaar terug vrijwel lineair, wijder logaritmisch; minimap blijft logaritmisch. Bewuste eigenschappen: binnen één scroll-/knijpbeweging blijft het doel vast (anders glijdt een recent punt weg), dubbelklik zoomt door tot het punt weer onder de muis staat, in- en uitzoomen is niet symmetrisch. Proefpagina `tijdkaart/_proef/as.html` (niet gepubliceerd). Knijpen op iPhone getest door Bas: werkt.
+- Vergelijken: laag Selectie (`s=` in de link, max. 20), kaartje `#vergelijking`, band met duur van de overlap, haaklijnen met de afstand tussen buren die niet overlappen (`drawGaps`). De Selectie-baan krijgt altijd een rij per item (max. 6).
+- Infopaneel en vergelijkingskaartje: versleepbaar aan de kop (vaste kop en knoppen, midden scrolt), op ≤ 700 px alleen verticaal; plek niet bewaard.
 
 ## Open punten
 
