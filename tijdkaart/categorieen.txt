@@ -4,7 +4,8 @@
 # Regel: voorwaarden, met & ertussen als ze allemaal moeten gelden.
 #   P39=Q11696            Wikidata-eigenschap = waarde (P39 functie, P27 nationaliteit, P106 beroep);
 #                         meerdere waarden met een komma ertussen: een ervan is genoeg
-#   va=People:Explorers   in dat kopje van Wikipedia's Vital articles (niveau 4, pagina People);
+#   va=People:Explorers   onder dat kopje van Wikipedia's Vital articles (niveau 4, pagina People),
+#                         met de onderkopjes; het kopje moet er zo mee beginnen;
 #                         zuiverder dan een beroep, want Wikidata telt ook bijberoepen mee
 # Met de hand: +Q123 zet een item erbij, -Q456 haalt het eruit.
 #
@@ -23,6 +24,7 @@ Nederlandse kunstschilders | Dutch painters | P27=Q170072,Q29999 & P106=Q1028181
 Musici en componisten | Musicians and composers | va=People:Musicians and composers
 Beeldend kunstenaars | Visual artists | va=People:Visual artists
 Schrijvers | Writers | va=People:Writers
+Filmmakers | Filmmakers | va=People:Directors, producers and screenwriters
 Denkers | Thinkers | va=People:Philosophers, historians, political and social scientists
 Wetenschappers en uitvinders | Scientists and inventors | va=People:Scientists, inventors and mathematicians
 Ontdekkingsreizigers | Explorers | va=People:Explorers

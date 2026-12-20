@@ -697,13 +697,14 @@ def fetch_claims(qids):
 
 
 def vital_section(page, heading, cache):
-    # Wikidata ids of the articles under a heading of a level-4 Vital articles page.
+    # Wikidata ids of the articles under a heading (and its subheadings) of a level-4 Vital articles page.
     key = page
     if key not in cache or time.time() - cache[key]['_t'] > CACHE_DAYS * 86400:
         _, rows = read_vital(vital_page(4, page))
         ids = resolve_titles(sorted({t for _, t in rows}))
         cache[key] = {'_t': time.time(), 'rows': [[sec, ids.get(t)] for sec, t in rows]}
-    return {q for sec, q in cache[key]['rows'] if q and heading in sec.lower()}
+    # The heading must start the section path: "writers" is not "directors, producers and screenwriters".
+    return {q for sec, q in cache[key]['rows'] if q and sec.lower().startswith(heading)}
 
 
 def categories():
