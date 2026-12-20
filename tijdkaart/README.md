@@ -131,7 +131,12 @@ maakt een stap in de geschiedenis, zodat Terug werkt; schuiven en zoomen niet. E
 - "+ Vergelijk" in het infopaneel zet een item in de vergelijking (hoogstens 20, `MAX_PICKS`); je ziet dus eerst
   wat het is. Bovenaan verschijnt de laag "Selectie (n)": de items oudste eerst, één rij per item als dat past,
   in hun eigen laagkleur. Ze blijven ook in hun eigen laag staan, met een ring eromheen.
-- Delen ze allemaal een stuk tijd, dan ligt daar een lichte band achter (`--overlap-band`) met "tegelijk 1926–1955".
+- Delen ze allemaal een stuk tijd, dan ligt daar een lichte band achter (`--overlap-band`) met de duur, bijvoorbeeld
+  "tegelijk 29 jaar" (de jaartallen staan in het kaartje). Past dat niet in de band, dan staat het ernaast; daarvoor
+  heeft de baan een strook onder de rijen (`SEL_FOOT`).
+- Tussen buren in tijd die elkaar niet overlappen een gestippelde haaklijn (`drawGaps`) van het eind van de een naar
+  het begin van de volgende, met de jaren ertussen. Alleen als elk item een eigen rij heeft; ook naar een randlabel
+  als een van beide buiten beeld is. Geen lijn als er geen ruimte is (balk of label in de weg).
   Items buiten beeld krijgen een pijltje aan de rand ("‹ Napoleon").
 - Kaartje linksonder (`renderCompare`): gezamenlijke periode en de paren met de langste overlap, of anders de
   volgorde met wat er tussen elk item en het volgende zit ("58 jaar ertussen", "29 jaar tegelijk"). Plus leeftijden:

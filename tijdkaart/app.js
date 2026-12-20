@@ -358,7 +358,7 @@
         const total = vis.reduce((s, l) => s + weight(l), 0) || 1;
         // Minimum: title + one row, or only the title strip when the lane is empty.
         // The selection lane always has room for its items (up to six rows).
-        const minH = (l) => (l.sel ? LANE_HEAD + 8 + ROW_H * Math.min(picks.length, 6)
+        const minH = (l) => (l.sel ? LANE_HEAD + 8 + ROW_H * Math.min(picks.length, 6) + (picks.length > 1 ? SEL_FOOT : 0)
             : laneTarget[l.id] ? LANE_HEAD + ROW_H + 8 : LANE_HEAD + 8);
         const space = Math.max(0, H - AXIS_H);
         const avail = Math.max(0, space - vis.reduce((s, l) => s + minH(l), 0));
@@ -619,29 +619,32 @@
     // The selection lane: picked items oldest first, one row each when there is room,
     // each in its own lane colour, over a light band for the stretch they all share.
     let inSelLane = false;
+    const SEL_FOOT = 14;   // strip under the rows for the "at the same time" label
     function drawSelLane(L) {
         const top0 = L.top + LANE_HEAD, bottom = L.top + L.h;
-        const visRows = Math.max(1, Math.floor((L.h - LANE_HEAD - 8) / ROW_H));
         const list = picks.slice().sort((p, q) => q.uS - p.uS || q.uE - p.uE);
         const rel = list.length > 1 ? T.compare(list) : null;
+        const visRows = Math.max(1, Math.floor((L.h - LANE_HEAD - 8 - (rel ? SEL_FOOT : 0)) / ROW_H));
         if (rel && rel.common) {
             const x1 = X(rel.common.from.uS), x2 = X(rel.common.to.end ? rel.common.to.uE : rel.common.to.uS);
             const a = Math.max(x1, 0), b = Math.min(Math.max(x2, x1 + 3), W);
             if (b > a) {
                 ctx.fillStyle = col.band;
                 ctx.fillRect(a, top0, b - a, L.h - LANE_HEAD);
-                const label = tx().tegelijkBand(commonRange(rel.common));
+                // How long they overlap; the years themselves are in the card. Inside the
+                // band when it fits, else beside it (right, or left near the edge).
+                const label = tx().tegelijkBand(T.formatSpan(rel.common.years) || tx().kort);
                 ctx.font = F_ITEM;
                 const lw = textW(label, F_ITEM);
-                if (b - a > lw + 12) {
-                    ctx.fillStyle = col.soft;
-                    ctx.fillText(label, (a + b) / 2 - lw / 2, bottom - 7);
-                }
+                const lx = b - a > lw + 12 ? (a + b) / 2 - lw / 2 : b + 6 + lw <= W - 4 ? b + 6 : Math.max(4, a - 6 - lw);
+                ctx.fillStyle = col.soft;
+                ctx.fillText(label, lx, bottom - 6);
             }
         }
         const occ = Array.from({ length: visRows }, () => []);
         const free = (r, o0, o1) => occ[r].every(([p, q]) => o1 + GAP <= p || o0 >= q + GAP);
         const oneEach = list.length <= visRows;
+        const placed = new Map();   // item -> where it was drawn, for the connectors
         let shown = 0;
         ctx.font = F_ITEM;
         inSelLane = true;
@@ -660,6 +663,7 @@
                 const y = top0 + r * ROW_H;
                 const x0 = left ? 8 : W - sw - 8;
                 occ[r].push([x0, x0 + sw]);
+                placed.set(it, { y, o0: x0, o1: x0 + sw, x1: left ? x0 + sw : x0, x2: left ? x0 + sw : x0, off: left ? -1 : 1 });
                 ctx.fillStyle = color;
                 ctx.fillText(s, x0, y + ROW_H / 2 + 4);
                 hits.push({ it, x0, y0: y, x1: x0 + sw, y1: y + ROW_H });
@@ -682,12 +686,74 @@
             if (r < 0) return;
             occ[r].push([o0, o1]);
             const y = top0 + r * ROW_H;
+            placed.set(it, { y, o0, o1, x1: isBar ? x1 : (x1 + x2) / 2, x2: isBar ? x2 : (x1 + x2) / 2, off: 0 });
             if (isBar) drawBar(it, x1, x2, y, mode, color, lw);
             else drawPoint(it, (x1 + x2) / 2, y, color, mode === 'ptl');
             shown++;
         });
         inSelLane = false;
+        if (rel && oneEach) drawGaps(rel, placed);
         return { crumbs: [], shown, total: list.length, scrollable: false };
+    }
+
+    // Gantt-style connectors between neighbours in time that do not overlap: from
+    // the end of one to the start of the next, with the years in between. Along
+    // the row of the first item (then down), or along the row of the next one
+    // when a label is in the way.
+    function drawGaps(rel, placed) {
+        const mid = (p) => p.y + ROW_H / 2;
+        ctx.save();
+        ctx.font = F_ITEM;
+        ctx.strokeStyle = col.soft; ctx.fillStyle = col.soft; ctx.lineWidth = 1;
+        for (const o of rel.order) {
+            if (!o.next || o.next.gap === undefined) continue;
+            const nextIt = rel.order[rel.order.indexOf(o) + 1].it;
+            const p = placed.get(o.it), q = placed.get(nextIt);
+            if (!p || !q || (p.off === q.off && p.off !== 0)) continue;   // both off the same side
+            const label = T.formatSpan(o.next.gap) || tx().kort;
+            const lw = textW(label, F_ITEM);
+            const tx0 = q.off ? q.o0 : q.x1;          // where the next one starts on screen
+            const down = q.y > p.y;
+            let path, lab;
+            if (p.o1 + 14 < tx0) {
+                // Along the first row, then down (or up) to the next item.
+                const y = mid(p), sx = p.o1 + 4, ey = down ? q.y + 3 : q.y + ROW_H - 3;
+                path = [[sx, y], [tx0, y], [tx0, ey]];
+                lab = tx0 - sx > lw + 16 ? { x: (sx + tx0) / 2 - lw / 2, y, gap: true } : { x: tx0 + 6, y };
+                if (lab.x + lw > W - 2) lab = null;
+            } else if (Math.max(p.x2, 0) + 14 < q.o0) {
+                // Down from the end of the first item, then along the next row.
+                const y = mid(q), sx = Math.max(p.x2, 0);
+                path = [[sx, down ? p.y + ROW_H - 3 : p.y + 3], [sx, y], [q.o0 - 3, y]];
+                lab = q.o0 - sx > lw + 16 ? { x: (sx + q.o0) / 2 - lw / 2, y, gap: true } : sx - 6 - lw > 2 ? { x: sx - 6 - lw, y } : null;
+            } else continue;
+            ctx.globalAlpha = 0.75;
+            ctx.setLineDash([3, 3]);
+            ctx.beginPath();
+            const [[ax, ay], [bx, by], [cx, cy]] = path;
+            if (lab && lab.gap) {
+                // Leave room for the label on the horizontal stretch.
+                const h = ay === by ? [ax, bx] : [bx, cx];
+                const yy = ay === by ? ay : by;
+                ctx.moveTo(h[0], yy); ctx.lineTo(lab.x - 5, yy);
+                ctx.moveTo(lab.x + lw + 5, yy); ctx.lineTo(h[1], yy);
+                if (ay === by) { ctx.moveTo(bx, by); ctx.lineTo(cx, cy); } else { ctx.moveTo(ax, ay); ctx.lineTo(bx, by); }
+            } else {
+                ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.lineTo(cx, cy);
+            }
+            ctx.stroke();
+            ctx.setLineDash([]);
+            // Arrow head at the end, pointing along the last stretch.
+            const dx = Math.sign(cx - bx), dy = Math.sign(cy - by);
+            ctx.beginPath();
+            ctx.moveTo(cx - 4 * dx - 3 * dy, cy - 4 * dy - 3 * dx);
+            ctx.lineTo(cx, cy);
+            ctx.lineTo(cx - 4 * dx + 3 * dy, cy - 4 * dy + 3 * dx);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+            if (lab) ctx.fillText(label, lab.x, lab.y + 4);
+        }
+        ctx.restore();
     }
 
     function drawBar(it, x1, x2, y, mode, color, lw) {
