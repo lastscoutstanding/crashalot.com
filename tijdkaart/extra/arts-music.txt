@@ -9,7 +9,6 @@
 ca.-3200 |  | cultuur | 2 | Lier | Muziekinstrument | Q201129 | Lyre | String instrument from Greek classical antiquity, origin attributed to the god Hermes
 ca.-300 |  | cultuur | 2 | Muzieknotatie | Schrijfwijze van muziekstukken | Q233861 | Musical notation | Graphic writing of musical parameters
 ca.-300 |  | cultuur | 2 | Toetsinstrument | Type muziekinstrument dat bespeeld wordt met toetsen | Q52954 | Keyboard instrument | Class of musical instrument which is played using a musical keyboard
-ca.500 |  | cultuur | 3 | Klassieke muziek | Muziekstijl | Q9730 | Classical music | Broad tradition of Western art music
 ca.500 |  | cultuur | 2 | Middeleeuwse muziek | Westerse muziek gemaakt in de middeleeuwen | Q163775 | Medieval music | Western music written during the Middle Ages
 ca.900 |  | cultuur | 2 | Gregoriaans gezang | Liturgisch gezang in het Latijn van de rooms-katholieke kerk | Q26473 | Gregorian chant | Form of song
 ca.1100 |  | cultuur | 1 | Carnatische muziek | Muziekgenre | Q956883 | Carnatic music | Music genre originating in southern India

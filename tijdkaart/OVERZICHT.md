@@ -55,12 +55,14 @@ Het script schrijft **nooit** in `gebeurtenissen.txt`. Dat is een bewuste keuze 
 - draait het script en leest de uitgesloten items na;
 - zet terecht uitgesloten items die toch mogen in `_kandidaten/toestaan.tsv`, met de reden erbij,
   en draait het script opnieuw;
+- zet ruis in `_kandidaten/weglaten.tsv` (verkeerd jaartal, vondstjaar in plaats van ontstaan, verkeerde laag)
+  en haalt die met `--opschonen` uit alle lijsten; ook na opnieuw draaien blijft het weg;
 - doet een steekproef in de lijst en zet een lijst uit (`#` in `bronnen.txt`) als die te veel ruis geeft;
 - neemt items met de hand over in `gebeurtenissen.txt` als Bas daarom vraagt, met een eigen beschrijving
   en Engelse vertaling;
 - test lokaal, commit, en pusht pas na akkoord van Bas.
 
-**Bas**: kiest thema's, beslist over twijfelgevallen, keurt pushen goed, en kan alles zelf aanpassen in de txt-bestanden.
+**Bas**: kiest thema's, meldt ruis ("Atol mag weg"), beslist over twijfelgevallen, keurt pushen goed, en kan alles zelf aanpassen in de txt-bestanden.
 
 ## Hoe wordt besloten
 
@@ -72,6 +74,7 @@ Het script schrijft **nooit** in `gebeurtenissen.txt`. Dat is een bewuste keuze 
 - items waarvoor geen laag te bepalen is.
 
 Dat zijn hints, geen oordelen: Qin- naast Qing-dynastie is terecht. Daarom bestaat `toestaan.tsv`.
+Andersom: wat het script doorlaat maar toch fout is, gaat in `weglaten.tsv`. Dat wint altijd.
 
 **In welke laag?** Uit het thema of de sectie van de bronpagina (`LANE_RULES` in het script): History →
 Mens & beschaving, Technology → Wetenschap & techniek, Astronomy → Kosmos, Arts → Cultuur & religie.

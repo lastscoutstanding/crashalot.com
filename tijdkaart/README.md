@@ -137,7 +137,9 @@ de kaart niet: aangevinkte items worden met de hand overgenomen, na controle. Me
 kandidaten naar `extra/<thema>.txt` en de rest, met reden, naar `_kandidaten/<thema>-uitgesloten.txt` (lokaal).
 Uitgesloten worden: mogelijke dubbels, "hetzelfde als" volgens Wikidata, onwaarschijnlijke levensduur, legendarische
 figuren, zeer onzekere datums en onbekende laag. `_kandidaten/toestaan.tsv` (in git) noemt ID's die na controle
-toch mogen. Alleen standaardbibliotheek, Python 3.9+.
+toch mogen. `_kandidaten/weglaten.tsv` (in git) noemt ID's die nooit in een extra lijst komen (ruis: verkeerd jaartal,
+vondstjaar, verkeerde laag); dat gaat voor `toestaan.tsv`. Na een wijziging haalt `--opschonen` die ID's zonder internet
+uit alle bestaande lijsten. Alleen standaardbibliotheek, Python 3.9+.
 
 ```
 python3 tijdkaart/_kandidaten/kandidaten.py History --extra

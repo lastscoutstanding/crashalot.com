@@ -7,12 +7,9 @@
 # start | eind | laag | belang | naam | beschrijving | wikidata | name-en | description-en
 
 ca.102ka |  | cultuur | 2 | Graflegging | Rituele handeling, waarbij een dode de aarde wordt toevertrouwd | Q331055 | Burial | Ritual act of placing a dead person into the ground
--2852 |  | cultuur | 2 | Traditionele Chinese opvatting over de oudste Chinese geschiedenis |  | Q201727 | Three Sovereigns and Five Emperors | Legendary rulers and culture heroes of prehistoric China, sometimes given regnal dates in the 3rd millennium BC
--2717 | -2597 | cultuur | 2 | Huang Di | Legendarisch Chinees keizer | Q29201 | Yellow Emperor | Legendary Chinese ruler, one of the Five Emperors, later worshipped as a god
 -2000 |  | cultuur | 2 | Mantra | Woord of geluid gebruikt bij meditatie, vaak herhaald | Q131510 | Mantra | Sacred utterance or sound used in meditation, often repeated
 ca.-1500 |  | cultuur | 2 | Veda's |  | Q39950 | Vedas | Ancient sacred scriptures revealed in Sanskrit to Richi sages and on which Brahmanism, Hinduism, Buddhism and Jainism were based
 -1500 |  | cultuur | 3 | Zoroastrisme | Iraanse monotheïstische en dualistische religie gesticht door de profeet Zarathustra | Q9601 | Zoroastrianism | Iranian religion founded by Zoroaster
-ca.-1200 |  | cultuur | 2 | Magere Hein | Personificatie van de dood | Q161936 | Personifications of death | Personification of death
 ca.-500 |  | cultuur | 2 | Sofisten | Term voor een Oud-Griekse leraar | Q3750514 | Sophist | Teachers of 5th century BC Greece
 -500 |  | cultuur | 2 | Dialectiek | Manier om tot begrip te komen door zaken met behulp van tegenstellingen uit te leggen | Q9453 | Dialectic | Method of argument for resolving disagreement
 ca.-500 |  | cultuur | 3 | Jodendom | Abrahamistische en monotheïstische religie van het Joodse volk | Q9268 | Judaism | Abrahamic monotheistic ethnic religion of the Jews

@@ -6,7 +6,6 @@
 #
 # start | eind | laag | belang | naam | beschrijving | wikidata | name-en | description-en
 
-ca.902ka |  | techniek | 3 | Boot | Klein watervaartuig | Q35872 | Boat | Smaller watercraft
 ca.402ka |  | techniek | 3 | Speer | Wapen | Q44475 | Spear | Weapon or tool consisting of a shaft, usually of wood, with a pointed head that is used for thrusting or throwing
 ca.-29000 |  | techniek | 3 | Keramiek | Soort materiaal dat metaal noch polymeer is | Q45621 | Ceramic | Inorganic, nonmetallic solid prepared by the action of heat
 ca.-29000 |  | techniek | 3 | Oven | Apparaat waarmee voedsel of (grond)stoffen tot een hoge temperatuur kunnen worden verhit | Q36539 | Oven | Enclosed chamber for heating other objects, often used to prepare food, finish ceramics, and purify substances
@@ -35,8 +34,6 @@ ca.1700 |  | techniek | 2 | Bajonet | Mes- of dolkvormig gevechtswapen | Q173366
 1831 |  | techniek | 3 | Transformator | Apparaat voor het omzetten van elektrische energie door middel van elektromagnetische inductie | Q11658 | Transformer | Electrical device that transfers energy through electromagnetic induction from one circuit to another circuit
 1835 |  | techniek | 2 | Relais | Pulsrelais | Q174053 | Relay | Electrically operated switch
 1839 |  | techniek | 2 | Zonnecel | Component die lichtenergie direct omzet in elektriciteit | Q58803 | Solar cell | Electrical device that converts the energy of light directly into electricity by the photovoltaic effect
-ca.1840 |  | techniek | 2 | Loodgieterij |  | Q3241671 | Plumbing | Activity and industry of making and maintaining systems for conveying fluids; uses materials by the same name
-ca.1850 |  | techniek | 2 | Wandtapijt | Tapijt met ingeweven versiering of voorstelling | Q184296 | Tapestry | Textile artwork, traditionally woven on a vertical loom using tapestry weaving techniques, sometimes embellished with embroidery or paint
 1852 |  | techniek | 2 | Gyroscoop |  | Q483400 | Gyroscope | Device for measuring or maintaining orientation and direction
 1852 |  | techniek | 2 | Luchtschip |  | Q133585 | Airship | Powered lighter-than-air aircraft
 1856 |  | techniek | 3 | Koelkast | Apparaat voor het gekoeld bewaren van etenswaren | Q37828 | Refrigerator | Household or industrial appliance for preserving food at a low temperature
@@ -59,8 +56,6 @@ ca.1850 |  | techniek | 2 | Wandtapijt | Tapijt met ingeweven versiering of voor
 1904 |  | techniek | 2 | Metro van New York |  | Q7733 | New York City Subway | Rapid transit system in New York City
 1905 |  | techniek | 2 | Kettingzaag | Draagbare gemotoriseerde machine om mee te zagen | Q208040 | Chainsaw | High-powered handheld saw with a rotating chain
 1916 |  | techniek | 3 | Tank | Gepantserd militair gevechtsvoertuig | Q12876 | Tank | Armored fighting vehicle intended as a primary killing machine in front-line ground combat
-ca.1923 |  | techniek | 2 | Theodoliet | Landmeetkundig instrument voor hoekmeting | Q181517 | Theodolite | Surveying instrument that measures azimuth and elevation between points
-1924 |  | techniek | 3 | Verbrandingsmotor |  | Q12757 | Internal combustion engine | Engine in which the combustion of a fuel occurs with an oxidizer in a combustion chamber
 1931 |  | techniek | 2 | Hoover Dam | Stuwdam in Arizona | Q172822 | Hoover Dam | Hydroelectric dam on the Colorado River, United States
 1931 |  | techniek | 2 | Elektronenmicroscoop | Type microscoop | Q132560 | Electron microscope | A magnifying system capable of showing the interior or surface of a microscopic object by means of directed electron beams
 1937 |  | techniek | 3 | Golden Gate Bridge | Brug in Californië | Q44440 | Golden Gate Bridge | Suspension bridge on the San Francisco Bay
@@ -80,7 +75,6 @@ ca.1923 |  | techniek | 2 | Theodoliet | Landmeetkundig instrument voor hoekmeti
 1958 |  | techniek | 3 | National Aeronautics and Space Administration | Amerikaanse ruimtevaartorganisatie | Q23548 | NASA | American space and aeronautics agency
 ca.1960 |  | techniek | 3 | Rekenmachine | Elektronisch rekenapparaat | Q31087 | Calculator | Electronic device used for calculations
 1960 |  | techniek | 3 | Aswandam | Zwaartekrachtdam in Aswan, Egypte | Q38891 | Aswan High Dam | Dam in Aswan, Egypt
-ca.1960 |  | techniek | 3 | Global Positioning System | Amerikaans locatiebepalingssysteem | Q18822 | Global Positioning System | American satellite-based radio navigation service
 1961 | 1972 | techniek | 3 | Apolloprogramma | Amerikaans ruimtevaartprogramma | Q46611 | Apollo program | 1961–1972 American human spaceflight program
 1961 | 1963 | techniek | 2 | Vostokprogramma | Ruimtevaartprogramma | Q623873 | Vostok programme | Soviet human spaceflight project
 1963 |  | techniek | 3 | Muis | Onderdeel van een computer waarmee men een punt op een computerscherm kan bewegen | Q7987 | Computer mouse | Hand-held device used to move a pointer on a computer display

@@ -6,15 +6,7 @@
 #
 # start | eind | laag | belang | naam | beschrijving | wikidata | name-en | description-en
 
-ca.4.57Ga | ca.539Ma | kosmos | 3 | Precambrium | Supereon in de geologische tijdschaal, durend vanaf het onstaan van de Aarde tot het begin van het Cambrium | Q103910 | Precambrian | Informal supereon on the geological timescale, spanning from Earth's formation to the Cambrian Period
-1842 |  | kosmos | 3 | Atol | Ringvormig koraaleiland | Q42523 | Atoll | Ring-shaped coral reef, generally formed over a former oceanic volcano, frequently with small emerging islands (motus) over the rim, often enclosing a central lagoon possibly still containing one or a few emerging elevated islands
-1884 |  | kosmos | 3 | Klimaatclassificatie van Köppen | Classificatiesysteem van Köpen | Q124095 | Köppen climate classification | Climate classification system
-1936 |  | kosmos | 3 | Binnenkern |  | Q394352 | Earth's inner core | Innermost geologic layer of the Earth
-ca.1950 |  | kosmos | 3 | Ozongat |  | Q183140 | Ozone depletion | Stratospheric phenomena of Earth
-1965 |  | kosmos | 3 | Platentektoniek | Beweging van platen in de aardkorst | Q7950 | Plate tectonics | Scientific theory that describes the large-scale motions of Earth's lithosphere
 1687 |  | techniek | 3 | Wetten van Newton | Krachtenwetten van Isaac Newton | Q38433 | Newton's laws of motion | Classical formulation of Mechanics by Isaac Newton
-1770 |  | techniek | 3 | Weegschaal | Meetinstrument | Q134566 | Weighing scale | Instrument used in measuring the weight or mass of an object
-1821 |  | techniek | 3 | Elektriciteit | Natuurkundig effect door elektronenbeweging | Q12725 | Electricity | Physical phenomena associated with the presence and flow of electric charge
 1825 |  | techniek | 2 | Elektromagneet |  | Q178032 | Electromagnet | Type of magnet in which the magnetic field is produced by the flow of electric current
 1831 |  | techniek | 2 | Inductie | Opwekken van een elektrische spanning door een veranderd magnetisch veld | Q988780 | Electromagnetic induction | Production of voltage by a varying magnetic field
 1835 |  | techniek | 2 | Corioliseffect | Afbuiging van de baan van een voorwerp dat beweegt in een roterend systeem | Q169973 | Coriolis force | Apparent or fictitious force on objects moving within a reference frame that rotates with respect to an inertial frame
@@ -40,6 +32,5 @@ ca.1950 |  | kosmos | 3 | Ozongat |  | Q183140 | Ozone depletion | Stratospheric
 1932 |  | techniek | 2 | Positron | Antideeltje van het elektron | Q3229 | Positron | Subatomic particle with positive charge
 1937 |  | techniek | 2 | Muon | Negatief geladen elementair deeltje | Q3151 | Muon | Elementary subatomic particle with negative electric charge
 1962 |  | techniek | 2 | Hadron | Subatomair deeltje | Q101667 | Hadron | Quantum particle: bound system of quark(s) and/or antiquark(s)
-1975 |  | techniek | 2 | Becquerel | Eenheid | Q102573 | Becquerel | SI unit of activity of a radioactive substance
 1983 |  | techniek | 2 | W and Z bosons |  | Q211922 | W and Z bosons | Massive gauge bosons that mediate the weak nuclear interaction
 2015 |  | techniek | 2 | Zwaartekrachtgolf | Fluctuatie in de kromming van de ruimtetijd | Q190035 | Gravitational wave | Propagating spacetime ripple

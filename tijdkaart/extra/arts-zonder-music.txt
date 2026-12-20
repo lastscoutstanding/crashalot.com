@@ -6,9 +6,6 @@
 #
 # start | eind | laag | belang | naam | beschrijving | wikidata | name-en | description-en
 
-1927 |  | techniek | 2 | Metropolis | Film uit 1927 van Fritz Lang | Q151599 | Metropolis | 1927 German science fiction film directed by Fritz Lang
-1939 |  | techniek | 2 | The Wizard of Oz | Amerikaanse zwart-witfilm uit 1939 | Q193695 | The Wizard of Oz | 1939 film based on the book by L. Frank Baum
-1977 |  | techniek | 3 | Star Wars | Epische space-opera-filmserie bedacht door George Lucas | Q462 | Star Wars | Epic space opera multimedia franchise created by George Lucas
 ca.-35000 |  | cultuur | 2 | Prehistorische kunst | Kunststroming | Q1842924 | Prehistoric art | Art produced in preliterate cultures
 ca.-2559 |  | cultuur | 2 | Sfinx van Gizeh | Bouwwerk in Caïro | Q130958 | Great Sphinx of Giza | Ancient Egyptian monumental sculpture
 ca.-2100 |  | cultuur | 1 | Ziggoerat van Ur | Archeologische vindplaats in Irak | Q202927 | Ziggurat of Ur | Early Bronze Age ziggurat in present-day Iraq
@@ -67,7 +64,6 @@ ca.1350 |  | cultuur | 2 | Roman van de Drie Koninkrijken | Boek van Luo Guanzho
 ca.1400 |  | cultuur | 2 | Verhaal van de wateroever | Boek van Shi Nai'an | Q70827 | Water Margin | 14th century Chinese novel, attributed to Shi Nai’an, one of China's Four Great Classical Novels
 1420 |  | cultuur | 2 | Verboden Stad | Bouwwerk in Peking | Q80290 | Forbidden City | Chinese imperial palace in Beijing
 1420 |  | cultuur | 2 | Kremlin | Kremlin in Rusland | Q133274 | Kremlin | Fortified complex in Moscow, Russia
-1433 |  | cultuur | 2 | Schilderen met olieverf |  | Q174705 | Oil painting | Process of painting with pigments that are bound with a medium of drying oil
 1434 |  | cultuur | 1 | Portret van Giovanni Arnolfini en zijn vrouw | Werk van Jan van Eyck uit 1434 | Q220859 | Arnolfini Portrait | 1434 painting by Jan van Eyck
 ca.1450 |  | cultuur | 2 | Gutenbergbijbel | Eerste met losse letters gedrukte boek van enige omvang in Europa | Q158075 | Gutenberg Bible | Early book printed with movable type
 1473 |  | cultuur | 2 | Sixtijnse Kapel | Bekendste kapel in het Apostolisch Paleis en onderdeel van de Vaticaanse Musea | Q2943 | Sistine Chapel | Chapel in the Apostolic Palace, Vatican City
@@ -85,7 +81,6 @@ ca.1500 |  | cultuur | 2 | David | Sculptuur van Michelangelo, Galleria dell'Acc
 1543 |  | cultuur | 1 | De revolutionibus orbium coelestium | Boek van Nicolaas Copernicus | Q845981 | De revolutionibus orbium coelestium | Book by Copernicus
 1554 |  | cultuur | 2 | Popol Vuh | Historisch-mythologische tekst van de Maya s | Q220264 | Popol Vuh | Sacred text of the Maya
 1560 |  | cultuur | 2 | Uffizi | Paleis en kunstmuseum in Florence | Q51252 | Uffizi | Palace and art museum in Florence, Italy
-1560 |  | cultuur | 2 | Musical | Vorm van theater die muziek, liedjes, gesproken dialogen en dans combineert | Q2743 | Musical theatre | Stage work that combines songs, music, spoken dialogue, acting, and dance
 1589 |  | cultuur | 2 | Harmandir Sahib | Bouwwerk in India | Q180422 | Golden Temple | Sikh religious site in Amritsar, Punjab, India
 ca.1590 |  | cultuur | 3 | Romeo en Julia | Toneelstuk van William Shakespeare | Q83186 | Romeo and Juliet | Tragedy by William Shakespeare
 1592 |  | cultuur | 2 | De reis naar het westen | Boek van Wu Cheng'en | Q70784 | Journey to the West | One of China's Four Great Classical Novels
@@ -128,7 +123,6 @@ ca.1750 |  | cultuur | 2 | Neoclassicistische architectuur | Laat 18e- en 19e-ee
 1792 |  | cultuur | 1 | A Vindication of the Rights of Woman | Boek van Mary Wollstonecraft | Q300646 | A Vindication of the Rights of Woman | Work by Mary Wollstonecraft
 1793 |  | cultuur | 3 | Louvre | Kunstmuseum in Parijs | Q19675 | Louvre | Art and archeology museum in Paris, France
 1797 |  | cultuur | 1 | The Rime of the Ancient Mariner | Literair werk van Samuel Taylor Coleridge | Q708177 | The Rime of the Ancient Mariner | 1798 poem by Samuel Taylor Coleridge
-ca.1800 |  | cultuur | 2 | Pride and Prejudice | Boek door Jane Austen | Q170583 | Pride and Prejudice | 1813 novel by Jane Austen
 1806 |  | cultuur | 2 | Kinder- und Hausmärchen | Boek van Jacob Grimm | Q163027 | Grimms' Fairy Tales | Collection of German fairy tales first published 1812–15 by the Grimm brothers
 1816 |  | cultuur | 2 | Frankenstein | Roman van Mary Shelley | Q150827 | Frankenstein | 1818 novel by Mary Shelley
 1819 |  | cultuur | 2 | Museo Nacional del Prado | Museum in Madrid | Q160112 | Museo del Prado | Spanish national art museum in Madrid, Spain
@@ -153,7 +147,6 @@ ca.1830 |  | cultuur | 2 | De grote golf bij Kanagawa | Houtsnede van Katsushika
 1859 |  | cultuur | 2 | Het ontstaan der soorten | Werk van Darwin | Q20124 | On the Origin of Species | Treatise on natural selection, written by Charles Darwin
 ca.1860 | ca.1970 | cultuur | 2 | Moderne kunst | Kunststroming | Q38166 | Modern art | Artistic works produced during the period extending roughly from the 1860s to the 1970s
 1862 |  | cultuur | 2 | Alice's Adventures in Wonderland | Boek van Lewis Carroll | Q92640 | Alice's Adventures in Wonderland | 1865 children's novel by Lewis Carroll
-1862 |  | cultuur | 1 | Olmec colossal heads |  | Q3062269 | Olmec colossal heads | Stone representations of human heads from the Olmec civilization
 1863 |  | cultuur | 2 | Oorlog en vrede | Boek van Leo Tolstoj uit 1869 | Q161531 | War and Peace | 1869 novel by Leo Tolstoy
 1865 |  | cultuur | 2 | Misdaad en straf | Werk van Fjodor Dostojevski | Q165318 | Crime and Punishment | 1866 Russian-language novel by Dostoyevsky
 1867 |  | cultuur | 2 | Het Kapitaal | Werk van Marx en Engels | Q58784 | Das Kapital | Foundational theoretical text of Karl Marx
@@ -181,7 +174,6 @@ ca.1890 |  | cultuur | 2 | Dracula | Roman | Q41542 | Dracula | 1897 novel by Br
 1893 |  | cultuur | 2 | De Schreeuw | Schilderij van Edvard Munch uit 1893 | Q471379 | The Scream | Group of paintings by Edvard Munch
 1897 |  | cultuur | 2 | The War of the Worlds | Boek van Herbert George Wells | Q213019 | The War of the Worlds | 1897 serialized novel by H. G. Wells
 1899 |  | cultuur | 2 | Heart of Darkness | Roman van Joseph Conrad | Q129778 | Heart of Darkness | 1899 novella by Joseph Conrad
-ca.1900 |  | cultuur | 2 | Les Misérables | Boek van Victor Hugo | Q180736 | Les Misérables | 1862 novel by Victor Hugo
 ca.1900 |  | cultuur | 1 | Moderne dans | Dansvoorstellingen die rond 1900 ontstonden en waarvan het bewegingsidioom niet was gebaseerd op de academische ballettechniek | Q850130 | Modern dance | Genre of western concert or theatrical dance
 ca.1900 |  | cultuur | 2 | Expressionisme | Kunstbeweging | Q80113 | Expressionism | Modernist art movement
 ca.1900 |  | cultuur | 2 | Modernisme | Stroming in kunst en filosofie | Q878985 | Modernism | Movement of art, culture, philosophy and architecture
@@ -190,7 +182,6 @@ ca.1900 |  | cultuur | 2 | Modernisme | Stroming in kunst en filosofie | Q878985
 1907 |  | cultuur | 2 | Kubisme | Stroming binnen de moderne kunst van het begin van de 20e eeuw | Q42934 | Cubism | Early-20th-century avant-garde art movement
 1907 |  | cultuur | 1 | Les Demoiselles d'Avignon | Werk van Picasso | Q910199 | Les Demoiselles d'Avignon | Painting by Pablo Picasso
 1908 |  | cultuur | 1 | Gitanjali | Boek van Rabindranath Tagore | Q2358930 | Gitanjali | Collection of poems by Rabindranath Tagore
-1908 |  | cultuur | 2 | Venus van Willendorf | Sculptuur van anonymus | Q131397 | Venus of Willendorf | Prehistoric figurine from Austria
 1909 |  | cultuur | 2 | Futurisme | Avantgardistische kunstbeweging | Q131221 | Futurism | Artistic and social movement
 ca.1910 |  | cultuur | 2 | Art deco | Invloedrijke stijlbeweging uit de jaren 1920, ontstaan in Frankrijk | Q173782 | Art Deco | Influential visual arts design style which first appeared in France during the 1920s
 ca.1910 |  | cultuur | 2 | Dadaïsme | Kunststroming | Q6034 | Dada | Avant-garde art movement in the early 20th century
@@ -206,6 +197,7 @@ ca.1920 | ca.1980 | cultuur | 2 | Surrealisme | Stroming in de moderne kunst | Q
 1925 |  | cultuur | 2 | De grote Gatsby | Boek van F. Scott Fitzgerald | Q214371 | The Great Gatsby | 1925 novel by F. Scott Fitzgerald
 1925 |  | cultuur | 2 | Pantserkruiser Potjomkin | Film van Sergej Eisenstein | Q152350 | Battleship Potemkin | 1925 film directed by Sergei Eisenstein
 1927 |  | cultuur | 1 | To the Lighthouse | Werk van Virginia Woolf | Q478016 | To the Lighthouse | 1927 novel by Virginia Woolf
+1927 |  | cultuur | 2 | Metropolis | Film uit 1927 van Fritz Lang | Q151599 | Metropolis | 1927 German science fiction film directed by Fritz Lang
 1928 |  | cultuur | 2 | De Meester en Margarita | Boek van Michail Boelgakov | Q188538 | The Master and Margarita | Novel by Mikhail Bulgakov
 1928 |  | cultuur | 3 | Mickey Mouse | Personage uit Donald Duck | Q11934 | Mickey Mouse | American cartoon character and mascot of The Walt Disney Company
 1929 |  | cultuur | 2 | Museum of Modern Art New York | Museum in New York City, Verenigde Staten | Q188740 | Museum of Modern Art | Art museum in Manhattan in New York City, New York, United States
@@ -224,6 +216,7 @@ ca.1930 |  | cultuur | 2 | Sneeuwwitje en de zeven dwergen | Film uit 1937 van W
 1938 |  | cultuur | 2 | Superman | Personage uit Superman | Q79015 | Superman | Superhero appearing in DC Comics publications
 1939 |  | cultuur | 2 | De druiven der gramschap | Werk van John Steinbeck | Q215983 | The Grapes of Wrath | 1939 novel by John Steinbeck
 1939 |  | cultuur | 2 | Gejaagd door de wind | Amerikaanse film uit 1939 | Q2875 | Gone with the Wind | 1939 film directed by Victor Fleming
+1939 |  | cultuur | 2 | The Wizard of Oz | Amerikaanse zwart-witfilm uit 1939 | Q193695 | The Wizard of Oz | 1939 film based on the book by L. Frank Baum
 1940 |  | cultuur | 2 | De vreemdeling | Boek van Albert Camus | Q163297 | The Stranger | 1942 novel by Albert Camus
 ca.1940 |  | cultuur | 2 | Abstract expressionisme | Amerikaanse naoorlogse kunststroming 1946-1960 | Q177725 | Abstract expressionism | American post–World War II art movement
 ca.1940 |  | cultuur | 2 | Postmodernisme | Stroming in kunst en filosofie | Q47783 | Postmodernism | Philosophical, cultural, and artistic movement questioning modern beliefs in reason, progress, and universal truths while emphasizing diverse perspectives and interpretations
@@ -279,16 +272,15 @@ ca.1970 |  | cultuur | 1 | Postmodernisme | Architectuurstijl | Q595448 | Postmo
 1975 |  | cultuur | 2 | Sholay | Film uit 1975 van Ramesh Sippy | Q949228 | Sholay | 1975 Indian Hindi-language action-adventure film directed by Ramesh Sippy
 1975 |  | cultuur | 2 | De spiegel | Film uit 1975 | Q838149 | Mirror | 1975 film by Andrei Tarkovsky
 1975 |  | cultuur | 2 | Jaws | Film uit 1975 van Steven Spielberg | Q189505 | Jaws | 1975 film by Steven Spielberg
+1977 |  | cultuur | 3 | Star Wars | Epische space-opera-filmserie bedacht door George Lucas | Q462 | Star Wars | Epic space opera multimedia franchise created by George Lucas
 1981 |  | cultuur | 2 | Middernachtskinderen | Boek van Salman Rushdie | Q625764 | Midnight's Children | 1981 novel by Salman Rushdie
 1984 |  | cultuur | 2 | Dragon Ball | Manga van Akira Toriyama | Q2020 | Dragon Ball | Japanese media franchise
 1986 |  | cultuur | 2 | Musée d'Orsay | Museum in Parijs | Q23402 | Musée d'Orsay | Art museum in Paris, France
-1989 |  | cultuur | 2 | Oxford English Dictionary | Boek van John Simpson (lexicographer) | Q44996 | Oxford English Dictionary | Premier historical dictionary of the English language
 1989 |  | cultuur | 3 | The Simpsons | Televisieserie van Matt Groening | Q886 | The Simpsons | American animated sitcom created by Matt Groening
 1995 |  | cultuur | 2 | Toy Story | Film | Q171048 | Toy Story | 1995 animated film directed by John Lasseter
 1997 |  | cultuur | 3 | Harry Potter | Boekenreeks | Q8337 | Harry Potter | 1997–2007 fantasy book series by J. K. Rowling
 1997 |  | cultuur | 2 | One Piece | Japanse mangareeks door Eiichiro Oda | Q28667972 | One Piece | Japanese manga series
 1999 | 2007 | cultuur | 2 | The Sopranos | Televisieserie uit Verenigde Staten van Amerika | Q23628 | The Sopranos | American crime drama television series (1999–2007)
-ca.2000 |  | cultuur | 2 | À la recherche du temps perdu | Zevendelige romancyclus van Marcel Proust | Q464928 | In Search of Lost Time | Novel sequence by Marcel Proust
 2001 |  | cultuur | 2 | Spirited Away: De reis van Chihiro | Japanse animatiefilm uit 2001 | Q155653 | Spirited Away | 2001 anime film directed by Hayao Miyazaki
 2003 |  | cultuur | 2 | Nationaal Museum van de Volksrepubliek China | Museum in China | Q1074318 | National Museum of China | Museum in Beijing, China
 2004 |  | cultuur | 3 | Burj Khalifa | Wolkenkrabber in Verenigde Arabische Emiraten | Q12495 | Burj Khalifa | Skyscraper in Dubai, United Arab Emirates
