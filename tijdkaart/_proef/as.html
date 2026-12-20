@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proef: tijdas · Tijdkaart</title>
+<link rel="stylesheet" href="../theme.css">
+<style>
+    /* Trial page only (not published: folder starts with _). Layout here; colours from theme.css. */
+    body { margin: 0; font: 14px/1.45 system-ui, -apple-system, sans-serif; }
+    main { padding: 14px 16px 30px; max-width: 1400px; margin: 0 auto; }
+    h1 { margin: 0 0 4px; font-size: 20px; }
+    p { margin: 4px 0 10px; color: var(--tekst-zacht); max-width: 900px; }
+    .rij { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
+    .rij button, .rij label.keuze {
+        font: inherit; padding: 5px 11px; border-radius: 999px; cursor: pointer;
+        background: var(--paneel); color: var(--tekst); border: 1px solid var(--paneel-rand);
+    }
+    .rij button:hover { border-color: #3a3f4a; }
+    .rij label.keuze:has(input:checked) { border-color: var(--tekst-zacht); }
+    .rij input[type=radio] { margin: 0 6px 0 0; }
+    .rij input[type=range] { width: 220px; }
+    #schuif-tekst { color: var(--tekst-zacht); min-width: 260px; }
+    canvas { display: block; width: 100%; touch-action: none; cursor: grab; margin-top: 6px;
+             border: 1px solid var(--paneel-rand); border-radius: 10px; background: var(--paneel); }
+    canvas.sleept { cursor: grabbing; }
+    #uitlees { margin-top: 10px; font-variant-numeric: tabular-nums; }
+    #uitlees div { margin: 2px 0; }
+</style>
+</head>
+<body>
+<main>
+    <h1>Proef: tijdas</h1>
+    <p>Twee banen met steeds dezelfde linker- en rechterrand. Boven de huidige as, onder het voorstel.
+       Scroll of knijp om te zoomen, sleep om te schuiven; dat kan op allebei. De baan waarop je het doet bepaalt
+       hoe het zoomen aanvoelt. Dit verandert niets aan de echte kaart.</p>
+
+    <div class="rij" id="sprongen"></div>
+    <div class="rij">
+        <label class="keuze"><input type="radio" name="soort" value="mee" checked>Voorstel: meeschuivend</label>
+        <label class="keuze"><input type="radio" name="soort" value="vast">Alternatief: vaste verschuiving</label>
+        <input type="range" id="schuif" min="0" max="1000" value="500">
+        <span id="schuif-tekst"></span>
+    </div>
+
+    <canvas id="doek"></canvas>
+    <div id="uitlees"></div>
+</main>
+<script>
+(() => {
+    'use strict';
+    const T_MIN = 0.05, T_MAX = 2e10;
+    const d = new Date();
+    const NOW = d.getFullYear() + (d - new Date(d.getFullYear(), 0, 1)) / 31557600000;
+    const log10 = Math.log10;
+
+    // Historical year (-44 = 44 BC) or '66Ma' etc. -> years ago
+    function tOf(v) {
+        if (v === 'nu') return T_MIN;
+        if (typeof v === 'string') {
+            const m = /^([\d.]+)(Ga|Ma|ka)$/.exec(v);
+            return parseFloat(m[1]) * { Ga: 1e9, Ma: 1e6, ka: 1e3 }[m[2]];
+        }
+        const astro = v < 0 ? v + 1 : v;
+        return Math.max(T_MIN, NOW - astro - 0.5);
+    }
+    // start, end (null = moment), lane, name. Order = priority for a row.
+    const ITEMS = [
+        ['13.8Ga', null, 'kosmos', 'Oerknal'],
+        ['4.54Ga', null, 'kosmos', 'Aarde ontstaat'],
+        ['251.9Ma', '66Ma', 'tijdvak', 'Mesozoïcum'],
+        ['66Ma', null, 'leven', 'Inslag Chicxulub'],
+        ['300ka', 'nu', 'mens', 'Homo sapiens'],
+        ['12ka', null, 'mens', 'Landbouw'],
+        [-2560, null, 'cultuur', 'Piramide van Cheops'],
+        [-27, 476, 'mens', 'Romeinse Keizerrijk'],
+        [476, 1492, 'periode', 'Middeleeuwen'],
+        [1769, 1821, 'personen', 'Napoleon'],
+        [1879, 1955, 'personen', 'Albert Einstein'],
+        [1926, 1962, 'personen', 'Marilyn Monroe'],
+        [1946, 'nu', 'personen', 'Donald Trump'],
+        [1915, 1998, 'personen', 'Frank Sinatra'],
+        [1914, 1918, 'mens', 'Eerste Wereldoorlog'],
+        [1939, 1945, 'mens', 'Tweede Wereldoorlog'],
+        [1969, null, 'techniek', 'Maanlanding'],
+        [1989, null, 'mens', 'Val van de Muur'],
+        [2007, null, 'techniek', 'iPhone'],
+        [2020, 2023, 'leven', 'COVID-19-pandemie'],
+        [1642, null, 'cultuur', 'De Nachtwacht'],
+        [1859, null, 'techniek', 'Origin of Species'],
+    ].map(([s, e, laag, naam]) => ({ tS: tOf(s), tE: e === null ? null : tOf(e), laag, naam }));
+
+    // ---- the axes: x ~ log10(t + c); c = 0 is the current axis ----
+    const P = { soort: 'mee', t0: 2000, vast: 100, exp: -1.5 };
+    function cFor(kind, tL) {
+        if (kind === 'log') return 0;
+        if (P.soort === 'vast') return P.vast;
+        // Linear (c = 10 x the span) up to t0 years back, then quickly back to pure log.
+        return tL <= P.t0 ? 10 * tL : 10 * P.t0 * Math.pow(tL / P.t0, P.exp);
+    }
+    let view = { tL: tOf(1289), tR: T_MIN };
+    const box = { x0: 12, x1: 100 };   // set in layout()
+    function mapper(kind, v = view) {
+        const c = cFor(kind, v.tL);
+        const f = (t) => log10(Math.max(t, kind === 'log' ? T_MIN : 0) + c);
+        const wL = f(v.tL), wR = f(v.tR), w = box.x1 - box.x0;
+        return {
+            c,
+            x: (t) => box.x0 + (wL - f(t)) / (wL - wR) * w,
+            t: (x) => Math.pow(10, wL - (x - box.x0) / w * (wL - wR)) - c,
+        };
+    }
+
+    // Put time ta at fraction fx of the width, keeping the width as measured on this axis.
+    // c depends on the left edge, so a few rounds settle it.
+    function settle(kind, v, ta, fx) {
+        let { tL, tR } = v;
+        for (let i = 0; i < 8; i++) {
+            const c = cFor(kind, tL);
+            const W = log10(tL + c) - log10(tR + c);
+            const wL = log10(ta + c) + fx * W;
+            tL = Math.pow(10, wL) - c; tR = Math.pow(10, wL - W) - c;
+            if (tR < T_MIN || tL > T_MAX) break;
+        }
+        return { tL, tR };
+    }
+    // Same width as now, with the right edge at "now" (or the left edge at T_MAX).
+    function lean(kind, right) {
+        const c = cFor(kind, view.tL);
+        const W = log10(view.tL + c) - log10(view.tR + c);
+        if (!right) { const cm = cFor(kind, T_MAX); return { tL: T_MAX, tR: Math.max(T_MIN, Math.pow(10, log10(T_MAX + cm) - W) - cm) }; }
+        let tL = view.tL;
+        for (let i = 0; i < 8; i++) { const k = cFor(kind, tL); tL = Math.pow(10, log10(T_MIN + k) + W) - k; }
+        return { tL, tR: T_MIN };
+    }
+    // Zoom by factor around time ta (factor 1 = only move), with ta ending at fraction fx.
+    // Moving stops at the edges of the map; zooming out keeps "now" as the right edge.
+    function transform(kind, ta, fx, factor) {
+        const c0 = cFor(kind, view.tL);
+        const wa = log10(ta + c0), wL = log10(view.tL + c0), wR = log10(view.tR + c0);
+        let v = factor === 1 ? { ...view }   // only moving: no round trip through c0 (rounding at "now")
+            : { tL: Math.pow(10, wa + (wL - wa) * factor) - c0, tR: Math.pow(10, wa - (wa - wR) * factor) - c0 };
+        if (v.tR >= T_MIN && v.tL <= T_MAX) v = settle(kind, v, ta, fx);
+        if (v.tR < T_MIN || v.tL > T_MAX) {
+            if (factor === 1) v = lean(kind, v.tR < T_MIN);   // moving: slide up against the edge
+            else v = { tL: Math.min(v.tL, T_MAX), tR: Math.max(v.tR, T_MIN) };
+        }
+        if (v.tL - v.tR < 1) return;   // closer than one year: not in this trial
+        view = v; draw();
+    }
+
+    // Dragging: a pure shift on the axis as it was when the drag began, so dragging
+    // back returns exactly to where you started.
+    function drag(g, fx) {
+        const c = g.c, W = log10(g.v.tL + c) - log10(g.v.tR + c);
+        const wL = log10(g.ta + c) + fx * W;
+        let tL = Math.pow(10, wL) - c, tR = Math.pow(10, wL - W) - c;
+        if (tR < T_MIN) { tR = T_MIN; tL = Math.pow(10, log10(T_MIN + c) + W) - c; }
+        if (tL > T_MAX) { tL = T_MAX; tR = Math.max(T_MIN, Math.pow(10, log10(T_MAX + c) - W) - c); }
+        view = { tL, tR }; draw();
+    }
+
+    // ---- drawing ----
+    const cv = document.getElementById('doek');
+    const ctx = cv.getContext('2d');
+    const css = getComputedStyle(document.documentElement);
+    const kleur = (n) => css.getPropertyValue(n).trim() || '#888';
+    const ROW = 21, ROWS = 9, HEAD = 22, AXIS = 22, GAP = 14;
+    const LANES = [
+        { kind: 'log', titel: 'Nu: zuiver logaritmisch' },
+        { kind: 'w', titel: '' },
+    ];
+    function layout() {
+        const dpr = window.devicePixelRatio || 1;
+        const w = cv.clientWidth;
+        const h = LANES.length * (HEAD + AXIS + ROW * ROWS + 8) + GAP;
+        cv.style.height = `${h}px`;
+        cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        box.x0 = 12; box.x1 = w - 12;
+        let y = 0;
+        for (const L of LANES) { L.y = y; L.h = HEAD + AXIS + ROW * ROWS + 8; y += L.h + GAP; }
+    }
+    const fmtNl = new Intl.NumberFormat('nl-NL', { maximumSignificantDigits: 3 });
+    const yearLabel = (h) => (h < 0 ? `${-h} v.C.` : String(h));   // historical year, no year 0
+    function agoLabel(t) {
+        if (t >= 1e9) return `${fmtNl.format(t / 1e9)} mld jaar`;
+        if (t >= 1e6) return `${fmtNl.format(t / 1e6)} mln jaar`;
+        return `${fmtNl.format(t)} jaar`;
+    }
+    function ticks(m) {
+        const out = [];
+        const room = (x) => x > box.x0 + 18 && x < box.x1 - 18 && out.every((o) => Math.abs(o.x - x) >= 74);
+        const add = (t, label) => { const x = m.x(t); if (room(x)) out.push({ x, label }); };
+        // Deep time: 1, 5, 2 x 10^n years ago, largest first.
+        for (let n = 10; n >= 4; n--) for (const k of [1, 5, 2]) {
+            const t = k * Math.pow(10, n);
+            if (t < view.tL && t > view.tR && t >= 1.2e4) add(t, agoLabel(t));
+        }
+        // Calendar years (historical: -500 = 500 BC, no year 0), coarse steps first.
+        const toH = (a) => (a <= 0 ? a - 1 : a);
+        const hOld = toH(Math.ceil(NOW - Math.min(view.tL, 1.2e4))), hNew = toH(Math.floor(NOW - view.tR));
+        for (const step of [1000, 500, 100, 50, 10, 5, 1]) {   // each divides the one before
+            if ((hNew - hOld) / step > 300) continue;
+            for (let h = Math.ceil(hOld / step) * step; h <= hNew; h += step) {
+                if (h !== 0) add(NOW - (h < 0 ? h + 1 : h), yearLabel(h));
+            }
+        }
+        return out;
+    }
+    function drawLane(L) {
+        const m = mapper(L.kind);
+        const top = L.y;
+        ctx.fillStyle = kleur('--tekst');
+        ctx.font = '600 13px system-ui, sans-serif';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(L.kind === 'log' ? L.titel : laneTitle(m.c), box.x0, top + HEAD / 2 + 2);
+        // axis + grid
+        const ay = top + HEAD;
+        ctx.strokeStyle = kleur('--paneel-rand'); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(box.x0, ay + AXIS); ctx.lineTo(box.x1, ay + AXIS); ctx.stroke();
+        ctx.font = '12px system-ui, sans-serif'; ctx.textAlign = 'center';
+        for (const tk of ticks(m)) {
+            ctx.strokeStyle = kleur('--paneel-rand');
+            ctx.beginPath(); ctx.moveTo(tk.x, ay + AXIS - 4); ctx.lineTo(tk.x, top + L.h); ctx.stroke();
+            ctx.fillStyle = kleur('--tekst-zacht'); ctx.fillText(tk.label, tk.x, ay + AXIS / 2);
+        }
+        ctx.textAlign = 'left';
+        if (view.tR <= T_MIN) { ctx.fillStyle = kleur('--tekst-zacht'); ctx.textAlign = 'right'; ctx.fillText('nu', box.x1, ay + AXIS / 2); ctx.textAlign = 'left'; }
+        // items, first-fit rows
+        const rows = [];
+        const y0 = ay + AXIS + 6;
+        ctx.font = '12.5px system-ui, sans-serif';
+        for (const it of ITEMS) {
+            const xa = m.x(it.tS), xb = it.tE === null ? xa : m.x(it.tE);
+            if (xb < box.x0 - 2 || xa > box.x1 + 2) continue;
+            const lw = ctx.measureText(it.naam).width;
+            const bar = it.tE !== null && xb - xa >= 3;
+            const inside = bar && xb - xa > lw + 14;
+            // Label right of the item, or left of it when it would run off the right edge.
+            const left = !inside && Math.max(xb, xa) + 10 + lw > box.x1 && xa - 10 - lw > box.x0;
+            const s = left ? xa - 10 - lw : Math.max(xa, box.x0);
+            const end = inside ? xb : left ? xb : Math.max(xb, s) + (bar ? 6 : 10) + lw;
+            let r = rows.findIndex((e) => e < s - 6);
+            if (r < 0) { if (rows.length >= ROWS) continue; r = rows.length; rows.push(0); }
+            rows[r] = end;
+            const y = y0 + r * ROW, col = kleur(`--laag-${it.laag}`);
+            if (bar) {
+                const x1 = Math.max(xa, box.x0 - 4), x2 = Math.min(xb, box.x1 + 4);
+                ctx.globalAlpha = 0.28; ctx.fillStyle = col; ctx.fillRect(x1, y, x2 - x1, ROW - 5); ctx.globalAlpha = 1;
+                ctx.strokeStyle = col; ctx.strokeRect(x1 + 0.5, y + 0.5, x2 - x1 - 1, ROW - 6);
+                ctx.fillStyle = kleur('--tekst');
+                ctx.fillText(it.naam, inside ? Math.max(xa, box.x0) + 6 : left ? xa - 6 - lw : xb + 6, y + (ROW - 5) / 2);
+            } else {
+                ctx.fillStyle = col; ctx.beginPath(); ctx.arc(xa, y + (ROW - 5) / 2, 4, 0, 7); ctx.fill();
+                ctx.fillStyle = kleur('--tekst'); ctx.fillText(it.naam, left ? xa - 9 - lw : xa + 9, y + (ROW - 5) / 2);
+            }
+        }
+    }
+    function laneTitle(c) {
+        const naam = P.soort === 'vast' ? 'Alternatief: vaste verschuiving' : 'Voorstel: meeschuivend';
+        return `${naam} (verschuiving ${c < 1 ? fmtNl.format(c) : Math.round(c).toLocaleString('nl-NL')} jaar)`;
+    }
+    const uitlees = document.getElementById('uitlees');
+    function edgeText() {
+        const y = (t) => t <= T_MIN ? 'nu' : t > 1.2e4 ? agoLabel(t) + ' geleden' : yearLabel(((a) => (a <= 0 ? a - 1 : a))(Math.floor(NOW - t)));
+        return `${y(view.tL)} → ${y(view.tR)}`;
+    }
+    function draw() {
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        for (const L of LANES) drawLane(L);
+        // Monroe vs Trump, measured in pixels on each axis
+        const mo = ITEMS.find((i) => i.naam === 'Marilyn Monroe'), tr = ITEMS.find((i) => i.naam === 'Donald Trump');
+        const ratio = (kind) => { const m = mapper(kind); return (m.x(tr.tE) - m.x(tr.tS)) / (m.x(mo.tE) - m.x(mo.tS)); };
+        const echt = (tr.tS - tr.tE) / (mo.tS - mo.tE);
+        uitlees.innerHTML =
+            `<div>Beeld: ${edgeText()}</div>` +
+            `<div>Trump (1946–nu) is zo breed als Monroe (1926–1962) × <b>${ratio('log').toFixed(1)}</b> boven, ` +
+            `× <b>${ratio('w').toFixed(1)}</b> onder. In werkelijkheid × ${echt.toFixed(1)}.</div>`;
+    }
+
+    // ---- interaction ----
+    const laneAt = (y) => LANES.find((L) => y >= L.y && y < L.y + L.h + GAP) || LANES[LANES.length - 1];
+    const pos = (e) => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    const frac = (x) => (x - box.x0) / (box.x1 - box.x0);
+    cv.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const p = pos(e), L = laneAt(p.y);
+        const t = mapper(L.kind).t(p.x);
+        transform(L.kind, t, frac(p.x), Math.exp(e.deltaY * 0.0018));
+    }, { passive: false });
+    const ptrs = new Map();
+    const startGrab = (kind, x) => ({ kind, ta: mapper(kind).t(x), c: cFor(kind, view.tL), v: { ...view } });
+    let grab = null;   // { kind, ta } for one finger; pinch uses the two pointers
+    cv.addEventListener('pointerdown', (e) => {
+        cv.setPointerCapture(e.pointerId);
+        ptrs.set(e.pointerId, pos(e));
+        const L = laneAt(pos(e).y);
+        if (ptrs.size === 1) grab = startGrab(L.kind, pos(e).x);
+        else grab = { kind: grab ? grab.kind : L.kind, ta: null };
+        cv.classList.add('sleept');
+    });
+    cv.addEventListener('pointermove', (e) => {
+        if (!ptrs.has(e.pointerId) || !grab) return;
+        const before = [...ptrs.values()];
+        ptrs.set(e.pointerId, pos(e));
+        const after = [...ptrs.values()];
+        if (after.length === 1) { drag(grab, frac(after[0].x)); return; }
+        const cx = (a) => (a[0].x + a[1].x) / 2, dist = (a) => Math.max(10, Math.abs(a[0].x - a[1].x));
+        const ta = mapper(grab.kind).t(cx(before));
+        transform(grab.kind, ta, frac(cx(after)), dist(before) / dist(after));
+    });
+    const up = (e) => {
+        ptrs.delete(e.pointerId);
+        if (ptrs.size === 1) { const [p] = [...ptrs.values()]; grab = startGrab(grab.kind, p.x); }
+        if (!ptrs.size) { grab = null; cv.classList.remove('sleept'); }
+    };
+    cv.addEventListener('pointerup', up);
+    cv.addEventListener('pointercancel', up);
+
+    // ---- controls ----
+    const SPRONGEN = [
+        ['Hele tijdlijn', 1.45e10, T_MIN], ['Mensheid', 3.2e5, T_MIN], ['10.000 jaar', 1e4, T_MIN],
+        ['Romeinen', tOf(-100), tOf(500)], ['1289 → nu', tOf(1289), T_MIN], ['1900 → nu', tOf(1900), T_MIN],
+        ['1950 → 1980', tOf(1950), tOf(1980)],
+    ];
+    const sp = document.getElementById('sprongen');
+    for (const [naam, tL, tR] of SPRONGEN) {
+        const b = document.createElement('button');
+        b.textContent = naam;
+        b.addEventListener('click', () => { view = { tL, tR }; draw(); });
+        sp.append(b);
+    }
+    const schuif = document.getElementById('schuif'), schuifTekst = document.getElementById('schuif-tekst');
+    // slider 0..1000 on a log scale
+    const RANGE = { mee: [100, 50000], vast: [1, 20000] };
+    const fromSlider = () => { const [a, b] = RANGE[P.soort]; return Math.round(a * Math.pow(b / a, schuif.value / 1000)); };
+    const toSlider = (v) => { const [a, b] = RANGE[P.soort]; return Math.round(1000 * log10(v / a) / log10(b / a)); };
+    function readSlider() {
+        const v = fromSlider();
+        if (P.soort === 'mee') { P.t0 = v; schuifTekst.textContent = `vrijwel lineair bij beelden tot ${fmtNl.format(v)} jaar terug`; }
+        else { P.vast = v; schuifTekst.textContent = `vaste verschuiving: ${fmtNl.format(v)} jaar`; }
+        draw();
+    }
+    schuif.addEventListener('input', readSlider);
+    for (const r of document.querySelectorAll('input[name=soort]')) {
+        r.addEventListener('change', () => {
+            P.soort = r.value;
+            schuif.value = toSlider(P.soort === 'mee' ? P.t0 : P.vast);
+            readSlider();
+        });
+    }
+    schuif.value = toSlider(P.t0);
+    window.addEventListener('resize', () => { layout(); draw(); });
+    layout(); readSlider();
+    window.__proef = { get view() { return view; }, set view(v) { view = v; draw(); }, mapper, transform, drag, startGrab, P, box, LANES };
+})();
+</script>
+</body>
+</html>
