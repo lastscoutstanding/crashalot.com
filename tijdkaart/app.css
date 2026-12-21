@@ -21,7 +21,6 @@ button { font: inherit; cursor: pointer; }
     font-size: 28px; letter-spacing: -0.01em;
 }
 .sub { margin: 0; font-size: 14px; }
-.terug { text-decoration: none; font-size: 13px; }
 
 .kop-rechts { display: flex; align-items: center; gap: 12px; width: min(460px, 100%); }
 .zoekbox { position: relative; flex: 1; min-width: 0; }

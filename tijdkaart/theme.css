@@ -50,8 +50,6 @@
 body { background: var(--pagina); color: var(--tekst); }
 a { color: var(--tekst); }
 .sub, .voet, .schaal, .r-datum, #info-datum { color: var(--gedempt); }
-.terug { color: var(--tekst-zacht); }
-.terug:hover { color: var(--accent); }
 
 input[type="search"] {
     background: var(--paneel); color: var(--tekst);

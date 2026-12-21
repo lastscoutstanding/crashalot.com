@@ -12,7 +12,7 @@
         nl: {
             titel: 'Tijdkaart · CrashALot', kop: 'Tijdkaart',
             omschrijving: 'Zoom door de geschiedenis van alles, van de oerknal tot nu, zoals je door een kaart zoomt.',
-            terug: '← CrashALot', sub: 'De geschiedenis van alles, van de oerknal tot nu',
+            sub: 'De geschiedenis van alles, van de oerknal tot nu',
             zoek: 'Zoek, bijvoorbeeld Romeinen, Darwin of Jura', zoekLabel: 'Zoek in de tijdkaart',
             sprongen: 'Spring naar', lagenLabel: 'Lagen kiezen', navLabel: 'Navigatie',
             kaart: 'Interactieve tijdkaart. Scroll om te zoomen, sleep om te schuiven.',
@@ -65,7 +65,7 @@
         en: {
             titel: 'Time map · CrashALot', kop: 'Time map',
             omschrijving: 'Zoom through the history of everything, from the Big Bang to now, the way you zoom through a map.',
-            terug: '← CrashALot', sub: 'The history of everything, from the Big Bang to now',
+            sub: 'The history of everything, from the Big Bang to now',
             zoek: 'Search, for example Romans, Darwin or Jurassic', zoekLabel: 'Search the time map',
             sprongen: 'Jump to', lagenLabel: 'Choose layers', navLabel: 'Navigation',
             kaart: 'Interactive time map. Scroll to zoom, drag to pan.',
