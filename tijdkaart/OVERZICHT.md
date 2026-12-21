@@ -111,7 +111,8 @@ Belang 1–2 tekent de naam grijs, 3 en hoger wit.
 ## Huidige extra lijsten
 
 In `extra/bronnen.txt`, in deze volgorde (bij een dubbel wint de eerste):
-History, People, Technology, Physical sciences (zonder astronomie en scheikunde), Philosophy and religion,
+History, People, Nederlandse politici en vorsten (niveau 5, alleen de Nederlandse kopjes: stadhouders, koningen,
+premiers; 17 items), Technology, Physical sciences (zonder astronomie en scheikunde), Philosophy and religion,
 Arts-muziek, Arts-rest. Gemaakt maar uit: astronomie en scheikunde.
 
 ## Privacy

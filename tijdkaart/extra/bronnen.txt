@@ -5,6 +5,8 @@
 # Je eigen gebeurtenissen.txt blijft daarbij onaangeroerd.
 history.txt
 people.txt
+# Niveau 5, alleen de Nederlandse kopjes: stadhouders, koningen, premiers (--niveau 5 --sectie Netherlands)
+people-politicians-and-leaders-netherlands.txt
 technology.txt
 physical-sciences-zonder-astronomy-chemistry.txt
 philosophy-and-religion.txt
