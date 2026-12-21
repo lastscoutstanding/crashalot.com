@@ -17,7 +17,7 @@ streepje onderaan de laag en verschijnt als je verder inzoomt.
 - **Lagen** aan/uit met chips. Teller in de laagkop ("5 van 1058 in beeld ›"); een klik toont alleen die laag,
   en dan kun je verticaal door de hele laag schuiven.
 - **Zoeken** op naam (NL en EN); het gevonden item krijgt altijd een plek in zijn laag.
-- **Vergelijken**: "+ Vergelijk" in het infopaneel zet tot 20 items samen in de laag Selectie. Het kaartje zegt of ze
+- **Vergelijken**: "+ Vergelijk" in het infopaneel zet items samen in de laag Selectie (een hele categorie kan ook). Het kaartje zegt of ze
   tegelijk bestonden, hoeveel tijd ertussen zat en hoe oud iemand was ("Einstein was 47 toen Marilyn Monroe werd
   geboren"). Deelbaar via de link (`#s=…`).
 - **Categorieën**: groepen zoals Amerikaanse presidenten, farao's of Nederlandse schilders, via zoeken of

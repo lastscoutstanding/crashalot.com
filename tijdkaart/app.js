@@ -18,7 +18,7 @@
             kaart: 'Interactieve tijdkaart. Scroll om te zoomen, sleep om te schuiven.',
             zoomIn: 'Inzoomen', zoomUit: 'Uitzoomen', sluit: 'Sluiten',
             mini: 'Overzicht van de hele tijdlijn; klik om erheen te gaan',
-            voet1: 'Scroll of knijp om te zoomen · sleep om te schuiven · klik voor details · <kbd>/</kbd> zoeken · <kbd>0</kbd> hele tijdlijn',
+            voet1: 'Knijp of Ctrl+scroll om te zoomen · scroll of sleep: opzij door de tijd, op en neer door een laag · klik voor details · <kbd>/</kbd> zoeken · <kbd>0</kbd> hele tijdlijn',
             voet2: 'Meeschuivende tijdas: ver uitgezoomd is elke stap naar rechts tien keer dichter bij nu; ingezoomd op de laatste paar duizend jaar is hij lineair.',
             aantal: (n) => `${n} items`,
             inBeeld: (n, t) => `${n} van ${t} in beeld ›`,
@@ -35,7 +35,7 @@
             vgBij: (p, n, q, j) => `${p} was ${n} bij ${q} (${j})`,
             vgZoom: 'Zoom op selectie', vgWis: 'Wissen', vgAlleen: 'Alleen selectie', vgAlles: 'Alle lagen',
             ca: 'ca. ', kort: 'minder dan een jaar', vgVouw: 'Inklappen', vgOpen: 'Uitklappen', vgWeg: 'Uit vergelijking halen', tegelijkBand: (r) => `tegelijk ${r}`,
-            schuif: (t) => `${t} items · sleep omhoog of omlaag`,
+            schuif: (t) => `${t} items ↕`,
             alleLagen: 'Alle lagen', alleen: 'Alleen deze laag tonen', weg: 'Laag weghalen', erbij: 'Laag toevoegen',
             zoomHier: 'Zoom hierheen', zoekWiki: 'Zoek op Wikipedia ↗', leesWiki: 'Lees verder op Wikipedia ↗',
             wikiLaden: 'Wikipedia laden…', uitWiki: 'Uit Wikipedia', uitWikiAnder: 'Uit Wikipedia (Engels)',
@@ -71,7 +71,7 @@
             kaart: 'Interactive time map. Scroll to zoom, drag to pan.',
             zoomIn: 'Zoom in', zoomUit: 'Zoom out', sluit: 'Close',
             mini: 'Overview of the whole timeline; click to go there',
-            voet1: 'Scroll or pinch to zoom · drag to pan · click for details · <kbd>/</kbd> search · <kbd>0</kbd> whole timeline',
+            voet1: 'Pinch or Ctrl+scroll to zoom · scroll or drag: sideways through time, up and down through a layer · click for details · <kbd>/</kbd> search · <kbd>0</kbd> whole timeline',
             voet2: 'Adaptive time axis: zoomed out, each step to the right is ten times closer to now; zoomed in on the last few thousand years it is linear.',
             aantal: (n) => `${n} items`,
             inBeeld: (n, t) => `${n} of ${t} in view ›`,
@@ -88,7 +88,7 @@
             vgBij: (p, n, q, j) => `${p} was ${n} at ${q} (${j})`,
             vgZoom: 'Zoom to selection', vgWis: 'Clear', vgAlleen: 'Selection only', vgAlles: 'All layers',
             ca: 'c. ', kort: 'less than a year', vgVouw: 'Collapse', vgOpen: 'Expand', vgWeg: 'Remove from comparison', tegelijkBand: (r) => `together ${r}`,
-            schuif: (t) => `${t} items · drag up or down`,
+            schuif: (t) => `${t} items ↕`,
             alleLagen: 'All layers', alleen: 'Show only this layer', weg: 'Remove layer', erbij: 'Add layer',
             zoomHier: 'Zoom here', zoekWiki: 'Search Wikipedia ↗', leesWiki: 'Read more on Wikipedia ↗',
             wikiLaden: 'Loading Wikipedia…', uitWiki: 'From Wikipedia', uitWikiAnder: 'From Wikipedia (Dutch)',
@@ -184,13 +184,22 @@
     let famItem = new Map(); // person id -> map item
     let extraItems = [];     // automatic lists from extra/bronnen.txt
     let extraOn = load('tk.extra', true);
-    // Vertical scrolling when one lane is shown: it then gets all the rows it needs.
+    // Vertical scrolling per lane: a lane with room for SCROLL_MIN_ROWS rows or more
+    // (and a lane shown on its own) gets all the rows it needs and scrolls.
     const MAX_ROWS = 3000;  // more than all people together, so a click never reorders
-    let scrollY = 0;
+    const SCROLL_MIN_ROWS = 4;
+    let laneScroll = {};     // lane id -> scroll offset in px (clamped while drawing)
+    let curLayout = [];      // lanes as last drawn, to find the lane under the pointer
+    const laneAt = (y) => { const L = curLayout.find((l) => y >= l.top && y < l.top + l.h); return L ? L.lane.id : null; };
+    function scrollLane(id, dy) {
+        if (!id) return;
+        laneScroll[id] = (laneScroll[id] || 0) + dy;
+        changed();
+    }
     let revealSel = false;   // scroll the selected item into view (after search or a link)
     // Comparison: items picked with "+ Vergelijk", shown together in their own lane on top.
     // Kept in the link (#s=), not in localStorage.
-    const MAX_PICKS = 20;
+    const MAX_PICKS = 300;   // a safety limit; the largest category has about 240
     let picks = [];
     let selOnly = false;     // show only the selection lane
     const SEL = { id: 'selectie', naam: 'Selectie', naamEn: 'Selection', w: 1.4, hierarchy: false, sel: true };
@@ -198,7 +207,6 @@
     const visibleLanes = () => [...(picks.length ? [SEL] : []),
         ...(picks.length && selOnly ? [] : LANES.filter((l) => !hidden.has(l.id)))];
     const laneItems = (id) => (id === SEL.id ? picks : byLane[id] || []);
-    const singleLane = () => visibleLanes().length === 1;
 
     const canvas = $('#kaart');
     const ctx = canvas.getContext('2d');
@@ -414,6 +422,7 @@
         ctx.fillRect(0, 0, W, H);
 
         const layout = lanesLayout();
+        curLayout = layout;
         const tks = T.ticks(view.a, view.b, W);
 
         for (const L of layout) {
@@ -441,7 +450,7 @@
             // Counter when not everything fits: "22 van 312 in beeld ›" (click: only this lane).
             const more = L.lane.sel ? (selOnly ? tx().alleLagenTerug : tx().alleenSel)
                 : L.total > L.shown ? tx().inBeeld(L.shown, L.total)
-                : L.single && L.scrollable ? tx().schuif(L.total) : '';
+                : L.scrollable ? tx().schuif(L.total) : '';
             const cw = more ? textW(more, F_ITEM) : 0;
             const parts = [];
             for (const it of L.crumbs) {
@@ -528,17 +537,23 @@
         // (curated) items win from automatic extras of equal importance.
         // (Not when one lane scrolls: everything gets a place there, and moving the
         // clicked item to the top would pull the list away under the pointer.)
-        const selFirst = !single || cand.length > MAX_ROWS;
+        const visRows = Math.max(1, Math.floor((L.h - LANE_HEAD - 8) / ROW_H));
+        const scroll = single || visRows >= SCROLL_MIN_ROWS;
+        const selFirst = !scroll || cand.length > MAX_ROWS;
         cand.sort((p, q) => (selFirst ? (q.it === selected) - (p.it === selected) : 0)
             || q.it.belang - p.it.belang || (p.it.extra ? 1 : 0) - (q.it.extra ? 1 : 0)
             || (q.x2 - q.x1) - (p.x2 - p.x1) || p.it.id - q.it.id);
-        const visRows = Math.max(1, Math.floor((L.h - LANE_HEAD - 8) / ROW_H));
-        const rows = single ? Math.max(visRows, Math.min(MAX_ROWS, cand.length)) : visRows;
+        const rows = scroll ? Math.max(visRows, Math.min(MAX_ROWS, cand.length)) : visRows;
+        const sy = laneScroll[L.lane.id] || 0;
         const occ = Array.from({ length: rows }, () => []);
-        const free = (r, o0, o1) => occ[r].every(([p, q]) => o1 + GAP <= p || o0 >= q + GAP);
+        // Per row the leftmost and rightmost taken pixel: most rows are decided at once,
+        // which keeps a lane with a thousand rows fast.
+        const lo = new Float64Array(rows).fill(Infinity), hi = new Float64Array(rows).fill(-Infinity);
+        const free = (r, o0, o1) => o1 + GAP <= lo[r] || o0 >= hi[r] + GAP
+            || occ[r].every(([p, q]) => o1 + GAP <= p || o0 >= q + GAP);
         const top0 = L.top + LANE_HEAD, bottom = L.top + L.h;
         let usedRows = 0, selRow = -1;
-        if (single) { ctx.save(); ctx.beginPath(); ctx.rect(0, top0, W, L.h - LANE_HEAD); ctx.clip(); }
+        if (scroll) { ctx.save(); ctx.beginPath(); ctx.rect(0, top0, W, L.h - LANE_HEAD); ctx.clip(); }
 
         ctx.font = F_ITEM;
         for (const c of cand) {
@@ -567,8 +582,10 @@
                 for (let r = minRow; r < rows && !done; r++) {
                     if (!free(r, tr.o0, tr.o1)) continue;
                     occ[r].push([tr.o0, tr.o1]);
-                    const y = top0 + r * ROW_H - (single ? scrollY : 0);
-                    if (!single || (y + ROW_H > top0 && y < bottom)) {
+                    if (tr.o0 < lo[r]) lo[r] = tr.o0;
+                    if (tr.o1 > hi[r]) hi[r] = tr.o1;
+                    const y = top0 + r * ROW_H - (scroll ? sy : 0);
+                    if (!scroll || (y + ROW_H > top0 && y < bottom)) {
                         if (isBar) drawBar(it, x1, x2, y, tr.mode, color, lw);
                         else drawPoint(it, (x1 + x2) / 2, y, color, tr.mode === 'ptl');
                     }
@@ -582,27 +599,9 @@
         }
         const total = cand.length, shown = total - overflow.length;
         let scrollable = false;
-        if (single) {
+        if (scroll) {
             ctx.restore();
-            const viewH = L.h - LANE_HEAD - 8;
-            const maxS = Math.max(0, usedRows * ROW_H - viewH);
-            let ns = Math.min(Math.max(scrollY, 0), maxS);
-            if (revealSel && selRow >= 0) {
-                const y = selRow * ROW_H;
-                if (y < ns || y + ROW_H > ns + viewH) ns = Math.max(0, Math.min(maxS, y - viewH / 3));
-            }
-            if (ns !== scrollY) { scrollY = ns; if (!dirty) { dirty = true; requestAnimationFrame(draw); } }
-            scrollable = maxS > 0;
-            if (scrollable) {
-                // Thin scrollbar along the right edge of the lane.
-                const trackH = L.h - LANE_HEAD - 6;
-                const th = Math.max(24, (trackH * viewH) / (usedRows * ROW_H));
-                const ty = top0 + 3 + ((trackH - th) * scrollY) / maxS;
-                ctx.fillStyle = color;
-                ctx.globalAlpha = 0.45;
-                roundRect(W - 6, ty, 3, th, 1.5); ctx.fill();
-                ctx.globalAlpha = 1;
-            }
+            scrollable = settleScroll(L, top0, L.h - LANE_HEAD - 8, usedRows * ROW_H, color, revealSel && selRow >= 0 ? selRow * ROW_H : -1);
         }
 
         // Items without room: small ticks along the bottom of the lane,
@@ -620,6 +619,26 @@
         return { crumbs, shown, total, scrollable };
     }
 
+    // Clamp a lane's scroll offset to its content, bring a row into view when asked
+    // (rowY >= 0), and draw a thin scrollbar along the right edge. True if it scrolls.
+    function settleScroll(L, top0, viewH, contentH, color, rowY) {
+        const id = L.lane.id;
+        const maxS = Math.max(0, contentH - viewH);
+        const cur = laneScroll[id] || 0;
+        let ns = Math.min(Math.max(cur, 0), maxS);
+        if (rowY >= 0 && (rowY < ns || rowY + ROW_H > ns + viewH)) ns = Math.max(0, Math.min(maxS, rowY - viewH / 3));
+        if (ns !== cur) { laneScroll[id] = ns; if (!dirty) { dirty = true; requestAnimationFrame(draw); } }
+        if (maxS <= 0) return false;
+        const trackH = viewH + 2;
+        const th = Math.max(24, (trackH * viewH) / contentH);
+        const ty = top0 + 3 + ((trackH - th) * ns) / maxS;
+        ctx.fillStyle = color;
+        ctx.globalAlpha = 0.45;
+        roundRect(W - 6, ty, 3, th, 1.5); ctx.fill();
+        ctx.globalAlpha = 1;
+        return true;
+    }
+
     // The selection lane: picked items oldest first, one row each when there is room,
     // each in its own lane colour, over a light band for the stretch they all share.
     let inSelLane = false;
@@ -628,7 +647,6 @@
         const top0 = L.top + LANE_HEAD, bottom = L.top + L.h;
         const list = picks.slice().sort((p, q) => q.uS - p.uS || q.uE - p.uE);
         const rel = list.length > 1 ? T.compare(list) : null;
-        const visRows = Math.max(1, Math.floor((L.h - LANE_HEAD - 8 - (rel ? SEL_FOOT : 0)) / ROW_H));
         if (rel && rel.common) {
             const x1 = X(rel.common.from.uS), x2 = X(rel.common.to.end ? rel.common.to.uE : rel.common.to.uS);
             const a = Math.max(x1, 0), b = Math.min(Math.max(x2, x1 + 3), W);
@@ -645,11 +663,15 @@
                 ctx.fillText(label, lx, bottom - 6);
             }
         }
-        const occ = Array.from({ length: visRows }, () => []);
-        const free = (r, o0, o1) => occ[r].every(([p, q]) => o1 + GAP <= p || o0 >= q + GAP);
-        const oneEach = list.length <= visRows;
+        // One row per item, scrolling when they do not all fit. The strip with the
+        // "at the same time" label stays put under the rows.
+        const rowsBottom = bottom - (rel ? SEL_FOOT : 0);
+        const viewH = rowsBottom - top0 - 8;
+        const sy = Math.min(Math.max(laneScroll[SEL.id] || 0, 0), Math.max(0, list.length * ROW_H - viewH));
         const placed = new Map();   // item -> where it was drawn, for the connectors
         let shown = 0;
+        ctx.save();
+        ctx.beginPath(); ctx.rect(0, top0, W, rowsBottom - top0); ctx.clip();
         ctx.font = F_ITEM;
         inSelLane = true;
         list.forEach((it, i) => {
@@ -657,20 +679,19 @@
             const x1 = X(it.uS), x2 = X(it.uE);
             const lw = textW(nm(it), F_ITEM);
             const isBar = it.end && x2 - x1 >= 4;
+            const y = top0 + i * ROW_H - sy;
+            const inView = y + ROW_H > top0 && y < rowsBottom;
             // Off screen: a marker at the edge, so it is never lost.
             if (x2 < 0 || x1 > W) {
                 const left = x2 < 0;
-                const s = left ? `‹ ${nm(it)}` : `${nm(it)} ›`;
-                const sw = textW(s, F_ITEM);
-                const r = oneEach ? i : occ.findIndex((o, k) => free(k, left ? 0 : W - sw - 8, left ? sw + 8 : W));
-                if (r < 0 || r >= visRows) return;
-                const y = top0 + r * ROW_H;
+                const str = left ? `‹ ${nm(it)}` : `${nm(it)} ›`;
+                const sw = textW(str, F_ITEM);
                 const x0 = left ? 8 : W - sw - 8;
-                occ[r].push([x0, x0 + sw]);
                 placed.set(it, { y, o0: x0, o1: x0 + sw, x1: left ? x0 + sw : x0, x2: left ? x0 + sw : x0, off: left ? -1 : 1 });
+                if (!inView) return;
                 ctx.fillStyle = color;
-                ctx.fillText(s, x0, y + ROW_H / 2 + 4);
-                hits.push({ it, x0, y0: y, x1: x0 + sw, y1: y + ROW_H });
+                ctx.fillText(str, x0, y + ROW_H / 2 + 4);
+                hits.push({ it, x0, y0: Math.max(y, top0), x1: x0 + sw, y1: Math.min(y + ROW_H, rowsBottom) });
                 shown++;
                 return;
             }
@@ -685,19 +706,17 @@
                 mode = x + 9 + lw <= W - 4 ? 'pt' : 'ptl';
                 o0 = mode === 'pt' ? x - 6 : x - 9 - lw; o1 = mode === 'pt' ? x + 9 + lw : x + 6;
             }
-            let r = oneEach ? i : -1;
-            if (!oneEach) for (let k = 0; k < visRows && r < 0; k++) if (free(k, o0, o1)) r = k;
-            if (r < 0) return;
-            occ[r].push([o0, o1]);
-            const y = top0 + r * ROW_H;
             placed.set(it, { y, o0, o1, x1: isBar ? x1 : (x1 + x2) / 2, x2: isBar ? x2 : (x1 + x2) / 2, off: 0 });
+            if (!inView) return;
             if (isBar) drawBar(it, x1, x2, y, mode, color, lw);
             else drawPoint(it, (x1 + x2) / 2, y, color, mode === 'ptl');
             shown++;
         });
         inSelLane = false;
-        if (rel && oneEach) drawGaps(rel, placed);
-        return { crumbs: [], shown, total: list.length, scrollable: false };
+        if (rel) drawGaps(rel, placed);
+        ctx.restore();
+        const scrollable = settleScroll(L, top0, viewH, list.length * ROW_H, col.laag[SEL.id], -1);
+        return { crumbs: [], shown, total: list.length, scrollable };
     }
 
     // Gantt-style connectors between neighbours in time that do not overlap: from
@@ -894,17 +913,37 @@
     function hashFor() {
         const parts = [];
         if (linkable(selected)) parts.push(`i=${selected.slug}`);
-        const ps = picks.filter(linkable);
+        // A whole category goes in the link by name (c=), the other picks one by one (s=).
+        let ps = picks.filter(linkable);
+        if (catNote) {
+            parts.push(`c=${catNote.cat.slug}`);
+            const inCat = new Set(catNote.cat.members);
+            ps = ps.filter((it) => !inCat.has(it));
+        }
         if (ps.length) parts.push(`s=${ps.map((it) => it.slug).join(',')}`);
         parts.push(`j=${edgeYears(view.a, view.b)}`);
         return `#${parts.join('&')}`;
     }
+    function catFromHash() {
+        const m = location.hash.match(/[#&]c=([^&]+)/);
+        if (!m) return null;
+        let sl = '';
+        try { sl = decodeURIComponent(m[1]); } catch { return null; }
+        return CATS.find((c) => c.slug === sl && c.members.length) || null;
+    }
+    // Members of a category in the order the comparison shows them; when there are
+    // more than fit, the most important (then the file's order: most language versions).
+    function catPicks(c) {
+        return c.members.map((it, i) => ({ it, i })).sort((p, q) => q.it.belang - p.it.belang || p.i - q.i)
+            .slice(0, MAX_PICKS).map((x) => x.it).sort((p, q) => q.uS - p.uS);
+    }
     function picksFromHash() {
+        const c = catFromHash();
+        const out = c ? catPicks(c) : [];
         const m = location.hash.match(/[#&]s=([^&]+)/);
-        if (!m) return [];
+        if (!m) return out;
         let raw = '';
-        try { raw = decodeURIComponent(m[1]); } catch { return []; }
-        const out = [];
+        try { raw = decodeURIComponent(m[1]); } catch { return out; }
         for (const sl of raw.split(',')) {
             const it = BY_SLUG.get(sl.trim());
             if (it && !out.includes(it) && out.length < MAX_PICKS) out.push(it);
@@ -955,7 +994,8 @@
         const hp = [...picks.filter((it) => !linkable(it)), ...picksFromHash()];
         if (hp.length !== picks.length || hp.some((it, i) => it !== picks[i])) {
             for (const it of hp) revealLane(it);
-            setPicks(hp, true);
+            const c = catFromHash();
+            setPicks(hp, true, c ? { cat: c, total: c.members.length } : null);
         }
         if (want !== selected && !(selected && selected.eigen && !want)) {
             if (want) { revealLane(want); revealSel = true; }
@@ -1102,16 +1142,15 @@
     }
     const catsOf = (it) => (it && it.qid ? CATS.filter((c) => c.members.length > 1 && c.qids.has(it.qid)) : []);
     function pickCategory(c) {
-        // More than fit: the most important ones; at equal importance the file's order
-        // (most Wikipedia language versions first). Shown in time order.
-        const list = c.members.map((it, i) => ({ it, i })).sort((p, q) => q.it.belang - p.it.belang || p.i - q.i)
-            .slice(0, MAX_PICKS).map((x) => x.it);
-        setPicks(list.sort((p, q) => q.uS - p.uS), false, { cat: c, total: c.members.length });
+        setPicks(catPicks(c), false, { cat: c, total: c.members.length });
         zoomToPicks();
     }
 
     function setPicks(list, fromHash, note) {
-        catNote = note || null;
+        // A category stays named while all its members are still picked
+        // (adding an item of your own keeps it; removing a member ends it).
+        if (note) catNote = note;
+        else if (catNote && !catNote.cat.members.slice(0, MAX_PICKS).every((it) => list.includes(it))) catNote = null;
         picks = list.slice(0, MAX_PICKS);
         if (!picks.length) selOnly = false;
         SEL.naam = TEKSTEN.nl.selLaag(picks.length);
@@ -1128,7 +1167,7 @@
     }
     function setSelOnly(on) {
         selOnly = on && picks.length > 0;
-        scrollY = 0;
+        laneScroll = {};
         renderCompare();
         changed();
     }
@@ -1552,7 +1591,7 @@
     // shows only that lane; further clicks add or remove lanes. Removing the
     // last one, or selecting every lane, returns to "Alle lagen".
     function setLanes(ids) {
-        scrollY = 0;
+        laneScroll = {};
         hidden.clear();
         if (ids) for (const l of LANES) if (!ids.has(l.id)) hidden.add(l.id);
         save('tk.lagen', [...hidden]);
@@ -1712,13 +1751,17 @@
         const r = el.getBoundingClientRect();
         return { x: e.clientX - r.left, y: e.clientY - r.top };
     }
+    function panGesture(pt, moved) {
+        const lane = laneAt(pt.y);
+        return { kind: 'pan', x0: pt.x, y0: pt.y, v0: { ...view }, uc: U(pt.x), lane, sy0: laneScroll[lane] || 0, dir: null, moved };
+    }
     canvas.addEventListener('pointerdown', (e) => {
         canvas.setPointerCapture(e.pointerId);
         pointers.set(e.pointerId, localXY(e, canvas));
         anim = null;
         const pts = [...pointers.values()];
         if (pts.length === 1) {
-            gesture = { kind: 'pan', x0: pts[0].x, y0: pts[0].y, v0: { ...view }, uc: U(pts[0].x), sy0: scrollY, moved: false };
+            gesture = panGesture(pts[0], false);
             revealSel = false;
         } else if (pts.length === 2) {
             const cx = (pts[0].x + pts[1].x) / 2;
@@ -1740,12 +1783,16 @@
         }
         const pts = [...pointers.values()];
         if (gesture.kind === 'pan' && pts.length === 1) {
-            const dx = p.x - gesture.x0;
-            if (Math.abs(dx) > 3 || Math.abs(p.y - gesture.y0) > 3) gesture.moved = true;
-            if (gesture.moved) {
-                canvas.style.cursor = 'grabbing';
-                if (singleLane()) scrollY = gesture.sy0 - (p.y - gesture.y0);   // clamped in drawLane
-                setView(T.dragView(gesture.v0, gesture.uc, p.x / W));
+            const dx = p.x - gesture.x0, dy = p.y - gesture.y0;
+            if (Math.abs(dx) > 3 || Math.abs(dy) > 3) gesture.moved = true;
+            // The direction is fixed at the start of the movement: sideways moves
+            // through time, up and down scrolls the lane where the drag began.
+            if (!gesture.dir && Math.hypot(dx, dy) > 6) gesture.dir = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+            if (gesture.dir) canvas.style.cursor = 'grabbing';
+            if (gesture.dir === 'x') setView(T.dragView(gesture.v0, gesture.uc, p.x / W));
+            else if (gesture.dir === 'y' && gesture.lane) {
+                laneScroll[gesture.lane] = gesture.sy0 - dy;   // clamped while drawing
+                changed();
             }
         } else if (gesture.kind === 'pinch' && pts.length >= 2) {
             const d = Math.abs(pts[0].x - pts[1].x) || 1;
@@ -1767,21 +1814,53 @@
         if (pointers.size === 0) { gesture = null; canvas.style.cursor = hover ? 'pointer' : 'grab'; }
         else if (pointers.size === 1) {
             const q = [...pointers.values()][0];
-            gesture = { kind: 'pan', x0: q.x, y0: q.y, v0: { ...view }, uc: U(q.x), sy0: scrollY, moved: true };
+            gesture = panGesture(q, true);
         }
     }
     canvas.addEventListener('pointerup', endPointer);
     canvas.addEventListener('pointercancel', endPointer);
     canvas.addEventListener('pointerleave', () => { if (!gesture && hover) { hover = null; changed(); } });
+    // Wheel and trackpad: up and down scrolls the lane under the pointer, sideways
+    // (or Shift + wheel) moves through time, Ctrl + wheel and pinching zoom (browsers
+    // report a trackpad pinch as a wheel event with ctrlKey). The direction holds for
+    // one movement, so a vertical swipe does not also drift through time.
+    let wheelLock = null;
+    let safariPinch = null;
     canvas.addEventListener('wheel', (e) => {
         e.preventDefault();
         anim = null;
         const scale = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
-        const dx = e.deltaX * scale, dy = e.deltaY * scale;
-        if (Math.abs(dx) > Math.abs(dy)) { panBy(-dx); return; }
+        let dx = e.deltaX * scale, dy = e.deltaY * scale;
         const p = localXY(e, canvas);
-        zoomAt(p.x, Math.exp(dy * (e.ctrlKey ? 0.01 : 0.0016)));
+        if (e.ctrlKey) {
+            if (safariPinch) return;   // Safari also sends gesture events; those win
+            // A mouse wheel tick is ~100, a pinch step a few: limit the step per event.
+            zoomAt(p.x, Math.exp(Math.max(-0.25, Math.min(0.25, dy * 0.01))));
+            return;
+        }
+        if (e.shiftKey && !dx) { dx = dy; dy = 0; }   // Shift + wheel where the system does not turn it
+        const now = performance.now();
+        if (!wheelLock || now - wheelLock.t > 180) {
+            wheelLock = { dir: Math.abs(dx) > Math.abs(dy) ? 'x' : 'y', lane: laneAt(p.y) };
+        }
+        wheelLock.t = now;
+        if (wheelLock.dir === 'x') panBy(-dx);
+        else scrollLane(wheelLock.lane, dy);
     }, { passive: false });
+    // Safari (Mac trackpad) reports pinching as gesture events instead. On a touch
+    // screen the pointer events already handle the pinch, so those are left alone.
+    canvas.addEventListener('gesturestart', (e) => {
+        e.preventDefault();
+        if (pointers.size) return;
+        const p = localXY(e, canvas);
+        safariPinch = { v0: { ...view }, uc: U(p.x), fx: p.x / W };
+    });
+    canvas.addEventListener('gesturechange', (e) => {
+        e.preventDefault();
+        if (!safariPinch || pointers.size) return;
+        setView(T.zoomView(safariPinch.v0, safariPinch.uc, safariPinch.fx, 1 / (e.scale || 1)));
+    });
+    canvas.addEventListener('gestureend', (e) => { e.preventDefault(); safariPinch = null; });
     canvas.addEventListener('dblclick', (e) => {
         const p = localXY(e, canvas);
         if (hitAt(p.x, p.y)) return;
@@ -2002,7 +2081,8 @@
         const linkedPicks = picksFromHash();
         if (linkedPicks.length) {
             for (const it of linkedPicks) revealLane(it);
-            setPicks(linkedPicks, true);
+            const c = catFromHash();
+            setPicks(linkedPicks, true, c ? { cat: c, total: c.members.length } : null);
             if (!fromHash && !linked) { const pv = picksView(); view.a = pv.a; view.b = pv.b; }
         }
         setView(view);

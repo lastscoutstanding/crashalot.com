@@ -41,9 +41,11 @@ Overzicht in gewone taal (wie doet wat, hoe items gekozen worden): `OVERZICHT.md
   en greedy in rijen geplaatst. Wat niet past wordt een streepje onderaan de laag ("zoom in voor meer").
 - Het geselecteerde item (klik, zoeken, deeplink) gaat altijd vóór, zodat het zichtbaar is in een volle laag.
 - Past niet alles, dan staat rechts in de laagkop "22 van 312 in beeld ›"; een klik toont alleen die laag.
-- Staat er maar één laag aan, dan krijgt die alle rijen die nodig zijn (tot `MAX_ROWS`) en schuif je met
-  slepen omhoog/omlaag (scrollwiel blijft zoomen). Daar gaat het geselecteerde item niet naar boven, anders
-  verspringt de lijst onder je klik; na zoeken of een deeplink schuift de lijst naar het item.
+- Scrollen per laag: een laag met ruimte voor minstens `SCROLL_MIN_ROWS` (4) rijen, of een laag die alleen
+  staat, krijgt alle rijen die nodig zijn (tot `MAX_ROWS`) en scrolt los van de andere (`laneScroll`). De laagkop
+  toont dan "312 items ↕" en rechts een schuifbalk. Lagere lagen houden de streepjes. In een scrollende laag gaat
+  het geselecteerde item niet naar boven, anders verspringt de lijst onder je klik; na zoeken of een deeplink
+  schuift de lijst naar het item. Rekentijd per beeld op een Mac: ~10–20 ms, met Personen uitgeklapt ~25–35 ms.
 - Periodes die het hele beeld bedekken (bijv. Fanerozoïcum als je op Rome inzoomt) gaan niet in een rij
   maar in het kruimelpad naast de laagnaam. Alleen bij Geologische tijd staat er `›` tussen (die nesten echt);
   bij de andere lagen `·`, want daar zijn het gewoon overlappende periodes.
@@ -115,7 +117,14 @@ en als melding op de pagina; de rest laadt gewoon.
 
 ## Bediening
 
-Scroll/knijp = zoomen, slepen = schuiven, dubbelklik = inzoomen, klik = details.
+- Zoomen: knijpen (trackpad, telefoon) of Ctrl+scroll (muiswiel of twee vingers met Ctrl; de browser meldt
+  knijpen ook zo). Safari op de Mac geeft knijpen als `gesture`-events, die apart worden opgevangen. Verder
+  dubbelklik, de knoppen en `+`/`-`.
+- Scrollen (wiel, twee vingers): op en neer = de laag onder de muis, opzij of Shift+wiel = door de tijd.
+- Slepen (muis, één vinger): opzij = door de tijd, op en neer = de laag waar je begon.
+- Bij scrollen en slepen ligt de richting vast vanaf het begin van de beweging (`wheelLock`, `gesture.dir`),
+  zodat verticaal scrollen niet ook door de tijd glijdt.
+- Klik = details.
 Laagfilter: "Alle lagen" toont alles. Klik dan een laag = alleen die laag; volgende klikken voegen lagen
 toe of halen ze weg. De laatste weghalen, of alle lagen aanzetten, geeft weer "Alle lagen".
 Toetsen: `+` `-` `←` `→`, `0` = hele tijdlijn, `/` = zoeken, `Esc` = paneel sluiten.
@@ -132,9 +141,9 @@ maakt een stap in de geschiedenis, zodat Terug werkt; schuiven en zoomen niet. E
 
 ## Vergelijken (laag Selectie)
 
-- "+ Vergelijk" in het infopaneel zet een item in de vergelijking (hoogstens 20, `MAX_PICKS`); je ziet dus eerst
-  wat het is. Bovenaan verschijnt de laag "Selectie (n)": de items oudste eerst, één rij per item als dat past,
-  in hun eigen laagkleur. Ze blijven ook in hun eigen laag staan, met een ring eromheen.
+- "+ Vergelijk" in het infopaneel zet een item in de vergelijking (veiligheidsgrens 300, `MAX_PICKS`); je ziet
+  dus eerst wat het is. Bovenaan verschijnt de laag "Selectie (n)": de items oudste eerst, altijd één rij per item
+  (de laag scrolt als ze niet passen), in hun eigen laagkleur. Ze blijven ook in hun eigen laag staan, met een ring eromheen.
 - Delen ze allemaal een stuk tijd, dan ligt daar een lichte band achter (`--overlap-band`) met de duur, bijvoorbeeld
   "tegelijk 29 jaar" (de jaartallen staan in het kaartje). Past dat niet in de band, dan staat het ernaast; daarvoor
   heeft de baan een strook onder de rijen (`SEL_FOOT`).
@@ -166,7 +175,8 @@ maakt een stap in de geschiedenis, zodat Terug werkt; schuiven en zoomen niet. E
   op de kaart staan, dus met Extra uit worden het er minder.
 - Zoeken vindt categorieën ("▦ Amerikaanse presidenten · categorie · 17"). In het infopaneel staat onder "Hoort bij"
   een knop per categorie van het item. Kiezen zet de leden in de vergelijking en zoomt erop; het kaartje noemt de
-  categorie. Meer dan 20 leden: de belangrijkste 20 (belang, dan taalversies), met "de 20 belangrijkste van 150".
+  categorie. In de link als `c=<slug>`, losse items erbij in `s=`. Meer dan 300 leden (komt nu niet voor): de
+  belangrijkste 300 (belang, dan taalversies). De categorie blijft genoemd zolang al haar leden erin staan.
 - Eigen en familie-items hebben geen Wikidata-ID en vallen dus nooit in een categorie.
 
 ## Panelen (infopaneel, vergelijking)
