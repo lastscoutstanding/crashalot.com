@@ -6,6 +6,9 @@
     --pagina: #0b0c0f;
     --paneel: #15171c;
     --paneel-rand: #262a32;
+    /* floating panels (info, comparison): a step lighter than the map, with a clear edge */
+    --zwevend: rgba(30, 33, 41, 0.97);
+    --zwevend-rand: #434a57;
     --tekst: #ecedef;
     --tekst-zacht: #b4b8c0;
     --gedempt: #7d828c;
@@ -74,7 +77,10 @@ input[type="search"]::placeholder { color: var(--gedempt); }
 .lagen.gefilterd .chip[aria-pressed="true"]:not(.chip-alles) { color: var(--tekst); border-color: var(--stip); }
 .stip { background: var(--stip); }
 
-.info, .vergelijking { background: rgba(21, 23, 28, 0.96); border: 1px solid var(--paneel-rand); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55); }
+.info, .vergelijking {
+    background: var(--zwevend); border: 1px solid var(--zwevend-rand);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.6), 0 18px 48px rgba(0, 0, 0, 0.7);
+}
 .info-laag { color: var(--tekst-zacht); }
 .info-familie dt, .eigen-uitleg, .eigen-status, .eigen-prive, #info-prive { color: var(--gedempt); }
 .info-familie button { color: var(--tekst); }
