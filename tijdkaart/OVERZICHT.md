@@ -122,6 +122,9 @@ Arts-muziek, Arts-rest. Gemaakt maar uit: astronomie en scheikunde.
 
 ## Eigen domein (voorbereid, niet gedaan)
 
+Domein: **timescope.eu**, gekocht door Bas op 21 december 2026; nog niet gekoppeld. Tijdkaart blijft de
+Nederlandse naam op de pagina.
+
 De kaart gebruikt alleen relatieve paden (`gebeurtenissen.txt`, `extra/…`), dus hij werkt op elk adres.
 Twee routes:
 - **Doorsturen** bij de registrar naar `https://crashalot.com/tijdkaart/`: geen werk, maar de adresbalk toont crashalot.com.
