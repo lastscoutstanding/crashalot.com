@@ -1,6 +1,6 @@
 /* app.css: layout only. Colours live in theme.css. */
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; }
+html, body { margin: 0; height: 100%; overscroll-behavior: none; }
 /* No double-tap zoom on controls (iOS): quick taps on + or a chip stay taps. Pinch still zooms. */
 button, a, input, select, label, .chip, .sprong { touch-action: manipulation; }
 body {

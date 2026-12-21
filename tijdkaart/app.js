@@ -544,7 +544,7 @@
             || q.it.belang - p.it.belang || (p.it.extra ? 1 : 0) - (q.it.extra ? 1 : 0)
             || (q.x2 - q.x1) - (p.x2 - p.x1) || p.it.id - q.it.id);
         const rows = scroll ? Math.max(visRows, Math.min(MAX_ROWS, cand.length)) : visRows;
-        const sy = laneScroll[L.lane.id] || 0;
+        const sy = Math.round(laneScroll[L.lane.id] || 0);   // whole pixels: text stays crisp and still
         const occ = Array.from({ length: rows }, () => []);
         // Per row the leftmost and rightmost taken pixel: most rows are decided at once,
         // which keeps a lane with a thousand rows fast.
@@ -667,7 +667,7 @@
         // "at the same time" label stays put under the rows.
         const rowsBottom = bottom - (rel ? SEL_FOOT : 0);
         const viewH = rowsBottom - top0 - 8;
-        const sy = Math.min(Math.max(laneScroll[SEL.id] || 0, 0), Math.max(0, list.length * ROW_H - viewH));
+        const sy = Math.round(Math.min(Math.max(laneScroll[SEL.id] || 0, 0), Math.max(0, list.length * ROW_H - viewH)));
         const placed = new Map();   // item -> where it was drawn, for the connectors
         let shown = 0;
         ctx.save();
@@ -1751,9 +1751,13 @@
         const r = el.getBoundingClientRect();
         return { x: e.clientX - r.left, y: e.clientY - r.top };
     }
-    function panGesture(pt, moved) {
+    // Movement is measured in viewport coordinates (clientX/Y): if the page itself
+    // shifts under the finger (iOS), the lane does not see that as finger movement.
+    function panGesture(pt, moved, e) {
         const lane = laneAt(pt.y);
-        return { kind: 'pan', x0: pt.x, y0: pt.y, v0: { ...view }, uc: U(pt.x), lane, sy0: laneScroll[lane] || 0, dir: null, moved };
+        const r = canvas.getBoundingClientRect();
+        return { kind: 'pan', x0: pt.x, y0: pt.y, cx0: e ? e.clientX : pt.x + r.left, cy0: e ? e.clientY : pt.y + r.top,
+            v0: { ...view }, uc: U(pt.x), lane, sy0: laneScroll[lane] || 0, dir: null, moved };
     }
     canvas.addEventListener('pointerdown', (e) => {
         canvas.setPointerCapture(e.pointerId);
@@ -1761,7 +1765,7 @@
         anim = null;
         const pts = [...pointers.values()];
         if (pts.length === 1) {
-            gesture = panGesture(pts[0], false);
+            gesture = panGesture(pts[0], false, e);
             revealSel = false;
         } else if (pts.length === 2) {
             const cx = (pts[0].x + pts[1].x) / 2;
@@ -1783,7 +1787,7 @@
         }
         const pts = [...pointers.values()];
         if (gesture.kind === 'pan' && pts.length === 1) {
-            const dx = p.x - gesture.x0, dy = p.y - gesture.y0;
+            const dx = e.clientX - gesture.cx0, dy = e.clientY - gesture.cy0;
             if (Math.abs(dx) > 3 || Math.abs(dy) > 3) gesture.moved = true;
             // The direction is fixed at the start of the movement: sideways moves
             // through time, up and down scrolls the lane where the drag began.
@@ -1814,7 +1818,7 @@
         if (pointers.size === 0) { gesture = null; canvas.style.cursor = hover ? 'pointer' : 'grab'; }
         else if (pointers.size === 1) {
             const q = [...pointers.values()][0];
-            gesture = panGesture(q, true);
+            gesture = panGesture(q, true, null);
         }
     }
     canvas.addEventListener('pointerup', endPointer);
