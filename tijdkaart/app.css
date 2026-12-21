@@ -187,6 +187,10 @@ kbd { font: inherit; font-size: 11px; padding: 0 4px; border-radius: 4px; }
     .kaart-wrap:has(#info:not([hidden])) .vergelijking { display: none; }
 }
 
+/* Own link in the info panel. */
+.info-link { margin: -4px 0 10px; font-size: 13px; overflow-wrap: anywhere; }
+.info-link[hidden] { display: none; }
+
 /* Categories: chips in the info panel, a line in the comparison head, search results. */
 .info-cats { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 10px; }
 .info-cats[hidden] { display: none; }

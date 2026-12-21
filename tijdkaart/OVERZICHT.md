@@ -130,6 +130,6 @@ De kaart gebruikt alleen relatieve paden (`gebeurtenissen.txt`, `extra/…`), du
 Twee routes:
 - **Doorsturen** bij de registrar naar `https://crashalot.com/tijdkaart/`: geen werk, maar de adresbalk toont crashalot.com.
 - **Echt eigen domein**: GitHub Pages geeft één domein per repo, dus de map `tijdkaart/` wordt een eigen repo
-  met een `CNAME`. Aanpassen: de link "← CrashALot" (`../` → `https://crashalot.com/`), de tegel op de homepage,
+  met een `CNAME`. Aanpassen: de tegel op de homepage,
   en op `crashalot.com/tijdkaart/` een doorstuurpagina die het `#i=…&j=…`-deel meeneemt, zodat oude links blijven
   werken. Instellingen in localStorage (taal, lagen, eigen data) horen bij het domein en verhuizen niet mee.

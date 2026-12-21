@@ -107,3 +107,4 @@ kbd { background: var(--paneel); border: 1px solid var(--paneel-rand); color: va
 #info-vergelijk[aria-pressed="true"], #vg-alleen[aria-pressed="true"] { color: var(--tekst); border-color: var(--tekst-zacht); }
 .paneel-voet { border-top: 1px solid var(--paneel-rand); }
 .info-cats-kop, .vg-cat, .r-cat-teken { color: var(--tekst-zacht); }
+.info-link a { color: var(--accent); }

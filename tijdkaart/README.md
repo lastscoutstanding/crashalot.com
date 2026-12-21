@@ -64,7 +64,9 @@ reservekleur (`--laag-reserve-1` t/m `-4`). Optie `hierarchie` = vaste rij per b
 ## Data toevoegen
 
 Eén regel per item in `gebeurtenissen.txt`; het formaat staat bovenin dat bestand.
-Een item toevoegen = een regel toevoegen, geen codewijziging. Fouten verschijnen in de console
+Een item toevoegen = een regel toevoegen, geen codewijziging. Een eigen webadres kan als laatste veld
+(`| k2electronics.nl` of `| https://…`, na het Wikidata-ID of direct na de beschrijving); het infopaneel
+toont het als link. Alleen http(s). Fouten verschijnen in de console
 en als melding op de pagina; de rest laadt gewoon.
 
 ## Taal (NL/EN)

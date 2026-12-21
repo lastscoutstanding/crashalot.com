@@ -1022,6 +1022,13 @@
         const tekst = ds(it);
         $('#info-tekst').textContent = tekst || '';
         $('#info-tekst').hidden = !tekst;
+        // Own link from the data file, shown as its address without https://.
+        const il = $('#info-link');
+        il.hidden = !it.link;
+        if (it.link) {
+            il.firstChild.href = it.link;
+            il.firstChild.textContent = `${it.link.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '')} ↗`;
+        }
         // Categories this item belongs to: a click puts the whole group in the comparison.
         const ic = $('#info-cats');
         ic.querySelectorAll('button').forEach((b) => b.remove());

@@ -129,6 +129,9 @@
     // Returns { items, errors }.
     // opts.extra: an automatic list from extra/ with fixed fields
     //   start | eind | laag | belang | naam | beschrijving | wikidata | name-en | description-en
+    // A web address in the data: https://example.nl/… or just example.nl. Only http(s).
+    const LINK = /^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}(\/\S*)?$/i;
+    const toUrl = (s) => (/^https?:\/\//i.test(s) ? s : `https://${s}`);
     function parseData(text, laneIds, opts = {}) {
         const LAGEN = laneIds;
         const items = [];
@@ -147,13 +150,17 @@
                 // Optional last field: Wikidata id (Q123). Only when there are 7+ fields,
                 // so a description containing | still works.
                 let rest = f.slice(5);
-                let qid = '', naamEn = '', beschrijvingEn = '';
+                let qid = '', naamEn = '', beschrijvingEn = '', link = '';
                 if (opts.extra) {
                     qid = (rest[1] || '').toUpperCase();
                     naamEn = rest[2] || '';
                     beschrijvingEn = rest[3] || '';
                     rest = [rest[0] || ''];
-                } else if (rest.length >= 2 && /^Q\d+$/i.test(rest[rest.length - 1])) qid = rest.pop().toUpperCase();
+                } else {
+                    // Optional own link after the id (or instead of it): https://… or a bare domain.
+                    if (rest.length >= 2 && LINK.test(rest[rest.length - 1])) link = toUrl(rest.pop());
+                    if (rest.length >= 2 && /^Q\d+$/i.test(rest[rest.length - 1])) qid = rest.pop().toUpperCase();
+                }
                 const beschrijving = rest.join('|').trim();
                 if (!start || start.now) throw new Error('start ontbreekt');
                 if (!LAGEN.includes(laag)) throw new Error(`onbekende laag "${f[2]}"`);
@@ -163,7 +170,7 @@
                 const tS = Math.max(start.t, T_MIN);
                 const tE = end ? Math.max(end.t, T_MIN) : tS;
                 items.push({
-                    id: items.length, start, end, laag, belang, naam, beschrijving, qid,
+                    id: items.length, start, end, laag, belang, naam, beschrijving, qid, link,
                     ...(opts.extra ? { extra: true, naamEn, beschrijvingEn } : {}),
                     uS: Math.log10(tS), uE: Math.log10(tE),
                     zoek: normalize(naam + ' ' + beschrijving),
