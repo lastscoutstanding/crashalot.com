@@ -358,7 +358,8 @@
         if (!item.end) return null;
         const d = item.start.t - (item.end.now ? 0 : item.end.t);
         if (d < 1.5) return null;
-        if (item.laag === 'personen') return W.aged(fmtInt.format(Math.round(d)));
+        // People: "lived to" once dead, plain age while still alive (end "nu").
+        if (item.laag === 'personen') { const n = fmtInt.format(Math.round(d)); return item.end.now ? W.age(n) : W.aged(n); }
         // Own (family) people: completed years, "aged" while still alive.
         if (item.fam && item.fam.soort === 'persoon') {
             const n = fmtInt.format(Math.floor(d));
