@@ -35,7 +35,7 @@
             vgBij: (p, n, q, j) => `${p} was ${n} bij ${q} (${j})`,
             vgZoom: 'Zoom op selectie', vgWis: 'Wissen', vgAlleen: 'Alleen selectie', vgAlles: 'Alle lagen',
             ca: 'ca. ', kort: 'minder dan een jaar', vgVouw: 'Inklappen', vgOpen: 'Uitklappen', vgWeg: 'Uit vergelijking halen', tegelijkBand: (r) => `tegelijk ${r}`,
-            schuif: (t) => `${t} items ↕`,
+            schuif: (t) => (t === 1 ? '1 item ↕' : `${t} items ↕`),
             alleLagen: 'Alle lagen', alleen: 'Alleen deze laag tonen', weg: 'Laag weghalen', erbij: 'Laag toevoegen',
             zoomHier: 'Zoom hierheen', zoekWiki: 'Zoek op Wikipedia ↗', leesWiki: 'Lees verder op Wikipedia ↗',
             wikiLaden: 'Wikipedia laden…', uitWiki: 'Uit Wikipedia', uitWikiAnder: 'Uit Wikipedia (Engels)',
@@ -88,7 +88,7 @@
             vgBij: (p, n, q, j) => `${p} was ${n} at ${q} (${j})`,
             vgZoom: 'Zoom to selection', vgWis: 'Clear', vgAlleen: 'Selection only', vgAlles: 'All layers',
             ca: 'c. ', kort: 'less than a year', vgVouw: 'Collapse', vgOpen: 'Expand', vgWeg: 'Remove from comparison', tegelijkBand: (r) => `together ${r}`,
-            schuif: (t) => `${t} items ↕`,
+            schuif: (t) => (t === 1 ? '1 item ↕' : `${t} items ↕`),
             alleLagen: 'All layers', alleen: 'Show only this layer', weg: 'Remove layer', erbij: 'Add layer',
             zoomHier: 'Zoom here', zoekWiki: 'Search Wikipedia ↗', leesWiki: 'Read more on Wikipedia ↗',
             wikiLaden: 'Loading Wikipedia…', uitWiki: 'From Wikipedia', uitWikiAnder: 'From Wikipedia (Dutch)',
@@ -184,10 +184,9 @@
     let famItem = new Map(); // person id -> map item
     let extraItems = [];     // automatic lists from extra/bronnen.txt
     let extraOn = load('tk.extra', true);
-    // Vertical scrolling per lane: a lane with room for SCROLL_MIN_ROWS rows or more
-    // (and a lane shown on its own) gets all the rows it needs and scrolls.
+    // Vertical scrolling per lane: every lane gets all the rows it needs and scrolls,
+    // however low it is.
     const MAX_ROWS = 3000;  // more than all people together, so a click never reorders
-    const SCROLL_MIN_ROWS = 4;
     let laneScroll = {};     // lane id -> scroll offset in px (clamped while drawing)
     let curLayout = [];      // lanes as last drawn, to find the lane under the pointer
     const laneAt = (y) => { const L = curLayout.find((l) => y >= l.top && y < l.top + l.h); return L ? L.lane.id : null; };
@@ -439,7 +438,7 @@
         ctx.globalAlpha = 1;
 
         headHits = [];
-        for (const L of layout) { L.single = layout.length === 1; Object.assign(L, L.lane.sel ? drawSelLane(L) : drawLane(L)); }
+        for (const L of layout) { Object.assign(L, L.lane.sel ? drawSelLane(L) : drawLane(L)); }
 
         // Lane titles, plus a breadcrumb of the periods that cover the whole
         // view (like the country/province line on a map when zoomed in).
@@ -517,7 +516,6 @@
 
     function drawLane(L) {
         const color = col.laag[L.lane.id];
-        const single = L.single;
         const overflow = [];
         const crumbs = [];
 
@@ -538,7 +536,7 @@
         // (Not when one lane scrolls: everything gets a place there, and moving the
         // clicked item to the top would pull the list away under the pointer.)
         const visRows = Math.max(1, Math.floor((L.h - LANE_HEAD - 8) / ROW_H));
-        const scroll = single || visRows >= SCROLL_MIN_ROWS;
+        const scroll = true;   // always; only past MAX_ROWS do items fall off as ticks
         const selFirst = !scroll || cand.length > MAX_ROWS;
         cand.sort((p, q) => (selFirst ? (q.it === selected) - (p.it === selected) : 0)
             || q.it.belang - p.it.belang || (p.it.extra ? 1 : 0) - (q.it.extra ? 1 : 0)
@@ -601,7 +599,9 @@
         let scrollable = false;
         if (scroll) {
             ctx.restore();
-            scrollable = settleScroll(L, top0, L.h - LANE_HEAD - 8, usedRows * ROW_H, color, revealSel && selRow >= 0 ? selRow * ROW_H : -1);
+            // A lane lower than its rows by a few pixels does not scroll: what fits, fits.
+            const viewH = Math.max(L.h - LANE_HEAD - 8, visRows * ROW_H);
+            scrollable = settleScroll(L, top0, viewH, usedRows * ROW_H, color, revealSel && selRow >= 0 ? selRow * ROW_H : -1);
         }
 
         // Items without room: small ticks along the bottom of the lane,

@@ -41,9 +41,10 @@ Overzicht in gewone taal (wie doet wat, hoe items gekozen worden): `OVERZICHT.md
   en greedy in rijen geplaatst. Wat niet past wordt een streepje onderaan de laag ("zoom in voor meer").
 - Het geselecteerde item (klik, zoeken, deeplink) gaat altijd vóór, zodat het zichtbaar is in een volle laag.
 - Past niet alles, dan staat rechts in de laagkop "22 van 312 in beeld ›"; een klik toont alleen die laag.
-- Scrollen per laag: een laag met ruimte voor minstens `SCROLL_MIN_ROWS` (4) rijen, of een laag die alleen
-  staat, krijgt alle rijen die nodig zijn (tot `MAX_ROWS`) en scrolt los van de andere (`laneScroll`). De laagkop
-  toont dan "312 items ↕" en rechts een schuifbalk. Lagere lagen houden de streepjes. In een scrollende laag gaat
+- Scrollen per laag: elke laag, hoe laag ook, krijgt alle rijen die nodig zijn (tot `MAX_ROWS`) en scrolt los
+  van de andere (`laneScroll`). Past alles al, dan scrolt hij niet. De laagkop toont "312 items ↕" en rechts een
+  schuifbalk. Tot 21 december 2026 scrolden alleen lagen met ruimte voor 4 rijen; Bas vond het frustrerend dat
+  een lage laag helemaal niet kon. In een scrollende laag gaat
   het geselecteerde item niet naar boven, anders verspringt de lijst onder je klik; na zoeken of een deeplink
   schuift de lijst naar het item. Rekentijd per beeld op een Mac: ~10–20 ms, met Personen uitgeklapt ~25–35 ms.
 - Periodes die het hele beeld bedekken (bijv. Fanerozoïcum als je op Rome inzoomt) gaan niet in een rij
