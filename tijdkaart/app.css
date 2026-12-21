@@ -50,17 +50,29 @@ button { font: inherit; cursor: pointer; }
 .r-naam { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .r-datum { font-size: 12px; white-space: nowrap; }
 
+/* Two compact rows of pills: time jumps (with the range on the right) and layers.
+   A row that does not fit scrolls sideways instead of wrapping. */
 .balk {
-    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-    padding: 0 16px 8px;
+    display: flex; align-items: center; gap: 12px;
+    padding: 0 16px 6px;
 }
-.sprongen, .lagen { display: flex; gap: 6px; flex-wrap: wrap; }
-.sprong, .chip { padding: 5px 10px; border-radius: 999px; font-size: 13px; }
+.sprongen, .lagen {
+    display: flex; gap: 5px; flex-wrap: nowrap; min-width: 0;
+    overflow-x: auto; scrollbar-width: none;
+}
+.sprongen::-webkit-scrollbar, .lagen::-webkit-scrollbar { display: none; }
+.meer-r { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
+.meer-l { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); }
+.meer-l.meer-r {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+}
+.sprong, .chip { padding: 3px 9px; border-radius: 999px; font-size: 12px; white-space: nowrap; flex: none; }
 .chip { display: inline-flex; align-items: center; gap: 7px; }
 .stip { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; }
-.bereik { margin-left: auto; font-size: 13px; font-variant-numeric: tabular-nums; }
+.bereik { margin-left: auto; flex: none; white-space: nowrap; font-size: 13px; font-variant-numeric: tabular-nums; }
 .schaal { margin-left: 6px; font-size: 12px; }
-.lagen { padding: 0 16px 10px; }
+.lagen { padding: 0 16px 8px; }
 
 .kaart-wrap { position: relative; flex: 1; min-height: 360px; }
 #kaart { position: absolute; inset: 0; touch-action: none; cursor: grab; display: block; }
@@ -164,23 +176,24 @@ button { font: inherit; cursor: pointer; }
 #minimap { display: block; width: 100%; height: 48px; cursor: pointer; touch-action: none; }
 
 .voet {
-    display: flex; gap: 8px 20px; flex-wrap: wrap; justify-content: space-between;
-    padding: 8px 16px 10px; font-size: 12px;
+    display: flex; gap: 20px; white-space: nowrap; overflow: hidden;
+    padding: 6px 16px 8px; font-size: 12px;
 }
+.voet-tips, .voet-as { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.voet-tips { flex: none; max-width: 50%; }
+.voet-aantal { margin-left: auto; flex: none; }
 kbd { font: inherit; font-size: 11px; padding: 0 4px; border-radius: 4px; }
 
 @media (max-width: 700px) {
     .kop { padding: 8px 12px 6px; gap: 8px; }
     .kop h1 { font-size: 22px; }
     .sub { display: none; }
-    .balk { padding: 0 12px 6px; gap: 6px; }
-    .sprongen, .lagen { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-    .sprongen::-webkit-scrollbar, .lagen::-webkit-scrollbar { display: none; }
-    .sprong, .chip { white-space: nowrap; flex: none; font-size: 12px; padding: 4px 9px; }
-    .lagen { padding: 0 12px 8px; }
-    .bereik { margin-left: 0; width: 100%; font-size: 12px; }
-    .voet { padding: 6px 12px 8px; }
-    .voet span:last-child { display: none; }
+    .balk { padding: 0 12px 6px; gap: 8px; }
+    .lagen { padding: 0 12px 6px; }
+    .bereik { font-size: 12px; }
+    .schaal { display: none; }   /* "vrijwel lineair": no room next to the jumps */
+    .voet { padding: 5px 12px 7px; gap: 12px; }
+    .voet-tips { display: none; }   /* keyboard tips, no keyboard */
     /* iOS Safari zooms into a field with text under 16px and does not zoom back. */
     #zoek { font-size: 16px; }
     /* Small screens: the info panel and the comparison card would cover the whole map. */

@@ -15,11 +15,11 @@
             sub: 'De geschiedenis van alles, van de oerknal tot nu',
             zoek: 'Zoek, bijvoorbeeld Romeinen, Darwin of Jura', zoekLabel: 'Zoek in de tijdkaart',
             sprongen: 'Spring naar', lagenLabel: 'Lagen kiezen', navLabel: 'Navigatie',
-            kaart: 'Interactieve tijdkaart. Scroll om te zoomen, sleep om te schuiven.',
+            kaart: 'Interactieve tijdkaart. Knijp of Ctrl+scroll om te zoomen, scroll of sleep om te schuiven.',
             zoomIn: 'Inzoomen', zoomUit: 'Uitzoomen', sluit: 'Sluiten',
             mini: 'Overzicht van de hele tijdlijn; klik om erheen te gaan',
-            voet1: 'Knijp of Ctrl+scroll om te zoomen · scroll of sleep: opzij door de tijd, op en neer door een laag · klik voor details · <kbd>/</kbd> zoeken · <kbd>0</kbd> hele tijdlijn',
-            voet2: 'Meeschuivende tijdas: ver uitgezoomd is elke stap naar rechts tien keer dichter bij nu; ingezoomd op de laatste paar duizend jaar is hij lineair.',
+            voet1: '<kbd>Ctrl</kbd>+scroll zoomt · <kbd>/</kbd> zoeken · <kbd>0</kbd> hele tijdlijn',
+            voet2: 'Tijdas: recent lineair, verder terug logaritmisch',
             aantal: (n) => `${n} items`,
             inBeeld: (n, t) => `${n} van ${t} in beeld ›`,
             vergelijk: '+ Vergelijk', uitVergelijk: '− Uit vergelijking', vergelijkVol: (n) => `Vergelijking vol (${n})`,
@@ -68,11 +68,11 @@
             sub: 'The history of everything, from the Big Bang to now',
             zoek: 'Search, for example Romans, Darwin or Jurassic', zoekLabel: 'Search the time map',
             sprongen: 'Jump to', lagenLabel: 'Choose layers', navLabel: 'Navigation',
-            kaart: 'Interactive time map. Scroll to zoom, drag to pan.',
+            kaart: 'Interactive time map. Pinch or Ctrl+scroll to zoom, scroll or drag to move.',
             zoomIn: 'Zoom in', zoomUit: 'Zoom out', sluit: 'Close',
             mini: 'Overview of the whole timeline; click to go there',
-            voet1: 'Pinch or Ctrl+scroll to zoom · scroll or drag: sideways through time, up and down through a layer · click for details · <kbd>/</kbd> search · <kbd>0</kbd> whole timeline',
-            voet2: 'Adaptive time axis: zoomed out, each step to the right is ten times closer to now; zoomed in on the last few thousand years it is linear.',
+            voet1: '<kbd>Ctrl</kbd>+scroll zooms · <kbd>/</kbd> search · <kbd>0</kbd> whole timeline',
+            voet2: 'Time axis: linear for recent times, logarithmic further back',
             aantal: (n) => `${n} items`,
             inBeeld: (n, t) => `${n} of ${t} in view ›`,
             vergelijk: '+ Compare', uitVergelijk: '− Remove from comparison', vergelijkVol: (n) => `Comparison full (${n})`,
@@ -1604,6 +1604,24 @@
         else if (shown.has(id)) { shown.delete(id); setLanes(shown.size ? shown : null); }
         else { shown.add(id); setLanes(shown.size === LANES.length ? null : shown); }
     }
+    // Pill rows scroll sideways when they do not fit: a fade at the edge with more,
+    // and a vertical wheel scrolls them sideways (no Shift needed).
+    function fadeRows() {
+        for (const el of [$('#sprongen'), $('#lagen')]) {
+            const max = el.scrollWidth - el.clientWidth;
+            el.classList.toggle('meer-r', el.scrollLeft < max - 2);
+            el.classList.toggle('meer-l', el.scrollLeft > 2);
+        }
+    }
+    for (const el of [$('#sprongen'), $('#lagen')]) {
+        el.addEventListener('scroll', fadeRows, { passive: true });
+        el.addEventListener('wheel', (e) => {
+            if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || el.scrollWidth <= el.clientWidth) return;
+            el.scrollLeft += e.deltaY;
+            e.preventDefault();
+        }, { passive: false });
+    }
+    window.addEventListener('resize', fadeRows);
     function renderChips() {
         const box = $('#lagen');
         const all = !hidden.size;
@@ -1645,6 +1663,7 @@
             x.addEventListener('click', () => setExtra(!extraOn));
             box.append(x);
         }
+        requestAnimationFrame(fadeRows);
     }
     function renderPresets() {
         const box = $('#sprongen');
@@ -1657,6 +1676,7 @@
             b.addEventListener('click', () => animateTo(presetView(p)));
             box.append(b);
         }
+        requestAnimationFrame(fadeRows);
     }
 
     const zoek = $('#zoek');

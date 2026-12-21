@@ -42,7 +42,7 @@
     <div id="lagen" class="lagen" aria-label="Lagen kiezen" data-t-aria-label="lagenLabel"></div>
 
     <main class="kaart-wrap">
-        <canvas id="kaart" role="img" aria-label="Interactieve tijdkaart. Scroll om te zoomen, sleep om te schuiven." data-t-aria-label="kaart"></canvas>
+        <canvas id="kaart" role="img" aria-label="Interactieve tijdkaart. Knijp of Ctrl+scroll om te zoomen, scroll of sleep om te schuiven." data-t-aria-label="kaart"></canvas>
         <div class="zoomknoppen">
             <button id="zoom-in" type="button" aria-label="Inzoomen" data-t-aria-label="zoomIn">+</button>
             <button id="zoom-uit" type="button" aria-label="Uitzoomen" data-t-aria-label="zoomUit">−</button>
@@ -104,8 +104,9 @@
     <div class="mini-wrap"><canvas id="minimap" aria-label="Overzicht van de hele tijdlijn; klik om erheen te gaan" data-t-aria-label="mini"></canvas></div>
 
     <footer class="voet">
-        <span data-t-html="voet1">Knijp of Ctrl+scroll om te zoomen · scroll of sleep: opzij door de tijd, op en neer door een laag · klik voor details · <kbd>/</kbd> zoeken · <kbd>0</kbd> hele tijdlijn</span>
-        <span><span data-t="voet2">Meeschuivende tijdas: ver uitgezoomd is elke stap naar rechts tien keer dichter bij nu; ingezoomd op de laatste paar duizend jaar is hij lineair.</span> <span id="aantal"></span></span>
+        <span class="voet-tips" data-t-html="voet1"><kbd>Ctrl</kbd>+scroll zoomt · <kbd>/</kbd> zoeken · <kbd>0</kbd> hele tijdlijn</span>
+        <span class="voet-as" data-t="voet2">Tijdas: recent lineair, verder terug logaritmisch</span>
+        <span id="aantal" class="voet-aantal"></span>
     </footer>
 
     <script src="tijd.js"></script>
