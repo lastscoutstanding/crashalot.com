@@ -29,3 +29,4 @@ Denkers | Thinkers | va=People:Philosophers, historians, political and social sc
 Wetenschappers en uitvinders | Scientists and inventors | va=People:Scientists, inventors and mathematicians
 Ontdekkingsreizigers | Explorers | va=People:Explorers
 Legeraanvoerders | Military leaders | va=People:Military leaders and theorists
+Nobelprijswinnaars | Nobel laureates | P166=Q38104,Q44585,Q80061,Q37922,Q35637,Q47170,Q7191   # incl. economie (Rijksbankprijs)
