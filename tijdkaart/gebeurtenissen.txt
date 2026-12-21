@@ -408,3 +408,4 @@ ca.1466 | 1536 | personen | 2 | Erasmus | | Q43499
 1942 | 2018 | personen | 2 | Stephen Hawking | | Q17714
 1947 | 2016 | personen | 1 | Johan Cruijff | | Q17163
 1958 | 2009 | personen | 2 | Michael Jackson | "King of Pop". | Q2831
+1967 | nu | personen | 2 | Willem-Alexander | Koning der Nederlanden sinds 2013. | Q154952
