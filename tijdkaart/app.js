@@ -438,6 +438,7 @@
         ctx.globalAlpha = 1;
 
         headHits = [];
+        bars = [];
         for (const L of layout) { Object.assign(L, L.lane.sel ? drawSelLane(L) : drawLane(L)); }
 
         // Lane titles, plus a breadcrumb of the periods that cover the whole
@@ -630,11 +631,21 @@
         if (ns !== cur) { laneScroll[id] = ns; if (!dirty) { dirty = true; requestAnimationFrame(draw); } }
         if (maxS <= 0) return false;
         const trackH = viewH + 2;
-        const th = Math.max(24, (trackH * viewH) / contentH);
-        const ty = top0 + 3 + ((trackH - th) * ns) / maxS;
+        // In a low lane the thumb is shorter, so that it still has room to move.
+        const th = Math.max(Math.min(24, trackH * 0.45), (trackH * viewH) / contentH);
+        const y0 = top0 + 3, ty = y0 + ((trackH - th) * ns) / maxS;
+        bars.push({ lane: id, y0, trackH, ty, th, maxS });
+        const hot = (gesture && gesture.kind === 'bar' ? gesture.lane : barHover) === id;
+        if (hot) {   // wide, on a dark track, so it stands out from the items below
+            ctx.fillStyle = col.bg;
+            ctx.globalAlpha = 0.75;
+            roundRect(W - 13, y0, 12, trackH, 4); ctx.fill();
+        }
         ctx.fillStyle = color;
-        ctx.globalAlpha = 0.45;
-        roundRect(W - 6, ty, 3, th, 1.5); ctx.fill();
+        ctx.globalAlpha = hot ? 1 : 0.45;
+        if (hot) roundRect(W - 11, ty, 8, th, 4);
+        else roundRect(W - 6, ty, 3, th, 1.5);
+        ctx.fill();
         ctx.globalAlpha = 1;
         return true;
     }
@@ -1760,6 +1771,26 @@
         const h = headHits.find((h) => x >= h.x0 && x <= h.x1 && y >= h.y0 && y <= h.y1);
         return h ? h.lane : null;
     }
+    // Lane scrollbars, for the mouse: wider under the pointer, and draggable.
+    // Touch has no use for them: there a swipe scrolls the lane itself.
+    const BAR_ZONE = 14;
+    let bars = [];         // scrollbars as last drawn
+    let barHover = null;   // lane id
+    function barAt(x, y, e) {
+        if (e.pointerType === 'touch' || x < W - BAR_ZONE || x > W) return null;
+        return bars.find((b) => y >= b.y0 && y <= b.y0 + b.trackH) || null;
+    }
+    // A press beside the thumb brings it to the pointer first. In a low lane the
+    // thumb has only a few pixels to go; the drag then takes a longer way (up to
+    // 160 px, also outside the lane), or one pixel would skip dozens of rows.
+    function barGesture(b, p, e) {
+        const room = b.trackH - b.th;
+        if (p.y < b.ty || p.y > b.ty + b.th) {
+            laneScroll[b.lane] = Math.max(0, Math.min(1, (p.y - b.y0 - b.th / 2) / room)) * b.maxS;
+        }
+        return { kind: 'bar', lane: b.lane, cy0: e.clientY, sy0: laneScroll[b.lane] || 0, maxS: b.maxS,
+            perPx: b.maxS / Math.max(room, Math.min(160, b.maxS)) };
+    }
     function hitAt(x, y) {
         for (let i = hits.length - 1; i >= 0; i--) {
             const h = hits[i];
@@ -1785,8 +1816,10 @@
         anim = null;
         const pts = [...pointers.values()];
         if (pts.length === 1) {
-            gesture = panGesture(pts[0], false, e);
+            const bar = e.button === 0 ? barAt(pts[0].x, pts[0].y, e) : null;
+            gesture = bar ? barGesture(bar, pts[0], e) : panGesture(pts[0], false, e);
             revealSel = false;
+            if (bar) changed();
         } else if (pts.length === 2) {
             const cx = (pts[0].x + pts[1].x) / 2;
             gesture = { kind: 'pinch', d0: Math.abs(pts[0].x - pts[1].x) || 1, cx0: cx, uc: U(cx), v0: { ...view }, moved: true };
@@ -1796,17 +1829,21 @@
         const p = localXY(e, canvas);
         if (pointers.has(e.pointerId)) pointers.set(e.pointerId, p);
         if (!gesture) {
-            const h = hitAt(p.x, p.y);
-            const hh = h ? null : headAt(p.x, p.y);
-            if (h !== hover || hh !== headHover) {
-                hover = h; headHover = hh;
-                canvas.style.cursor = h || hh ? 'pointer' : 'grab';
+            const bar = barAt(p.x, p.y, e), bh = bar ? bar.lane : null;
+            const h = bar ? null : hitAt(p.x, p.y);
+            const hh = h || bar ? null : headAt(p.x, p.y);
+            if (h !== hover || hh !== headHover || bh !== barHover) {
+                hover = h; headHover = hh; barHover = bh;
+                canvas.style.cursor = bar ? 'default' : h || hh ? 'pointer' : 'grab';
                 changed();
             }
             return;
         }
         const pts = [...pointers.values()];
-        if (gesture.kind === 'pan' && pts.length === 1) {
+        if (gesture.kind === 'bar') {
+            laneScroll[gesture.lane] = Math.max(0, Math.min(gesture.maxS, gesture.sy0 + (e.clientY - gesture.cy0) * gesture.perPx));
+            changed();
+        } else if (gesture.kind === 'pan' && pts.length === 1) {
             const dx = e.clientX - gesture.cx0, dy = e.clientY - gesture.cy0;
             if (Math.abs(dx) > 3 || Math.abs(dy) > 3) gesture.moved = true;
             // The direction is fixed at the start of the movement: sideways moves
@@ -1835,7 +1872,15 @@
             else if (lane) { headHover = null; setLanes(new Set([lane])); }
             else showInfo(it);
         }
-        if (pointers.size === 0) { gesture = null; canvas.style.cursor = hover ? 'pointer' : 'grab'; }
+        if (pointers.size === 0) {
+            if (gesture && gesture.kind === 'bar') {   // released elsewhere: thin again
+                const bar = barAt(p.x, p.y, e);
+                barHover = bar ? bar.lane : null;
+                changed();
+            }
+            gesture = null;
+            canvas.style.cursor = barHover ? 'default' : hover ? 'pointer' : 'grab';
+        }
         else if (pointers.size === 1) {
             const q = [...pointers.values()][0];
             gesture = panGesture(q, true, null);
@@ -1843,7 +1888,9 @@
     }
     canvas.addEventListener('pointerup', endPointer);
     canvas.addEventListener('pointercancel', endPointer);
-    canvas.addEventListener('pointerleave', () => { if (!gesture && hover) { hover = null; changed(); } });
+    canvas.addEventListener('pointerleave', () => {
+        if (!gesture && (hover || barHover)) { hover = null; barHover = null; changed(); }
+    });
     // Wheel and trackpad: up and down scrolls the lane under the pointer, sideways
     // (or Shift + wheel) moves through time, Ctrl + wheel and pinching zoom (browsers
     // report a trackpad pinch as a wheel event with ctrlKey). The direction holds for
@@ -1887,7 +1934,7 @@
     canvas.addEventListener('gestureend', (e) => { e.preventDefault(); safariPinch = null; });
     canvas.addEventListener('dblclick', (e) => {
         const p = localXY(e, canvas);
-        if (hitAt(p.x, p.y)) return;
+        if (barAt(p.x, p.y, e) || hitAt(p.x, p.y)) return;
         // Zoom in about three times, and further while the moment clicked on is not
         // yet back under the pointer (in the change from logarithmic to linear).
         const uc = U(p.x), fx = p.x / W;
