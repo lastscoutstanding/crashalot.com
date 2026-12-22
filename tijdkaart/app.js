@@ -1780,16 +1780,15 @@
         if (e.pointerType === 'touch' || x < W - BAR_ZONE || x > W) return null;
         return bars.find((b) => y >= b.y0 && y <= b.y0 + b.trackH) || null;
     }
-    // A press beside the thumb brings it to the pointer first. In a low lane the
-    // thumb has only a few pixels to go; the drag then takes a longer way (up to
-    // 160 px, also outside the lane), or one pixel would skip dozens of rows.
+    // The thumb follows the pointer exactly. A press beside it brings it to the
+    // pointer first.
     function barGesture(b, p, e) {
         const room = b.trackH - b.th;
         if (p.y < b.ty || p.y > b.ty + b.th) {
             laneScroll[b.lane] = Math.max(0, Math.min(1, (p.y - b.y0 - b.th / 2) / room)) * b.maxS;
         }
         return { kind: 'bar', lane: b.lane, cy0: e.clientY, sy0: laneScroll[b.lane] || 0, maxS: b.maxS,
-            perPx: b.maxS / Math.max(room, Math.min(160, b.maxS)) };
+            perPx: b.maxS / room };
     }
     function hitAt(x, y) {
         for (let i = hits.length - 1; i >= 0; i--) {

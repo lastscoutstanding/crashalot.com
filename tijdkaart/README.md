@@ -42,9 +42,8 @@ Overzicht in gewone taal (wie doet wat, hoe items gekozen worden): `OVERZICHT.md
 - Het geselecteerde item (klik, zoeken, deeplink) gaat altijd vóór, zodat het zichtbaar is in een volle laag.
 - Past niet alles, dan staat rechts in de laagkop "22 van 312 in beeld ›"; een klik toont alleen die laag.
 - Schuifbalk per laag (`bars`, `barAt`, `barGesture`): met de muis wordt hij breder als je erboven hangt, je kunt
-  hem slepen, en een klik ernaast springt daarheen. In een lage laag is de sleepweg langer dan de balk (tot
-  160 px, ook buiten de laag), anders slaat één pixel tientallen rijen over. Bij aanraken doet hij niets: daar
-  veeg je de laag zelf.
+  hem slepen, en een klik ernaast springt daarheen. De schuif loopt één op één met de muis mee, ook in een lage
+  laag (grof, bewust: nauwkeurig scrollen doe je in de laag zelf). Bij aanraken doet hij niets: daar veeg je.
 - Scrollen per laag: elke laag, hoe laag ook, krijgt alle rijen die nodig zijn (tot `MAX_ROWS`) en scrolt los
   van de andere (`laneScroll`). Past alles al, dan scrolt hij niet. De laagkop toont "312 items ↕" en rechts een
   schuifbalk. Tot 21 december 2026 scrolden alleen lagen met ruimte voor 4 rijen; Bas vond het frustrerend dat
