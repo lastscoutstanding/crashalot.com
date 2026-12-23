@@ -124,13 +124,20 @@ kbd { background: var(--paneel); border: 1px solid var(--paneel-rand); color: va
 
 /* World map */
 .kaartknop[aria-pressed="true"] { color: var(--tekst); border-color: var(--accent); }
-.w-inzet { border: 1px solid var(--paneel-rand); }
-.w-inzettitel, .w-bron, .w-zacht, .info-plek { color: var(--tekst-zacht); }
-.w-inzettitel, .w-jaar, .w-bron { text-shadow: 0 1px 6px var(--kaart-schaduw), 0 0 2px var(--kaart-schaduw); }
+.w-menu { background: var(--paneel); border: 1px solid var(--paneel-rand); }
+.w-menu button { background: none; color: var(--tekst-zacht); }
+.w-menu button:hover { color: var(--tekst); background: var(--pagina); }
+.w-meer, .w-speel, #w-alles { color: var(--tekst-zacht); }
+#w-alles[aria-pressed="false"] { opacity: 1; }
+#w-alles[aria-pressed="true"] { color: var(--tekst); border-color: var(--accent); }
+.w-meer:hover { color: var(--tekst); }
+.w-speel:hover { color: var(--accent); }
+.w-bron, .w-zacht, .info-plek { color: var(--tekst-zacht); }
+.w-bron { text-shadow: 0 1px 6px var(--kaart-schaduw), 0 0 2px var(--kaart-schaduw); }
 .w-rond, .w-knop, #w-paneel-sluit { background: var(--paneel); color: var(--tekst-zacht); border: 1px solid var(--paneel-rand); }
 .w-rond:hover, .w-knop:hover, #w-paneel-sluit:hover { color: var(--tekst); border-color: #3a3f4a; }
 .w-item { color: var(--tekst); }
-.w-item:hover .w-item-naam { text-decoration: underline; text-underline-offset: 2px; }
+.w-item:hover .w-item-naam, .w-item.aan .w-item-naam { text-decoration: underline; text-underline-offset: 2px; }
 .deler { background: var(--paneel); border-top: 1px solid var(--paneel-rand); border-bottom: 1px solid var(--paneel-rand); }
 .deler::before { background: #3a3f4a; }
 .deler:hover::before, .deler.sleept::before { background: var(--tekst-zacht); }

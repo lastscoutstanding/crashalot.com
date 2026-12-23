@@ -46,25 +46,33 @@
     <section id="wereld" class="wereld" hidden aria-label="Wereldkaart" data-t-aria-label="wKnop">
         <div id="w-vak" class="w-vak">
             <canvas id="w-kaart" role="img" aria-label="Wereldkaart" data-t-aria-label="wKaart"></canvas>
-            <div id="w-regios" class="w-regios" role="group" aria-label="Regio" data-t-aria-label="wRegio"></div>
-            <div class="w-onder">
-                <button id="w-speel" type="button" class="w-rond" aria-label="Afspelen">▶</button>
-                <div><p id="w-jaar" class="w-jaar"></p><p id="w-bron" class="w-bron"></p></div>
+            <div class="w-boven">
+                <button id="w-regioknop" type="button" class="chip" aria-expanded="false">Regio ▾</button>
+                <button id="w-alles" type="button" class="chip" aria-pressed="false" data-t="wAlles" data-t-title="wAllesTitel">Hele tijdvak</button>
+                <button id="w-lijstknop" type="button" class="chip" hidden>☰ <span data-t="wInDezeTijd">In deze tijd</span></button>
+                <button id="w-optieknop" type="button" class="chip" aria-expanded="false" aria-label="Kaartopties" data-t-aria-label="wOpties" data-t-title="wOpties">⋯</button>
             </div>
-            <div class="w-knoppen">
-                <button id="w-volg" type="button" class="chip" aria-pressed="true" hidden data-t="wVolg" data-t-title="wVolgTitel">Tijdlijn volgt kaart</button>
-                <button id="w-grens" type="button" class="chip" aria-pressed="true" data-t="wGrenzen">Grenzen</button>
-                <button id="w-kant" type="button" class="chip" aria-label="Kaart links of rechts" data-t-aria-label="wKant" data-t-title="wKant">⇄</button>
-                <button id="w-bronnen" type="button" class="chip" aria-label="Bronnen" data-t-aria-label="wBronnen" data-t-title="wBronnen">©</button>
+            <div id="w-regios" class="w-menu" role="group" aria-label="Regio" data-t-aria-label="wRegio" hidden></div>
+            <div id="w-opties" class="w-menu w-menu-r" role="group" hidden>
+                <button id="w-grens" type="button" aria-pressed="true" data-t="wGrenzen">Grenzen</button>
+                <button id="w-volg" type="button" aria-pressed="true" hidden data-t="wVolg" data-t-title="wVolgTitel">Tijdlijn volgt kaart</button>
+                <button id="w-kant" type="button" data-t="wKant">Kaart links of rechts</button>
+                <button id="w-bronnen" type="button" data-t="wBronnen">Bronnen</button>
             </div>
+            <p id="w-bron" class="w-bron"></p>
             <p id="w-melding" class="melding" hidden></p>
         </div>
         <div id="w-zij" class="w-zij" hidden>
-            <div id="w-inzet" class="w-inzet"><canvas id="w-inzetkaart" role="img" aria-label="Tweede kaartje" data-t-aria-label="wInzet"></canvas><p id="w-inzettitel" class="w-inzettitel"></p></div>
+            <aside id="w-lijst" class="w-lijst" aria-labelledby="w-lijst-kop">
+                <div class="w-lijst-top"><div><p id="w-lijst-boven" class="w-zacht">In deze tijd</p><h2 id="w-lijst-kop"></h2></div>
+                <button id="w-lijst-dicht" type="button" class="w-rond" aria-label="Lijst inklappen" data-t-aria-label="wLijstDicht" data-t-title="wLijstDicht">⇥</button></div>
+                <div class="w-midden"><div class="w-rijen"></div><div class="w-meervak"></div></div>
+            </aside>
         </div>
     </section>
     <div id="deler" class="deler" role="separator" aria-orientation="horizontal" tabindex="0" hidden aria-label="Verhouding tussen kaart en tijdlijn" data-t-aria-label="wDeler" data-t-title="wDelerTitel"></div>
     <div class="kaart-wrap">
+        <button id="w-speel" type="button" class="w-speel" aria-label="Afspelen" hidden>▶</button>
         <canvas id="kaart" role="img" aria-label="Interactieve tijdkaart. Knijp of Ctrl+scroll om te zoomen, scroll of sleep om te schuiven." data-t-aria-label="kaart"></canvas>
         <div class="zoomknoppen">
             <button id="zoom-in" type="button" aria-label="Inzoomen" data-t-aria-label="zoomIn">+</button>

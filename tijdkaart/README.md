@@ -66,20 +66,25 @@ Overzicht in gewone taal (wie doet wat, hoe items gekozen worden): `OVERZICHT.md
 ## Wereldkaart
 
 - Knop "Wereldkaart"; bij het eerste bezoek dicht, daarna onthoudt `tk.kaart` (localStorage) open/dicht, de
-  verhouding, links/rechts, grenzen en "Tijdlijn volgt kaart". Pas bij openen wordt kaartdata geladen.
+  verhouding, links/rechts, grenzen, "Tijdlijn volgt kaart", lijst open/dicht en "Hele tijdvak". Pas bij openen wordt kaartdata geladen.
 - De dunne verticale lijn op de tijdlijn is het peiljaar: de kaart toont dat moment. Hij staat op een vaste plek
   (fractie van de breedte) en is te verslepen aan zijn jaartal; de tijd schuift eronderdoor. Een gekozen item
-  haalt de lijn naar zijn eigen tijd. Afspelen schuift de tijdlijn onder de lijn door.
-- Op de kaart staan de items die in het beeld van de tijdlijn vallen (en waarvan de laag aan staat). Punten
-  binnen 22 px vormen een ring met het aantal en de laagkleuren; een klik geeft de lijst.
+  haalt de lijn naar zijn eigen tijd. De afspeelknop zit in het jaartal; afspelen schuift de tijdlijn onder de lijn door.
+- Op de kaart staat alleen wat rond het peiljaar speelt (`BAND`: 3% van de tijdlijn aan elke kant), van lagen die
+  aan staan. "Hele tijdvak" toont alles wat op de tijdlijn in beeld is; uitgezoomd dan alleen personen met belang 4 of 5.
+- De 25 belangrijkste in beeld (12 op een smal scherm) zijn een stip met naam, als daar plek voor is; de rest is een
+  klein vaag stipje. Volgorde: belang, met aftrek voor wat veel langer duurt dan de band. Een klik op een plek met
+  meer items geeft een lijst. Routes en ruwe gebieden alleen bij het item dat je aanwijst of kiest.
 - Ingezoomd op de kaart toont de tijdlijn alleen de items in dat gebied (uit te zetten). Tijdvakken, historische
   perioden, eigen data en het gekozen item blijven altijd staan. Bepalend is het punt van het item, niet zijn gebied.
 - Grenzen: per jaar, 3400 v.Chr. tot 2024, uit `kaart/grenzen/<beginjaar>.txt`; één bestand per tijdvak wordt geladen.
   Een rijk hoort bij een item via het Wikidata-ID of `gebied` in `plaatsen.txt`.
 - Vanaf 3 miljoen jaar terug: kustlijnen van toen (tot 545 miljoen jaar), en vindplaatsen die met het continent
   meeschuiven (`kaart/oer-plekken.txt`). Tussen 3 miljoen jaar en nu altijd de kust van nu; ijstijdkusten ontbreken.
-- Vanaf 900 px breed staat naast de kaart een zijvak: tweede kaartje (Europa, overzicht of de wereld van nu) en
-  de panelen Info en Vergelijking. Smaller zweven die zoals zonder kaart.
+- Vanaf 900 px breed staat naast de kaart de lijst "In deze tijd": de 10 belangrijkste items rond het peiljaar, ook
+  die zonder plek ("Toon meer": tot 80); ingezoomd alleen wat op de kaart in beeld is. Info en Vergelijking komen op
+  dezelfde plek, sluiten brengt de lijst terug. Inklappen geeft de kaart de hele breedte. Smaller dan 900 px: geen
+  lijst, en de panelen zweven zoals zonder kaart.
 - Past niet elke laag onder de kaart, dan vallen eerst lege lagen weg en daarna de dunste, met een melding.
 - Eigen data (familielaag) komt nooit op de kaart en er wordt niets voor opgezocht.
 - Link: `k=w` (hele wereld) of `k=breedte,lengte,breedte in graden`, `p=` plek van de lijn in %. Een link met `k` opent de kaart.
@@ -91,7 +96,7 @@ Data maken (alleen nodig bij nieuwe items of nieuwe brondata):
 - Kust, grenzen, oude kustlijnen: `_kaart/mkkaart.py`; bronnen en gebruik staan bovenin.
 - Vindplaatsen in de oertijd: `python3 tijdkaart/_kaart/mkkaart.py oerplekken` (na een nieuw item ouder dan 3 miljoen jaar).
 
-Bronnen (staan ook achter © op de kaart): Cliopatria (Seshat) en PaleoMAP PaleoCoastlines (Kocsis & Scotese), beide
+Bronnen (staan ook onder ⋯ op de kaart): Cliopatria (Seshat) en PaleoMAP PaleoCoastlines (Kocsis & Scotese), beide
 CC BY 4.0 en vereenvoudigd; Natural Earth; Wikidata; GPlates.
 
 ## Lagen toevoegen

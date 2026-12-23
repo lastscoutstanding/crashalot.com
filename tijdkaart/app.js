@@ -66,10 +66,13 @@
             wGrenzen: 'Grenzen', wVolg: 'Tijdlijn volgt kaart', wVolgTitel: 'De tijdlijn toont alleen wat er op dit stuk van de kaart ligt',
             wKant: 'Kaart links of rechts', wBronnen: 'Bronnen', wSpeel: 'Afspelen', wPauze: 'Pauze',
             wDeler: 'Verhouding tussen kaart en tijdlijn', wDelerTitel: 'Sleep om de verhouding te kiezen; dubbelklik voor de standaard',
-            wInzet: 'Tweede kaartje', wNu: 'De wereld van nu, met de vindplaatsen', wOverzicht: 'Overzicht', wEuropa: 'Europa',
+            wInDezeTijd: 'In deze tijd', wRond: (j) => `Rond ${j}`, wAlles: 'Hele tijdvak', wBelangrijk: 'De belangrijkste items',
+            wAllesTitel: 'Alles wat op de tijdlijn in beeld is, of alleen wat rond de lijn speelt',
+            wMeer: (n) => `Toon meer (${n})`, wMinder: 'Toon minder', wOpties: 'Kaartopties', wLijstDicht: 'Lijst inklappen',
+            wLeeg: 'Geen items rond dit moment. Versleep de lijn op de tijdlijn, of kies Hele tijdvak.',
             wTeVer: 'Zo ver terug is er geen kaart', wKust: (n) => `Kustlijn van ${n} miljoen jaar geleden`,
             wGeenGrens: (j) => `Grenzen vanaf ${j}`, wGrens: (j) => `Grenzen van ${j}`,
-            wPlek: (n) => `${n} items op deze plek`, wMeer: (n, t) => `De ${n} belangrijkste van ${t}; zoom in voor de rest.`,
+            wPlek: (n) => `${n} items op deze plek`,
             wRijk: (a, b, km) => `Deze omvang: ${a} tot ${b}, ongeveer ${km} km²`, wOpTijdlijn: 'Toon op de tijdlijn', wWiki: 'Wikipedia (Engels) ↗',
             wBronGrens: 'Grenzen', wBronOer: 'Oude kustlijnen', wBronKust: 'Kustlijn van nu', wBronPlek: 'Plekken', wVereenvoudigd: 'vereenvoudigd',
             wBronNoot: 'Oude grenzen en kustlijnen zijn reconstructies: onzeker en soms omstreden.',
@@ -134,10 +137,13 @@
             wGrenzen: 'Borders', wVolg: 'Timeline follows map', wVolgTitel: 'The timeline only shows what lies in this part of the map',
             wKant: 'Map on the left or right', wBronnen: 'Sources', wSpeel: 'Play', wPauze: 'Pause',
             wDeler: 'Balance between map and timeline', wDelerTitel: 'Drag to set the balance; double-click for the default',
-            wInzet: 'Second map', wNu: "Today's world, with the finding places", wOverzicht: 'Overview', wEuropa: 'Europe',
+            wInDezeTijd: 'At this time', wRond: (j) => `Around ${j}`, wAlles: 'Whole period', wBelangrijk: 'The most important items',
+            wAllesTitel: 'Everything in view on the timeline, or only what happens around the line',
+            wMeer: (n) => `Show more (${n})`, wMinder: 'Show less', wOpties: 'Map options', wLijstDicht: 'Collapse the list',
+            wLeeg: 'No items around this moment. Drag the line on the timeline, or choose Whole period.',
             wTeVer: 'There is no map this far back', wKust: (n) => `Coastline of ${n} million years ago`,
             wGeenGrens: (j) => `Borders from ${j}`, wGrens: (j) => `Borders of ${j}`,
-            wPlek: (n) => `${n} items in this place`, wMeer: (n, t) => `The ${n} most important of ${t}; zoom in for the rest.`,
+            wPlek: (n) => `${n} items in this place`,
             wRijk: (a, b, km) => `This extent: ${a} to ${b}, about ${km} km²`, wOpTijdlijn: 'Show on the timeline', wWiki: 'Wikipedia ↗',
             wBronGrens: 'Borders', wBronOer: 'Past coastlines', wBronKust: "Today's coastline", wBronPlek: 'Places', wVereenvoudigd: 'simplified',
             wBronNoot: 'Past borders and coastlines are reconstructions: uncertain and sometimes disputed.',
@@ -191,6 +197,7 @@
         { naam: '20e eeuw', en: '20th century', van: '1895', tot: LAST_YEAR },
     ];
 
+    const PLAY_W = 18;      // room for the play button in the year label
     const AXIS_H = 30;      // tick labels at the top of the map
     const LANE_HEAD = 19;   // lane title strip (also holds the breadcrumb)
     const ROW_H = 22;       // one row of bars / points
@@ -559,9 +566,10 @@
         refBox = null;
         if (ref) {
             const x = Math.round(ref.f * W) + 0.5;
-            const w = textW(ref.label, F_AXIS) + 16, x0 = Math.max(3, Math.min(W - w - 3, x - w / 2));
+            const w = textW(ref.label, F_AXIS) + 16 + PLAY_W, x0 = Math.max(3, Math.min(W - w - 3, x - w / 2));
             refBox = { x, x0, x1: x0 + w };
         }
+        if (wereld) wereld.placePlay(refBox && refBox.x1 - PLAY_W - 5);
         const sorted = tks.slice().sort((p, q) => (p.minor ? 1 : 0) - (q.minor ? 1 : 0));
         const placed = refBox ? [[refBox.x0, refBox.x1]] : [];
         for (const t of sorted) {

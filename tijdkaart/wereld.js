@@ -13,9 +13,12 @@
         ['azie', -5, 60, 55, 146], ['afrika', -36, -20, 38, 53], ['amerika', -56, -130, 60, -32], ['nederland', 50.6, 2.8, 53.7, 7.5]];
     const DEEP = 3e6;        // years ago: from here the past coastlines
     const DEEPEST = 545e6;   // no map before this
-    const STAND = 0.5;       // default share of the map in the height
+    const STAND = 0.46;      // default share of the map in the height
     const ZIJ_MIN = 900;     // px: from this width there is a side panel
-    const LIST_MAX = 80;     // items listed for one ring
+    const LIST_MAX = 80;     // items listed at most
+    const LIST_TOP = 10;     // items listed before "more"
+    const BAND = 0.03;       // "around the line": this fraction of the time line on either side
+    const NO_PLACE = new Set(['periode', 'tijdvak', 'familie']);
     const FONT = '"Instrument Sans", "Helvetica Neue", Arial, sans-serif';
 
     // Circle on the globe (lat, lon, km) as a projected ring
@@ -85,19 +88,19 @@
 
     function create(host) {
         const $ = (s) => document.querySelector(s);
-        const werk = $('#werk'), box = $('#wereld'), side = $('#w-zij'), insetBox = $('#w-inzet'), divider = $('#deler'), card = $('#w-paneel');
+        const werk = $('#werk'), box = $('#wereld'), side = $('#w-zij'), listBox = $('#w-lijst'), divider = $('#deler'), card = $('#w-paneel');
         const css = getComputedStyle(document.documentElement), seen = {};
         const c = (n) => (seen[n] ??= css.getPropertyValue(n).trim());
         const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
         const button = (cls, text, act) => { const b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', act); return b; };
 
-        const main = { c: $('#w-kaart'), x: 0, y: 0, k: 0, whole: true }, inset = { c: $('#w-inzetkaart'), x: 0, y: 0, k: 0 };
+        const main = { c: $('#w-kaart'), x: 0, y: 0, k: 0, whole: true };
         const saved = host.load('tk.kaart', null) || {};
         let open = !!saved.open, share = saved.deel > 0.1 && saved.deel < 0.95 ? saved.deel : STAND, right = saved.kant === 'rechts';
-        let borders = saved.grenzen !== false, follow = saved.volg !== false;
+        let borders = saved.grenzen !== false, follow = saved.volg !== false, listOpen = saved.lijst !== false, whole = !!saved.alles;
         let ref = 0.5;             // reference moment: a fixed place on the time line, as a fraction of its width
-        let data = null, loading = null, playing = false, dirty = false, now = null, groups = [], insetGroups = [], realm = null, cardFill = null;
-        const store = () => host.save('tk.kaart', { open, deel: share, kant: right ? 'rechts' : 'links', grenzen: borders, volg: follow });
+        let data = null, loading = null, playing = false, dirty = false, now = null, groups = [], realm = null, cardFill = null;
+        const store = () => host.save('tk.kaart', { open, deel: share, kant: right ? 'rechts' : 'links', grenzen: borders, volg: follow, lijst: listOpen, alles: whole });
 
         // ------------------------------------------------------------ data
         const get = async (f, fresh) => {
@@ -238,6 +241,29 @@
         // The map view changed: the time line may show other items, and the link changes.
         function moved() { host.changed(); }
 
+        // What the map and the list show: the items around the reference line, or the whole period in view.
+        // Most important first; something that lasts much longer than the band counts for less.
+        function current() {
+            const v = host.view(), ax = T.axis(v.a, v.b), old = ax.uAt(ref - BAND), young = ax.uAt(ref + BAND), out = [];
+            const far = !zoomed(), picks = host.picks(), focus = host.selected();
+            for (const it of host.items()) {
+                if (it.eigen || !host.shown(it)) continue;
+                const keep = it === focus || picks.includes(it);
+                if (!keep && !whole && !(it.uS >= young && it.uE <= old)) continue;
+                if (!keep && whole && far && it.laag === 'personen' && it.belang < 4) continue;
+                const wide = whole ? 1 : Math.max(1, (ax.frac(it.uE) - ax.frac(it.uS)) / (2 * BAND));
+                out.push({ it, e: hasPlace.get(it) || null, score: it.belang - 0.3 * Math.log2(wide) - (it.extra ? 0.01 : 0) });
+            }
+            return out.sort((p, q) => q.score - p.score);
+        }
+        // The list follows the map: zoomed in, only what lies in view.
+        function inView(o, m) {
+            if (!zoomed()) return true;
+            const { w, h } = size(main), inside = (p) => { const [x, y] = toPx(main, p); return x > 0 && x < w && y > 0 && y < h; };
+            const p = o.e && spot(o.e, m);
+            return !!(p && inside(p));
+        }
+
         // Items in the map's area, for "the time line follows the map". null = everything.
         let regionKey = '', region = null;
         function refreshRegion() {
@@ -262,11 +288,11 @@
             const g = m.c.getContext('2d');
             g.setTransform(r, 0, 0, r, 0, 0);
             g.fillStyle = c('--zee'); g.fillRect(0, 0, w, h);
-            const focus = host.hover() || host.selected(), fe = focus && hasPlace.get(focus);
+            const focus = host.hover() || host.selected(), picks = host.picks(), fe = focus && hasPlace.get(focus);
             const mine = new Set();     // realms of the item in focus
             if (focus) for (const s of mo.realms) if (realmItem(s) === focus) mine.add(s);
             if (realm && mo.realms.includes(realm)) mine.add(realm);
-            const quiet = !!fe || mine.size > 0;
+            const quiet = (!!host.selected() && focus === host.selected() && !!fe) || (!!realm && mine.has(realm));   // only pointing at something dims nothing
 
             g.setTransform(k * r, 0, 0, k * r, (w / 2 - m.x * k) * r, (h / 2 - m.y * k) * r);
             g.save(); g.beginPath(); g.rect(-Math.PI, -9, 2 * Math.PI, 18); g.clip();
@@ -292,7 +318,7 @@
                     g.beginPath(); e.area.forEach((a) => line(a, true));
                     g.globalAlpha = 0.3; g.fillStyle = host.colour(e.it.laag); g.fill('nonzero');
                 }
-                if (e.route) {
+                if (e.route && on) {
                     g.beginPath(); e.route.forEach((d) => line(d));
                     g.globalAlpha = on ? 1 : quiet ? 0.15 : 0.4; g.strokeStyle = host.colour(e.it.laag); g.lineWidth = on ? 2.2 : 1.3; g.lineJoin = 'round';
                     g.setLineDash([5, 5]); g.stroke(); g.setLineDash([]);
@@ -300,65 +326,61 @@
                 g.globalAlpha = 1;
             }
 
-            // Points close together share one ring; its colours show the lanes. A grid keeps this quick.
-            const rings = [], cells = new Map(), R = 22;
+            // The most important items: a dot with a name. The rest: small faint dots, so the land stays visible.
+            const dots = [], top = [], max = w < 500 ? 12 : 25;
             for (const e of list) {
                 const p = spot(e, mo);
                 if (!p) continue;
                 const [x, y] = toPx(m, p);
-                if (x < -20 || x > w + 20 || y < -20 || y > h + 20) continue;
-                const cx = Math.floor(x / R), cy = Math.floor(y / R);
-                let to = null;
-                for (let i = cx - 1; i <= cx + 1 && !to; i++) for (let j = cy - 1; j <= cy + 1 && !to; j++) {
-                    to = (cells.get(`${i},${j}`) || []).find((q) => Math.hypot(q.x - x, q.y - y) < R) || null;
-                }
-                if (to) { to.items.push(e.it); continue; }
-                const q = { x, y, items: [e.it] }, key = `${cx},${cy}`;
-                rings.push(q);
-                if (cells.has(key)) cells.get(key).push(q); else cells.set(key, [q]);
+                if (x < 0 || x > w || y < 0 || y > h) continue;
+                const d = { x, y, it: e.it, r: 1.8 };
+                dots.push(d);
+                if (picks.includes(e.it) || (top.length < max && !top.some((q) => Math.hypot(q.x - x, q.y - y) < 14))) { d.r = 2.6 + e.it.belang * 0.45; top.push(d); }
             }
-            const picks = host.picks();
             const taken = [];
-            g.textAlign = 'center'; g.textBaseline = 'middle';
-            for (const q of rings) {
-                const n = q.items.length;
-                q.r = n === 1 ? 3 + q.items[0].belang * 0.6 : Math.min(17, 7.5 + Math.log2(n) * 1.3);
-                taken.push({ x0: q.x - q.r, x1: q.x + q.r, y0: q.y - q.r, y1: q.y + q.r, q });
-                g.globalAlpha = quiet && !(focus && q.items.includes(focus)) ? 0.4 : 1;
-                g.beginPath(); g.arc(q.x, q.y, q.r, 0, 7);
-                if (n === 1) {
-                    g.fillStyle = host.colour(q.items[0].laag); g.fill(); g.strokeStyle = c('--zee'); g.lineWidth = 1.5; g.stroke();
-                } else {
-                    g.fillStyle = c('--paneel'); g.fill();
-                    const count = {};
-                    for (const it of q.items) count[it.laag] = (count[it.laag] || 0) + 1;
-                    let a = -Math.PI / 2;
-                    for (const id of Object.keys(count).sort()) {
-                        const d = count[id] / n * 2 * Math.PI;
-                        g.beginPath(); g.arc(q.x, q.y, q.r, a, a + d); g.strokeStyle = host.colour(id); g.lineWidth = 2; g.stroke();
-                        a += d;
-                    }
-                    g.fillStyle = c('--tekst'); g.font = `600 ${n > 99 ? 10 : 11}px ${FONT}`; g.fillText(n, q.x, q.y + 0.5);
-                }
-                if (picks.length && q.items.some((it) => picks.includes(it))) {
-                    g.beginPath(); g.arc(q.x, q.y, q.r + 3.5, 0, 7); g.strokeStyle = c('--selectie'); g.lineWidth = 1.2; g.stroke();
-                }
+            g.textBaseline = 'middle';
+            for (const d of dots) {
+                if (d.r > 1.8) continue;
+                g.globalAlpha = quiet ? 0.2 : 0.4; g.fillStyle = host.colour(d.it.laag);
+                g.beginPath(); g.arc(d.x, d.y, d.r, 0, 7); g.fill();
+            }
+            for (const d of top) {
+                taken.push({ x0: d.x - d.r, x1: d.x + d.r, y0: d.y - d.r, y1: d.y + d.r, q: d });
+                g.globalAlpha = quiet && d.it !== focus ? 0.45 : 1;
+                g.beginPath(); g.arc(d.x, d.y, d.r, 0, 7);
+                g.fillStyle = host.colour(d.it.laag); g.fill(); g.strokeStyle = c('--zee'); g.lineWidth = 1.5; g.stroke();
+                if (picks.includes(d.it)) { g.beginPath(); g.arc(d.x, d.y, d.r + 3.5, 0, 7); g.strokeStyle = c('--selectie'); g.lineWidth = 1.2; g.stroke(); }
             }
             g.globalAlpha = 1; g.textAlign = 'left';
             const text = (x, y, s, font, colour) => {
                 g.font = font; g.lineWidth = 3; g.strokeStyle = c('--kaart-schaduw'); g.lineJoin = 'round'; g.strokeText(s, x, y);
                 g.fillStyle = colour; g.fillText(s, x, y);
             };
-            if (framed) taken.push({ x0: 0, x1: w, y0: 0, y1: 36 }, { x0: 0, x1: 210, y0: h - 62, y1: h });
+            if (framed) taken.push({ x0: 0, x1: 250, y0: 0, y1: 42 }, { x0: w - 50, x1: w, y0: 0, y1: 42 }, { x0: 0, x1: mo.note ? 230 : 0, y0: h - 30, y1: h });
             const free = (b, q) => b.x0 > 2 && b.x1 < w - 4 && b.y0 > 2 && b.y1 < h - 2 && !taken.some((o) => (!q || o.q !== q) && o.x0 < b.x1 && o.x1 > b.x0 && o.y0 < b.y1 && o.y1 > b.y0);
-            if (!quiet) for (const q of rings.slice(0, 400)) {
-                const s = host.name(q.items[0]), font = `500 12px ${FONT}`;
-                g.font = font;
-                const b = { x0: q.x + q.r + 5, y0: q.y - 8, y1: q.y + 8 };
-                b.x1 = b.x0 + g.measureText(s).width;
-                if (free(b, q)) { taken.push(b); text(b.x0, q.y, s, font, c('--tekst')); }
+            // The item in focus gets its own, bolder name below: keep that place free.
+            const fp = fe && host.shown(focus) && spot(fe, mo);
+            let fb = null;
+            if (fp) {
+                const [x, y] = toPx(m, fp);
+                g.font = `600 12px ${FONT}`;
+                const b = g.measureText(host.name(focus)).width, x0 = x + 15 + b > w ? x - 15 - b : x + 15;
+                fb = { x, y, x0 }; taken.push({ x0: Math.min(x0, x - 10), x1: Math.max(x0 + b, x + 10), y0: y - 10, y1: y + 10 });
             }
-            const names = new Set();
+            const named = new Set();
+            for (const d of top) {
+                if (fb && d.it === focus) continue;
+                const s = host.name(d.it), font = `500 12px ${FONT}`;
+                g.font = font;
+                const tw = g.measureText(s).width;
+                for (const x0 of [d.x + d.r + 5, d.x - d.r - 5 - tw]) {
+                    const b = { x0, x1: x0 + tw, y0: d.y - 8, y1: d.y + 8 };
+                    if (!free(b, d)) continue;
+                    taken.push(b); named.add(s); g.globalAlpha = quiet ? 0.45 : 1; text(x0, d.y, s, font, c('--tekst')); break;
+                }
+            }
+            g.globalAlpha = 1;
+            const names = named;
             for (const s of mo.realms) {
                 const { main: big } = realmPath(s);
                 if (!big || big.w * k < 40) continue;
@@ -369,30 +391,27 @@
                 if (tw > big.w * k * 1.1 || !free(b)) continue;
                 names.add(n); taken.push(b); text(b.x0, y, n, font, c('--tekst-zacht'));
             }
-            const fp = fe && host.shown(focus) && spot(fe, mo);
-            if (fp) {
-                const [x, y] = toPx(m, fp), font = `600 12px ${FONT}`, s = host.name(focus);
+            if (fb) {
+                const { x, y, x0 } = fb;
                 g.beginPath(); g.arc(x, y, 5, 0, 7); g.fillStyle = host.colour(focus.laag); g.fill();
                 g.beginPath(); g.arc(x, y, 9.5, 0, 7); g.strokeStyle = c('--selectie'); g.lineWidth = 1.3; g.stroke();
-                g.font = font;
-                const b = g.measureText(s).width;
-                text(x + 15 + b > w ? x - 15 - b : x + 15, y, s, font, c('--tekst'));
+                text(x0, y, host.name(focus), `600 12px ${FONT}`, c('--tekst'));
             }
-            return rings;
+            return dots;
         }
 
         // ------------------------------------------------------------ layout
-        // The map keeps the shape of the world; the width that is left is the side panel, for the second
-        // map and for the info and comparison panels. Too narrow: no side panel, the panels float as before.
+        // The map keeps the shape of the world; the width that is left is the side panel, for the list
+        // or, in the same place, the info and comparison panels. Too narrow: no side panel, the panels float as before.
         let shapeKey = '';
         function layout() {
             const W = werk.clientWidth, H = werk.clientHeight - 13;
             const height = Math.round(Math.max(120, Math.min(H - 130, share * H)));
-            const withSide = open && W >= ZIJ_MIN;
+            const panels = open && W >= ZIJ_MIN ? host.panels.concat(card).filter((p) => !p.hidden).length : 0;
+            const withSide = open && W >= ZIJ_MIN && (listOpen || panels > 0);
             const width = withSide ? Math.round(Math.min(W - 330, Math.max(420, height * 2 * Math.PI / (NOW_EDGE[1] - NOW_EDGE[0])))) : W;
-            const panels = withSide ? host.panels.concat(card).filter((p) => !p.hidden).length : 0;
             const room = W - width;
-            const key = [open, height, width, withSide, panels, right, room].join();
+            const key = [open, height, width, withSide, panels, right, room, listOpen].join();
             if (key === shapeKey) return withSide;
             shapeKey = key;
             box.hidden = !open; divider.hidden = !open;
@@ -401,7 +420,8 @@
             box.classList.toggle('rechts', right);
             $('#w-vak').style.width = `${width}px`;
             side.hidden = !withSide;
-            insetBox.hidden = panels > 0 && room < 240 + panels * 290;
+            listBox.hidden = !listOpen || panels > 0;
+            $('#w-lijstknop').hidden = listOpen || W < ZIJ_MIN;
             side.classList.toggle('stapel', panels > 1 && room < panels * 270);
             const home = withSide ? side : open ? werk : host.home;
             for (const p of [...host.panels, card]) if (p.parentElement !== home) home.append(p);
@@ -421,29 +441,50 @@
             const before = region;
             refreshRegion();
             if (region !== before) host.regionChanged();
-            const list = placed.filter((e) => host.shown(e.it));
+            const cur = current();
+            const focus = host.hover(), list = cur.map((o) => o.e).filter(Boolean);
+            if (focus && hasPlace.has(focus) && !list.includes(hasPlace.get(focus))) list.push(hasPlace.get(focus));
             groups = draw(main, list, now, true);
-            if (withSide && !insetBox.hidden) {
-                // Second map: today's world in deep time, the overview when zoomed in, else crowded Europe.
-                const kind = now.deep ? 'nu' : zoomed() ? 'overzicht' : 'europa';
-                Object.assign(inset, regionView(inset, kind === 'europa' ? REGIOS[1] : REGIOS[0]));
-                clamp(inset);
-                insetGroups = draw(inset, now.deep ? list.filter((e) => spot(e, now)) : list, now.deep ? { deep: false, realms: [] } : now, false);
-                inset.kind = kind;
-                const x = host.t();
-                $('#w-inzettitel').textContent = { nu: x.wNu, overzicht: x.wOverzicht, europa: x.wEuropa }[kind];
-                if (kind === 'overzicht') {
-                    const g = inset.c.getContext('2d'), [x0, y0] = toPx(inset, fromPx(main, 0, 0)), [x1, y1] = toPx(inset, fromPx(main, w, h));
-                    g.strokeStyle = c('--accent'); g.lineWidth = 1.2; g.strokeRect(x0, y0, x1 - x0, y1 - y0);
-                }
-            }
-            $('#w-jaar').textContent = now.label;
+            if (withSide && !listBox.hidden) fillList(cur.filter((o) => !NO_PLACE.has(o.it.laag) && inView(o, now)).map((o) => o.it));
             $('#w-bron').textContent = now.note;
-            $('#w-regios').hidden = now.deep;
+            $('#w-regioknop').hidden = now.deep; if (now.deep) $('#w-regios').hidden = true;
             $('#w-volg').hidden = !zoomed();
         }
         function update() { if (!dirty) { dirty = true; requestAnimationFrame(() => { dirty = false; render(); }); } }
 
+        // ------------------------------------------------------------ list: what happens around the line
+        let listKey = '', listLast = 0, listTimer = 0, listMore = false;
+        // "233 miljoen jaar geleden–66 miljoen jaar geleden" -> "233–66 miljoen jaar geleden"
+        const short = (d) => d.replace(/^(.*?)( (?:miljoen |miljard |million |billion )?(?:jaar geleden|years ago))–(.*)\2$/, '$1–$3$2');
+        const itemRow = (it, act) => {
+            const b = button('w-item', '', act), dot = el('span', 'stip');
+            dot.style.setProperty('--stip', host.colour(it.laag));
+            b.append(dot, el('span', 'w-item-naam', host.name(it)), el('span', 'r-datum', short(host.date(it))));
+            b.addEventListener('pointerenter', () => host.setHover(it)); b.addEventListener('pointerleave', () => host.setHover(null));
+            b.item = it;
+            return b;
+        };
+        const moreButton = (n, on, act) => button('w-meer', on ? host.t().wMinder : host.t().wMeer(n), act);
+        function fillList(items) {
+            // Calm while sliding or playing: at most a few refreshes per second.
+            const wait = listLast + 350 - performance.now();
+            if (wait > 0) { clearTimeout(listTimer); listTimer = setTimeout(update, wait); mark(); return; }
+            const show = items.slice(0, listMore ? LIST_MAX : LIST_TOP), title = whole ? host.t().wAlles : host.t().wRond(now.label);
+            const key = [host.lang(), title, listMore, items.length, ...show.map((it) => it.id)].join();
+            if (key !== listKey) {
+                listKey = key; listLast = performance.now();
+                $('#w-lijst-kop').textContent = title;
+                $('#w-lijst-boven').textContent = whole ? host.t().wBelangrijk : host.t().wInDezeTijd;
+                const m = listBox.querySelector('.w-rijen');
+                m.replaceChildren(...show.map((it) => itemRow(it, () => { host.setHover(null); host.select(it); })));
+                if (!show.length) m.append(el('p', 'w-zacht', host.t().wLeeg));
+                const more = listBox.querySelector('.w-meervak');
+                more.replaceChildren(...(items.length > LIST_TOP ? [moreButton(Math.min(LIST_MAX, items.length) - LIST_TOP, listMore, () => { listMore = !listMore; listLast = 0; update(); })] : []));
+            }
+            mark();
+        }
+        // Pointing at a dot on the map lights up its line in the list.
+        function mark() { const h = host.hover(); for (const b of listBox.querySelectorAll('.w-item')) b.classList.toggle('aan', b.item === h); }
         // ------------------------------------------------------------ card: a full ring, a realm, the sources
         function showCard(fill) {
             cardFill = fill;
@@ -454,18 +495,13 @@
         function showRing(list) {
             realm = null;
             if (list.length === 1) { showCard(null); host.select(list[0]); return; }
-            showCard((m) => {
-                const x = host.t(), top = list.slice(0, LIST_MAX);
-                if (list.length > top.length) m.append(el('p', 'w-zacht', x.wMeer(top.length, list.length)));
-                for (const it of top) {
-                    const b = button('w-item', '', () => { host.setHover(null); host.select(it); showCard(null); }), dot = el('span', 'stip');
-                    dot.style.setProperty('--stip', host.colour(it.laag));
-                    b.append(dot, el('span', 'w-item-naam', host.name(it)), el('span', 'r-datum', host.date(it)));
-                    b.addEventListener('pointerenter', () => host.setHover(it)); b.addEventListener('pointerleave', () => host.setHover(null));
-                    m.append(b);
-                }
-                return x.wPlek(list.length);
-            });
+            let more = false;
+            const fill = (m) => {
+                for (const it of list.slice(0, more ? LIST_MAX : LIST_TOP)) m.append(itemRow(it, () => { host.setHover(null); host.select(it); showCard(null); }));
+                if (list.length > LIST_TOP) m.append(moreButton(Math.min(LIST_MAX, list.length) - LIST_TOP, more, () => { more = !more; showCard(fill); }));
+                return host.t().wPlek(list.length);
+            };
+            showCard(fill);
         }
         function showRealm(s) {
             const it = realmItem(s);
@@ -498,7 +534,12 @@
 
         // ------------------------------------------------------------ input
         const at = (e, cv) => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
-        const ringAt = (list, x, y) => (list.find((q) => Math.hypot(q.x - x, q.y - y) < q.r + 5) || { items: [] }).items;
+        // Dots under the pointer. A clear hit on a named dot is that item; between faint ones all that are near.
+        const ringAt = (list, x, y) => {
+            const near = list.map((q) => ({ q, d: Math.hypot(q.x - x, q.y - y) })).filter((o) => o.d < Math.max(8, o.q.r + 4));
+            const hit = near.filter((o) => o.q.r > 1.8).sort((p, q) => p.d - q.d)[0];
+            return hit && near.filter((o) => o.d < 5).length < 2 ? [hit.q.it] : near.map((o) => o.q.it);
+        };
         const probe = document.createElement('canvas').getContext('2d');
         function realmAt(x, y) {
             const p = fromPx(main, x, y);
@@ -526,7 +567,7 @@
             if (!fingers.has(e.pointerId)) {
                 const r = ringAt(groups, ...p);
                 main.c.style.cursor = r.length ? 'pointer' : 'grab';
-                host.setHover(r.length === 1 ? r[0] : null);
+                host.setHover(r[0] || null);
                 return;
             }
             fingers.set(e.pointerId, p);
@@ -565,13 +606,6 @@
         main.c.addEventListener('gesturestart', (e) => { e.preventDefault(); if (!fingers.size) pinch = { s: 1 }; });
         main.c.addEventListener('gesturechange', (e) => { e.preventDefault(); if (pinch && !fingers.size) { zoom(...at(e, main.c), pinch.s / (e.scale || 1)); pinch.s = e.scale || 1; } });
         main.c.addEventListener('gestureend', (e) => { e.preventDefault(); pinch = null; });
-        inset.c.addEventListener('click', (e) => {
-            const p = at(e, inset.c), r = ringAt(insetGroups, ...p);
-            if (r.length) showRing(r);
-            else if (inset.kind === 'europa') fly(regionView(main, REGIOS[1]));
-            else if (inset.kind === 'overzicht') { const [x, y] = fromPx(inset, ...p); fly({ x, y, k: main.k }); }
-        });
-
         // Divider: drag, arrow keys, double-click for the default; dragged to the top the map closes.
         let drag = null;
         divider.addEventListener('pointerdown', (e) => { drag = { share, y: e.clientY }; divider.setPointerCapture(e.pointerId); divider.classList.add('sleept'); });
@@ -618,7 +652,17 @@
         $('#w-grens').addEventListener('click', () => { borders = !borders; realm = null; toggle('#w-grens', borders); store(); update(); });
         $('#w-volg').addEventListener('click', () => { follow = !follow; toggle('#w-volg', follow); store(); moved(); });
         $('#w-kant').addEventListener('click', () => { right = !right; store(); update(); });
-        $('#w-bronnen').addEventListener('click', showSources);
+        $('#w-bronnen').addEventListener('click', () => { menu('#w-opties', false); showSources(); });
+        // Two small menus instead of rows of buttons.
+        const MENUS = { '#w-regios': '#w-regioknop', '#w-opties': '#w-optieknop' };
+        const menu = (id, on) => { $(id).hidden = !on; $(MENUS[id]).setAttribute('aria-expanded', String(on)); };
+        for (const [id, knob] of Object.entries(MENUS)) $(knob).addEventListener('click', () => { const on = $(id).hidden; Object.keys(MENUS).forEach((m) => menu(m, false)); menu(id, on); });
+        document.addEventListener('pointerdown', (e) => { for (const [id, knob] of Object.entries(MENUS)) if (!$(id).contains(e.target) && !$(knob).contains(e.target)) menu(id, false); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') Object.keys(MENUS).forEach((m) => menu(m, false)); });
+        const setList = (on) => { listOpen = on; listLast = 0; store(); update(); };
+        $('#w-lijst-dicht').addEventListener('click', () => { host.setHover(null); setList(false); });
+        $('#w-lijstknop').addEventListener('click', () => setList(true));
+        $('#w-alles').addEventListener('click', () => { whole = !whole; toggle('#w-alles', whole); listLast = 0; listMore = false; store(); update(); });
         $('#w-paneel-sluit').addEventListener('click', () => { realm = null; host.setHover(null); showCard(null); });
         $('#w-speel').addEventListener('click', () => (playing ? stop() : play()));
 
@@ -642,21 +686,24 @@
         function label() { $('#w-speel').textContent = playing ? '❚❚' : '▶'; $('#w-speel').setAttribute('aria-label', playing ? host.t().wPauze : host.t().wSpeel); }
         function texts() {
             const x = host.t();
-            $('#w-regios').replaceChildren(...REGIOS.map((r, i) => button('chip', x.wRegios[i], () => fly(regionView(main, r)))));
+            $('#w-regios').replaceChildren(...REGIOS.map((r, i) => button('', x.wRegios[i], () => { menu('#w-regios', false); fly(regionView(main, r)); })));
+            $('#w-regioknop').textContent = `${x.wRegio} ▾`;
             label();
             if (cardFill) showCard(cardFill);
             update();
         }
 
-        for (const m of [main, inset]) new ResizeObserver(update).observe(m.c);
+        new ResizeObserver(update).observe(main.c);
         new ResizeObserver(update).observe(werk);
-        toggle('#w-grens', borders); toggle('#w-volg', follow);
+        toggle('#w-grens', borders); toggle('#w-volg', follow); toggle('#w-alles', whole);
 
         return {
             start() { texts(); if (open) setOpen(true); else { toggle('#kaartknop', false); layout(); } },
             update, texts, stop,
             itemsChanged() { index(); update(); },
             isOpen: () => open && !!data,
+            // The play button sits inside the year label on the time line; app.js knows where that is.
+            placePlay(x) { const b = $('#w-speel'); b.hidden = x === null; if (x !== null) b.style.left = `${Math.round(x)}px`; },
             // Reference line for the time line: null when the map is closed.
             line: () => (open && data ? { f: ref, label: moment().label } : null),
             setLine(f) { ref = Math.max(0.005, Math.min(0.995, f)); host.changed(); },

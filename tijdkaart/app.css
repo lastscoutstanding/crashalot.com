@@ -222,28 +222,37 @@ kbd { font: inherit; font-size: 11px; padding: 0 4px; border-radius: 4px; }
 .werk .info, .werk .paneel-midden { user-select: text; -webkit-user-select: text; }
 .wereld { flex: none; display: flex; min-height: 0; overflow: hidden; }
 .wereld.rechts { flex-direction: row-reverse; }
-.wereld[hidden], .deler[hidden], .w-zij[hidden], .w-inzet[hidden], .w-regios[hidden], .w-knoppen [hidden] { display: none; }
-.w-vak, .w-inzet { position: relative; min-width: 0; overflow: hidden; }
+.wereld[hidden], .deler[hidden], .w-zij[hidden], .w-boven [hidden], .w-menu[hidden], .w-menu [hidden], .w-lijst[hidden], .w-speel[hidden] { display: none; }
+.w-vak { position: relative; min-width: 0; overflow: hidden; }
 .w-vak { flex: none; }
-.w-vak canvas, .w-inzet canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.w-vak canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 #w-kaart { touch-action: none; cursor: grab; }
-#w-inzetkaart { cursor: pointer; }
 .w-zij { flex: 1; min-width: 0; display: flex; gap: 10px; padding: 0 10px 8px; }
-.w-inzet { flex: 1; border-radius: 10px; }
-.w-inzettitel { position: absolute; left: 12px; top: 8px; margin: 0; font-size: 12px; pointer-events: none; }
-/* In the side panel the panels stand still, side by side (or stacked). */
-.w-zij > .paneel { position: relative; inset: auto !important; flex: 1 1 280px; width: auto; min-width: 0; max-width: 460px; max-height: 100%; height: fit-content; }
+/* In the side panel the panels stand still, in the place and width of the list. Two at once: side by side or stacked. */
+.w-zij > .paneel { position: relative; inset: auto !important; flex: 1 1 280px; width: auto; min-width: 0; max-height: 100%; height: fit-content; }
 .w-zij > .paneel .paneel-kop { cursor: default; touch-action: auto; }
 .w-zij.stapel { flex-direction: column; }
-.w-zij.stapel > .paneel { flex: 0 1 auto; min-height: 80px; max-width: none; }
-.w-regios { position: absolute; left: 10px; right: 10px; top: 8px; display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; }
-.w-regios::-webkit-scrollbar { display: none; }
-.w-onder { position: absolute; left: 12px; bottom: 10px; display: flex; align-items: center; gap: 10px; pointer-events: none; }
-.w-onder p { margin: 0; }
-.w-jaar { font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: 22px; line-height: 1.15; }
-.w-bron { font-size: 12px; }
-.w-rond { flex: none; width: 32px; height: 32px; padding: 0; border-radius: 50%; font-size: 11px; line-height: 1; pointer-events: auto; }
-.w-knoppen { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 5px; }
+.w-zij.stapel > .paneel { flex: 0 1 auto; min-height: 80px; }
+.w-boven { position: absolute; left: 10px; right: 10px; top: 8px; display: flex; gap: 6px; }
+#w-optieknop { margin-left: auto; }
+.w-menu { position: absolute; left: 10px; top: 42px; z-index: 13; display: flex; flex-direction: column; min-width: 150px; max-height: calc(100% - 50px); overflow-y: auto; padding: 5px; border-radius: 10px; }
+.w-menu-r { left: auto; right: 10px; }
+.w-menu button { padding: 6px 10px; border: 0; border-radius: 6px; font-size: 13px; text-align: left; cursor: pointer; }
+.w-menu button[aria-pressed]::before { content: "✓"; display: inline-block; width: 18px; visibility: hidden; }
+.w-menu button[aria-pressed="true"]::before { visibility: visible; }
+.w-bron { position: absolute; left: 12px; bottom: 8px; margin: 0; font-size: 12px; pointer-events: none; }
+/* The list "In deze tijd": no frame, as many columns as fit. */
+.w-lijst { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 6px 6px 0; }
+.w-lijst-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding-bottom: 6px; }
+.w-lijst-top p { margin: 0; font-size: 12px; }
+.w-lijst h2 { margin: 0; font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: 22px; line-height: 1.2; }
+.w-midden { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.w-rijen { columns: 270px; column-gap: 28px; }
+.w-meer { padding: 6px 0; border: 0; background: none; font-size: 13px; cursor: pointer; }
+/* Play button inside the year label on the time line; the touch area is larger than the sign. */
+.w-speel { position: absolute; top: 5px; z-index: 3; width: 20px; height: 20px; padding: 0; border: 0; background: none; font-size: 9px; line-height: 20px; cursor: pointer; }
+.w-speel::after { content: ""; position: absolute; inset: -8px -8px -8px -2px; }
+.w-rond { flex: none; width: 32px; height: 32px; padding: 0; border-radius: 50%; font-size: 11px; line-height: 1; }
 .deler { flex: none; height: 13px; display: grid; place-items: center; cursor: ns-resize; touch-action: none; }
 .deler::before { content: ""; width: 40px; height: 3px; border-radius: 2px; }
 .info-plek { margin: -4px 0 8px; font-size: 13px; }
@@ -252,13 +261,13 @@ kbd { font: inherit; font-size: 11px; padding: 0 4px; border-radius: 4px; }
 .w-paneel h2 { margin: 4px 0 0; font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: 20px; line-height: 1.2; }
 .w-paneel p { margin: 6px 0 0; font-size: 13px; }
 #w-paneel-sluit { width: 28px; height: 28px; border-radius: 6px; font-size: 16px; line-height: 1; }
-.w-item { display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 0; border: 0; background: none; text-align: left; font-size: 13px; }
-.w-item-naam { flex: 1; min-width: 0; }
+.w-item { display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 0; border: 0; background: none; text-align: left; font-size: 13px; break-inside: avoid; }
+.w-item-naam { flex: 1 0 auto; max-width: 75%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.w-item .r-datum { flex: 0 1 auto; margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .w-knop { margin: 10px 0 0; padding: 6px 10px; border-radius: 8px; font-size: 13px; }
 @media (max-width: 700px) {
     .kaartknop span { display: none; }
     .kaartknop { padding: 5px 9px; }
-    .w-jaar { font-size: 18px; }
-    #w-kant { display: none; }
+    .w-menu #w-kant { display: none; }
     .deler { height: 17px; }
 }
