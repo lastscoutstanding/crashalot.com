@@ -13,6 +13,9 @@ Overzicht in gewone taal (wie doet wat, hoe items gekozen worden): `OVERZICHT.md
 | `app.css` | Alleen layout |
 | `tijd.js` | Tijdmodel zonder DOM: datums parsen, as-ticks, opmaak per taal (`WORDS`, `setLang`) |
 | `app.js` | Canvas tekenen, zoomen/schuiven, zoeken, infopaneel, minimap |
+| `wereld.js` | De wereldkaart: tekenen, bediening en data van de kaart. Tijd, items en teksten krijgt hij van `app.js` (`host`) |
+| `plaatsen.txt` | Plekken op de kaart, met de hand. Gaat altijd voor Wikidata. Formaat bovenin het bestand |
+| `kaart/` | Gegenereerde kaartdata (kust, grenzen, oude kustlijnen, plekken). Niet met de hand bewerken |
 | `lagen.txt` | De lagen (swimlanes): volgorde, naam NL/EN, gewicht, opties. Formaat bovenin het bestand |
 | `vertaling-en.txt` | Engelse namen en beschrijvingen per item (`naam | name | description`) |
 | `gebeurtenissen.txt` | De data. Wordt met `fetch` geladen, dus testen via `python3 -m http.server` |
@@ -59,6 +62,37 @@ Overzicht in gewone taal (wie doet wat, hoe items gekozen worden): `OVERZICHT.md
 - Elke laag (swimlane) heeft een lichte tint van de laagkleur, de titelstrook een sterkere
   (`--baan-tint`, `--baan-kop-tint`, `--baan-lijn` in `theme.css`).
 - `ca.`-datums: gestippelde rand (periodes) of open rondje (momenten).
+
+## Wereldkaart
+
+- Knop "Wereldkaart"; bij het eerste bezoek dicht, daarna onthoudt `tk.kaart` (localStorage) open/dicht, de
+  verhouding, links/rechts, grenzen en "Tijdlijn volgt kaart". Pas bij openen wordt kaartdata geladen.
+- De dunne verticale lijn op de tijdlijn is het peiljaar: de kaart toont dat moment. Hij staat op een vaste plek
+  (fractie van de breedte) en is te verslepen aan zijn jaartal; de tijd schuift eronderdoor. Een gekozen item
+  haalt de lijn naar zijn eigen tijd. Afspelen schuift de tijdlijn onder de lijn door.
+- Op de kaart staan de items die in het beeld van de tijdlijn vallen (en waarvan de laag aan staat). Punten
+  binnen 22 px vormen een ring met het aantal en de laagkleuren; een klik geeft de lijst.
+- Ingezoomd op de kaart toont de tijdlijn alleen de items in dat gebied (uit te zetten). Tijdvakken, historische
+  perioden, eigen data en het gekozen item blijven altijd staan. Bepalend is het punt van het item, niet zijn gebied.
+- Grenzen: per jaar, 3400 v.Chr. tot 2024, uit `kaart/grenzen/<beginjaar>.txt`; één bestand per tijdvak wordt geladen.
+  Een rijk hoort bij een item via het Wikidata-ID of `gebied` in `plaatsen.txt`.
+- Vanaf 3 miljoen jaar terug: kustlijnen van toen (tot 545 miljoen jaar), en vindplaatsen die met het continent
+  meeschuiven (`kaart/oer-plekken.txt`). Tussen 3 miljoen jaar en nu altijd de kust van nu; ijstijdkusten ontbreken.
+- Vanaf 900 px breed staat naast de kaart een zijvak: tweede kaartje (Europa, overzicht of de wereld van nu) en
+  de panelen Info en Vergelijking. Smaller zweven die zoals zonder kaart.
+- Past niet elke laag onder de kaart, dan vallen eerst lege lagen weg en daarna de dunste, met een melding.
+- Eigen data (familielaag) komt nooit op de kaart en er wordt niets voor opgezocht.
+- Link: `k=w` (hele wereld) of `k=breedte,lengte,breedte in graden`, `p=` plek van de lijn in %. Een link met `k` opent de kaart.
+
+Data maken (alleen nodig bij nieuwe items of nieuwe brondata):
+
+- Plekken: `python3 tijdkaart/_kandidaten/plaatsen.py`. Vraagt Wikidata naar plekken van alle items met een ID,
+  schrijft `kaart/plekken.txt` en `kaart/namen-nl.txt`, en de lokale lijst `_kandidaten/controle-plekken.txt`.
+- Kust, grenzen, oude kustlijnen: `_kaart/mkkaart.py`; bronnen en gebruik staan bovenin.
+- Vindplaatsen in de oertijd: `python3 tijdkaart/_kaart/mkkaart.py oerplekken` (na een nieuw item ouder dan 3 miljoen jaar).
+
+Bronnen (staan ook achter © op de kaart): Cliopatria (Seshat) en PaleoMAP PaleoCoastlines (Kocsis & Scotese), beide
+CC BY 4.0 en vereenvoudigd; Natural Earth; Wikidata; GPlates.
 
 ## Lagen toevoegen
 

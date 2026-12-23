@@ -36,12 +36,35 @@
     </header>
 
     <nav class="balk" aria-label="Navigatie" data-t-aria-label="navLabel">
+        <button id="kaartknop" type="button" class="sprong kaartknop" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c4.4 4 4.4 8.4 0 12.4M8 1.8c-4.4 4-4.4 8.4 0 12.4"/></svg><span data-t="wKnop">Wereldkaart</span></button>
         <div id="sprongen" class="sprongen" aria-label="Spring naar" data-t-aria-label="sprongen"></div>
         <div class="bereik" aria-live="polite"><span id="bereik"></span><span id="schaal" class="schaal"></span></div>
     </nav>
     <div id="lagen" class="lagen" aria-label="Lagen kiezen" data-t-aria-label="lagenLabel"></div>
 
-    <main class="kaart-wrap">
+    <main id="werk" class="werk">
+    <section id="wereld" class="wereld" hidden aria-label="Wereldkaart" data-t-aria-label="wKnop">
+        <div id="w-vak" class="w-vak">
+            <canvas id="w-kaart" role="img" aria-label="Wereldkaart" data-t-aria-label="wKaart"></canvas>
+            <div id="w-regios" class="w-regios" role="group" aria-label="Regio" data-t-aria-label="wRegio"></div>
+            <div class="w-onder">
+                <button id="w-speel" type="button" class="w-rond" aria-label="Afspelen">▶</button>
+                <div><p id="w-jaar" class="w-jaar"></p><p id="w-bron" class="w-bron"></p></div>
+            </div>
+            <div class="w-knoppen">
+                <button id="w-volg" type="button" class="chip" aria-pressed="true" hidden data-t="wVolg" data-t-title="wVolgTitel">Tijdlijn volgt kaart</button>
+                <button id="w-grens" type="button" class="chip" aria-pressed="true" data-t="wGrenzen">Grenzen</button>
+                <button id="w-kant" type="button" class="chip" aria-label="Kaart links of rechts" data-t-aria-label="wKant" data-t-title="wKant">⇄</button>
+                <button id="w-bronnen" type="button" class="chip" aria-label="Bronnen" data-t-aria-label="wBronnen" data-t-title="wBronnen">©</button>
+            </div>
+            <p id="w-melding" class="melding" hidden></p>
+        </div>
+        <div id="w-zij" class="w-zij" hidden>
+            <div id="w-inzet" class="w-inzet"><canvas id="w-inzetkaart" role="img" aria-label="Tweede kaartje" data-t-aria-label="wInzet"></canvas><p id="w-inzettitel" class="w-inzettitel"></p></div>
+        </div>
+    </section>
+    <div id="deler" class="deler" role="separator" aria-orientation="horizontal" tabindex="0" hidden aria-label="Verhouding tussen kaart en tijdlijn" data-t-aria-label="wDeler" data-t-title="wDelerTitel"></div>
+    <div class="kaart-wrap">
         <canvas id="kaart" role="img" aria-label="Interactieve tijdkaart. Knijp of Ctrl+scroll om te zoomen, scroll of sleep om te schuiven." data-t-aria-label="kaart"></canvas>
         <div class="zoomknoppen">
             <button id="zoom-in" type="button" aria-label="Inzoomen" data-t-aria-label="zoomIn">+</button>
@@ -55,6 +78,7 @@
             <div class="paneel-midden">
             <h2 id="info-naam"></h2>
             <p id="info-datum"></p>
+            <p id="info-plek" class="info-plek" hidden></p>
             <p id="info-tekst"></p>
             <p id="info-link" class="info-link" hidden><a href="#" target="_blank" rel="noopener"></a></p>
             <div id="info-cats" class="info-cats" hidden><span class="info-cats-kop" data-t="catKop">Hoort bij</span></div>
@@ -98,7 +122,12 @@
                 <button id="vg-wis" type="button">Wissen</button>
             </div>
         </aside>
+        <aside id="w-paneel" class="info paneel w-paneel" hidden aria-labelledby="w-paneel-kop">
+            <div class="paneel-kop"><h2 id="w-paneel-kop"></h2><button id="w-paneel-sluit" type="button" aria-label="Sluiten" data-t-aria-label="sluit">×</button></div>
+            <div class="paneel-midden"></div>
+        </aside>
         <p id="melding" class="melding" hidden></p>
+    </div>
     </main>
 
     <div class="mini-wrap"><canvas id="minimap" aria-label="Overzicht van de hele tijdlijn; klik om erheen te gaan" data-t-aria-label="mini"></canvas></div>
@@ -110,6 +139,7 @@
     </footer>
 
     <script src="tijd.js"></script>
+    <script src="wereld.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

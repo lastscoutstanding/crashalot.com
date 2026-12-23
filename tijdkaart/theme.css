@@ -27,6 +27,19 @@
     --as-bg: #15171c;
     --mini-dim: rgba(0, 0, 0, 0.55);
 
+    /* world map (wereld.js) */
+    --zee: #0c1118;
+    --land: #232a35;
+    --land-rand: #3b4554;
+    --oerland: #3a3a30;       /* past coastlines */
+    --oerland-rand: #6a6752;
+    --kaart-schaduw: rgba(8, 10, 14, 0.8);   /* behind names on the map */
+    --rijk-1: #5b7fa6; --rijk-2: #8a6fa8; --rijk-3: #5f9486;   /* realms, spread by name */
+    --rijk-4: #a08256; --rijk-5: #a3636c; --rijk-6: #7c8a55;
+    /* reference line on the time line: the year the map shows */
+    --peillijn: rgba(255, 255, 255, 0.2);
+    --peillijn-actief: rgba(255, 255, 255, 0.6);
+
     /* one colour per layer (crashalot palette where possible) */
     --laag-kosmos: #b57bf2;
     --laag-tijdvak: #a7adb7;
@@ -108,3 +121,17 @@ kbd { background: var(--paneel); border: 1px solid var(--paneel-rand); color: va
 .paneel-voet { border-top: 1px solid var(--paneel-rand); }
 .info-cats-kop, .vg-cat, .r-cat-teken { color: var(--tekst-zacht); }
 .info-link a { color: var(--accent); }
+
+/* World map */
+.kaartknop[aria-pressed="true"] { color: var(--tekst); border-color: var(--accent); }
+.w-inzet { border: 1px solid var(--paneel-rand); }
+.w-inzettitel, .w-bron, .w-zacht, .info-plek { color: var(--tekst-zacht); }
+.w-inzettitel, .w-jaar, .w-bron { text-shadow: 0 1px 6px var(--kaart-schaduw), 0 0 2px var(--kaart-schaduw); }
+.w-rond, .w-knop, #w-paneel-sluit { background: var(--paneel); color: var(--tekst-zacht); border: 1px solid var(--paneel-rand); }
+.w-rond:hover, .w-knop:hover, #w-paneel-sluit:hover { color: var(--tekst); border-color: #3a3f4a; }
+.w-item { color: var(--tekst); }
+.w-item:hover .w-item-naam { text-decoration: underline; text-underline-offset: 2px; }
+.deler { background: var(--paneel); border-top: 1px solid var(--paneel-rand); border-bottom: 1px solid var(--paneel-rand); }
+.deler::before { background: #3a3f4a; }
+.deler:hover::before, .deler.sleept::before { background: var(--tekst-zacht); }
+.deler.dicht::before { background: var(--accent); }

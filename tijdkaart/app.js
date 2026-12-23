@@ -1,5 +1,5 @@
 // app.js: canvas rendering and interaction for Tijdkaart.
-// Depends on tijd.js (window.Tijd). All colours come from theme.css.
+// Depends on tijd.js (window.Tijd) and wereld.js (window.Wereld, the world map). All colours come from theme.css.
 (() => {
     'use strict';
     const T = window.Tijd;
@@ -61,6 +61,21 @@
             huwelijk: (a, b) => `Huwelijk ${a} & ${b}`, huwelijkVan: 'Huwelijk',
             zoon: 'zoon van', dochter: 'dochter van', kind: 'kind van', en: 'en',
             ovlOnbekend: 'overlijdensdatum onbekend', alleenOvl: 'geboortedatum onbekend, overleden',
+            wKnop: 'Wereldkaart', wKaart: 'Wereldkaart bij het gekozen moment. Sleep om te schuiven, scroll of knijp om te zoomen.',
+            wRegio: 'Regio', wRegios: ['Wereld', 'Europa', 'Middellandse Zee', 'Midden-Oosten', 'Azië', 'Afrika', 'Amerika', 'Nederland'],
+            wGrenzen: 'Grenzen', wVolg: 'Tijdlijn volgt kaart', wVolgTitel: 'De tijdlijn toont alleen wat er op dit stuk van de kaart ligt',
+            wKant: 'Kaart links of rechts', wBronnen: 'Bronnen', wSpeel: 'Afspelen', wPauze: 'Pauze',
+            wDeler: 'Verhouding tussen kaart en tijdlijn', wDelerTitel: 'Sleep om de verhouding te kiezen; dubbelklik voor de standaard',
+            wInzet: 'Tweede kaartje', wNu: 'De wereld van nu, met de vindplaatsen', wOverzicht: 'Overzicht', wEuropa: 'Europa',
+            wTeVer: 'Zo ver terug is er geen kaart', wKust: (n) => `Kustlijn van ${n} miljoen jaar geleden`,
+            wGeenGrens: (j) => `Grenzen vanaf ${j}`, wGrens: (j) => `Grenzen van ${j}`,
+            wPlek: (n) => `${n} items op deze plek`, wMeer: (n, t) => `De ${n} belangrijkste van ${t}; zoom in voor de rest.`,
+            wRijk: (a, b, km) => `Deze omvang: ${a} tot ${b}, ongeveer ${km} km²`, wOpTijdlijn: 'Toon op de tijdlijn', wWiki: 'Wikipedia (Engels) ↗',
+            wBronGrens: 'Grenzen', wBronOer: 'Oude kustlijnen', wBronKust: 'Kustlijn van nu', wBronPlek: 'Plekken', wVereenvoudigd: 'vereenvoudigd',
+            wBronNoot: 'Oude grenzen en kustlijnen zijn reconstructies: onzeker en soms omstreden.',
+            wLagen: (n) => `${n === 1 ? '1 laag past' : `${n} lagen passen`} niet; sleep de scheiding omhoog`,
+            wNiet: 'De wereldkaart kon niet worden geladen.',
+            wSoort: { geboren: 'Geboren', overleden: 'Overleden', gemaakt: 'Gemaakt', gevonden: 'Gevonden', ontstaan: 'Ontstaan', plek: 'Plek', hoofdstad: 'Hoofdstad', zetel: 'Zetel' },
         },
         en: {
             titel: 'Time map · CrashALot', kop: 'Time map',
@@ -114,6 +129,21 @@
             huwelijk: (a, b) => `Marriage of ${a} & ${b}`, huwelijkVan: 'Marriage',
             zoon: 'son of', dochter: 'daughter of', kind: 'child of', en: 'and',
             ovlOnbekend: 'date of death unknown', alleenOvl: 'date of birth unknown, died',
+            wKnop: 'World map', wKaart: 'World map at the chosen moment. Drag to move, scroll or pinch to zoom.',
+            wRegio: 'Region', wRegios: ['World', 'Europe', 'Mediterranean', 'Middle East', 'Asia', 'Africa', 'Americas', 'Netherlands'],
+            wGrenzen: 'Borders', wVolg: 'Timeline follows map', wVolgTitel: 'The timeline only shows what lies in this part of the map',
+            wKant: 'Map on the left or right', wBronnen: 'Sources', wSpeel: 'Play', wPauze: 'Pause',
+            wDeler: 'Balance between map and timeline', wDelerTitel: 'Drag to set the balance; double-click for the default',
+            wInzet: 'Second map', wNu: "Today's world, with the finding places", wOverzicht: 'Overview', wEuropa: 'Europe',
+            wTeVer: 'There is no map this far back', wKust: (n) => `Coastline of ${n} million years ago`,
+            wGeenGrens: (j) => `Borders from ${j}`, wGrens: (j) => `Borders of ${j}`,
+            wPlek: (n) => `${n} items in this place`, wMeer: (n, t) => `The ${n} most important of ${t}; zoom in for the rest.`,
+            wRijk: (a, b, km) => `This extent: ${a} to ${b}, about ${km} km²`, wOpTijdlijn: 'Show on the timeline', wWiki: 'Wikipedia ↗',
+            wBronGrens: 'Borders', wBronOer: 'Past coastlines', wBronKust: "Today's coastline", wBronPlek: 'Places', wVereenvoudigd: 'simplified',
+            wBronNoot: 'Past borders and coastlines are reconstructions: uncertain and sometimes disputed.',
+            wLagen: (n) => `${n === 1 ? '1 layer does' : `${n} layers do`} not fit; drag the divider up`,
+            wNiet: 'The world map could not be loaded.',
+            wSoort: { geboren: 'Born', overleden: 'Died', gemaakt: 'Made', gevonden: 'Found', ontstaan: 'Formed', plek: 'Place', hoofdstad: 'Capital', zetel: 'Seat' },
         },
     };
     const TAAL_SLEUTEL = 'crashalot-taal';   // shared with the domains page
@@ -205,7 +235,17 @@
     const isPicked = (it) => picks.includes(it);
     const visibleLanes = () => [...(picks.length ? [SEL] : []),
         ...(picks.length && selOnly ? [] : LANES.filter((l) => !hidden.has(l.id)))];
-    const laneItems = (id) => (id === SEL.id ? picks : byLane[id] || []);
+    // World map (wereld.js); null until the page has started. Zoomed in on the map, the lanes only
+    // show what lies in that area. Lanes that are not about places, and own data, stay whole.
+    let wereld = null;
+    const NO_PLACE = new Set(['periode', 'tijdvak', 'familie']);
+    let regional = {};       // lane id -> its items within the map's area
+    function laneItems(id) {
+        if (id === SEL.id) return picks;
+        const all = byLane[id] || [], region = wereld && wereld.region();
+        if (!region || NO_PLACE.has(id)) return all;
+        return (regional[id] ??= all.filter((it) => it.eigen || it === selected || region.has(it)));
+    }
 
     const canvas = $('#kaart');
     const ctx = canvas.getContext('2d');
@@ -239,7 +279,7 @@
                     return [l.id, c];
                 }));
             })(),
-            band: v('--overlap-band'),
+            band: v('--overlap-band'), line: v('--peillijn'), lineOn: v('--peillijn-actief'),
         };
         col.laag[SEL.id] = v('--laag-selectie') || col.soft;
     }
@@ -287,6 +327,7 @@
         setView(T.dragView(view, U(W / 2), (W / 2 + dx) / W));
     }
     function animateTo(target, ms = 650) {
+        if (wereld) wereld.stop();
         const from = { a: view.a, b: view.b };
         const to = clamp(target);
         const t0 = performance.now();
@@ -328,6 +369,7 @@
     function changed() {
         if (!dirty) { dirty = true; requestAnimationFrame(draw); }
         updateRange();
+        if (wereld) wereld.update();
         scheduleHash();
     }
 
@@ -352,11 +394,12 @@
         laneCount[l.id] = n;
         return n ? l.w * Math.min(2.2, 0.45 + Math.sqrt(n) * 0.32) : 0;
     }
+    let squeezed = 0;        // lanes with items that do not fit under the world map
     function lanesLayout() {
         const now = performance.now();
         const dt = lastLayout ? Math.min(100, now - lastLayout) : 0;
         lastLayout = now;
-        const vis = visibleLanes();
+        let vis = visibleLanes();
 
         for (const l of vis) {
             const d = laneDemand(l);
@@ -364,6 +407,20 @@
             if (p === undefined || (d === 0) !== (p === 0) || Math.abs(d - p) > HYSTERESIS * Math.max(d, p)) {
                 laneTarget[l.id] = d;
             }
+        }
+        // Little room under the world map: first the lanes without items here give way, then the
+        // thinnest ones, so that what remains can be read. A note says how many are left out.
+        squeezed = 0;
+        if (wereld && wereld.isOpen()) {
+            const need = (l) => (l.sel ? LANE_HEAD + 8 + ROW_H * Math.min(picks.length, 3) : LANE_HEAD + (laneTarget[l.id] ? ROW_H : 0) + 4);
+            const short = () => vis.reduce((n, l) => n + need(l), 0) > H - AXIS_H;
+            if (short()) vis = vis.filter((l) => l.sel || laneTarget[l.id]);
+            while (vis.length > 1 && short()) {
+                const thin = vis.filter((l) => !l.sel).reduce((p, q) => (laneTarget[q.id] < laneTarget[p.id] ? q : p));
+                vis = vis.filter((l) => l !== thin);
+                squeezed++;
+            }
+            if (!vis.length) vis = visibleLanes().slice(0, 1);
         }
         const weight = (l) => laneTarget[l.id] || 0.05;
         const total = vis.reduce((s, l) => s + weight(l), 0) || 1;
@@ -497,8 +554,16 @@
         ctx.font = F_AXIS;
         ctx.textAlign = 'center';
         let lastRight = -Infinity;
+        // Reference line of the world map: the year the map shows. Quiet on purpose.
+        const ref = wereld && wereld.line();
+        refBox = null;
+        if (ref) {
+            const x = Math.round(ref.f * W) + 0.5;
+            const w = textW(ref.label, F_AXIS) + 16, x0 = Math.max(3, Math.min(W - w - 3, x - w / 2));
+            refBox = { x, x0, x1: x0 + w };
+        }
         const sorted = tks.slice().sort((p, q) => (p.minor ? 1 : 0) - (q.minor ? 1 : 0));
-        const placed = [];
+        const placed = refBox ? [[refBox.x0, refBox.x1]] : [];
         for (const t of sorted) {
             const x = X(t.u);
             const w = textW(t.label, F_AXIS);
@@ -511,6 +576,22 @@
             lastRight = Math.max(lastRight, x1);
         }
         ctx.textAlign = 'left';
+        if (squeezed) {
+            const s = tx().wLagen(squeezed), w = textW(s, F_AXIS) + 16;
+            ctx.fillStyle = col.bg; ctx.globalAlpha = 0.85;
+            roundRect(W / 2 - w / 2, H - 24, w, 19, 6); ctx.fill();
+            ctx.globalAlpha = 1; ctx.fillStyle = col.soft; ctx.fillText(s, W / 2 - w / 2 + 8, H - 10);
+        }
+        if (refBox) {
+            const on = refHover || (gesture && gesture.kind === 'ref');
+            ctx.strokeStyle = on ? col.lineOn : col.line;
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(refBox.x, AXIS_H - 5); ctx.lineTo(refBox.x, H); ctx.stroke();
+            roundRect(refBox.x0 + 0.5, 5.5, refBox.x1 - refBox.x0 - 1, 19, 6);
+            ctx.stroke();
+            ctx.fillStyle = on ? col.text : col.soft;
+            ctx.fillText(ref.label, refBox.x0 + 8, 19);
+        }
 
         drawMini(layout);
     }
@@ -521,7 +602,7 @@
         const crumbs = [];
 
         const cand = [];
-        for (const it of byLane[L.lane.id] || []) {
+        for (const it of laneItems(L.lane.id)) {
             const x1 = X(it.uS), x2 = X(it.uE);
             if (x2 < -40 || x1 > W + 40) continue;
             // Covers the whole view: context, not content. Goes in the breadcrumb.
@@ -933,6 +1014,7 @@
         }
         if (ps.length) parts.push(`s=${ps.map((it) => it.slug).join(',')}`);
         parts.push(`j=${edgeYears(view.a, view.b)}`);
+        if (wereld) parts.push(...wereld.hash());
         return `#${parts.join('&')}`;
     }
     function catFromHash() {
@@ -994,6 +1076,7 @@
         applyEigen();   // rebuilds items, chips and count; closes an extra item that is now hidden
     }
     function revealLane(it) {
+        if (wereld) wereld.reveal(it);
         if (it.extra && !extraOn) setExtra(true);
         if (hidden.has(it.laag)) { hidden.delete(it.laag); save('tk.lagen', [...hidden]); renderChips(); }
     }
@@ -1012,6 +1095,7 @@
             if (want) { revealLane(want); revealSel = true; }
             showInfo(want, true);
         }
+        if (wereld) { wereld.stop(); wereld.fromHash(location.hash); }
         if (hv) setView(hv);
         else if (want) animateTo(itemView(want));
     }
@@ -1055,6 +1139,8 @@
         selected = it;
         const now = linkable(it) ? it.slug : '';
         if (!fromHash && was !== now) writeHash(true);
+        regional = {};
+        if (wereld) wereld.selected(it);
         if (!it) { info.hidden = true; changed(); return; }
         $('#info-laag').textContent = laneName(LANE_BY_ID[it.laag]);
         info.style.setProperty('--stip', col.laag[it.laag]);
@@ -1093,6 +1179,7 @@
             b.addEventListener('click', () => pickCategory(c));
             ic.append(b);
         }
+        showPlace();
         const own = it.eigen || it.laag === FAM_LANE.id || !!it.fam;
         $('#info-wiki').hidden = own;
         $('#info-prive').hidden = !own;
@@ -1114,6 +1201,14 @@
         info.hidden = false;
         changed();
         wikiSummary(it).then((w) => { if (selected === it) showWiki(it, w); });
+    }
+
+    // "Geboren: Ulm", from the places of the world map; only once that is loaded.
+    function showPlace() {
+        const p = selected && wereld && wereld.placeOf(selected), wd = p && p.wd;
+        const name = wd && (taal === 'en' ? wd.en : wd.nl);
+        $('#info-plek').hidden = !name;
+        if (name) $('#info-plek').textContent = `${tx().wSoort[wd.kind] || tx().wSoort.plek}: ${name}`;
     }
 
     // ------------------------------------------------------------ comparison (selection lane)
@@ -1370,6 +1465,8 @@
         items = [...baseItems, ...(extraOn ? extraItems : []), ...own];
         byLane = {};
         for (const it of items) (byLane[it.laag] = byLane[it.laag] || []).push(it);
+        regional = {};
+        if (wereld) wereld.itemsChanged();
         indexCats();
         const present = new Set(items);
         if (picks.some((it) => !present.has(it))) { setPicks(picks.filter((it) => present.has(it)), true); scheduleHash(); }
@@ -1531,13 +1628,19 @@
         }
     }
     $('#info-sluit').addEventListener('click', () => showInfo(null));
-    $('#info-zoom').addEventListener('click', () => selected && animateTo(itemView(selected)));
+    $('#info-zoom').addEventListener('click', () => {
+        if (!selected) return;
+        const v = itemView(selected);
+        animateTo(v);
+        if (wereld) { wereld.aim(selected, clamp(v)); wereld.zoomTo(selected); }
+    });
     $('#info-vergelijk').addEventListener('click', () => togglePick(selected));
 
     // Panels can be dragged by their head, within the map. Small screens: up and
     // down only (the panels are nearly as wide as the screen). The place is kept
     // while the page is open, not stored.
     const narrow = () => matchMedia('(max-width: 700px)').matches;
+    const inSide = (panel) => panel.parentElement.id === 'w-zij';   // the side panel of the world map lays them out
     function placePanel(panel, x, y) {
         const wrap = panel.parentElement;
         const W0 = wrap.clientWidth, H0 = wrap.clientHeight;
@@ -1552,7 +1655,7 @@
     }
     // After new content (a taller panel) or a resize: back inside if it was moved.
     function keepInside(panel) {
-        if (panel.hidden || panel.dataset.moved !== '1') return;
+        if (panel.hidden || panel.dataset.moved !== '1' || inSide(panel)) return;
         if (narrow()) { panel.style.left = ''; panel.style.right = ''; }
         placePanel(panel, narrow() ? null : panel.offsetLeft, panel.offsetTop);
     }
@@ -1561,7 +1664,7 @@
         const head = panel.querySelector('.sleep');
         let d = null;
         head.addEventListener('pointerdown', (e) => {
-            if (e.button || e.target.closest('button, a')) return;
+            if (e.button || e.target.closest('button, a') || inSide(panel)) return;
             const r = panel.getBoundingClientRect();
             d = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top };
             panel.style.zIndex = String(zTop++);
@@ -1594,7 +1697,9 @@
         revealLane(it);
         revealSel = true;
         showInfo(it);
-        animateTo(itemView(it));
+        const v = itemView(it);
+        animateTo(v);
+        if (wereld) wereld.aim(it, clamp(v));
     }
 
     // ------------------------------------------------------------ lanes, presets, search
@@ -1790,6 +1895,13 @@
         return { kind: 'bar', lane: b.lane, cy0: e.clientY, sy0: laneScroll[b.lane] || 0, maxS: b.maxS,
             perPx: b.maxS / room };
     }
+    // Reference line of the world map: its year in the axis, and for the mouse the line itself.
+    let refBox = null, refHover = false;
+    function refAt(x, y, e) {
+        if (!refBox) return false;
+        if (y < AXIS_H) return x > refBox.x0 - 6 && x < refBox.x1 + 6;
+        return e.pointerType !== 'touch' && Math.abs(x - refBox.x) <= 3 && !barAt(x, y, e);
+    }
     function hitAt(x, y) {
         for (let i = hits.length - 1; i >= 0; i--) {
             const h = hits[i];
@@ -1813,8 +1925,12 @@
         canvas.setPointerCapture(e.pointerId);
         pointers.set(e.pointerId, localXY(e, canvas));
         anim = null;
+        if (wereld) wereld.stop();
         const pts = [...pointers.values()];
-        if (pts.length === 1) {
+        if (pts.length === 1 && e.button === 0 && refAt(pts[0].x, pts[0].y, e)) {
+            gesture = { kind: 'ref', dx: refBox.x - pts[0].x };
+            changed();
+        } else if (pts.length === 1) {
             const bar = e.button === 0 ? barAt(pts[0].x, pts[0].y, e) : null;
             gesture = bar ? barGesture(bar, pts[0], e) : panGesture(pts[0], false, e);
             revealSel = false;
@@ -1829,17 +1945,19 @@
         if (pointers.has(e.pointerId)) pointers.set(e.pointerId, p);
         if (!gesture) {
             const bar = barAt(p.x, p.y, e), bh = bar ? bar.lane : null;
-            const h = bar ? null : hitAt(p.x, p.y);
-            const hh = h || bar ? null : headAt(p.x, p.y);
-            if (h !== hover || hh !== headHover || bh !== barHover) {
-                hover = h; headHover = hh; barHover = bh;
-                canvas.style.cursor = bar ? 'default' : h || hh ? 'pointer' : 'grab';
+            const rh = refAt(p.x, p.y, e);
+            const h = bar || rh ? null : hitAt(p.x, p.y);
+            const hh = h || bar || rh ? null : headAt(p.x, p.y);
+            if (h !== hover || hh !== headHover || bh !== barHover || rh !== refHover) {
+                hover = h; headHover = hh; barHover = bh; refHover = rh;
+                canvas.style.cursor = rh ? 'ew-resize' : bar ? 'default' : h || hh ? 'pointer' : 'grab';
                 changed();
             }
             return;
         }
         const pts = [...pointers.values()];
-        if (gesture.kind === 'bar') {
+        if (gesture.kind === 'ref') wereld.setLine((p.x + gesture.dx) / W);
+        else if (gesture.kind === 'bar') {
             laneScroll[gesture.lane] = Math.max(0, Math.min(gesture.maxS, gesture.sy0 + (e.clientY - gesture.cy0) * gesture.perPx));
             changed();
         } else if (gesture.kind === 'pan' && pts.length === 1) {
@@ -1872,6 +1990,7 @@
             else showInfo(it);
         }
         if (pointers.size === 0) {
+            if (gesture && gesture.kind === 'ref') { refHover = refAt(p.x, p.y, e) && e.pointerType !== 'touch'; changed(); }
             if (gesture && gesture.kind === 'bar') {   // released elsewhere: thin again
                 const bar = barAt(p.x, p.y, e);
                 barHover = bar ? bar.lane : null;
@@ -1888,7 +2007,7 @@
     canvas.addEventListener('pointerup', endPointer);
     canvas.addEventListener('pointercancel', endPointer);
     canvas.addEventListener('pointerleave', () => {
-        if (!gesture && (hover || barHover)) { hover = null; barHover = null; changed(); }
+        if (!gesture && (hover || barHover || refHover)) { hover = null; barHover = null; refHover = false; changed(); }
     });
     // Wheel and trackpad: up and down scrolls the lane under the pointer, sideways
     // (or Shift + wheel) moves through time, Ctrl + wheel and pinching zoom (browsers
@@ -1899,6 +2018,7 @@
     canvas.addEventListener('wheel', (e) => {
         e.preventDefault();
         anim = null;
+        if (wereld) wereld.stop();
         const scale = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
         let dx = e.deltaX * scale, dy = e.deltaY * scale;
         const p = localXY(e, canvas);
@@ -1978,7 +2098,7 @@
     function resize() {
         dpr = window.devicePixelRatio || 1;
         const r = canvas.parentElement.getBoundingClientRect();
-        W = Math.max(200, Math.floor(r.width)); H = Math.max(200, Math.floor(r.height));
+        W = Math.max(200, Math.floor(r.width)); H = Math.max(100, Math.floor(r.height));
         canvas.width = W * dpr; canvas.height = H * dpr;
         canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
         const mr = mini.parentElement.getBoundingClientRect();
@@ -2000,6 +2120,7 @@
         for (const el of document.querySelectorAll('[data-t]')) el.textContent = t[el.dataset.t];
         for (const el of document.querySelectorAll('[data-t-html]')) el.innerHTML = t[el.dataset.tHtml];
         for (const el of document.querySelectorAll('[data-t-placeholder]')) el.placeholder = t[el.dataset.tPlaceholder];
+        for (const el of document.querySelectorAll('[data-t-title]')) el.title = t[el.dataset.tTitle];
         for (const el of document.querySelectorAll('[data-t-aria-label]')) el.setAttribute('aria-label', t[el.dataset.tAriaLabel]);
         $('#info-licentie').href = t.licentie;
         const keuze = $('#taalkeuze');
@@ -2052,6 +2173,7 @@
         updateRange();
         if (selected) showInfo(selected);
         renderCompare();
+        wereld.texts();
         changed();
     }
     $('#taalkeuze').addEventListener('click', (e) => {
@@ -2097,6 +2219,22 @@
             }
         });
         return out;
+    }
+
+    function startMap() {
+        const w = window.Wereld.create({
+            home: canvas.parentElement, panels: [info, cmp],
+            t: tx, lang: () => taal, load, save, changed, setView, choose,
+            view: () => view, items: () => items, complete: () => extraOn, name: nm, colour: (id) => col.laag[id],
+            date: (it) => itemRange(it),
+            shown: (it) => it.uS >= view.b && it.uE <= view.a && (picks.length && selOnly ? isPicked(it) : !hidden.has(it.laag) || isPicked(it)),
+            selected: () => selected, select: (it) => { if (it !== selected) showInfo(it); }, picks: () => picks,
+            hover: () => hover, setHover: (it) => { if (it !== hover) { hover = it; changed(); } },
+            regionChanged: () => { regional = {}; changed(); },
+            layoutChanged: () => { keepInside(info); keepInside(cmp); }, refreshInfo: showPlace,
+        });
+        wereld = w;
+        w.start();
     }
 
     async function start() {
@@ -2155,6 +2293,9 @@
             setPicks(linkedPicks, true, c ? { cat: c, total: c.members.length } : null);
             if (!fromHash && !linked) { const pv = picksView(); view.a = pv.a; view.b = pv.b; }
         }
+        startMap();
+        if (linked) wereld.aim(linked, view);
+        wereld.fromHash(location.hash);
         setView(view);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { widthCache.clear(); changed(); });
         window.addEventListener('popstate', applyHash);

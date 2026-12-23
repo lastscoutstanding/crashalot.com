@@ -74,7 +74,8 @@ button { font: inherit; cursor: pointer; }
 .schaal { margin-left: 6px; font-size: 12px; }
 .lagen { padding: 0 16px 8px; }
 
-.kaart-wrap { position: relative; flex: 1; min-height: 360px; }
+.werk { position: relative; flex: 1; min-height: 360px; display: flex; flex-direction: column; }
+.kaart-wrap { position: relative; flex: 1; min-height: 0; }
 #kaart { position: absolute; inset: 0; touch-action: none; cursor: grab; display: block; }
 
 .zoomknoppen {
@@ -197,7 +198,7 @@ kbd { font: inherit; font-size: 11px; padding: 0 4px; border-radius: 4px; }
     /* iOS Safari zooms into a field with text under 16px and does not zoom back. */
     #zoek { font-size: 16px; }
     /* Small screens: the info panel and the comparison card would cover the whole map. */
-    .kaart-wrap:has(#info:not([hidden])) .vergelijking { display: none; }
+    #werk:not(:has(#w-zij:not([hidden]))):has(#info:not([hidden])) .vergelijking { display: none; }
 }
 
 /* Own link in the info panel. */
@@ -212,3 +213,49 @@ kbd { font: inherit; font-size: 11px; padding: 0 4px; border-radius: 4px; }
 .vg-titel { min-width: 0; }
 .vg-cat { margin: 1px 0 0; font-size: 12px; }
 .r-cat-teken { width: 9px; text-align: center; font-size: 12px; line-height: 1; }
+
+/* World map (wereld.js): map and side panel above the time line, with a divider to drag. */
+.kaartknop { display: inline-flex; align-items: center; gap: 6px; }
+.kaartknop svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.2; }
+.wereld { flex: none; display: flex; min-height: 0; overflow: hidden; }
+.wereld.rechts { flex-direction: row-reverse; }
+.wereld[hidden], .deler[hidden], .w-zij[hidden], .w-inzet[hidden], .w-regios[hidden], .w-knoppen [hidden] { display: none; }
+.w-vak, .w-inzet { position: relative; min-width: 0; overflow: hidden; }
+.w-vak { flex: none; }
+.w-vak canvas, .w-inzet canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#w-kaart { touch-action: none; cursor: grab; }
+#w-inzetkaart { cursor: pointer; }
+.w-zij { flex: 1; min-width: 0; display: flex; gap: 10px; padding: 0 10px 8px; }
+.w-inzet { flex: 1; border-radius: 10px; }
+.w-inzettitel { position: absolute; left: 12px; top: 8px; margin: 0; font-size: 12px; pointer-events: none; }
+/* In the side panel the panels stand still, side by side (or stacked). */
+.w-zij > .paneel { position: relative; inset: auto !important; flex: 1 1 280px; width: auto; min-width: 0; max-width: 460px; max-height: 100%; height: fit-content; }
+.w-zij > .paneel .paneel-kop { cursor: default; touch-action: auto; }
+.w-zij.stapel { flex-direction: column; }
+.w-zij.stapel > .paneel { flex: 0 1 auto; min-height: 80px; max-width: none; }
+.w-regios { position: absolute; left: 10px; right: 10px; top: 8px; display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; }
+.w-regios::-webkit-scrollbar { display: none; }
+.w-onder { position: absolute; left: 12px; bottom: 10px; display: flex; align-items: center; gap: 10px; pointer-events: none; }
+.w-onder p { margin: 0; }
+.w-jaar { font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: 22px; line-height: 1.15; }
+.w-bron { font-size: 12px; }
+.w-rond { flex: none; width: 32px; height: 32px; padding: 0; border-radius: 50%; font-size: 11px; line-height: 1; pointer-events: auto; }
+.w-knoppen { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 5px; }
+.deler { flex: none; height: 13px; display: grid; place-items: center; cursor: ns-resize; touch-action: none; }
+.deler::before { content: ""; width: 40px; height: 3px; border-radius: 2px; }
+.info-plek { margin: -4px 0 8px; font-size: 13px; }
+.info-plek[hidden] { display: none; }
+#werk > .w-paneel, .kaart-wrap > .w-paneel { z-index: 12; }
+.w-paneel h2 { margin: 4px 0 0; font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: 20px; line-height: 1.2; }
+.w-paneel p { margin: 6px 0 0; font-size: 13px; }
+#w-paneel-sluit { width: 28px; height: 28px; border-radius: 6px; font-size: 16px; line-height: 1; }
+.w-item { display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 0; border: 0; background: none; text-align: left; font-size: 13px; }
+.w-item-naam { flex: 1; min-width: 0; }
+.w-knop { margin: 10px 0 0; padding: 6px 10px; border-radius: 8px; font-size: 13px; }
+@media (max-width: 700px) {
+    .kaartknop span { display: none; }
+    .kaartknop { padding: 5px 9px; }
+    .w-jaar { font-size: 18px; }
+    #w-kant { display: none; }
+    .deler { height: 17px; }
+}
