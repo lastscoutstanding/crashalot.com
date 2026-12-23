@@ -320,10 +320,20 @@ Johan Cruijff | 52.35,4.95
 Michael Jackson | 41.59,-87.35
 Willem-Alexander | 52.09,5.12
 </script>
+<script>
+// Opened as a loose file the page cannot load its data and colours: say so instead of staying empty.
+if (!/^https?:$/.test(location.protocol)) {
+    document.body.innerHTML = '<div style="padding:24px;max-width:560px;font:16px/1.5 system-ui;color:#ecedef">'
+        + '<h1>Deze proef heeft de lokale server nodig</h1><p>Als los bestand mag de pagina haar data niet laden. '
+        + 'Start de server en open:<br><strong>http://localhost:8010/tijdkaart/_proef/wereldkaart.html</strong></p></div>';
+    document.documentElement.style.background = document.body.style.background = '#0b0c0f';
+}
+</script>
 <script src="../tijd.js"></script>
 <script>
 (async () => {
     'use strict';
+    if (!/^https?:$/.test(location.protocol)) return;
     const $ = (s) => document.querySelector(s);
     const css = getComputedStyle(document.documentElement);
     const v = (n) => css.getPropertyValue(n).trim();
