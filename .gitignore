@@ -2,3 +2,5 @@
 tijdkaart/_kandidaten/*.txt
 tijdkaart/_kandidaten/.cache/
 .DS_Store
+# Tijdkaart: data of the first map trial (2 MB), made by _proef/mkproef.py; stays local
+tijdkaart/_proef/wereld-data.json
