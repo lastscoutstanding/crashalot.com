@@ -1058,7 +1058,9 @@
             else history.replaceState(null, '', hashFor());
         } catch { /* sandboxed preview */ }
     }
+    let hashRead = false;    // while loading, the address still holds what the link asks for
     function scheduleHash() {
+        if (!hashRead) return;
         clearTimeout(hashTimer);
         hashTimer = setTimeout(() => writeHash(false), 300);
     }
@@ -2305,6 +2307,7 @@
         startMap();
         if (linked) wereld.aim(linked, view);
         wereld.fromHash(location.hash);
+        hashRead = true;
         setView(view);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { widthCache.clear(); changed(); });
         window.addEventListener('popstate', applyHash);
