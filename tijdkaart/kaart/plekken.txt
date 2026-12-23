@@ -1,0 +1,2444 @@
+# Tijdkaart: plekken voor de wereldkaart, uit Wikidata, gemaakt op 2026-12-23
+# met tijdkaart/_kandidaten/plaatsen.py. Niet met de hand bewerken: verbeteringen horen in plaatsen.txt.
+# Wikidata-ID | breedte,lengte | soort | plaats | place
+Q55816 | 21.4,-89.517 | zelf |  | 
+Q5451 | 29,84 | zelf |  | 
+Q65159662 | 2.567,98.883 | zelf |  | 
+Q1138308 | 52,3 | zelf |  | 
+Q2411998 | 40.821,14.443 | zelf |  | 
+Q3591483 | -8.25,118 | zelf |  | 
+Q8094772 | -6.102,105.423 | zelf |  | 
+Q26841 | 43.468,-79.949 | zelf |  | 
+Q188654 | -31.331,138.633 | zelf |  | 
+Q76252 | 36.154,8.649 | zelf |  | 
+Q29572919 | -21.005,119 | zelf |  | 
+Q100196 | 51,10 | gevonden | Duitsland | Germany
+Q14332 | 56,-109 | gevonden | Canada | Canada
+Q3699044 | 60,105 | gevonden | Siberië | Siberia
+Q43502 | -20.3,57.583 | gevonden | Mauritius Eiland | Mauritius Island
+Q1536726 | 38.889,-77.026 | plek | Smithsonian-instituut | Smithsonian Institution
+Q123102 | -42,147 | gevonden | Tasmanië | Tasmania
+Q245388 | 11.193,40.6 | gevonden | Hadar, Ethiopia | Hadar
+Q13925462 | 19,-96 | plek | Amerika | Americas
+Q180548 | 36,40 | plek | Vruchtbare Sikkel | Fertile Crescent
+Q192522 | 37.667,32.828 | zelf |  | 
+Q35355 | 32,45.5 | zelf |  | 
+Q11768 | 29.8,31.3 | zelf |  | 
+Q42534 | 27.329,68.139 | zelf |  | 
+Q134178 | 35.31,24.893 | zelf |  | 
+Q4461035 | 33.1,44.1 | zelf |  | 
+Q181264 | 37.4,22.3 | plek | Peloponnesos | Peloponnese
+Q128938 | 36.121,114.325 | zelf |  | 
+Q135364 | 17.833,-94.633 | plek | Olmec heartland | Olmec heartland
+Q10914393 | 35.457,43.263 | zelf |  | 
+Q83311 | 33,53 | zelf |  | 
+Q17167 | 41.9,12.5 | zelf |  | 
+Q551888 | 38.5,23 | plek | Oude Griekenland | Ancient Greece
+Q62943 | 25.61,85.141 | zelf |  | 
+Q2986801 | 47.21,102.848 | plek | Oost-Azië | East Asia
+Q7209 | 34.304,108.857 | zelf |  | 
+Q2277 | 41.9,12.5 | zelf |  | 
+Q1265889 | 51.662,6.454 | zelf |  | 
+Q83891 | 33,53 | zelf |  | 
+Q28567 | 19.551,-89.296 | ontstaan | Yucatán | Yucatán Peninsula
+Q11774 | 23.989,88.731 | zelf |  | 
+Q12544 | 41.013,28.98 | zelf |  | 
+Q9683 | 34.267,108.9 | hoofdstad | Chang'an, Tang Empire | Chang'an, Tang Empire
+Q12490507 | 24.47,39.61 | hoofdstad | Medina | Medina
+Q45646 | 33.572,-116.077 | plek | Mecca | Mecca
+Q12536 | 33.315,44.366 | zelf |  | 
+Q31929 | 50.776,6.084 | hoofdstad | Aken | Aachen
+Q745799 | 33.315,44.366 | plek | Bagdad | Baghdad
+Q12548 | 50,10 | zelf |  | 
+Q7462 | 34.794,114.34 | hoofdstad | Bianliang | Bianliang
+Q12557 | 47.1,109.167 | zelf |  | 
+Q184536 | 11.933,-8.417 | hoofdstad | Kangaba | Kangaba
+Q12560 | 41,29 | zelf |  | 
+Q12551 | 47,2 | plek | Frankrijk | France
+Q9903 | 32.8,103.083 | zelf |  | 
+Q2608489 | 19.433,-99.133 | zelf |  | 
+Q28573 | -13.517,-71.967 | zelf |  | 
+Q160077 | 41.03,28.935 | zelf |  | 
+Q18578423 | 15,-75 | plek | Caraïbische Zee | Caribbean Sea
+Q951383 | 11.248,75.78 | plek | Kozhikode | Kozhikode
+Q33296 | 27.18,78.02 | hoofdstad | Agra | Agra
+Q164432 | 52,5 | plek | Lage Landen | Low Countries
+Q8680 | 51.507,-0.128 | zelf |  | 
+Q170072 | 52.08,4.3 | zelf |  | 
+Q159766 | 52.371,4.898 | zetel | Oost-Indisch Huis | Oost-Indisch Huis
+Q8733 | 38,103 | zelf |  | 
+Q150995 | 51.962,7.628 | zelf |  | 
+Q192769 | 39.284,-76.61 | plek | Dertien koloniën | Thirteen Colonies
+Q127912 | 39.949,-75.15 | zelf |  | 
+Q6534 | 47,2 | plek | Frankrijk | France
+Q29999 | 52.367,4.883 | zelf |  | 
+Q8729 | 58.65,70.117 | plek | Keizerrijk Rusland | Russian Empire
+Q15180 | 65,90 | zelf |  | 
+Q201684 | 39.828,-98.579 | plek | Verenigde Staten | United States
+Q362 | 66.417,94.25 | plek | Rusland | Russia
+Q1065 | 40.713,-74.006 | zetel | New York | New York City
+Q504934 | 51.567,3.75 | zelf |  | 
+Q69163529 | 52.519,13.404 | zelf |  | 
+Q458 | 50.117,9.248 | zelf |  | 
+Q10806 | 38.88,-77.108 | plek | Arlington County | Arlington County
+Q81068910 | 30.595,114.297 | plek | Wuhan | Wuhan
+Q19833854 | 3.911,35.85 | zelf |  | 
+Q182324 | 35.864,23.305 | zelf |  | 
+Q3099902 | 52.526,-2.075 | gemaakt | Tipton | Tipton
+Q663273 | 45.81,9.086 | gemaakt | Como | Como
+Q10693 | 59.95,30.317 | gemaakt | Sint-Petersburg | Saint Petersburg
+Q12190 | 51.517,-0.173 | gevonden | Alexander Fleming Laboratory Museum | Alexander Fleming Laboratory Museum
+Q488 | 34.395,132.455 | zelf |  | 
+Q169399 | 39.952,-75.191 | zelf |  | 
+Q466 | 46.234,6.049 | gemaakt | CERN | CERN
+Q192446 | 38.998,-77.102 | plek | National Institutes of Health | United States National Institutes of Health
+Q402 | 46.799,8.232 | gevonden | Zwitserland | Switzerland
+Q884971 | -34.414,21.223 | zelf |  | 
+Q312522 | 48.379,9.754 | zelf |  | 
+Q374096 | 44.388,4.416 | zelf |  | 
+Q172125 | 45.054,1.171 | zelf |  | 
+Q214944 | 37.223,38.922 | zelf |  | 
+Q39671 | 51.179,-1.826 | zelf |  | 
+Q37200 | 29.979,31.134 | zelf |  | 
+Q8272 | 33.7,43.5 | plek | Mesopotamië | Mesopotamia
+Q188468 | 37.638,21.63 | plek | Olympia | Olympia
+Q748 | 24.695,84.993 | ontstaan | Bodhgaya | Bodh Gaya
+Q10288 | 37.972,23.727 | zelf |  | 
+Q12506 | 41.008,28.98 | zelf |  | 
+Q4115424 | 21.458,39.859 | plek | Grot van Hira | Hira
+Q43473 | 13.412,103.867 | zelf |  | 
+Q9316 | 31.33,74.21 | ontstaan | Punjab | Punjab
+Q12418 | 43.771,11.254 | gemaakt | Florence | Florence
+Q844675 | 41.903,12.454 | zelf |  | 
+Q661566 | 52.317,5.55 | plek | Nederland | Netherlands
+Q219831 | 52.367,4.883 | gemaakt | Amsterdam | Amsterdam
+Q11989 | 48.208,16.372 | gemaakt | Wenen | Vienna
+Q8080 | 37.984,23.728 | plek | Athene | Athens
+Q36359 | 32.5,44.5 | geboren | Babylonië | Babylonia
+Q12154 | 27.662,30.906 | geboren | Achetaton | Amarna
+Q1523 | 30.799,31.834 | overleden | Pi-Ramesse | Pi-Ramesses
+Q9333 | 30.423,112.173 | geboren | Chu | Chu
+Q9441 | 27.481,83.276 | geboren | Lumbini | Lumbini
+Q4604 | 35.6,116.983 | geboren | Qufu | Qufu
+Q913 | 37.95,23.75 | geboren | Alopeke | Alopeke
+Q859 | 37.984,23.728 | geboren | Athene | Athens
+Q868 | 40.591,23.794 | geboren | Stageira | Stageira
+Q8409 | 40.76,22.526 | geboren | Pella | Pella
+Q8747 | 31.198,29.892 | overleden | Alexandrië | Alexandria
+Q8589 | 25.61,85.141 | geboren | Patna | Patna
+Q8739 | 37.083,15.283 | geboren | Syracuse | Syracuse
+Q7192 | 36.612,114.489 | geboren | Handan | Handan
+Q1048 | 41.897,12.497 | geboren | Subura | Suburra
+Q635 | 31.198,29.892 | geboren | Alexandrië | Alexandria
+Q1405 | 41.893,12.483 | geboren | Rome | Rome
+Q302 | 31.704,35.206 | geboren | Bethlehem | Bethlehem
+Q9458 | 21.422,39.826 | geboren | Mekka | Mecca
+Q3044 | 47.24,6.02 | geboren | Frankische Rijk | Francia
+Q81731 | 35,135.767 | geboren | Heian-kyo | Heian-kyō
+Q8011 | 39.994,64.379 | geboren | Afshona | Afshona
+Q720 | 49.022,111.625 | geboren | Delüün Boldog | Delüün Boldog
+Q6101 | 45.44,12.332 | geboren | Venetië | Venice
+Q1067 | 43.771,11.254 | geboren | Florence | Florence
+Q7331 | 35.769,-5.804 | geboren | Tanger | Tangier
+Q762 | 43.799,10.938 | geboren | Anchiano | Anchiano
+Q7322 | 44.407,8.934 | geboren | Genua | Genoa
+Q43499 | 51.92,4.48 | geboren | Rotterdam | Rotterdam
+Q619 | 53.017,18.617 | geboren | Toruń | Toruń
+Q5592 | 43.641,11.986 | geboren | Caprese Michelangelo | Caprese Michelangelo
+Q9554 | 51.517,11.55 | geboren | Eisleben | Eisleben
+Q78454 | 50.733,8.283 | geboren | Dillenburg | Dillenburg
+Q7207 | 51.482,-0.007 | geboren | Palace of Placentia | Greenwich Palace
+Q5682 | 40.482,-3.364 | geboren | Alcalá de Henares | Alcalá de Henares
+Q692 | 52.193,-1.706 | geboren | Stratford-upon-Avon | Stratford-upon-Avon
+Q307 | 43.717,10.4 | geboren | Pisa | Pisa
+Q154959 | 52.012,4.359 | geboren | Delft | Delft
+Q9191 | 46.974,0.698 | geboren | Descartes | Descartes
+Q5598 | 52.16,4.49 | geboren | Leiden | Leiden
+Q39599 | 52.08,4.31 | geboren | Den Haag | The Hague
+Q43522 | 52.012,4.359 | geboren | Delft | Delft
+Q35802 | 52.367,4.883 | geboren | Amsterdam | Amsterdam
+Q935 | 52.809,-0.631 | geboren | Woolsthorpe Manor | Woolsthorpe Manor
+Q1339 | 50.975,10.324 | geboren | Eisenach | Eisenach
+Q9312 | 54.711,20.509 | geboren | Koningsbergen | Königsberg
+Q23 | 38.186,-76.931 | geboren | George Washington Birthplace National Monument | George Washington Birthplace National Monument
+Q254 | 47.8,13.045 | geboren | Salzburg | Salzburg
+Q517 | 41.926,8.736 | geboren | Ajaccio | Ajaccio
+Q255 | 50.735,7.102 | geboren | Bonn | Bonn
+Q8605 | 10.506,-66.914 | geboren | Caracas | Caracas
+Q8750 | 51.493,-0.101 | geboren | Newington Butts | Newington Butts
+Q1035 | 52.713,-2.763 | geboren |  | 
+Q91 | 37.533,-85.733 | geboren | Sinking Spring Farm | Sinking Spring Farm
+Q7259 | 51.507,-0.128 | geboren | Londen | London
+Q9061 | 49.756,6.639 | geboren | Trier | Trier
+Q37103 | 43.771,11.254 | geboren | Florence | Florence
+Q529 | 47.092,5.49 | geboren | Dole | Dole
+Q7243 | 54.075,37.526 | geboren | Jasnaja Poljana | Yasnaya Polyana
+Q9106 | 58.195,68.258 | geboren | Tobolsk | Tobolsk
+Q5582 | 51.47,4.66 | geboren | Zundert | Zundert
+Q9036 | 44.56,15.308 | geboren | Nikola Tesla Memorial Center | Nikola Tesla Memorial Center
+Q9215 | 49.641,18.145 | geboren | Příbor | Příbor
+Q8768 | 42.317,-83.15 | geboren | Springwells Township | Springwells Township
+Q7186 | 52.23,21.011 | geboren | Warschau | Warsaw
+Q1001 | 21.642,69.605 | geboren | Porbandar | Porbandar
+Q855 | 41.982,44.112 | geboren | Gori | Gori
+Q937 | 48.399,9.991 | geboren | Ulm | Ulm
+Q5593 | 36.717,-4.417 | geboren | Málaga | Málaga
+Q352 | 48.258,13.033 | geboren | Braunau am Inn | Braunau am Inn
+Q882 | 51.49,-0.09 | geboren | Walworth | Walworth
+Q5816 | 27.91,112.48 | geboren | Shaoshan | Shaoshan
+Q7251 | 51.527,-0.19 | geboren | Maida Vale | Maida Vale
+Q8023 | -31.95,28.516 | geboren | Mvezo | Mvezo
+Q4583 | 50.119,8.688 | geboren | Maingau Clinic of the Red Cross | Maingau Clinic of the Red Cross
+Q8027 | 33.754,-84.39 | geboren | Atlanta | Atlanta
+Q1615 | 40.569,-84.194 | geboren | Wapakoneta | Wapakoneta
+Q17714 | 51.752,-1.258 | geboren | Oxford | Oxford
+Q17163 | 52.34,4.943 | geboren | Betondorp | Betondorp
+Q2831 | 41.601,-87.349 | geboren | St. Mary's Mercy Hospital | St. Mary's Mercy Hospital
+Q154952 | 52.089,5.18 | geboren | Universitair Medisch Centrum Utrecht | University Medical Center Utrecht
+Q173527 | 35.298,25.163 | zelf |  | 
+Q844750 | 17,-96 | zelf |  | 
+Q180773 | 32.189,48.256 | zelf |  | 
+Q5699 | 30.962,46.104 | zelf |  | 
+Q101583 | 25.721,32.61 | zelf |  | 
+Q168518 | 31.326,45.637 | zelf |  | 
+Q5743 | 35.798,36.799 | zelf |  | 
+Q177819 | 29.845,31.251 | zelf |  | 
+Q128904 | 29.9,52.4 | zelf |  | 
+Q13703 | 16,-93 | zelf |  | 
+Q41642 | 34.117,35.65 | zelf |  | 
+Q5780 | 16.935,33.751 | zelf |  | 
+Q5725 | 27.329,68.139 | zelf |  | 
+Q282350 | 9.5,48 | zelf |  | 
+Q169705 | 34.46,113.028 | hoofdstad | Dengfeng | Dengfeng
+Q241790 | 17.18,33.83 | zelf |  | 
+Q191324 | 25.721,32.61 | zelf |  | 
+Q41137 | 36,43.3 | zelf |  | 
+Q203507 | 31.625,35.145 | plek | Palestina | Palestine
+Q47690 | 32.5,44.5 | zelf |  | 
+Q5684 | 32.542,44.421 | zelf |  | 
+Q178665 | 37.65,39.892 | zelf |  | 
+Q180568 | 30,30 | zelf |  | 
+Q1021436 | -21.103,164.799 | zelf |  | 
+Q133423 | 25.74,32.602 | zelf |  | 
+Q927291 | 9.503,8.016 | zelf |  | 
+Q13341477 | -9.594,-77.177 | zelf |  | 
+Q42937 | 39.958,26.239 | plek | Troje | Troy
+Q478805 | 36.999,-109.045 | plek | Four Corners | Four Corners
+Q234009 | 25.03,85.42 | hoofdstad | Rajgir | Rajgir
+Q193748 | 31,35 | plek | Land van Israël | Land of Israel
+Q620765 | 40,30 | zelf |  | 
+Q11772 | 38.5,23 | zelf |  | 
+Q200969 | 33.7,43.5 | plek | Mesopotamië | Mesopotamia
+Q216068 | 15.45,45.333 | zelf |  | 
+Q5690 | 37.082,22.424 | zelf |  | 
+Q185068 | 38.5,43.343 | zelf |  | 
+Q2429397 | 36.844,10.326 | zelf |  | 
+Q83958 | 40.478,22.323 | zelf |  | 
+Q6343 | 36.853,10.323 | zelf |  | 
+Q5788 | 30.329,35.44 | zelf |  | 
+Q486761 | 38.5,23 | plek | Oude Griekenland | Ancient Greece
+Q185047 | 35,105 | plek | China | China
+Q1747689 | 41.89,12.48 | zelf |  | 
+Q201038 | 41.883,12.483 | zelf |  | 
+Q8735 | 34.806,48.516 | hoofdstad | Ecbatana | Ecbatana
+Q43332 | 40.751,14.49 | zelf |  | 
+Q208404 | 38.502,43.417 | zelf |  | 
+Q389688 | 32.536,44.421 | zelf |  | 
+Q129072 | 29.935,52.89 | zelf |  | 
+Q844930 | 37.972,23.722 | zelf |  | 
+Q76026 | 38.5,23 | plek | Oude Griekenland | Ancient Greece
+Q31900 | 38.118,23.978 | zelf |  | 
+Q193235 | 37.391,25.271 | plek | Delos | Delos
+Q185063 | 35,105 | plek | China | China
+Q870517 | 41.98,25.71 | zelf |  | 
+Q33745 | 38.5,23 | plek | Oude Griekenland | Ancient Greece
+Q139377 | 14.128,38.717 | zelf |  | 
+Q181172 | 17.222,-89.624 | zelf |  | 
+Q260437 | 37,48 | zelf |  | 
+Q93180 | 33.094,44.522 | zelf |  | 
+Q2320005 | 31.198,29.892 | hoofdstad | Alexandrië | Alexandria
+Q188836 | 48,105 | zelf |  | 
+Q151148 | 11.144,79.855 | hoofdstad | Kaveripattinam | Puhar
+Q200441 | 36.205,36.182 | zelf |  | 
+Q19083 | 41.44,43.24 | zelf |  | 
+Q124988 | 41.9,12.5 | plek | Romeinse Republiek | Roman Republic
+Q1986139 | 33.094,44.581 | zelf |  | 
+Q5257 | 16.52,79.5 | zelf |  | 
+Q7183 | 34.414,108.858 | hoofdstad | Xianyang | Xianyang
+Q75813 | 40.478,22.323 | plek | Macedonië | Macedonia
+Q1627675 | 22.47,95.819 | zelf |  | 
+Q240123 | 28.49,74.48 | zelf |  | 
+Q215643 | 31.35,69.87 | zelf |  | 
+Q172613 | 19.692,-98.844 | zelf |  | 
+Q192541 | 33.094,44.581 | zelf |  | 
+Q202161 | 46.5,2.9 | plek | Gallië | Gaul
+Q500409 | 33.7,43.5 | plek | Mesopotamië | Mesopotamia
+Q165292 | 38.317,127.233 | plek | Korea | Korea
+Q177076 | 40.365,46.882 | zelf |  | 
+Q25979 | 34.983,69.3 | zelf |  | 
+Q206789 | 15.667,-8 | zelf |  | 
+Q216786 | 14,108 | zelf |  | 
+Q185043 | 35,105 | plek | China | China
+Q329838 | 41.9,12.5 | plek | Romeinse Keizerrijk | Roman Empire
+Q7352 | 34.659,112.424 | hoofdstad | Luoyang | Luoyang
+Q683551 | 35,105 | plek | China | China
+Q16869 | 41.012,28.976 | zelf |  | 
+Q42834 | 41.893,12.483 | zelf |  | 
+Q61750 | -16.555,-68.673 | zelf |  | 
+Q5859 | 20.683,-88.569 | zelf |  | 
+Q126936 | 43.604,1.443 | hoofdstad | Toulouse | Toulouse
+Q101985 | 54.167,9.667 | plek | Holstein | Holstein
+Q32768 | 53.833,-2.417 | plek | Groot-Brittannië | Great Britain
+Q477973 | 37.567,14.267 | plek | Sicilië | Sicily
+Q205466 | 47.431,102.659 | hoofdstad | Ordu-Baliq | Ordu-Baliq
+Q7405 | 34.308,108.858 | hoofdstad | Chang'an | Chang'an
+Q68962 | 42,22 | plek | Balkan | Balkans
+Q185488 | 54.967,49.033 | zelf |  | 
+Q2431480 | 29.646,91.141 | zelf |  | 
+Q275918 | 34,36 | zelf |  | 
+Q29100 | 34,36 | plek | Levant | Levant
+Q234197 | 0,102 | zelf |  | 
+Q8575586 | 33.315,44.366 | zelf |  | 
+Q203817 | 43.367,27.117 | zelf |  | 
+Q4948 | 45.583,12.683 | zelf |  | 
+Q83418 | 64.78,14.761 | plek | Scandinavië | Scandinavia
+Q123559 | 37,-4 | zelf |  | 
+Q79791 | 40.24,-4.239 | plek | Iberisch Schiereiland | Iberian Peninsula
+Q831218 | 47.431,102.659 | hoofdstad | Ordu-Baliq | Ordu-Baliq
+Q170174 | 41.9,12.488 | zelf |  | 
+Q253774 | 35.845,103.452 | plek | Volksrepubliek China | People's Republic of China
+Q1337854 | 37.88,-4.78 | zelf |  | 
+Q1052095 | 29.154,-89.251 | plek | Mississippi | Mississippi River
+Q201705 | 13.433,103.833 | zelf |  | 
+Q193152 | 49.603,18.153 | zelf |  | 
+Q175211 | 50.455,9.528 | zelf |  | 
+Q888574 | 21.172,94.86 | zelf |  | 
+Q4712 | 47.322,5.041 | zelf |  | 
+Q1108445 | 50.45,30.525 | zelf |  | 
+Q581741 | -8.111,-79.075 | hoofdstad | Chan Chan | Chan Chan
+Q1591030 | 13.067,5.248 | zelf |  | 
+Q242115 | 35,105 | plek | China | China
+Q160307 | 35.505,11.062 | hoofdstad | Mahdia | Mahdia
+Q4958 | 43.957,119.357 | hoofdstad | Lindong Town | Lindong Town
+Q28208 | 37.967,126.55 | zelf |  | 
+Q179876 | 52.067,-1.317 | zelf |  | 
+Q842390 | -21.179,-175.116 | zelf |  | 
+Q70972 | 47,2 | zelf |  | 
+Q171150 | 47,19 | zelf |  | 
+Q174306 | 44.407,8.933 | zelf |  | 
+Q199442 | 41.65,-0.9 | zelf |  | 
+Q3708094 | 36.2,58.8 | zelf |  | 
+Q75613 | 20.566,-13.105 | hoofdstad | Azougui | Azougui
+Q333661 | 38.654,-90.064 | zelf |  | 
+Q51648 | 41.012,28.976 | plek | Constantinopel | Constantinople
+Q179293 | 42.341,-3.7 | hoofdstad | Burgos | Burgos
+Q200485 | 52.067,-1.317 | zelf |  | 
+Q154764 | 50,10 | plek | Heilige Roomse Rijk | Holy Roman Empire
+Q975405 | 37.873,32.492 | hoofdstad | Konya | Konya
+Q63134381 | 36.213,58.796 | zelf |  | 
+Q1139762 | 13.099,14.533 | zelf |  | 
+Q5066 | 45.501,126.974 | hoofdstad | Huining Fu | Huining
+Q41300 | 31.778,35.236 | plek | Tempelberg | Temple Mount
+Q187742 | 42,14 | plek | Apennijns Schiereiland | Italian Peninsula
+Q83546 | 56.129,40.406 | zelf |  | 
+Q188586 | 38.592,16.079 | zelf |  | 
+Q151536 | 58.521,31.275 | zelf |  | 
+Q420759 | 43.067,25.65 | zelf |  | 
+Q48189 | 32.926,35.084 | plek | Akko | Acre
+Q42585 | 50.087,14.421 | zelf |  | 
+Q239502 | 49.905,24.961 | zelf |  | 
+Q862532 | 2.915,43.3 | zelf |  | 
+Q229411 | 28.667,77.217 | hoofdstad | Delhi | Delhi
+Q3111454 | 21.038,105.839 | zelf |  | 
+Q49683 | 54.683,25.283 | zelf |  | 
+Q79965 | 52,60 | zelf |  | 
+Q282428 | 30.083,31.367 | zelf |  | 
+Q170770 | 55.751,37.617 | zelf |  | 
+Q630259 | 39,35 | plek | Anatolië | Anatolia
+Q207521 | 12.6,37.467 | zelf |  | 
+Q7313 | 39.915,116.39 | zelf |  | 
+Q49326 | -7.7,112.5 | zelf |  | 
+Q13695 | 19.435,-99.131 | zelf |  | 
+Q167639 | 15.333,76.467 | zelf |  | 
+Q841364 | 14.348,100.561 | hoofdstad | Historic City of Ayutthaya | Historic City of Ayutthaya
+Q853477 | 19,102 | zelf |  | 
+Q698985 | 42,22 | zelf |  | 
+Q42908 | 53.87,10.686 | zelf |  | 
+Q484195 | 34.341,62.203 | zelf |  | 
+Q324470 | 38.074,46.296 | hoofdstad | Tabriz | Tabriz
+Q555994 | 37.911,40.237 | hoofdstad | Diyarbakır | Diyarbakır
+Q28179 | 37.58,126.978 | zelf |  | 
+Q796583 | -6.267,14.25 | zelf |  | 
+Q46652 | 2.189,102.384 | zelf |  | 
+Q849623 | 7.844,3.936 | hoofdstad | Oyo-Ile | Oyo-Ile
+Q80702 | 40.417,-3.683 | zelf |  | 
+Q937255 | 54.717,20.517 | plek | Duitse-Ordestaat | State of the Teutonic Order
+Q200464 | 38.717,-9.133 | zelf |  | 
+Q854468 | -20.306,30.901 | zelf |  | 
+Q186537 | 55.783,49.15 | zelf |  | 
+Q160440 | 44.755,33.852 | zelf |  | 
+Q676203 | -13.163,-72.546 | zelf |  | 
+Q127751 | 52.067,-1.317 | plek | Koninkrijk Engeland | Kingdom of England
+Q202687 | 16.267,-0.05 | zelf |  | 
+Q1433867 | 44.14,68.475 | hoofdstad | Sozak | Sozak
+Q519718 | 18.933,96.433 | zelf |  | 
+Q180897 | 41.501,-5 | plek | Tordesillas | Tordesillas
+Q273348 | 42,14 | plek | Apennijns Schiereiland | Italian Peninsula
+Q577668 | 39.775,64.429 | zelf |  | 
+Q1475713 | 15.657,32.348 | zelf |  | 
+Q828435 | 19.433,-99.133 | plek | Azteekse Rijk | Aztec Empire
+Q38872 | 52.517,13.383 | hoofdstad | Berlijn | Berlin
+Q1183649 | 19.083,74.733 | hoofdstad | Ahmednagar | Ahilyanagar
+Q636771 | -13.522,-71.983 | zelf |  | 
+Q179023 | 48.85,-2.35 | zelf |  | 
+Q186096 | 55.751,37.617 | zelf |  | 
+Q191293 | 34.5,109.7 | zelf |  | 
+Q673175 | 47,2 | plek | Koninkrijk Frankrijk | Kingdom of France
+Q172107 | 50.05,19.933 | zelf |  | 
+Q576338 | 37.5,127 | plek | Koreaans Schiereiland | Korean Peninsula
+Q83164 | 51.507,-0.128 | zetel | Londen | London
+Q184963 | 35,136 | zelf |  | 
+Q205662 | 35.684,139.774 | zelf |  | 
+Q1044829 | 50.05,19.93 | zelf |  | 
+Q1923401 | 43.9,81.3 | zelf |  | 
+Q80330 | 52.067,-1.317 | plek | Koninkrijk Engeland | Kingdom of England
+Q212439 | 49.083,32.667 | hoofdstad | Chyhyryn | Chyhyryn
+Q755170 | 56.459,3.683 | plek | Noordzee | North Sea
+Q722071 | 5.45,-0.967 | zelf |  | 
+Q83618 | 18.235,73.445 | hoofdstad | Raigad Fort | Raigad Fort
+Q74623 | 48,14 | plek | Oostenrijk | Austria
+Q200855 | 48.235,16.335 | zelf |  | 
+Q34266 | 58.65,70.117 | zelf |  | 
+Q83572 | 31.55,74.344 | hoofdstad | Lahore | Lahore
+Q1062422 | 22.567,95.7 | hoofdstad | Shwebo | Shwebo
+Q191055 | 36,-11 | zelf |  | 
+Q3237019 | 21.858,95.985 | plek | Ava | Inwa
+Q2477522 | 23.989,88.731 | zelf |  | 
+Q40949 | 38,-82 | plek | Oostelijke Verenigde Staten | Eastern United States
+Q689128 | 19.1,-72.333 | plek | Saint-Domingue | Saint-Domingue
+Q188161 | -5,120 | zelf |  | 
+Q6500483 | 16,108 | zelf |  | 
+Q505802 | 38.803,-90.101 | zelf |  | 
+Q131964 | 48.2,16.35 | zelf |  | 
+Q600524 | 13.067,5.248 | zelf |  | 
+Q179250 | 58.65,70.117 | plek | Keizerrijk Rusland | Russian Empire
+Q46362 | 48.209,16.364 | zelf |  | 
+Q151624 | 50.115,8.68 | zelf |  | 
+Q51122 | 42.5,12.5 | plek | Italië | Italy
+Q199821 | 4.65,-74.05 | zelf |  | 
+Q182062 | 41,29 | plek | Ottomaanse Rijk | Ottoman Empire
+Q217230 | -22.905,-43.177 | zelf |  | 
+Q214028 | 48.857,2.352 | plek | Parijs | Paris
+Q191282 | 35.845,103.452 | plek | Volksrepubliek China | People's Republic of China
+Q188371 | 53.351,-7.921 | zelf |  | 
+Q6683 | 23,-102 | plek | Mexico | Mexico
+Q254106 | 45,34 | plek | Krim | Crimea
+Q418151 | 38,103 | plek | Qing-dynastie | Qing dynasty
+Q129286 | 22.541,88.338 | zelf |  | 
+Q8676 | 33.9,-89.5 | plek | Zuidelijke Verenigde Staten | Southern United States
+Q58947 | -39.1,-67.9 | plek | Zuidkegel | Southern Cone
+Q154705 | 48.804,2.12 | zelf |  | 
+Q28513 | 48.208,16.365 | zelf |  | 
+Q188712 | 35.682,139.753 | zelf |  | 
+Q46083 | 47,2 | plek | Frankrijk | France
+Q43287 | 52.519,13.376 | zelf |  | 
+Q133132 | 48.857,2.351 | zelf |  | 
+Q174205 | 42,22 | plek | Balkan | Balkans
+Q151423 | 52.512,13.382 | zelf |  | 
+Q152004 | -9.4,-76 | plek | Peru | Peru
+Q228911 | -28.297,31.422 | plek | Zoeloekoninkrijk | Zulu Kingdom
+Q76048 | -5.855,13.057 | zelf |  | 
+Q185682 | 21.033,105.85 | zelf |  | 
+Q178687 | 37.58,126.978 | plek | Joseondynastie | Joseon
+Q173457 | 48.857,2.352 | zelf |  | 
+Q422082 | 12,123 | plek | Filipijnen | Philippines
+Q12583 | 15,-75 | plek | Caraïbische Zee | Caribbean Sea
+Q150229 | 41.4,105.1 | plek | Noord-China | North China
+Q215112 | -29,24 | plek | Zuid-Afrika | South Africa
+Q159950 | 45,125 | plek | Mantsjoerije | Manchuria
+Q1368440 | 32,53 | plek | Iran | Iran
+Q184928 | 66.417,94.25 | plek | Rusland | Russia
+Q214426 | 23,-102 | plek | Mexico | Mexico
+Q190517 | 38,103 | plek | Qing-dynastie | Qing dynasty
+Q165725 | 42,22 | plek | Balkan | Balkans
+Q2577588 | 41.732,-49.946 | zelf |  | 
+Q192050 | 43.858,18.429 | zelf |  | 
+Q789406 | 46,25 | plek | Roemenië | Romania
+Q152989 | 48.67,7 | plek | Elzas-Lotharingen | Alsace–Lorraine
+Q659745 | 47,12 | plek | Eastern Alps | Eastern Alps
+Q80034 | 41,29 | plek | Ottomaanse Rijk | Ottoman Empire
+Q79911 | 59.95,30.317 | plek | Russische Republiek | Russian Republic
+Q33946 | 50.083,14.417 | zelf |  | 
+Q36704 | 44.82,20.427 | zelf |  | 
+Q234738 | 39,35 | plek | Anatolië | Anatolia
+Q8736 | 48.805,2.12 | plek | Spiegelzaal | Hall of Mirrors
+Q179975 | 36,106 | plek | vasteland van China | mainland China
+Q85125 | 65,90 | zelf |  | 
+Q1150973 | 30.581,114.273 | zelf |  | 
+Q165058 | 49,32 | zelf |  | 
+Q186356 | 39.828,-98.579 | plek | Verenigde Staten | United States
+Q7318 | 52.511,13.38 | zelf |  | 
+Q94916 | 12.6,37.467 | plek | Keizerrijk Ethiopië | Ethiopian Empire
+Q187650 | 65,90 | plek | Sovjet-Unie | Soviet Union
+Q10859 | 40.24,-4.239 | plek | Iberisch Schiereiland | Iberian Peninsula
+Q170314 | 35,105 | plek | China | China
+Q192055 | 32.038,118.737 | zelf |  | 
+Q127050 | 36.013,-84.263 | plek | Oak Ridge | Oak Ridge
+Q696817 | 35,18 | zelf |  | 
+Q189266 | 65,90 | plek | Sovjet-Unie | Soviet Union
+Q52418 | 21.365,-157.95 | zelf |  | 
+Q38789 | 48.715,44.532 | zelf |  | 
+Q161227 | 44.468,34.143 | zelf |  | 
+Q1332160 | -2,118 | plek | Indonesië | Indonesia
+Q748780 | 21.033,105.85 | plek | Unie van Indochina | French Indochina
+Q124425 | 48.876,15.874 | zelf |  | 
+Q129053 | 22.541,88.338 | plek | Brits-Indië | British Raj
+Q151622 | 31.625,35.145 | plek | Palestina | Palestine
+Q8663 | 34.599,129.797 | plek | Straat Korea | Korea Strait
+Q11264 | 22,-79.5 | plek | Cuba | Cuba
+Q200790 | 36.767,3.05 | plek | Frans-Algerije | French Algeria
+Q8740 | 18.2,104.1 | plek | Laos | Laos
+Q41644 | 55.751,37.617 | zetel | Moskou | Moscow
+Q164348 | 47,19 | plek | Volksrepubliek Hongarije | Hungarian People's Republic
+Q5086 | 52.504,13.441 | zelf |  | 
+Q128160 | 23.117,-82.388 | zelf |  | 
+Q162401 | 50.083,14.417 | plek | Tsjecho-Slowakije | Czechoslovakia
+Q245551 | 23.801,90.409 | plek | Oost-Pakistan | East Pakistan
+Q371394 | 23.801,90.409 | plek | Oost-Pakistan | East Pakistan
+Q257724 | 9,40 | zelf |  | 
+Q2885072 | 12.25,105.6 | zelf |  | 
+Q12055176 | -12.35,17.35 | plek | Angola | Angola
+Q462195 | 39.664,118.401 | zelf |  | 
+Q126065 | 32,53 | plek | Iran | Iran
+Q1519107 | 33,66 | plek | Afghanistan | Afghanistan
+Q82664 | 32,53 | plek | Iran | Iran
+Q213394 | 7,81 | zelf |  | 
+Q486 | 51.389,30.099 | zelf |  | 
+Q99717 | 39.903,116.392 | zelf |  | 
+Q56039 | 52.052,12.389 | plek | Duitse Democratische Republiek | East Germany
+Q37643 | 29.167,47.6 | plek | Koeweit | Kuwait
+Q5167679 | 65,90 | zelf |  | 
+Q131297 | -2,30 | plek | Rwanda | Rwanda
+Q75756 | -2.88,23.656 | plek | Congo-Kinshasa | Democratic Republic of the Congo
+Q545449 | 33,43 | plek | Irak | Iraq
+Q130754 | 3.295,95.982 | zelf |  | 
+Q33761 | 10.5,15.5 | plek | Arabische wereld | Arab world
+Q178810 | 35,38 | zelf |  | 
+Q131171 | 29.845,31.251 | geboren | Memphis | Memphis
+Q199461 | 33.1,44.1 | overleden | Akkadische rijk | Akkadian Empire
+Q232505 | 33.1,44.1 | geboren | Akkadische rijk | Akkadian Empire
+Q129234 | 25.721,32.61 | geboren | Thebe | Thebes
+Q81794 | 25.721,32.61 | geboren | Thebe | Thebes
+Q354903 | 40.02,34.615 | overleden | Hattusa | Hattusa
+Q40930 | 25.721,32.61 | geboren | Thebe | Thebes
+Q1528 | 25.721,32.61 | geboren | Thebe | Thebes
+Q6691 | 36.717,25.317 | overleden | Ios | Ios
+Q44233 | 38.759,26.936 | geboren | Cyme | Cyme
+Q171191 | 36.367,43.15 | geboren | Ninive | Nineveh
+Q17892 | 39.21,26.28 | geboren | Lesbos | Lesbos
+Q28626 | 37.984,23.728 | geboren | Athene | Athens
+Q12591 | 31.326,45.637 | geboren | Uruk | Uruk
+Q133337 | 37.972,23.722 | geboren | Oude Athene | Classical Athens
+Q35811 | 35.597,51.434 | geboren | Ray | Ray
+Q36303 | 37.531,27.276 | geboren | Milete | Miletus
+Q28988 | 27.576,83.055 | geboren | Kapilavastu | Kapilavastu
+Q8423 | 30.012,52.408 | geboren | Anshan | Anshan Persia
+Q10261 | 37.691,26.938 | geboren | Samos | Samos
+Q320142 | 25.03,85.42 | geboren | Rajgir | Rajgir
+Q37151 | 36.865,118.34 | geboren | Qi | Qi
+Q41155 | 37.941,27.339 | geboren | Efeze | Ephesus
+Q40939 | 38.041,23.545 | geboren | Elefsina | Elefsina
+Q179552 | 37.984,23.728 | geboren | Athene | Athens
+Q189725 | 34.048,72.366 | geboren | Shalatula | Shalatula
+Q129165 | 32.536,44.421 | geboren | Achaemenidrijk | Achaemenid Empire
+Q177302 | 37.984,23.728 | geboren | Athene | Athens
+Q296478 | 36.853,10.323 | geboren | Carthago | Carthage
+Q7235 | 37.996,23.715 | geboren | Colonus Hippius | Colonus
+Q80398 | 37.984,23.728 | geboren | Athene | Athens
+Q26825 | 37.038,27.424 | geboren | Halicarnassus | Halicarnassus
+Q48305 | 37.938,23.485 | geboren | Salamis | Salamis Island
+Q41980 | 40.934,24.973 | geboren | Abdera (Griekenland) | Ancient Abdera
+Q41683 | 37.906,23.732 | geboren | Halimous | Halimous
+Q5264 | 36.815,27.11 | geboren | Kos | Kos
+Q187982 | 37.972,23.722 | geboren | Oude Athene | Classical Athens
+Q43353 | 37.972,23.722 | geboren | Oude Athene | Classical Athens
+Q129772 | 37.967,23.919 | geboren | Erchia | Erchia
+Q59180 | 42.025,35.143 | geboren | Sinope | Sinope
+Q351345 | 35.764,115.03 | geboren | Puyang | Puyang
+Q130650 | 40.478,22.323 | overleden | Archeologische stad Aigai | Aigai
+Q117253 | 37.975,23.844 | geboren | Upper Paiania | Upper Paiania
+Q200401 | 40.281,21.991 | geboren | Elimiotis | Elimiotis
+Q9045 | 33.746,72.787 | geboren | Taxila | Taxila
+Q168261 | 40.478,22.323 | geboren | Macedonië | Macedonia
+Q184176 | 40.886,22.554 | geboren | Europos | Europos
+Q313330 | 30.825,110.972 | geboren | Zigui | Zigui County
+Q43216 | 37.691,26.938 | geboren | Samos | Samos
+Q188541 | 25.611,85.144 | geboren | Patliputra | Pataliputra
+Q172353 | 39.737,20.704 | geboren | Epirus | Epirus
+Q216072 | 30.423,112.173 | overleden | Chu | Chu
+Q152919 | 33.266,114.262 | geboren | Shangcai | Shangcai County
+Q28959 | 34.396,113.725 | geboren | Xinzheng | Xinzheng
+Q43182 | 32.817,21.85 | geboren | Cyrene | Cyrene
+Q180109 | 36.96,30.854 | geboren | Perge | Perge
+Q7210 | 34.728,116.933 | geboren | Pei | Pei County
+Q47160 | 43.917,12.15 | geboren | Sarsina | Sarsina
+Q36456 | 36.853,10.323 | geboren | Carthago | Carthage
+Q3365 | 32.189,48.256 | geboren | Susa | Susa
+Q2253 | 41.89,12.48 | geboren | Oude Rome | Ancient Rome
+Q180081 | 41.798,12.711 | geboren | Tusculum | Tusculum
+Q197276 | 33.154,107.325 | geboren | Chenggu | Chenggu County
+Q312442 | 33.094,44.581 | geboren | Parthische Rijk | Parthian Empire
+Q159905 | 40.429,29.72 | geboren | Nicea | Nicaea
+Q172048 | 36.853,10.323 | geboren | Carthago | Carthage
+Q7225 | 34.308,108.858 | geboren | Chang'an | Chang'an
+Q9372 | 35.591,110.706 | geboren | Hejin | Hejin
+Q201303 | 39.887,44.579 | geboren | Artaxata | Artaxata
+Q483783 | 41.89,12.48 | geboren | Oude Rome | Ancient Rome
+Q185126 | 42.027,35.151 | geboren | Sinop | Sinop
+Q175121 | 41.89,12.48 | geboren | Oude Rome | Ancient Rome
+Q1541 | 41.647,13.612 | geboren | Arpino | Arpino
+Q125414 | 42.5,12.5 | geboren | Picenum | Regio V Picenum
+Q83406 | 42,26 | geboren | Thracië | Thrace
+Q47154 | 40.751,14.49 | geboren | Pompeï | Pompeii
+Q163079 | 45.439,10.993 | geboren | Verona | Verona
+Q51673 | 41.893,12.483 | geboren | Rome | Rome
+Q47163 | 41.9,12.5 | geboren | Romeinse Republiek | Roman Republic
+Q178953 | 45.713,3.126 | geboren | Gergovia | Gergovie
+Q51672 | 30.329,35.442 | geboren | Edom | Edom
+Q1398 | 45.125,10.824 | geboren | Andes | Andes
+Q6197 | 40.967,15.817 | geboren | Venosa | Venosa
+Q7198 | 42.048,13.926 | geboren | Sulmona | Sulmona
+Q1407 | 41.893,12.483 | geboren | Rome | Rome
+Q68880 | 53.561,8.522 | geboren | Wezer | Weser
+Q2054 | 37.885,-4.776 | geboren | Corduba | Corduba
+Q33923 | 32.91,35.631 | geboren | Betsaïda | Bethsaida
+Q9200 | 36.917,34.9 | geboren | Tarsus | Tarsus
+Q161853 | 31.198,29.892 | geboren | Alexandrië | Alexandria
+Q82778 | 45,11 | geboren | Novum Comum | Novum Comum
+Q184634 | 52.22,-0.57 | geboren | Britannia | Roman Britain
+Q134461 | 31.777,35.234 | geboren | Jeruzalem | Jerusalem
+Q1413 | 41.448,12.629 | geboren | Antium | Antium
+Q41523 | 38.495,22.843 | geboren | Chaeronea | Chaeronea
+Q229235 | 26.418,112.846 | geboren | Leiyang | Leiyang
+Q310821 | 31.95,34.9 | geboren | Lod | Lod
+Q1423 | 41.893,12.483 | geboren | Rome | Rome
+Q1425 | 37.441,-6.045 | geboren | Itálica | Italica
+Q2161 | 44,4 | geboren | Gallia Narbonensis | Gallia Narbonensis
+Q1427 | 37.441,-6.045 | geboren | Itálica | Italica
+Q312544 | 35,69.7 | geboren | Kapisa | Kapisa Province
+Q197206 | 32.999,112.529 | geboren | Nanyang | Nanyang
+Q28928 | 44.613,23.926 | overleden | Bălcești | Bălcești
+Q34943 | 26.477,31.804 | geboren | Ptolemais Hermiou | Ptolemais Hermiou
+Q177847 | 37.58,38.481 | geboren | Samosata | Samosata
+Q1430 | 41.893,12.483 | geboren | Rome | Rome
+Q182123 | 38.419,27.143 | geboren | Smyrna | Smyrna
+Q188883 | 37.984,23.728 | geboren | Athene | Athens
+Q171195 | 13,77 | geboren | Zuid-India | South India
+Q204077 | 25.943,119.385 | geboren | Buzhou | Buzhou
+Q174929 | 36.853,10.323 | geboren | Roman Carthage | Roman Carthage
+Q198211 | 35.549,118.467 | geboren | Yinan | Yinan County
+Q170472 | 31.198,29.892 | geboren | Alexandrië | Alexandria
+Q178217 | 31.198,29.892 | geboren | Alexandrië | Alexandria
+Q134189 | 30.909,31.055 | geboren | Lycopolis | Lycopolis
+Q189705 | 34.55,38.27 | geboren | Palmyra | Palmyra
+Q43107 | 42.468,19.266 | geboren | Duklja | Doclea
+Q106026 | 32.283,21.633 | geboren | Cyrenaica | Cyrenaica
+Q44269 | 36.26,29.314 | geboren | Patara | Patara
+Q142999 | 32.501,34.892 | geboren | Caesarea | Caesarea Maritima
+Q8413 | 43.319,21.896 | geboren | Niš | Niš
+Q48438 | 38.722,35.487 | geboren | Kayseri | Kayseri
+Q44024 | 31.198,29.892 | geboren | Alexandrië | Alexandria
+Q316343 | 34.014,71.567 | geboren | Pesjawar | Peshawar
+Q378564 | 35.063,118.314 | geboren | Lanshan District | Lanshan District
+Q44011 | 38.261,34.388 | geboren | Arianzos | Arianzos
+Q44258 | 38.722,35.487 | geboren | Kayseri | Kayseri
+Q191734 | 38.722,35.487 | geboren | Kayseri | Kayseri
+Q1133363 | 28.618,77.252 | geboren | Indraprastha | Indraprastha
+Q43689 | 49.76,6.644 | geboren | Augusta Treverorum | Augusta Treverorum
+Q335293 | 41.65,82.9 | geboren | Kuqa | Kucha
+Q44248 | 43.813,16.219 | geboren | Stridon | Stridon
+Q46696 | 41.218,-4.522 | geboren | Coca | Coca
+Q43706 | 36.205,36.182 | geboren | Antiochië aan de Orontes | Antioch
+Q8018 | 36.286,7.951 | geboren | Thagaste | Thagaste
+Q11903 | 31.198,29.892 | geboren | Alexandrië | Alexandria
+Q314210 | 29.447,116.042 | geboren | Lushan City | Lushan City
+Q498791 | 41.121,126.179 | geboren | Gungnae | Gungnae
+Q44079 | 30.967,31.167 | geboren | El-Mahalla El-Kubra | El Mahalla El Kubra
+Q152127 | 46.85,17.72 | geboren | Balatonmeer | Lake Balaton
+Q43954 | 43.45,11.2 | geboren | Toscane | Tuscany
+Q185476 | 44.109,27.265 | geboren | Silistra | Silistra
+Q844536 | 25.611,85.144 | geboren | Patliputra | Pataliputra
+Q102371 | 45.067,28.75 | geboren | Peuce Island | Peuce Island
+Q105105 | 48.113,16.861 | geboren | Carnuntum | Carnuntum
+Q82339 | 48.857,2.352 | overleden | Parijs | Paris
+Q11359 | 25.611,85.144 | geboren | Patliputra | Pataliputra
+Q44265 | 42.793,13.093 | geboren | Norcia | Norcia
+Q41866 | 41.898,21.611 | geboren | Taurision (Serbia) | Taurision (Serbia)
+Q187172 | 12.831,79.708 | geboren | Kanchipuram | Kanchipuram
+Q204843 | 41.6,35 | geboren | Paphlagonië | Paphlagonia
+Q207381 | 33.38,52.373 | geboren | Ardestan | Ardestan
+Q197778 | 30.417,112.85 | geboren | Qianjiang | Qianjiang
+Q42827 | 41.893,12.483 | geboren | Rome | Rome
+Q7418 | 34.308,108.858 | geboren | Chang'an | Chang'an
+Q42034 | 21.422,39.826 | geboren | Mekka | Mecca
+Q314781 | 21.422,39.826 | geboren | Mekka | Mecca
+Q334923 | 21.422,39.826 | geboren | Mekka | Mecca
+Q37731 | 21.267,40.417 | geboren | Taif | Ta'if
+Q41852 | 38.671,34.839 | geboren | Cappadocië | Cappadocia
+Q26918 | 23.717,44.117 | geboren | Kingdom of Saudi Arabia | Kingdom of Saudi Arabia
+Q8467 | 21.422,39.826 | geboren | Mekka | Mecca
+Q216895 | 29.969,76.825 | geboren | Thanesar | Thanesar
+Q9701 | 34.261,108.205 | geboren | Wugong | Wugong County
+Q202943 | 25,72.25 | geboren | Bhinmal | Bhinmal
+Q39619 | 21.422,39.826 | geboren | Mekka | Mecca
+Q42063 | 34.723,112.78 | geboren | Yanshi | Yanshi District
+Q181154 | 21.422,39.826 | geboren | Mekka | Mecca
+Q4730963 | 21.422,39.826 | geboren | Mekka | Mecca
+Q180123 | 21.422,39.826 | geboren | Mekka | Mecca
+Q9738 | 32.435,105.84 | geboren | Guangyuan | Guangyuan
+Q112128 | 24.47,39.61 | geboren | Medina | Medina
+Q345012 | 22.7,112.225 | geboren | Xinxing | Linh Nam
+Q36788 | 24.47,39.61 | geboren | Medina | Medina
+Q154938 | 54.981,-1.49 | geboren | Jarrow | Jarrow
+Q51884 | 33.513,36.292 | geboren | Damascus | Damascus
+Q31755 | 37.587,36.945 | geboren | Kahramanmaraş | Kahramanmaraş
+Q9746 | 34.308,108.858 | geboren | Chang'an | Chang'an
+Q3301 | 50.664,5.63 | geboren | Herstal | Herstal
+Q313605 | 34.867,110.442 | geboren | Yongji | Yongji
+Q190896 | 32.03,44.4 | geboren | Koefa | Kufa
+Q774847 | 26,93 | geboren | Assam | Assam
+Q7071 | 42.8,75.267 | geboren | Ak-Beschim | Suyab
+Q170046 | 24.47,39.61 | geboren | Medina | Medina
+Q312299 | 24.47,39.61 | geboren | Medina | Medina
+Q33772 | 34.751,112.985 | geboren | Gongyi | Gongyi
+Q335210 | 32.653,51.675 | geboren | Isfahan | Isfahan
+Q167852 | 36.486,59.518 | geboren | Toes | Tus
+Q29000 | 33.513,36.292 | geboren | Damascus | Damascus
+Q192104 | 43.367,27.117 | geboren | Eerste Bulgaarse Rijk | First Bulgarian Empire
+Q5670 | 31.319,48.684 | geboren | Ahvaz | Ahvaz
+Q131002 | 35.597,51.434 | geboren | Ray | Ray
+Q294281 | 31.508,34.46 | geboren | Gaza | Gaza City
+Q318998 | 34.914,112.785 | geboren | Mengzhou | Mengzhou
+Q313324 | 34.396,113.725 | geboren | Xinzheng | Xinzheng
+Q222227 | 34.225,133.774 | geboren | Zentsū-ji | Zentsū-ji Temple
+Q43974 | 46.651,0.372 | geboren | Chasseneuil-du-Poitou | Chasseneuil-du-Poitou
+Q194442 | 33.315,44.366 | geboren | Bagdad | Baghdad
+Q9038 | 42.3,59.15 | geboren | Chorasmië | Khwarazm
+Q180967 | 10.166,76.439 | geboren | Kalady | Kalady
+Q379997 | 38.25,48.3 | geboren | Ardebil | Ardabil
+Q179759 | 32.03,44.4 | geboren | Koefa | Kufa
+Q714113 | 35.233,115.433 | geboren | Heze | Heze
+Q241026 | 39.775,64.429 | geboren | Buchara | Bukhara
+Q140124 | 36.213,58.796 | geboren | Nisjapoer | Nishapur
+Q311057 | 43.362,27.125 | geboren | Pliska | Pliska
+Q150712 | 47.912,8.57 | geboren | Neudingen | Neudingen
+Q83476 | 51.589,-1.427 | geboren | Wantage | Wantage
+Q312954 | 39.349,68.058 | geboren | Panjrūd | Panjrūd
+Q169234 | 35.597,51.434 | geboren | Ray | Ray
+Q160460 | 42.851,68.303 | geboren | Otrar | Otrar
+Q307629 | 31.327,48.694 | geboren | ʿAskar Mukram | ʻAskar Makram
+Q334312 | 37.972,126.553 | geboren | Kaesŏng | Kaesong
+Q190418 | 37.89,-4.78 | geboren | Córdoba | Córdoba
+Q170017 | 51.2,-2 | geboren | Koninkrijk Wessex | Kingdom of Wessex
+Q43915 | 51.467,11.183 | geboren | Wallhausen | Wallhausen
+Q7471 | 34.795,114.345 | overleden | Kaifeng | Kaifeng
+Q311495 | 37.886,-4.868 | geboren | Medina Azahara | Madinat al-Zahra
+Q43459 | 36.486,59.518 | geboren | Toes | Tus
+Q1058572 | 50.45,30.524 | geboren | Kiev | Kyiv
+Q2128757 | 10.787,79.138 | geboren | Thanjavur | Thanjavur
+Q41833 | 41.012,28.976 | geboren | Constantinopel | Constantinople
+Q14974 | 50.44,30.551 | overleden | Berestove | Berestove
+Q11104 | 30.515,47.81 | geboren | Basra | Basra
+Q53436 | 52.408,16.934 | geboren | Poznań | Poznań
+Q189271 | 33.549,68.423 | geboren | Ghazni | Ghazni
+Q42838 | 65.059,-21.541 | geboren | EiríksstaðIr | Eiríksstaðir
+Q11826 | 41.656,60.303 | geboren | Kath | Kath
+Q177903 | 47.786,18.74 | geboren | Esztergom | Esztergom
+Q188943 | 50.45,30.524 | geboren | Kiev | Kyiv
+Q342137 | 30.044,31.236 | geboren | Caïro | Cairo
+Q144565 | 48.7,70.5 | geboren | Euraziatische steppe | Eurasian Steppe
+Q134128 | 56,10 | geboren | Denemarken | Denmark
+Q334323 | 31.467,104.738 | geboren | Mianyang | Mianyang
+Q45241 | 21.172,94.86 | geboren | Pagan | Bagan
+Q203792 | 49.126,-1.302 | geboren | Hauteville-la-Guichard | Hauteville-la-Guichard
+Q298427 | 36.486,59.518 | geboren | Toes | Tus
+Q133063 | 42.658,11.646 | geboren | Sovana | Sovana
+Q1265657 | 24.914,118.586 | geboren | Quanzhou | Quanzhou
+Q37594 | 48.897,-0.198 | geboren | Falaise | Falaise
+Q270085 | 30.238,120.141 | geboren | Qiantang County | Qiantang County
+Q43939 | 45.737,7.321 | geboren | Aosta | Aosta
+Q30578 | 49.1,3.757 | geboren | Châtillon-sur-Marne | Châtillon-sur-Marne
+Q36020 | 30.057,103.838 | geboren | Meishan | Meishan
+Q26456 | 48.299,4.078 | geboren | Troyes | Troyes
+Q35900 | 36.213,58.796 | geboren | Nisjapoer | Nishapur
+Q43958 | 42.424,-3.678 | geboren | Vivar | Vivar del Cid
+Q60094 | 51.903,10.426 | geboren | Keizerpalts Goslar | Imperial Palace of Goslar
+Q9546 | 36.486,59.518 | geboren | Toes | Tus
+Q76721 | 50.726,1.614 | geboren |  | 
+Q4295 | 47.138,-1.336 | geboren | Le Pallet | Le Pallet
+Q313298 | 13.433,103.833 | geboren | Angkor | Angkor
+Q193901 | 38.608,16.068 | geboren | Mileto | Mileto
+Q70991 | 49.779,8.098 | geboren | Bermersheim vor der Höhe | Bermersheim vor der Höhe
+Q587697 | 41.445,-8.291 | geboren | Guimarães | Guimarães
+Q213385 | 18.99,75.754 | geboren | Beed | Beed
+Q41610 | 41.012,28.976 | geboren | Constantinopel | Constantinople
+Q335273 | 13.433,103.833 | geboren | Angkor | Angkor
+Q79789 | 48.817,7.788 | geboren | Haguenau | Haguenau
+Q178525 | 46.581,0.335 | geboren | Poitiers | Poitiers
+Q39837 | 37.89,-4.78 | geboren | Córdoba | Córdoba
+Q9397 | 26.173,118.185 | geboren | Youxi | Youxi County
+Q102140 | 48.004,0.197 | geboren | Le Mans | Le Mans
+Q771686 | 16.583,75.967 | geboren | Basavana Bagevadi | Basavan Bagewadi
+Q4302 | 48.299,4.078 | geboren | Troyes | Troyes
+Q127398 | 37.89,-4.78 | geboren | Córdoba | Córdoba
+Q8581 | 34.602,43.694 | geboren | Tikrit Castle | Tikrit Castle
+Q234908 | 40.683,46.361 | geboren | Gəncə | Ganja
+Q1647182 | 33.12,73.28 | overleden | Dhamiak | Dhamiak
+Q42305 | 51.755,-1.263 | geboren | Beaumont Palace | Beaumont Palace
+Q558219 | 26.468,74.639 | geboren | Ajmer | Ajmer
+Q128076 | 41.7,13.05 | geboren | Gavignano | Gavignano
+Q46420 | 37.983,-1.13 | geboren | Murcia | Murcia
+Q34428 | 48.857,2.352 | geboren | Parijs | Paris
+Q244007 | 41.843,44.719 | geboren | Mtscheta | Mtskheta
+Q129308 | 51.755,-1.263 | geboren | Beaumont Palace | Beaumont Palace
+Q8763 | 43.717,10.4 | geboren | Pisa | Pisa
+Q162217 | 48.783,109.167 | geboren | Burkhan Khaldun | Burkhan Khaldun
+Q102323 | 65.218,-21.83 | geboren | Hvammur | Hvammur
+Q676555 | 43.071,12.615 | geboren | Assisi | Assisi
+Q186581 | 39.904,116.408 | geboren | Peking | Beijing
+Q7519 | 47.1,109.167 | overleden | Mongoolse Rijk | Mongol Empire
+Q313427 | 43.079,25.628 | overleden | Veliko Tarnovo | Veliko Tarnovo
+Q130221 | 43.524,13.246 | geboren | Jesi | Jesi
+Q318064 | 35.011,135.767 | geboren | Kyōto | Kyōto
+Q58607 | 49.113,24.722 | geboren | Halytsj | Halych
+Q302835 | 36.486,59.518 | geboren | Toes | Tus
+Q175138 | 46,105 | geboren | Mongolië | Mongolia
+Q152370 | 46.767,23.583 | geboren | Transsylvanië | Transylvania
+Q43347 | 37.711,68.831 | geboren | Vakash | Vakhsh
+Q170302 | 29.61,52.531 | geboren | Shiraz | Shiraz
+Q346 | 48.929,2.045 | geboren | Poissy | Poissy
+Q7523 | 47.1,109.167 | geboren | Mongoolse Rijk | Mongol Empire
+Q177320 | 37.392,46.239 | overleden | Maragha | Maragheh
+Q174044 | 56.738,38.856 | geboren | Pereslavl-Zalesski | Pereslavl-Zalessky
+Q43746 | 42.628,12.114 | geboren | Civita di Bagnoregio | Civita di Bagnoregio
+Q192960 | 33.513,36.292 | overleden | Damascus | Damascus
+Q9438 | 41.548,13.67 | geboren | castle of the counts of Aquino | castle of the counts of Aquino
+Q511375 | 20.5,106.333 | geboren | Thái Bình | Thái Bình
+Q293571 | 32.883,36.05 | geboren | Nawa | Nawa
+Q134646 | 41.75,13.15 | geboren | Anagni | Anagni
+Q335371 | 13.271,74.791 | geboren | Pajaka | Pajaka
+Q349249 | 17,99.817 | geboren | Sukhothai | Sukhothai
+Q57798 | 51.499,-0.124 | geboren | Palace of Westminster | Palace of Westminster
+Q207817 | 27.691,78.998 | geboren | Patiyali | Patiyali
+Q83100 | 40.019,30.181 | geboren | Söğüt | Söğüt
+Q491558 | 36.871,39.025 | geboren | Harran | Harran
+Q190089 | 55.778,-2.343 | geboren | Duns | Duns
+Q335362 | 28.667,77.217 | geboren | Delhi | Delhi
+Q7814 | 43.933,11.467 | geboren | Vicchio | Vicchio
+Q130969 | 48.409,2.702 | geboren | Fontainebleau | Fontainebleau
+Q187312 | 55.326,-4.844 | geboren | Turnberry Castle | Turnberry Castle
+Q244852 | 55.082,23.271 | overleden | Veliuona | Veliuona
+Q293505 | 30.044,31.236 | geboren | Caïro | Cairo
+Q43936 | 51.298,-0.461 | geboren | Ockham | Ockham
+Q200580 | 49.265,4.029 | geboren | Reims | Reims
+Q1401 | 43.463,11.878 | geboren | Arezzo | Arezzo
+Q207303 | 40.583,20.933 | overleden | Devoll | Devoll District
+Q53457 | 52.532,19.145 | geboren | Kowal | Kowal
+Q129247 | 51.484,-0.604 | geboren | Windsor Castle | Windsor Castle
+Q1402 | 43.771,11.254 | geboren | Florence | Florence
+Q155669 | 50.087,14.421 | geboren | Praag | Prague
+Q173893 | 54.38,-1.719 | geboren | Hipswell | Hipswell
+Q6240 | 29.61,52.531 | geboren | Shiraz | Shiraz
+Q53998 | 47.786,18.97 | geboren | Visegrád | Visegrád
+Q9957 | 32.868,117.557 | geboren | Fengyang | Fengyang County
+Q9294 | 36.801,10.18 | geboren | Tunis | Tunis
+Q378483 | 39.917,127.533 | geboren | Hamhŭng | Hamhung
+Q8462 | 39.05,66.833 | geboren | Sachrisabz | Shahrisabz
+Q315000 | 50.358,3.523 | geboren | Valenciennes | Valenciennes
+Q309585 | 48,38 | geboren | Blauwe Horde | Blue Horde
+Q5683 | 51.507,-0.128 | geboren | Londen | London
+Q218186 | 54.617,24.967 | geboren | Senieji Trakai | Senieji Trakai
+Q202266 | 56.091,12.31 | geboren | Søborg Slot | Søborg Castle
+Q9965 | 32.061,118.779 | geboren | Nanjing | Nanjing
+Q215968 | 48.906,14.596 | geboren | Trocnov | Trocnov
+Q54049 | 54.687,25.28 | geboren | Vilnius | Vilnius
+Q169352 | 34.718,136.162 | geboren | Iga | Iga Province
+Q234816 | 45.44,12.332 | geboren | Venetië | Venice
+Q57124 | 49.45,11.083 | geboren | Rijksstad Neurenberg | Free Imperial City of Nuremberg
+Q43977 | 49.055,13.987 | geboren | Husinec | Husinec
+Q7333 | 25.043,102.706 | geboren | Kunming | Kunming
+Q174330 | 43.771,11.254 | geboren | Florence | Florence
+Q213758 | -13.517,-71.979 | geboren | Cuzco | Cusco
+Q1195391 | 20,105.5 | geboren | Thanh Hóa | Thanh Hóa
+Q37562 | 43.771,11.254 | geboren | Florence | Florence
+Q131581 | 51.812,-2.717 | geboren | Monmouth Castle | Monmouth Castle
+Q48544 | 43.771,11.254 | geboren | Florence | Florence
+Q102272 | 51.102,5.786 | geboren | Maaseik | Maaseik
+Q486088 | 36.435,48.797 | geboren | Soltaniyeh | Soltaniyeh
+Q182897 | 41.15,-8.611 | geboren | Porto | Porto
+Q207717 | 50.763,4.309 | geboren | Beersel | Beersel
+Q37682 | 37.58,126.97 | geboren | Tongin-dong | Tongin-dong
+Q13702 | 19.435,-99.131 | geboren | Tenochtitlan | Tenochtitlan
+Q147677 | 9.679,39.533 | overleden | Debre Berhan | Debre Berhan
+Q8958 | 49.999,8.274 | geboren | Mainz | Mainz
+Q5811 | 43.564,11.533 | geboren | San Giovanni Valdarno | San Giovanni Valdarno
+Q182046 | 44.407,8.934 | geboren | Genua | Genoa
+Q160614 | 41.731,20.297 | geboren | Sinë | Sinë
+Q242688 | 45.286,24.802 | geboren | Corbi | Corbi
+Q7226 | 48.443,5.675 | geboren | Domrémy-la-Pucelle | Domrémy-la-Pucelle
+Q312458 | 34.536,60.178 | geboren | Khar Gerd | Khargerd
+Q48514 | 34.683,133.775 | geboren | Bitchu | Bitchū Province
+Q210735 | 42.034,-4.319 | geboren | Torquemada | Torquemada
+Q8058 | 47.079,2.396 | geboren | Bourges | Bourges
+Q849 | 48.857,2.352 | geboren | Parijs | Paris
+Q43715 | 46.217,24.791 | geboren | Sighișoara | Sighișoara
+Q108316 | 38.989,-0.519 | geboren | Xàtiva | Xàtiva
+Q34503 | 41.673,26.574 | geboren | Edirne | Edirne
+Q218134 | 46.241,26.818 | geboren | Borzești | Borzești
+Q312551 | 25.319,83.013 | geboren | Varanasi | Varanasi
+Q171185 | 55.751,37.617 | geboren | Moskou | Moscow
+Q1771994 | 16.773,-2.999 | geboren | Timboektoe | Timbuktu
+Q188634 | 46.769,23.591 | geboren | Cluj-Napoca | Cluj-Napoca
+Q80516 | 44.34,8.51 | geboren | Albisola Superiore | Albisola Superiore
+Q5669 | 43.771,11.254 | geboren | Florence | Florence
+Q177854 | 43.771,11.254 | geboren | Florence | Florence
+Q130531 | 51.7,5.317 | geboren | 's-Hertogenbosch | 's-Hertogenbosch
+Q45859 | 41.087,-4.996 | geboren | Monasterio de Nuestra Señora de Gracia | Monasterio de Nuestra Señora de Gracia
+Q12860 | 42.495,-1.216 | geboren | Palacio de los Sada | Palacio de los Sada
+Q204397 | 38.926,-9.01 | geboren | Alhandra | Alhandra
+Q47674 | 43.771,11.254 | geboren | Florence | Florence
+Q143100 | 49.996,3.309 | geboren | Beaurevoir | Beaurevoir
+Q65103 | 48.369,10.898 | geboren | Augsburg | Augsburg
+Q150726 | 47.817,16.25 | geboren | Wiener Neustadt | Wiener Neustadt
+Q185974 | 42.217,-5.101 | geboren | Santervás de Campos | Santervás de Campos
+Q141791 | 19.435,-99.131 | geboren | Tenochtitlan | Tenochtitlan
+Q174432 | 40.367,-7.35 | geboren | Belmonte | Belmonte
+Q7328 | 37.955,-8.864 | geboren | Sines | Sines
+Q1399 | 43.771,11.254 | geboren | Florence | Florence
+Q83322 | 31.449,73.712 | geboren | Nankana Sahib | Nankana Sahib
+Q494660 | 40.65,35.833 | geboren | Amasya | Amasya
+Q5580 | 49.454,11.078 | geboren | Neurenberg | Nuremberg
+Q121235 | 15.335,76.462 | geboren | Hampi | Hampi
+Q378462 | 30.037,121.155 | geboren | Yuyao | Yuyao City
+Q187998 | 41.933,13.1 | geboren | Subiaco | Subiaco
+Q42544 | 51.507,-0.128 | geboren | Londen | London
+Q200582 | 39.105,26.554 | geboren | Mytilini | Mytilene
+Q44741 | 39.465,-5.879 | geboren | Trujillo | Trujillo
+Q1496 | 41.8,-8.417 | geboren | Ponte da Barca | Ponte da Barca
+Q5597 | 43.725,12.637 | geboren | Urbino | Urbino
+Q797848 | 40.783,72.351 | geboren | Andizan | Andijan
+Q123034 | 47.2,9.35 | geboren | Wildhaus | Wildhaus
+Q207416 | 37.389,-5.995 | geboren | Sevilla | Seville
+Q7326 | 38.963,-5.958 | geboren | Medellín | Medellín
+Q870262 | 23.409,88.366 | geboren | Nabadwip | Nabadwip
+Q83680 | 24.95,84.03 | geboren | Sasaram | Sasaram
+Q214559 | 38.25,48.3 | geboren | Ardebil | Ardabil
+Q199894 | 52.953,-0.897 | geboren | Aslockton | Aslockton
+Q153981 | 51.567,10.95 | geboren | Stolberg (Harz) | Stolberg (Harz)
+Q47551 | 46.429,12.375 | geboren | Pieve di Cadore | Pieve di Cadore
+Q5600 | 38.817,35.721 | geboren | Ağırnas | Ağırnas
+Q7321 | 48.682,-1.968 | geboren | Rothéneuf | Rothéneuf
+Q44281 | 43.182,-2.265 | geboren | Oratory of the Holy House of Loyola | Oratory of the Holy House of Loyola
+Q38370 | 51.482,-0.007 | geboren | Palace of Placentia | Greenwich Palace
+Q83428 | 47.302,8.691 | geboren | Egg | Egg
+Q178379 | 32.617,44.033 | overleden | Karbala | Karbala
+Q131018 | 47.134,0.172 | geboren | Seuilly | Seuilly
+Q8474 | 41.005,39.722 | geboren | Trabzon | Trabzon
+Q129857 | 45.698,-0.33 | geboren | Castle of Cognac | Castle of Cognac
+Q48319 | 48.369,10.898 | geboren | Augsburg | Augsburg
+Q76325 | 49.036,8.706 | geboren | Bretten | Bretten
+Q466330 | 26.65,74.033 | geboren | Merta City | Merta City
+Q60040 | 38.321,-6.773 | geboren | Jerez de los Caballeros | Jerez de los Caballeros
+Q230314 | 17.928,-94.897 | geboren | Oluta | Oluta
+Q179577 | -0.22,-78.513 | geboren | Quito | Quito
+Q32500 | 51.054,3.725 | geboren | Gent | Ghent
+Q184530 | 45.185,9.155 | geboren | Pavia | Pavia
+Q39978 | 43.789,4.832 | geboren | Saint-Rémy-de-Provence | Saint-Rémy-de-Provence
+Q150611 | 40.482,-3.364 | geboren | Alcalá de Henares | Alcalá de Henares
+Q255809 | 49.417,24.617 | geboren | Rohatyn | Rohatyn
+Q163900 | 42.592,-1.209 | geboren | Javier | Javier
+Q335728 | 9.311,42.124 | geboren | Harari | Harari Region
+Q10011 | 31.169,112.585 | geboren | Zhongxiang | Zhongxiang City
+Q80847 | 40.463,-5.328 | geboren | Piedrahíta | Piedrahíta
+Q177692 | 45.408,11.873 | geboren | Padua | Padua
+Q486188 | 34.533,69.166 | geboren | Kaboel | Kabul
+Q37577 | 49.581,2.999 | geboren | Noyon | Noyon
+Q128027 | 43.463,11.878 | geboren | Arezzo | Arezzo
+Q189937 | 55.956,-2.783 | geboren | Haddington | Haddington
+Q170267 | 50.837,4.352 | geboren | Galgenberg | Mont aux Potences - Galgenberg
+Q174880 | 40.654,-4.696 | geboren | Ávila | Ávila
+Q470984 | 18.933,96.433 | geboren | Taungoo | Taungoo
+Q981475 | 18.933,96.433 | geboren | Taungoo | Taungoo
+Q82674 | 51.482,-0.007 | geboren | Palace of Placentia | Greenwich Palace
+Q131552 | 43.771,11.254 | geboren | Florence | Florence
+Q363513 | 52.408,16.934 | geboren | Poznań | Poznań
+Q590 | 38.708,-9.139 | geboren | Lissabon | Lisbon
+Q43270 | 51.589,4.776 | geboren | Breda | Breda
+Q179277 | 41.833,12.9 | geboren | Palestrina | Palestrina
+Q34417 | 41.656,-4.724 | geboren | Palacio de Pimentel | Palacio de Pimentel
+Q7996 | 55.668,37.667 | geboren | Kolomenskoje | Kolomenskoye
+Q312976 | 25.383,81.15 | geboren | Rajapur, Uttar Pradesh | Rajapur
+Q41568 | 44.878,0.03 | geboren | Château de Montaigne | Château de Montaigne
+Q54030 | 47.23,22.8 | geboren | Șimleu Silvaniei | Șimleu Silvaniei
+Q171411 | 35.2,136.744 | geboren | Shobata Castle | Shobata Castle
+Q187550 | 35.174,136.853 | geboren | Naka | Naka
+Q36517 | 50.55,-4.144 | geboren | Tavistock | Tavistock
+Q301 | 35.34,25.134 | geboren | Iraklion | Heraklion
+Q190388 | 40.929,-4.965 | geboren | Fontiveros | Fontiveros
+Q8597 | 25.364,69.734 | geboren | Umarkot Fort | Umarkot Fort
+Q131412 | 55.978,-3.601 | geboren | Linlithgow Palace | Linlithgow Palace
+Q171977 | 34.956,137.159 | geboren | Okazaki Castle | Okazaki Castle
+Q192706 | 51.889,0.904 | geboren | Colchester | Colchester
+Q296269 | -12.903,-73.206 | geboren | Vilcabamba | Vilcabamba
+Q50184 | 37.583,127 | geboren | Hanseongbu | Hanseongbu
+Q36620 | 55.979,13.135 | geboren | Knutstorp Castle | Knutstorp Castle
+Q36330 | 40.933,14.533 | geboren | Nola | Nola
+Q400911 | 34.043,-5.003 | geboren | Fez | Fez
+Q133060 | 53.39,5.309 | geboren | Formerum | Formerum
+Q4352055 | 51.508,-0.071 | geboren | East Smithfield | East Smithfield
+Q484359 | 37.566,126.975 | overleden | Deoksugung | Deoksugung
+Q936976 | 43.295,-0.375 | geboren | Kasteel van Pau | Château de Pau
+Q311189 | 41.702,124.858 | geboren | Hetu Ala City | Hetu Ala City
+Q313070 | 52.027,4.869 | geboren | Oudewater | Oudewater
+Q37388 | 51.508,-0.123 | geboren | York House, Strand | York House, Strand
+Q165257 | 40.417,-3.703 | geboren | Madrid | Madrid
+Q10061 | 39.904,116.408 | geboren | Peking | Beijing
+Q28975 | 51.278,1.077 | geboren | Canterbury | Canterbury
+Q52940 | 59.256,17.219 | geboren | Kasteel van Gripsholm | Gripsholm Castle
+Q79972 | 55.949,-3.201 | geboren | Edinburgh Castle | Edinburgh Castle
+Q53068 | 45.133,10.025 | geboren | Cremona | Cremona
+Q42207 | 45.467,9.19 | geboren | Milaan | Milan
+Q2010955 | 29.61,52.531 | geboren | Shiraz | Shiraz
+Q171349 | 34.342,62.203 | geboren | Herat | Herat
+Q8963 | 48.751,8.871 | geboren | Weil der Stadt | Weil der Stadt
+Q1334304 | 35.402,132.673 | geboren | Kituski | Kituski
+Q140412 | 51.507,-0.128 | geboren | Londen | London
+Q193857 | 51.499,-0.133 | geboren | Westminster | Westminster
+Q5599 | 50.876,8.017 | geboren | Siegen | Siegen
+Q93128 | 51.079,1.179 | geboren | Folkestone | Folkestone
+Q467650 | -9.017,15.067 | geboren | Caculo Cabaça | Caculo Cabaça
+Q375774 | 5.55,95.317 | geboren | Banda Atjeh | Banda Aceh
+Q193344 | 34.971,134.67 | geboren | Harima | Harima Province
+Q26702 | 48.857,2.352 | geboren | Parijs | Paris
+Q37621 | 51.585,-2.101 | geboren | Westport, Wiltshire | Westport
+Q296367 | 41.702,124.858 | geboren | Hetu Ala City | Hetu Ala City
+Q83672 | 31.59,74.31 | geboren | fort in Lahore | Lahore Fort
+Q212657 | 41.893,12.483 | geboren | Rome | Rome
+Q1771129 | -7.818,110.395 | geboren | Kotagede | Kotagede
+Q41554 | 49.246,1.412 | geboren | Les Andelys | Les Andelys
+Q52938 | 59.327,18.072 | geboren | Stockholms slot | Stockholm Palace
+Q203808 | 49.096,32.556 | geboren | Subotiv | Subotiv
+Q160538 | 40.836,14.249 | geboren | Napels | Naples
+Q297 | 37.389,-5.995 | geboren | Sevilla | Seville
+Q44279 | 52.336,-0.172 | geboren | Huntingdon | Huntingdon
+Q170800 | 40.417,-3.703 | geboren | Madrid | Madrid
+Q81506 | 56.069,-3.465 | geboren | Dunfermline Palace | Dunfermline Palace
+Q166056 | 42.026,13.659 | geboren | Pescina | Pescina
+Q42188 | 53.233,6.258 | geboren | Lutjegast | Lutjegast
+Q379587 | 55.655,44.652 | geboren | Veldemanovo | Veldemanovo
+Q316945 | 51.45,3.583 | geboren | Vlissingen | Vlissingen
+Q75655 | 43.883,0.988 | geboren | Beaumont-de-Lomagne | Beaumont-de-Lomagne
+Q468361 | 18.72,73.77 | geboren | Dehu | Dehu
+Q79759 | 51.514,-0.094 | geboren | Cheapside | Cheapside
+Q485547 | 22.52,74.15 | geboren | Dahod | Dahod
+Q687 | 48.857,2.352 | geboren | Parijs | Paris
+Q1290 | 45.778,3.085 | geboren | birth house of Blaise Pascal | birth house of Blaise Pascal
+Q52937 | 59.329,18.069 | geboren | Stockholm | Stockholm
+Q239505 | 19.197,73.859 | geboren | Shivneri Fort | Shivneri Fort
+Q43393 | 52.141,-7.933 | geboren | Lismore Castle | Lismore Castle
+Q128460 | 48.857,2.352 | geboren | Parijs | Paris
+Q53454 | 49.967,24.883 | geboren | Olesko | Olesko
+Q7731 | 55.751,37.617 | geboren | Moskou | Moscow
+Q213355 | 52.425,-0.522 | geboren | Aldwincle | Aldwincle
+Q41264 | 52.012,4.359 | geboren | Delft | Delft
+Q170373 | 51.079,-2.177 | geboren | East Knoyle | East Knoyle
+Q9353 | 51.362,-2.761 | geboren | Wrington | Wrington
+Q46830 | 50.683,-1.525 | geboren | Freshwater | Freshwater
+Q7742 | 48.898,2.096 | geboren | Château de Saint-Germain-en-Laye | Château de Saint-Germain-en-Laye
+Q742 | 49.178,3.124 | geboren | La Ferté-Milon | La Ferté-Milon
+Q150494 | 48.208,16.372 | geboren | Wenen | Vienna
+Q469439 | 25.267,110.283 | geboren | Guilin | Guilin
+Q170514 | 41.012,28.976 | geboren | Constantinopel | Constantinople
+Q182011 | 45.133,10.025 | geboren | Cremona | Cremona
+Q5676 | 34.769,136.135 | geboren | Bashō's birth house | Bashō's birth house
+Q9047 | 51.341,12.375 | geboren | Leipzig | Leipzig
+Q129987 | 52.08,4.313 | geboren | Binnenhof | Binnenhof
+Q153803 | 50.745,-3.027 | geboren | Musbury | Musbury
+Q183074 | 18.98,-98.841 | geboren | San Miguel Nepantla | Nepantla de Sor Juana Inés de la Cruz
+Q17790 | 39.904,116.408 | geboren | Peking | Beijing
+Q122392 | 47.558,7.588 | geboren | Bazel | Basel
+Q47434 | 51.535,-0.077 | geboren | Haggerston | Haggerston
+Q9695 | 51.499,-0.133 | geboren | Westminster | Westminster
+Q40946 | 51.507,-0.128 | geboren | Londen | London
+Q152428 | 48.857,2.352 | geboren | Parijs | Paris
+Q312967 | 25.586,85.184 | geboren | Patna City | Patna City
+Q41166 | 53.35,-6.26 | geboren | Dublin | Dublin
+Q227897 | 47.558,7.588 | geboren | Bazel | Basel
+Q53437 | 51.049,13.738 | geboren | Dresden | Dresden
+Q8479 | 55.751,37.617 | geboren | Moskou | Moscow
+Q104190 | 52.827,0.654 | geboren | Houghton | Houghton
+Q1340 | 45.44,12.332 | geboren | Venetië | Venice
+Q213518 | 51.454,-2.598 | geboren | Bristol | Bristol
+Q127641 | 55.862,9.852 | geboren | Horsens | Horsens
+Q52934 | 59.327,18.073 | geboren | Hovförsamlingen | The Royal Court Parish
+Q170467 | 48.805,2.135 | geboren | Versailles | Versailles
+Q183221 | 50.358,3.523 | geboren | Valenciennes | Valenciennes
+Q7302 | 51.483,11.97 | geboren | Halle | Halle (Saale)
+Q82049 | 52.502,-7.122 | geboren | Dysart Castle | Dysart Castle
+Q164047 | 51.507,-0.128 | geboren | Londen | London
+Q192868 | 36.629,59.168 | geboren | Dastgerd, Razavi Khorasan | Dastgerd
+Q105013 | 52.517,13.383 | geboren | Berlijn | Berlin
+Q15975 | 44.679,-0.544 | geboren | Kasteel van La Brède | Château de la Brède
+Q9068 | 48.857,2.352 | geboren | Parijs | Paris
+Q171344 | 51.507,-0.128 | geboren | Londen | London
+Q319062 | 48.539,26.429 | geboren | Okopy | Okopy
+Q319511 | 40.9,-7.483 | geboren | Sernancelhe | Sernancelhe
+Q122366 | 53.219,6.567 | geboren | Groningen | Groningen
+Q213393 | 53.517,-0.817 | geboren | Epworth | Epworth
+Q313073 | 41.917,-72.558 | geboren | East Windsor | East Windsor
+Q69351 | 24.905,46.391 | geboren | 'Uyayna | 'Uyayna
+Q34969 | 42.36,-71.058 | geboren | Boston | Boston
+Q1043 | 56.618,14.202 | geboren | Råshult | Råshult
+Q7604 | 47.558,7.588 | geboren | Bazel | Basel
+Q183266 | 52.684,-1.827 | geboren | Lichfield | Lichfield
+Q130752 | 55.668,37.667 | geboren | Kolomenskoje | Kolomenskoye
+Q7738 | 48.805,2.12 | geboren | Kasteel van Versailles | Palace of Versailles
+Q37160 | 55.953,-3.189 | geboren | Edinburgh | Edinburgh
+Q19133 | 39.904,116.408 | geboren | Peking | Beijing
+Q58720 | 64.23,41.734 | geboren | Mishaninskaya | Mishaninskaya
+Q6527 | 46.2,6.15 | geboren | Genève | Geneva
+Q33550 | 52.517,13.383 | geboren | Berlijn | Berlin
+Q448 | 47.862,5.333 | geboren | Langres | Langres
+Q470978 | 22.567,95.7 | geboren | Shwebo | Shwebo
+Q131706 | 48.206,16.365 | geboren | Hofburg | Hofburg Palace
+Q153232 | 48.857,2.352 | geboren | Parijs | Paris
+Q279359 | 52.583,24.867 | geboren | Sialiec | Sialiec
+Q1569078 | 12.9,78.133 | geboren | Budikote | Budikote
+Q46798 | 34.342,62.203 | geboren | Herat | Herat
+Q1771132 | 52.674,-0.968 | geboren | Baggrave Hall | Baggrave Hall
+Q9381 | 56.111,-3.167 | geboren | Kirkcaldy | Kirkcaldy
+Q574450 | 28.283,84.683 | geboren | Gorkha | Gorkha District
+Q332449 | 51.514,-0.094 | geboren | Cheapside | Cheapside
+Q162296 | 52.617,-2.717 | geboren | Shropshire | Shropshire
+Q192927 | 55.953,-3.189 | geboren | Edinburgh | Edinburgh
+Q7324 | 54.541,-1.212 | geboren | Marton | Marton
+Q34628 | 51.27,14.095 | geboren | Kamenz | Kamenz
+Q165792 | 53.35,-6.26 | geboren | Dublin | Dublin
+Q36450 | 53.425,14.555 | geboren | Szczecin | Szczecin
+Q319331 | 53.043,-2.188 | geboren | Burslem | Burslem
+Q154232 | 55.751,37.617 | geboren | Moskou | Moscow
+Q131733 | 43.702,7.268 | geboren | Nice | Nice
+Q7349 | 48.067,16.85 | geboren | Rohrau | Rohrau
+Q159636 | 53.734,-1.661 | geboren | Birstall | Birstall
+Q9041 | 55.95,-4.767 | geboren | Greenock | Greenock
+Q80222 | 45.079,7.676 | geboren | Turijn | Turin
+Q161841 | 51.465,-0.221 | geboren | Putney | Putney
+Q126462 | 52.41,0.74 | geboren | Thetford | Thetford
+Q310992 | 14.359,100.576 | geboren | Ajoethia | Phra Nakhon Si Ayutthaya
+Q1589 | 44.494,11.343 | geboren | Bologna | Bologna
+Q223723 | 45.467,9.19 | geboren | Milaan | Milan
+Q315937 | -14.144,-71.406 | geboren | Tinta | Tinta
+Q127318 | 51.507,-0.134 | geboren | Norfolk House | Norfolk House
+Q14277 | 52.374,9.739 | geboren | Hannover | Hanover
+Q123867 | 48.851,2.339 | geboren | Hôtel de Condé | Hôtel de Condé
+Q76555 | 48.181,16.258 | geboren | Hietzing | Hietzing
+Q154240 | 48.013,43.158 | geboren | Pugachyovskaya | Pugachyovskaya
+Q205783 | 19.75,-72.2 | geboren | Cap-Haïtien | Cap-Haïtien
+Q11812 | 38.013,-78.396 | geboren | Shadwell | Shadwell
+Q122290 | 46.95,6.833 | geboren | Boudry | Boudry
+Q39607 | 48.857,2.352 | geboren | Parijs | Paris
+Q153408 | 51.513,-0.131 | geboren | Soho | Soho
+Q82122 | 50.03,2.763 | geboren | Bazentin | Bazentin
+Q218622 | -18.759,47.563 | geboren | Ambohimanga | Ambohimanga
+Q680 | 45.81,9.086 | geboren | Como | Como
+Q5432 | 41.341,-0.959 | geboren | Fuendetodos | Fuendetodos
+Q206832 | 47.024,4.839 | geboren | Beaune | Beaune
+Q83155 | 48.857,2.352 | geboren | Parijs | Paris
+Q60887 | 51.515,-0.079 | geboren | Houndsditch | Houndsditch
+Q5879 | 50.111,8.682 | geboren | Frankfurt am Main | Frankfurt
+Q40852 | 51.691,-2.459 | geboren | Berkeley | Berkeley
+Q44481 | 49.278,0.11 | geboren | Beaumont-en-Auge | Beaumont-en-Auge
+Q76948 | 52.374,9.739 | geboren | Hannover | Hanover
+Q10088 | 13.23,77.7 | geboren | Devanhalli | Devanahalli
+Q26530 | 37.578,126.996 | geboren | Changgyeonggung | Changgyeonggung
+Q379775 | 14.167,109 | geboren | Bình Định | Bình Định
+Q191021 | 48.857,2.352 | geboren | Parijs | Paris
+Q55636 | 20.509,-101.629 | geboren | Corralejo de Hidalgo | Corralejo de Hidalgo
+Q7732 | 48.805,2.12 | geboren | Kasteel van Versailles | Palace of Versailles
+Q47365 | 48.206,16.365 | geboren | Hofburg | Hofburg Palace
+Q41513 | 51.507,-0.128 | geboren | Londen | London
+Q241676 | 41.768,-72.754 | geboren | West Hartford | West Hartford
+Q83235 | 52.936,0.76 | geboren | Burnham Thorpe | Burnham Thorpe
+Q44197 | 50.289,2.78 | geboren | Arras | Arras
+Q22670 | 48.941,9.258 | geboren | Marbach am Neckar | Marbach am Neckar
+Q81960 | 55.433,-4.633 | geboren | Alloway | Alloway
+Q101638 | 51.517,-0.075 | geboren | Spitalfields | Spitalfields
+Q128902 | 51.19,0.73 | geboren | Kent | Kent
+Q207672 | 53.744,-0.328 | geboren | Wilberforce House | Wilberforce House
+Q184623 | 48.536,4.142 | geboren | Arcis-sur-Aube | Arcis-sur-Aube
+Q5586 | 35.704,139.802 | geboren | Honjo | Honjo
+Q199633 | 41.01,28.96 | geboren | Istanbul | Istanbul
+Q3519351 | 10.767,79.65 | geboren | Thiruvarur | Thiruvarur
+Q102585 | 51.15,14.133 | geboren | Rammenau | Rammenau
+Q188342 | 46.781,4.854 | geboren | Chalon-sur-Saône | Chalon-sur-Saône
+Q192496 | 39.742,-76.126 | geboren | Little Britain Township | Little Britain Township
+Q191598 | 54.057,48.002 | geboren | Karamzinka | Karamzinka
+Q13526 | 51.224,-0.362 | geboren | Westcott, Surrey | Westcott
+Q41284 | 54.75,-3 | geboren | Cumberland | Cumberland
+Q2044389 | 10.64,79.22 | geboren | Thanjavur | Thanjavur district
+Q11817 | 34.926,-80.746 | geboren | Waxhaws | Waxhaws
+Q257808 | 39.336,-82.984 | geboren | Chillicothe | Chillicothe
+Q130834 | 43.771,11.254 | geboren | Florence | Florence
+Q8772 | 47.797,3.567 | geboren | Auxerre | Auxerre
+Q182781 | 40.94,24.407 | geboren | Kavala | Kavala
+Q131691 | 53.35,-6.26 | geboren | Dublin | Dublin
+Q171969 | 47.51,6.798 | geboren | Montbéliard | Montbéliard
+Q6694 | 52.517,13.383 | geboren | Berlijn | Berlin
+Q45546 | 54.661,-3.362 | geboren | Cockermouth | Cockermouth
+Q9235 | 48.778,9.18 | geboren | Stuttgart | Stuttgart
+Q313595 | 35.595,-84.202 | geboren | Tuskegee | Tuskegee
+Q79025 | 55.953,-3.189 | geboren | Edinburgh | Edinburgh
+Q82409 | 50.752,-3.279 | geboren | Ottery St Mary | Ottery St Mary
+Q160270 | 51.507,-0.128 | geboren | Londen | London
+Q45662 | 50.36,7.598 | geboren | Koblenz | Koblenz
+Q7771 | 48.857,2.352 | geboren | Parijs | Paris
+Q25820 | 51.024,-3.259 | geboren | Milverton | Milverton
+Q104884 | 54.083,13.383 | geboren | Greifswald | Greifswald
+Q159758 | 51.511,-0.123 | geboren | Maiden Lane | Maiden Lane
+Q36322 | 51.23,-1.219 | geboren | Steventon | Steventon
+Q1771067 | 10.767,79.65 | geboren | Thiruvarur | Thiruvarur
+Q675 | 45.767,4.835 | geboren | Lyon | Lyon
+Q159297 | 51.976,1.017 | geboren | East Bergholt | East Bergholt
+Q43476 | 45.079,7.676 | geboren | Turijn | Turin
+Q15193 | 59.95,30.317 | geboren | Sint-Petersburg | Saint Petersburg
+Q44412 | 54.938,10.716 | geboren | Rudkøbing | Rudkøbing
+Q6722 | 52.269,10.521 | geboren | Braunschweig | Brunswick
+Q134160 | -29.47,-56.817 | geboren | Yapeyú | Yapeyú
+Q153185 | 45.837,1.491 | geboren | Saint-Léonard-de-Noblat | Saint-Léonard-de-Noblat
+Q131761 | 50.121,-5.537 | geboren | Penzance | Penzance
+Q151911 | 58.347,14.71 | geboren | Väversunda | Väfversunda
+Q23380 | 44.017,1.355 | geboren | Montauban | Montauban
+Q76430 | 52.273,11.855 | geboren | Burg | Burg
+Q133614 | 54.974,-1.821 | geboren | Wylam-on-Tyne | Wylam
+Q190772 | 48.172,2.252 | geboren | Pithiviers | Pithiviers
+Q66075 | 44.407,8.934 | geboren | Genua | Genoa
+Q502 | 45.187,5.726 | geboren | Grenoble | Grenoble
+Q174791 | 41.01,28.96 | geboren | Istanbul | Istanbul
+Q28899 | -7.8,110.391 | geboren | Sultanaat Yogyakarta | Yogyakarta Sultanate
+Q182882 | 18.2,-73.75 | geboren | Les Cayes | Les Cayes
+Q27695 | -28.515,31.849 | geboren | Mthethwa | Mthethwa Paramountcy
+Q131405 | 48.973,2.201 | geboren | Cormeilles-en-Parisis | Cormeilles-en-Parisis
+Q5679 | 51.498,-0.137 | geboren | City of Westminster | City of Westminster
+Q38193 | 54.348,18.654 | geboren | Gdańsk | Gdańsk
+Q169794 | -18.317,47.617 | geboren | Ambatomanoina | Ambatomanoina
+Q181875 | 53.593,-2.299 | geboren | Bury | Bury
+Q187241 | 49.009,0.529 | geboren | Broglie | Broglie
+Q159917 | 48.483,9.217 | geboren | Reutlingen | Reutlingen
+Q1585 | 49.593,11.005 | geboren | Erlangen | Erlangen
+Q8814 | 48.857,2.352 | geboren | Parijs | Paris
+Q75698 | 42.375,-71.064 | geboren | Charlestown | Charlestown
+Q46633 | 51.49,-0.09 | geboren | Walworth | Walworth
+Q93343 | 51.062,-0.325 | geboren | Horsham | Horsham
+Q9726 | 43.91,12.913 | geboren | Pesaro | Pesaro
+Q43720 | 43.713,13.218 | geboren | Senigallia | Senigallia
+Q332111 | 14.106,-87.205 | geboren | Tegucigalpa | Tegucigalpa
+Q129199 | 56.327,44.008 | geboren | Nizjni Novgorod | Nizhny Novgorod
+Q313721 | 40.572,-74.147 | geboren | Staten Island | Staten Island
+Q189145 | 19.531,-96.916 | geboren | Xalapa | Xalapa
+Q82083 | 51.517,-0.089 | geboren | Moorgate | Moorgate
+Q77184 | 51.267,11.417 | geboren | Wiehe | Wiehe
+Q189779 | 10.45,-64.167 | geboren | Cumaná | Cumaná
+Q130734 | 59.717,30.417 | geboren | Poesjkin | Pushkin
+Q181685 | 48.857,2.352 | geboren | Parijs | Paris
+Q200798 | 35.684,139.774 | geboren | Edo | Edo
+Q107000 | 27.18,78.02 | geboren | Kala Mahal | Kala Mahal
+Q44403 | 51.226,6.777 | geboren | Düsseldorf | Düsseldorf
+Q47152 | 51.531,-0.132 | geboren | Somers Town | Somers Town
+Q7312 | 48.227,16.352 | geboren | Himmelpfortgrund | Himmelpfortgrund
+Q5738 | 43.297,5.376 | geboren | Marseille | Marseille
+Q150652 | 52.517,13.397 | geboren | Kronprinzenpalais | Kronprinzenpalais
+Q105180 | 41.924,-74.062 | geboren | Hurley | Hurley
+Q5333 | 56.667,-2.917 | geboren | Angus | Angus
+Q33477 | 48.818,2.435 | geboren | Saint-Maurice | Saint-Maurice
+Q79822 | 53.289,26.1 | geboren | Zavossie | Zavosse
+Q12718 | 43.611,3.877 | geboren | Montpellier | Montpellier
+Q939 | 38.75,-9.258 | geboren | Paleis van Queluz | Palace of Queluz
+Q7200 | 55.751,37.617 | geboren | Moskou | Moscow
+Q9711 | 47.393,0.688 | geboren | Tours | Tours
+Q214910 | 20.257,-155.877 | geboren | Kohala Historical Sites State Monument | Kohala Historical Sites State Monument
+Q44205 | 53.428,11.848 | geboren | Parchim | Parchim
+Q58575 | 50.157,8.656 | geboren | Frankfurt-Eschersheim | Eschersheim
+Q535 | 47.242,6.021 | geboren | Besançon | Besançon
+Q38337 | 49.253,3.09 | geboren | Villers-Cotterêts | Villers-Cotterêts
+Q124115 | 59.17,5.828 | geboren | Finnøy | Finnøy
+Q1151 | 45.394,5.261 | geboren | La Côte-Saint-André | La Côte-Saint-André
+Q48226 | 42.36,-71.058 | geboren | Boston | Boston
+Q16571 | 49.867,8.65 | geboren | Darmstadt | Darmstadt
+Q82006 | 51.507,-0.128 | geboren | Londen | London
+Q76564 | 52.401,13.059 | geboren | Potsdam | Potsdam
+Q5673 | 55.4,10.383 | geboren | Odense | Odense
+Q140694 | 48.857,2.352 | geboren | Parijs | Paris
+Q47102 | 43.774,-72.444 | geboren | Sharon | Sharon
+Q29193 | 50.803,6.482 | geboren | Düren | Düren
+Q11887 | 53.35,-6.26 | geboren | Dublin | Dublin
+Q50020 | 51.535,-0.103 | geboren | Pentonville | Pentonville
+Q182276 | 25.448,-103.242 | geboren | Guelatao de Juárez | San Pablo Guelatao
+Q207380 | 50.803,-1.07 | geboren | Portsea Island | Portsea Island
+Q152513 | 43.66,-70.255 | geboren | Portland | Portland
+Q539 | 43.702,7.268 | geboren | Nice | Nice
+Q122972 | 46.948,7.084 | geboren | Môtier | Môtier
+Q179825 | 35.408,-0.05 | geboren | Guittena | Guittena
+Q7721 | 48.857,2.352 | geboren | Parijs | Paris
+Q191798 | 48.857,2.352 | geboren | Parijs | Paris
+Q16867 | 42.36,-71.058 | geboren | Boston | Boston
+Q43718 | 50.025,33.948 | geboren | Velyki Sorochyntsi | Velyki Sorochyntsi
+Q46096 | 53.55,10 | geboren | Hamburg | Hamburg
+Q5749 | 47.242,6.021 | geboren | Besançon | Besançon
+Q93182 | 48.892,2.794 | geboren | Coupvray | Coupvray
+Q160852 | 53.407,-2.992 | geboren | Liverpool | Liverpool
+Q1268 | 52.25,20.317 | geboren | Żelazowa Wola | Żelazowa Wola
+Q7351 | 50.719,12.496 | geboren | Zwickau | Zwickau
+Q166092 | 45.079,7.676 | geboren | Turijn | Turin
+Q436790 | 42.861,-71.625 | geboren | Amherst | Amherst
+Q41309 | 47.566,16.531 | geboren | Raiding | Raiding
+Q7091 | 48.778,2.316 | geboren | Bourg-la-Reine | Bourg-la-Reine
+Q5686 | 50.803,-1.087 | geboren | Landport | Landport
+Q1511 | 51.341,12.375 | geboren | Leipzig | Leipzig
+Q7317 | 44.952,10.072 | geboren | Le Roncole | Le Roncole
+Q48373 | 55.794,-4.092 | geboren | Blantyre | Blantyre
+Q6512 | 55.676,12.569 | geboren | Kopenhagen | Copenhagen
+Q208230 | 46.026,4.652 | geboren | Saint-Julien | Saint-Julien
+Q356407 | 53.95,-1.083 | geboren | York | York
+Q134958 | 49.258,31.008 | geboren | Moryntsi | Moryntsi
+Q46599 | 55.751,37.617 | geboren | Moskou | Moscow
+Q27645 | 56.938,34.453 | geboren | Prjamoechino | Priamukhino
+Q334732 | 23.394,113.211 | geboren | Huadu | Huadu District
+Q128702 | 55.861,-4.25 | geboren | Glasgow | Glasgow
+Q8442 | 52.579,12.04 | geboren | Schönhausen | Schönhausen (Elbe)
+Q465335 | 43.007,-74.372 | geboren | Johnstown | Johnstown
+Q57103 | 51.866,8.08 | geboren | Ostenfelde | Ostenfelde
+Q134661 | 53.25,-0.55 | geboren | Lincoln | Lincoln
+Q131149 | 42.469,-71.311 | geboren | Wheeler-Minot Farmhouse | Wheeler-Minot Farmhouse
+Q25351 | 54.331,8.781 | geboren | Garding | Garding
+Q101054 | 35.683,51.425 | geboren | Mirza Bozorg Nuri House | Mirza Bozorg Nuri House
+Q157501 | 52.342,1.506 | geboren | Halesworth | Halesworth
+Q312320 | 43.297,5.376 | geboren | Marseille | Marseille
+Q42831 | 52.969,36.069 | geboren | Orjol | Oryol
+Q262589 | 12.5,35.75 | geboren | Qwara | Qwara
+Q83171 | 55.751,37.619 | geboren | Small Nicholas Palace | Small Nicholas Palace
+Q215562 | 38.878,-75.991 | geboren | Cordova | Cordova
+Q8962 | 53.483,-2.293 | geboren | Salford | Salford
+Q59736 | 47.492,19.039 | geboren | Tabán | Tabán
+Q34618 | 47.105,6.143 | geboren | Ornans | Ornans
+Q81438 | 40.824,-73.434 | geboren | West Hills | West Hills
+Q4985 | 40.728,-73.994 | geboren | Manhattan | Manhattan
+Q131333 | 52.523,-1.468 | geboren | Nuneaton | Nuneaton
+Q132232 | 51.341,12.375 | geboren | Leipzig | Leipzig
+Q9439 | 51.505,-0.188 | geboren | Kensington Palace | Kensington Palace
+Q187966 | 48.857,2.352 | geboren | Parijs | Paris
+Q144535 | 52.922,-1.477 | geboren | Derby | Derby
+Q34787 | 51.267,7.2 | geboren | Barmen | Barmen
+Q192245 | 42.624,-73.118 | geboren | Adams | Adams
+Q991 | 55.784,37.612 | geboren | Mariinsky ziekenhuis voor de armen | Mariinsky Hospital for the Poor
+Q501 | 48.851,2.333 | geboren | voormalig 11e arrondissement van Parijs | former 11th arrondissement of Paris
+Q43444 | 49.443,1.103 | geboren | Rouen | Rouen
+Q235069 | 43.132,-71.549 | geboren | Bow | Bow
+Q102870 | 38.42,-76.08 | geboren | Dorchester County | Dorchester County
+Q60024 | 52.401,13.059 | geboren | Potsdam | Potsdam
+Q76432 | 53.774,15.777 | geboren | Świdwin | Świdwin
+Q159430 | 51.456,-0.301 | geboren | Richmond | Richmond
+Q364187 | 41.763,-72.685 | geboren | Hartford | Hartford
+Q57106 | 54.031,11.677 | geboren | Neubukow | Neubukow
+Q191026 | 52.462,-1.871 | geboren | Sparkbrook | Sparkbrook
+Q34836 | 38.894,-84.234 | geboren | Point Pleasant | Point Pleasant
+Q37970 | 49.619,17.835 | geboren | Hynčice | Hynčice
+Q168401 | 48.812,6.72 | geboren | Dieuze | Dieuze
+Q81219 | 46.62,19.284 | geboren | Kiskőrös | Kiskőrös
+Q160627 | 51.704,-2.902 | geboren | Usk | Usk
+Q81752 | 48.208,14.289 | geboren | Ansfelden | Ansfelden
+Q60052 | 54.711,20.509 | geboren | Koningsbergen | Königsberg
+Q83309 | 48.205,16.352 | geboren | Sankt Ulrich | Sankt Ulrich
+Q156774 | -22.906,-43.226 | geboren | Paleis van São Cristóvão | Paço de São Cristóvão
+Q122701 | 54.597,-5.93 | geboren | Belfast | Belfast
+Q184366 | 51.511,-0.306 | geboren | Ealing | Ealing
+Q42299 | 53.039,11.061 | geboren | Breselenz | Breselenz
+Q155768 | 51.539,0.023 | geboren | Upton House, Newham | Upton House, Newham
+Q33977 | 47.217,-1.554 | geboren | Nantes | Nantes
+Q36661 | 59.208,9.553 | geboren | Stockmanngården | Stockmanngården
+Q181878 | 25.319,83.013 | geboren | Varanasi | Varanasi
+Q12091 | 46.2,6.15 | geboren | Genève | Geneva
+Q134741 | 18.35,-64.95 | geboren | Charlotte Amalie | Charlotte Amalie
+Q190568 | 51.41,-0.299 | geboren | Kingston upon Thames | Kingston upon Thames
+Q4441 | 42.367,-72.517 | geboren | Amherst | Amherst
+Q159378 | 30.044,31.236 | geboren | Caïro | Cairo
+Q150688 | 17.061,-96.725 | geboren | Oaxaca | Oaxaca City
+Q51056 | 48.185,16.312 | geboren | Schloss Schönbrunn | Schönbrunn Palace
+Q189454 | 48.468,35.04 | geboren | Dnipro | Dnipro
+Q43527 | 45.576,-100.467 | geboren | Grand River | Grand River
+Q9095 | 55.953,-3.189 | geboren | Edinburgh | Edinburgh
+Q76556 | 52.269,10.521 | geboren | Braunschweig | Brunswick
+Q40599 | 48.853,2.329 | geboren | voormalig 10e arrondissement van Parijs | former 10th arrondissement of Paris
+Q38082 | 53.34,-2.633 | geboren | Daresbury | Daresbury
+Q75814 | 49.454,8.491 | geboren | Neckarau | Neckarau
+Q75782 | 50.221,7.911 | geboren | Holzhausen an der Haide | Holzhausen an der Haide
+Q20882 | 47.323,5.042 | geboren | Dijon | Dijon
+Q7294 | 53.55,10 | geboren | Hamburg | Hamburg
+Q23810 | 59.33,18.071 | geboren | Jakob and Johannes parish | Jakob and Johannes parish
+Q203643 | 42.639,-71.315 | geboren | Lowell | Lowell
+Q46373 | 48.857,2.352 | geboren | Parijs | Paris
+Q48246 | 52.401,13.059 | geboren | Potsdam | Potsdam
+Q7245 | 39.492,-91.79 | geboren | Florida | Florida
+Q484265 | 56.071,-3.462 | geboren | Dunfermline | Dunfermline
+Q47842 | 39.904,116.408 | geboren | Peking | Beijing
+Q12967 | 50.847,4.352 | geboren | Brussel | Brussels
+Q183126 | 22.907,87.65 | geboren | Kamarpukur | Kamarpukur
+Q54168 | 41.763,-72.685 | geboren | Hartford | Hartford
+Q315659 | 14.167,38.9 | geboren | Adwa | Adwa
+Q131721 | 52.16,4.49 | geboren | Leiden | Leiden
+Q379580 | 55.998,-2.523 | geboren | Dunbar | Dunbar
+Q93996 | 49.134,16.653 | geboren | Brno-Chrlice | Brno-Chrlice
+Q35548 | 43.528,5.446 | geboren | Aix-en-Provence | Aix-en-Provence
+Q311145 | -22.911,-43.206 | geboren | Rio de Janeiro | Rio de Janeiro
+Q132682 | 56.281,31.282 | geboren | Karevo | Karevo
+Q320109 | 20.951,72.923 | geboren | Navsari | Navsari
+Q160278 | 42.356,-76.201 | geboren | Richford | Richford
+Q187520 | 42.375,-71.106 | geboren | Cambridge | Cambridge
+Q153243 | 41.308,-72.925 | geboren | New Haven | New Haven
+Q296 | 48.857,2.352 | geboren | Parijs | Paris
+Q30755 | 48.857,2.352 | geboren | Parijs | Paris
+Q504 | 48.868,2.344 | geboren | rue Saint-Joseph | rue Saint-Joseph
+Q132805 | 50.711,-2.44 | geboren | Dorchester | Dorchester
+Q7315 | 57.05,54 | geboren | Votkinsk | Votkinsk
+Q39931 | 45.834,1.262 | geboren | Limoges | Limoges
+Q7298 | 50.262,14.299 | geboren | Nelahozeves | Nelahozeves
+Q174971 | 34.008,132.007 | geboren | Tsukari | Tsukari
+Q171730 | 46.676,-0.849 | geboren | Mouilleron-en-Pareds | Mouilleron-en-Pareds
+Q767 | 48.857,2.352 | geboren | Parijs | Paris
+Q125249 | 40.712,-74.009 | geboren | Astor House | Astor House
+Q5752 | 55.751,37.617 | geboren | Moskou | Moscow
+Q134817 | 41.01,28.96 | geboren | Istanbul | Istanbul
+Q170509 | 40.728,-73.994 | geboren | Manhattan | Manhattan
+Q37193 | 51.804,10.333 | geboren | Clausthal | Clausthal
+Q4605 | 48.857,2.352 | geboren | Parijs | Paris
+Q156386 | 48.073,-0.77 | geboren | Laval | Laval
+Q172911 | 49.837,36.69 | geboren | Tsjoehoejiv | Chuhuiv
+Q93227 | 59.644,33.542 | geboren | Tichvin | Tikhvin
+Q9358 | 51.241,12.116 | geboren | Röcken | Röcken
+Q244748 | 9.567,39.9 | geboren | Ankober | Ankober
+Q298678 | 19.177,30.484 | geboren | Dongola | Dongola
+Q313691 | 49.886,-97.117 | geboren | Saint Boniface | Saint Boniface
+Q84296 | 48.208,16.372 | geboren | Wenen | Vienna
+Q40224 | 49.023,8.358 | geboren | Mühlburg | Mühlburg
+Q104919 | 43.116,1.611 | geboren | Pamiers | Pamiers
+Q35149 | 51.193,7.257 | geboren | Lennep | Lennep
+Q76420 | 59.95,30.317 | geboren | Sint-Petersburg | Saint Petersburg
+Q41502 | 51.75,22.133 | geboren | Wola Okrzejska | Wola Okrzejska
+Q262367 | 42.71,-74.339 | geboren | Central Bridge | Central Bridge
+Q173417 | 46.22,20.479 | geboren | Makó | Makó
+Q2667 | 52.406,16.929 | geboren | 6 Podgórna Street in Poznań | 6 Podgórna Street in Poznań
+Q8743 | 41.293,-82.601 | geboren | Milan | Milan
+Q34286 | 55.953,-3.189 | geboren | Edinburgh | Edinburgh
+Q37693 | 48.857,2.352 | geboren | Parijs | Paris
+Q11031 | 48.857,2.352 | geboren | Parijs | Paris
+Q60028 | 53.892,11.465 | geboren | Wismar | Wismar
+Q616068 | 51.495,-2.505 | geboren | Downend | Downend
+Q7724 | 59.329,18.069 | geboren | Stockholm | Stockholm
+Q42985 | 54.63,39.742 | geboren | Rjazan | Ryazan
+Q9327 | 49.858,1.101 | geboren | Tourville-sur-Arques | Tourville-sur-Arques
+Q1512 | 55.953,-3.189 | geboren | Edinburgh | Edinburgh
+Q75786 | 52.483,13.35 | geboren | Berlin-Schöneberg | Schöneberg
+Q184535 | 55.751,37.617 | geboren | Moskou | Moscow
+Q192615 | 43.233,0.074 | geboren | Tarbes | Tarbes
+Q71004 | 52.374,9.739 | geboren | Hannover | Hanover
+Q25328 | 41.155,1.109 | geboren | Reus | Reus
+Q174231 | 35.03,135.757 | geboren | Site of the Nakayama Residence | Site of the Nakayama Residence
+Q41269 | 48.857,2.352 | geboren | Parijs | Paris
+Q127234 | 52.629,18.17 | geboren | Strzelno | Strzelno
+Q102822 | 51.92,4.48 | geboren | Rotterdam | Rotterdam
+Q150526 | 42.444,-1.119 | geboren | Petilla de Aragón | Petilla de Aragón
+Q103285 | 23.137,-82.359 | geboren | Havana | Havana
+Q19825 | 51.872,0.172 | geboren | Bishop's Stortford | Bishop's Stortford
+Q158861 | 13.75,100.517 | geboren | Bangkok | Bangkok
+Q41688 | 51.983,5.917 | geboren | Arnhem | Arnhem
+Q493 | 49.772,4.72 | geboren | Charleville | Charleville
+Q30875 | 53.35,-6.26 | geboren | Dublin | Dublin
+Q189147 | 42.932,-75.377 | geboren | Waterville | Waterville
+Q81082 | 48.693,6.184 | geboren | Nancy | Nancy
+Q155626 | 43.771,11.254 | geboren | Florence | Florence
+Q243240 | 42.36,-71.058 | geboren | Boston | Boston
+Q19185 | 53.35,-6.26 | geboren | Dublin | Dublin
+Q34296 | 38.158,-79.076 | geboren | Staunton | Staunton
+Q319871 | 37.127,-79.699 | geboren | Hale's Ford | Hale's Ford
+Q312555 | 16.983,73.3 | geboren | Ratnagiri | Ratnagiri
+Q47285 | 53.504,-2.231 | geboren | Cheetham Hill | Cheetham Hill
+Q82925 | 49.809,28.575 | geboren | Terekhove | Terekhove
+Q179631 | 52.209,-2.273 | geboren | Lower Broadheath | Lower Broadheath
+Q13230 | 46.2,6.15 | geboren | Genève | Geneva
+Q12665 | 51.517,-0.173 | geboren | Paddington | Paddington
+Q41257 | 53.55,10 | geboren | Hamburg | Hamburg
+Q310794 | 51.507,-0.128 | geboren | Londen | London
+Q44519 | 59.733,13.2 | geboren | Östra Ämtervik church parish | Östra Ämtervik church parish
+Q7311 | 43.85,10.517 | geboren | Lucca | Lucca
+Q15948 | 48.174,6.452 | geboren | Épinal | Épinal
+Q76857 | 52.288,8.917 | geboren | Minden | Minden
+Q33866 | 40.728,-73.994 | geboren | Manhattan | Manhattan
+Q211519 | 53.456,-2.24 | geboren | Moss Side | Moss Side
+Q9021 | 54.323,10.139 | geboren | Kiel | Kiel
+Q12674 | 48.857,2.352 | geboren | Parijs | Paris
+Q34013 | 48.872,2.357 | geboren | voormalig 5e arrondissement van Parijs | former 5th arrondissement of Paris
+Q40826 | 61.875,9.096 | geboren | Vågå | Vågå
+Q35610 | 55.953,-3.189 | geboren | Edinburgh | Edinburgh
+Q58586 | 49.472,17.111 | geboren | Prostějov | Prostějov
+Q42156 | 48.857,2.352 | geboren | Parijs | Paris
+Q131805 | 44.476,-73.213 | geboren | Burlington | Burlington
+Q271878 | 52.959,-1.536 | geboren | Kedleston Hall | Kedleston Hall
+Q2677 | 52.517,13.397 | geboren | Kronprinzenpalais | Kronprinzenpalais
+Q37463 | 48.857,2.352 | geboren | Parijs | Paris
+Q80956 | 59.736,17.462 | geboren | Wik Castle | Wik Castle
+Q5685 | 47.233,38.9 | geboren | Taganrog | Taganrog
+Q7304 | 49.593,15.304 | geboren | Kaliště | Kaliště
+Q272383 | 39.788,-93.17 | geboren | Laclede | Laclede
+Q180989 | 42.375,-89.634 | geboren | Cedarville | Cedarville
+Q44003 | 47.5,19.1 | geboren | Pest | Pest
+Q190141 | 34.69,135.195 | geboren | Kobe | Kobe
+Q7241 | 22.567,88.37 | geboren | Calcutta | Kolkata
+Q152272 | 48.857,2.352 | geboren | Parijs | Paris
+Q72292 | 59.95,10.672 | geboren | Vestre Aker | Vestre Aker
+Q183372 | 51.344,1.404 | geboren | Ramsgate | Ramsgate
+Q1500 | 14.217,121.167 | geboren | Calamba | Calamba
+Q34661 | 48.198,16.281 | geboren | Baumgarten | Baumgarten
+Q276032 | 40.713,-74.006 | geboren | New York | New York City
+Q4700 | 48.896,2.091 | geboren | Saint-Germain-en-Laye | Saint-Germain-en-Laye
+Q133747 | 54.823,-3.159 | geboren | Wigton | Wigton
+Q41585 | 54.717,20.5 | geboren | Kaliningrad | Kaliningrad
+Q41406 | 60.793,11.308 | geboren | Ådalsbruk | Ådalsbruk
+Q101516 | 56.158,39.162 | geboren | Funikova Gora | Funikova Gora
+Q216980 | 31.198,29.892 | geboren | Alexandrië | Alexandria
+Q294931 | 37.775,-122.419 | geboren | San Francisco | San Francisco
+Q49484 | 55.751,37.617 | geboren | Moskou | Moscow
+Q47478 | 22.586,88.367 | geboren | Swami Vivekananda's Ancestral House & Cultural Centre | Swami Vivekananda's Ancestral House & Cultural Centre
+Q134982 | 53.479,-2.245 | geboren | Manchester | Manchester
+Q243442 | 51.054,3.725 | geboren | Gent | Ghent
+Q82984 | 48.859,2.313 | geboren | 7e arrondissement van Parijs | 7th arrondissement of Paris
+Q82445 | 43.928,2.146 | geboren | Albi | Albi
+Q436699 | -33.282,149.101 | geboren | Orange | Orange
+Q230299 | 40.671,-79.442 | geboren | Burrell Township | Burrell Township
+Q13894 | 48.138,11.575 | geboren | München | Munich
+Q9387 | 50.978,11.029 | geboren | Erfurt | Erfurt
+Q296898 | 36.994,-94.314 | geboren | Diamond | Diamond
+Q40213 | 53.325,-6.207 | geboren | Sandymount | Sandymount
+Q34743 | 19.076,72.877 | geboren | Mumbai | Mumbai
+Q45682 | 60.994,24.467 | geboren | Hämeenlinna | Hämeenlinna
+Q58579 | 52.367,17.1 | geboren | Kruszewnia | Kruszewnia
+Q61064 | 55.751,37.617 | geboren | Moskou | Moscow
+Q42511 | 51.406,0.018 | geboren | Bromley | Bromley
+Q8573 | 22.445,113.537 | geboren | Cuiheng | Cuiheng
+Q5604 | 43.338,-90.385 | geboren | Richland Center | Richland Center
+Q180903 | 35.704,139.722 | geboren | Kikuichō | Kikuichō
+Q1403 | 37.312,13.575 | geboren | Agrigento | Agrigento
+Q13003 | 44.801,10.328 | geboren | Parma | Parma
+Q885 | 54.972,25.975 | geboren | Zalavas | Zalavas
+Q152306 | 60.571,21.831 | geboren | Louhisaari Manor | Louhisaari Manor
+Q12706 | 56.327,44.008 | geboren | Nizjni Novgorod | Nizhny Novgorod
+Q191499 | 33.437,-94.067 | geboren | Texarkana | Texarkana
+Q102527 | 50.371,-4.142 | geboren | Plymouth | Plymouth
+Q40787 | 59.717,30.417 | geboren | Poesjkin | Pushkin
+Q158060 | 42.196,-73.362 | geboren | Great Barrington | Great Barrington
+Q130975 | 41.808,-89.962 | geboren | Morrison | Morrison
+Q57075 | 51.11,17.032 | geboren | Wrocław | Wrocław
+Q5589 | 50.105,3.541 | geboren | Le Cateau-Cambrésis | Le Cateau-Cambrésis
+Q207960 | 43.077,-86.197 | geboren | Spring Lake | Spring Lake
+Q43989 | 57.245,66.794 | geboren | Pokrovskoye, Tyumen Oblast | Pokrovskoye
+Q79969 | 54.9,23.933 | geboren | Kaunas | Kaunas
+Q46602 | 51.672,39.211 | geboren | Voronezj | Voronezh
+Q512431 | 20,73.783 | geboren | Nashik | Nashik
+Q131117 | 43.6,13.326 | geboren | Chiaravalle | Chiaravalle
+Q1394 | 54.317,48.367 | geboren | Oeljanovsk | Ulyanovsk
+Q7199 | 48.85,2.267 | geboren | Auteuil | Auteuil
+Q7231 | 50.721,23.259 | geboren | Zamość | Zamość
+Q9123 | -41.388,173.079 | geboren | Spring Grove | Spring Grove
+Q151803 | 52.155,5.388 | geboren | Amersfoort | Amersfoort
+Q207947 | 51.667,-1.85 | geboren | Down Ampney | Down Ampney
+Q926 | 59.228,11.043 | geboren | Borge | Borge Municipality
+Q33760 | 51.745,-2.726 | geboren | Trellech | Trellech
+Q295393 | 48.174,6.452 | geboren | Épinal | Épinal
+Q192207 | 22.554,88.351 | geboren | Sri Aurobindo Bhawan | Sri Aurobindo Bhawan
+Q131861 | 34.073,-118.399 | overleden | Beverly Hills | Beverly Hills
+Q170726 | 40.836,14.249 | geboren | Napels | Naples
+Q354863 | 41.253,-95.862 | geboren | Council Bluffs | Council Bluffs
+Q131545 | 47.498,19.041 | geboren | Boedapest | Budapest
+Q168728 | 37.775,-122.419 | geboren | San Francisco | San Francisco
+Q154770 | 48.21,16.412 | geboren | Leopoldstadt | Leopoldstadt
+Q957543 | 52.943,-6.887 | geboren | Kilkea Castle | Kilkea Castle
+Q309765 | 42.393,-72.731 | geboren | Williamsburg | Williamsburg
+Q315888 | 41.645,25.375 | geboren | Kardzjali | Kardzhali
+Q8016 | 51.841,-1.361 | geboren | Blenheim Palace | Blenheim Palace
+Q36488 | 44.494,11.343 | geboren | Bologna | Bologna
+Q37030 | 53.87,10.686 | geboren | Lübeck | Lübeck
+Q76483 | 50.087,14.421 | geboren | Praag | Prague
+Q1178 | 43.385,-1.668 | geboren | Ciboure | Ciboure
+Q51123 | 38.324,-85.483 | geboren | Crestwood | Crestwood
+Q41532 | 47.588,9.313 | geboren | Kesswil | Kesswil
+Q172684 | 52.292,-1.536 | geboren | Royal Leamington Spa | Leamington Spa
+Q171684 | 38.333,126.417 | geboren | Pyongsan County | Pyongsan County
+Q9455 | 22.7,72.87 | geboren | Nadiad | Nadiad
+Q208858 | 42.221,-70.94 | geboren | Weymouth | Weymouth
+Q153048 | 45.053,23.054 | geboren | Hobița | Hobița
+Q45765 | 37.775,-122.419 | geboren | San Francisco | San Francisco
+Q208537 | 41.22,1.535 | geboren | El Vendrell | El Vendrell
+Q160554 | 24.86,67.01 | geboren | Karachi | Karachi
+Q151509 | 24.638,46.715 | geboren | Riyad | Riyadh
+Q2492 | 50.942,6.958 | geboren | Keulen | Cologne
+Q483512 | 37.775,-122.419 | geboren | San Francisco | San Francisco
+Q484141 | 32.5,74.533 | geboren | Sialkot | Sialkot
+Q25973 | 48.714,8.738 | geboren | Calw | Calw
+Q184337 | 51.136,-0.478 | geboren | Cranleigh | Cranleigh
+Q130777 | 50.45,30.524 | geboren | Kiev | Kyiv
+Q217477 | 34.844,-82.386 | geboren | Greenville | Greenville
+Q192278 | 24.777,-104.459 | geboren | San Juan del Río | San Juan del Río del Centauro del Norte
+Q56189 | 48.208,16.372 | geboren | Wenen | Vienna
+Q44007 | 47.016,7.45 | geboren | Münchenbuchsee | Münchenbuchsee
+Q288441 | 9.53,78.2 | geboren | Tiruchuli Assembly constituency | Tiruchuli Assembly constituency
+Q33391 | 47.893,32.29 | geboren | Bereslavka | Bereslavka
+Q41718 | 18.779,-98.981 | geboren | Anenecuilco | Anenecuilco
+Q285514 | 42.148,-77.057 | geboren | Corning | Corning
+Q57065 | 50.111,8.682 | geboren | Frankfurt am Main | Frankfurt
+Q174152 | 25.319,83.013 | geboren | Varanasi | Varanasi
+Q127417 | 34.744,-92.288 | geboren | Little Rock | Little Rock
+Q151414 | 39.9,-79.724 | geboren | Uniontown | Uniontown
+Q38203 | 34.739,-87.707 | geboren | Ivy Green | Ivy Green
+Q76323 | 52.517,13.383 | geboren | Berlijn | Berlin
+Q23114 | 30,120.583 | geboren | Shaoxing | Shaoxing
+Q83326 | 46.072,20.629 | geboren | Sânnicolau Mare | Sânnicolau Mare
+Q72267 | 42.526,-72.789 | geboren | Ashfield | Ashfield
+Q23873 | 45.707,9.499 | geboren | Sotto il Monte Giovanni XXIII | Sotto il Monte Giovanni XXIII
+Q5152 | 40.64,22.936 | geboren | Thessaloniki | Thessaloniki
+Q153899 | 41.01,28.96 | geboren | Istanbul | Istanbul
+Q184286 | 40.651,-73.95 | geboren | Brooklyn | Brooklyn
+Q37064 | 55.647,-4.254 | geboren | Lochfield | Lochfield
+Q151874 | 59.95,30.317 | geboren | Sint-Petersburg | Saint Petersburg
+Q203401 | 41.093,-73.922 | geboren | Nyack | Nyack
+Q40909 | 51.507,-0.128 | geboren | Londen | London
+Q6882 | 53.312,-6.274 | geboren | Rathgar | Rathgar
+Q7314 | 59.917,29.767 | geboren | Lomonosov | Lomonosov
+Q72579 | 52.23,21.011 | geboren | Warschau | Warsaw
+Q156844 | -28.661,-56.004 | geboren | São Borja | São Borja
+Q8007 | 41.767,-73.936 | geboren | Home of Franklin D. Roosevelt National Historic Site | Home of Franklin D. Roosevelt National Historic Site
+Q123037 | 35.689,51.39 | geboren | Teheran | Tehran
+Q152030 | 44.867,24.883 | geboren | Pitești | Pitești
+Q173347 | 40.728,-73.994 | geboren | Manhattan | Manhattan
+Q58978 | 51.11,17.032 | geboren | Wrocław | Wrocław
+Q182546 | 42.271,-71.799 | geboren | Worcester | Worcester
+Q7099 | 49.593,11.005 | geboren | Erlangen | Erlangen
+Q61071 | 52.517,13.383 | geboren | Berlijn | Berlin
+Q45661 | 47.259,-0.078 | geboren | Saumur | Saumur
+Q47737 | 34.251,36.012 | geboren | Bsharri | Bsharri
+Q905 | 50.087,14.421 | geboren | Praag | Prague
+Q9317 | 52.208,0.122 | geboren | Cambridge | Cambridge
+Q23559 | 44.104,11.985 | geboren | Predappio | Predappio
+Q129006 | 51.465,-0.221 | geboren | Putney | Putney
+Q319682 | 50.784,30.308 | geboren | Dymer | Dymer
+Q184992 | 50.061,19.937 | geboren | Krakau | Kraków
+Q11613 | 37.495,-94.271 | geboren | Harry S Truman Birthplace State Historic Site | Harry S Truman Birthplace State Historic Site
+Q83396 | 40.728,-73.994 | geboren | Manhattan | Manhattan
+Q160847 | 35.684,139.737 | geboren | Kōjimachi-ku | Kōjimachi-ku
+Q663001 | 7.241,80.132 | geboren | Mirigama | Mirigama
+Q152325 | 37.446,138.851 | geboren | Nagaoka | Nagaoka
+Q103835 | 50.867,5.683 | geboren | Maastricht | Maastricht
+Q163366 | 43.515,-114.306 | geboren | Hailey | Hailey
+Q182804 | 55.883,12.543 | geboren | Rungstedlund | Rungstedlund
+Q7085 | 55.676,12.569 | geboren | Kopenhagen | Copenhagen
+Q71029 | 53.755,9.654 | geboren | Elmshorn | Elmshorn
+Q171128 | 21.018,-101.257 | geboren | Guanajuato | Guanajuato
+Q41508 | 50.776,6.084 | geboren | Aken | Aachen
+Q107473 | 47.558,7.588 | geboren | Bazel | Basel
+Q37610 | 52.623,20.375 | geboren | Płońsk | Płońsk
+Q93284 | 55.026,30.795 | geboren | Liozna | Liozna
+Q46408 | 43.187,-89.211 | geboren | Sun Prairie | Sun Prairie
+Q5912 | 49.503,1.301 | geboren | Blainville-Crevon | Blainville-Crevon
+Q4724 | 47.1,6.83 | geboren | La Chaux-de-Fonds | La Chaux-de-Fonds
+Q140619 | 48.878,2.337 | geboren | 9e arrondissement van Parijs | 9th arrondissement of Paris
+Q183182 | 51.75,19.467 | geboren | Łódź | Łódź
+Q16574 | 29.69,121.283 | geboren | Xikou | Xikou
+Q152025 | 51.481,-0.12 | geboren | Kennington | Kennington
+Q272504 | 18.435,-77.202 | geboren | Saint Ann's Bay | Saint Ann's Bay
+Q9130 | 48.208,16.372 | geboren | Wenen | Vienna
+Q83163 | 11.341,77.717 | geboren | Erode | Erode
+Q180377 | 41.882,-87.628 | geboren | Chicago | Chicago
+Q37767 | 38.626,-90.199 | geboren | Saint Louis | St. Louis
+Q173481 | 38.708,-9.139 | geboren | Lissabon | Lisbon
+Q128746 | 54.409,29.694 | geboren | Talačyn | Talachyn
+Q55412 | 52.017,8.533 | geboren | Bielefeld | Bielefeld
+Q170596 | 52.939,-4.145 | geboren | Tremadog | Tremadog
+Q60429 | 10.827,78.693 | geboren | Tiruchirappalli | Tiruchirappalli
+Q133544 | 56.007,-4.732 | geboren | Helensburgh | Helensburgh
+Q221482 | 35.486,-96.688 | geboren | Prague | Prague
+Q194363 | 50.45,30.524 | geboren | Kiev | Kyiv
+Q80440 | 46.484,30.733 | geboren | Odessa | Odesa
+Q316568 | 40.713,-74.006 | geboren | New York | New York City
+Q51127 | 55.676,12.569 | geboren | Kopenhagen | Copenhagen
+Q83158 | 48.946,2.145 | geboren | Maisons-Laffitte | Maisons-Laffitte
+Q9391 | 48.238,16.286 | geboren | Neuwaldegg | Neuwaldegg
+Q48301 | 47.993,9.113 | geboren | Meßkirch | Meßkirch
+Q1047 | 25.45,81.85 | geboren | Prayagraj | Prayagraj
+Q36965 | 43.745,18.019 | geboren | Bradina | Bradina
+Q151394 | 40.388,-8.121 | geboren | Vimieiro | Vimieiro
+Q43027 | 37.339,-92.907 | geboren | Marshfield | Marshfield
+Q46139 | 39.953,-75.164 | geboren | Philadelphia | Philadelphia
+Q169566 | 41.824,-71.413 | geboren | Providence | Providence
+Q41223 | 55.751,37.617 | geboren | Moskou | Moscow
+Q35064 | 50.475,-3.542 | geboren | Ashfield | Ashfield
+Q19504 | 48.208,16.372 | geboren | Wenen | Vienna
+Q77106 | 52.658,17.95 | geboren | Mogilno | Mogilno
+Q184945 | -13.033,33.485 | geboren | Kasungu | Kasungu
+Q9916 | 33.749,-96.534 | geboren | Eisenhower Birthplace State Historic Site | Eisenhower Birthplace State Historic Site
+Q36014 | 18.676,105.563 | geboren | Kim Liên | Kim Liên
+Q2042 | 50.632,3.058 | geboren | Rijsel | Lille
+Q173196 | 51.624,-8.893 | geboren | Clonakilty | Clonakilty
+Q216723 | 51.59,-0.175 | geboren | East Finchley | East Finchley
+Q154842 | 50.833,6.9 | geboren | Brühl | Brühl
+Q835 | 50.45,30.524 | geboren | Kiev | Kyiv
+Q49481 | 48.049,37.191 | geboren | Sontsivka | Sontsivka
+Q83003 | 39.767,8.817 | geboren | Ales | Ales
+Q152474 | 18.417,-70.133 | geboren | San Cristóbal | San Cristóbal
+Q14060 | 48.676,10.154 | geboren | Heidenheim an der Brenz | Heidenheim an der Brenz
+Q231690 | 28.684,77.222 | overleden | Dr. Ambedkar National Memorial | Dr. Ambedkar National Memorial
+Q80884 | 53.298,-2.093 | geboren | Bollington | Bollington
+Q104109 | 43.67,-79.387 | geboren | Toronto | Toronto
+Q186326 | 35.684,139.774 | geboren | Tokio | Tokyo
+Q892 | -29.1,26.217 | geboren | Bloemfontein | Bloemfontein
+Q72614 | 42.984,-81.25 | geboren | London | London
+Q41178 | 9.488,42.231 | geboren | Ejersa Goro | Ejersa Goro
+Q9161 | 46.076,15.679 | geboren | Kumrovec | Kumrovec
+Q29179 | 43.484,-8.233 | geboren | Ferrol | Ferrol
+Q83331 | 49.925,1.075 | geboren | Dieppe | Dieppe
+Q180217 | 50.061,19.937 | geboren | Krakau | Kraków
+Q104183 | 39.927,-83.804 | geboren | Springfield | Springfield
+Q202878 | 40.651,-73.95 | geboren | Brooklyn | Brooklyn
+Q152384 | 41.383,2.177 | geboren | Barcelona | Barcelona
+Q435509 | 48.867,2.34 | geboren | 2e arrondissement van Parijs | 2nd arrondissement of Paris
+Q132964 | 42.068,42.825 | geboren | Baghdati | Baghdati
+Q312549 | 26.761,83.367 | geboren | Gorakhpur | Gorakhpur
+Q173563 | -1.05,36.92 | geboren | Gatundu | Gatundu
+Q17132 | 31.233,121.469 | geboren | Shanghai | Shanghai
+Q47906 | 47.856,12.129 | geboren | Rosenheim | Rosenheim
+Q179777 | 41.464,-86.484 | geboren | Walkerton | Walkerton
+Q487604 | 40.45,-80.02 | geboren | Allegheny | Allegheny
+Q271884 | 40.713,-74.006 | geboren | New York | New York City
+Q50713 | 48.887,2.341 | geboren | Montmartre | Montmartre
+Q51114 | 43.564,-70.2 | geboren | Cape Elizabeth | Cape Elizabeth
+Q35314 | 51.9,34.5 | geboren | Kalinovka | Kalinovka
+Q45789 | 22.567,88.37 | geboren | Calcutta | Kolkata
+Q12998 | 50.417,4.444 | geboren |  | 
+Q186561 | 40.745,-74.032 | geboren | Hoboken | Hoboken
+Q188692 | 40.633,16.933 | geboren | Castellaneta | Castellaneta
+Q102289 | 42.25,-71.067 | geboren | Milton | Milton
+Q103949 | 37.923,-95.535 | geboren | Piqua | Piqua
+Q78485 | 48.208,16.372 | geboren | Wenen | Vienna
+Q93330 | -35.186,-59.096 | geboren | Lobos | Lobos
+Q213812 | 39.286,-76.615 | geboren | Baltimore | Baltimore
+Q93354 | 44.944,-93.094 | geboren | Saint Paul | Saint Paul
+Q16409 | 46.485,26.496 | geboren | Moinești | Moinești
+Q51581 | 41.582,-85.837 | geboren | Goshen | Goshen
+Q123190 | 46.99,6.931 | geboren | Neuchâtel | Neuchâtel
+Q180819 | 54.509,30.426 | geboren | Orsja | Vorsha
+Q234898 | 22.567,88.37 | geboren | Calcutta | Kolkata
+Q124617 | 55.002,36.731 | geboren | Striełkowka | Strelkovka
+Q38392 | 34.492,-89.009 | geboren | New Albany | New Albany
+Q51492 | 37.705,13.26 | geboren | Bisacquino | Bisacquino
+Q3355 | 39.562,-95.128 | geboren | Atchison | Atchison
+Q310741 | 39.792,-87.37 | geboren | Montezuma | Montezuma
+Q41749 | 51.167,6.45 | geboren | Rheydt | Rheydt
+Q2153 | 20.45,85.867 | geboren | Cuttack | Cuttack
+Q101942 | 60.452,22.267 | geboren | Turku | Turku
+Q7836 | 50.712,3.83 | geboren | Lessen | Lessines
+Q1470 | 53.2,5.783 | geboren | Leeuwarden | Leeuwarden
+Q151097 | 53.716,-1.356 | geboren | Castleford | Castleford
+Q82840 | 62.806,23.507 | geboren | Kuortane | Kuortane
+Q41408 | 37.219,-3.783 | geboren | Fuente Vaqueros | Fuente Vaqueros
+Q38757 | 48.369,10.898 | geboren | Augsburg | Augsburg
+Q9204 | 54.597,-5.93 | geboren | Belfast | Belfast
+Q123829 | 40.651,-73.95 | geboren | Brooklyn | Brooklyn
+Q1110560 | 30.91,31.471 | geboren | Tamayy Elzahayra | Tamayy Elzahayra
+Q8003 | 56.947,24.107 | geboren | Riga | Riga
+Q17410 | 33.505,119.14 | geboren | Huai'an | Huai'an District
+Q181282 | 44.646,10.926 | geboren | Modena | Modena
+Q16390 | 40.713,-74.006 | geboren | New York | New York City
+Q100937 | 41.259,-95.938 | geboren | Omaha | Omaha
+Q23434 | 41.888,-87.789 | geboren | Oak Park | Oak Park
+Q909 | -34.6,-58.382 | geboren | Buenos Aires | Buenos Aires
+Q315167 | 39.904,116.408 | geboren | Peking | Beijing
+Q43736 | 34.706,135.51 | geboren | Kita-ku | Kita-ku
+Q36591 | 59.95,30.317 | geboren | Sint-Petersburg | Saint Petersburg
+Q4030 | 38.895,-77.037 | geboren | Washington D.C. | Washington, D.C.
+Q7374 | 51.569,0.01 | geboren | Leytonstone | Leytonstone
+Q438472 | 40.651,-73.95 | geboren | Brooklyn | Brooklyn
+Q1325 | 48.208,16.372 | geboren | Wenen | Vienna
+Q80048 | 40.651,-73.95 | geboren | Brooklyn | Brooklyn
+Q192185 | 40.651,-73.95 | geboren | Brooklyn | Brooklyn
+Q51545 | 40.939,-0.232 | geboren | Calanda | Calanda
+Q43067 | 48.138,11.575 | geboren | München | Munich
+Q65989 | 48.208,16.372 | geboren | Wenen | Vienna
+Q57191 | 52.15,9.95 | geboren | Hildesheim | Hildesheim
+Q4612 | 52.484,13.362 | geboren | Rote Insel | Rote Insel
+Q71243 | 40.271,-80.996 | geboren | Cadiz | Cadiz
+Q157194 | 46.348,9.604 | geboren | Borgonovo | Borgonovo
+Q210134 | 58.253,22.486 | geboren | Kuressaare | Kuressaare
+Q1779 | 29.976,-90.078 | geboren | New Orleans | New Orleans
+Q8704 | 41.882,-87.628 | geboren | Chicago | Chicago
+Q55391 | 45.84,2.819 | geboren | Bromont-Lamothe | Bromont-Lamothe
+Q53004 | 41.717,13.617 | geboren | Sora | Sora
+Q180099 | 39.953,-75.164 | geboren | Philadelphia | Philadelphia
+Q179871 | 33.955,132.041 | geboren | Tabuse | Tabuse
+Q34479 | 35.677,139.729 | geboren | Akasaka Estate | Akasaka Estate
+Q76127 | -7.246,112.738 | geboren | Surabaya | Surabaya
+Q169577 | 43.302,-96.591 | geboren | Canton | Canton
+Q8753 | 41.893,12.483 | geboren | Rome | Rome
+Q40904 | 49.794,9.929 | geboren | Würzburg | Würzburg
+Q48983 | 45.515,-122.679 | geboren | Portland | Portland
+Q207534 | 52.23,21.011 | geboren | Warschau | Warsaw
+Q60809 | 37.775,-122.419 | geboren | San Francisco | San Francisco
+Q188093 | 37.084,-94.513 | geboren | Joplin | Joplin
+Q39212 | 36.678,-121.656 | geboren | Salinas | Salinas
+Q55415 | 52.517,13.383 | geboren | Berlijn | Berlin
+Q51495 | 47.749,7.339 | geboren | Mulhouse | Mulhouse
+Q1618 | 42.332,-83.047 | geboren | Detroit | Detroit
+Q81244 | 48.208,16.372 | geboren | Wenen | Vienna
+Q185105 | 48.467,5.433 | geboren | Luméville-en-Ornois | Luméville-en-Ornois
+Q203913 | 38.863,-104.792 | geboren | Colorado Springs | Colorado Springs
+Q191004 | 41.888,-87.789 | geboren | Oak Park | Oak Park
+Q58074 | 50.111,8.682 | geboren | Frankfurt am Main | Frankfurt
+Q38823 | 33.639,50.08 | geboren | Khomeyn | Khomein
+Q47480 | 51.454,-2.598 | geboren | Bristol | Bristol
+Q199654 | 41.763,-72.685 | geboren | Hartford | Hartford
+Q160149 | 55.871,26.516 | geboren | Daugavpils | Daugavpils
+Q3335 | 26.65,84.917 | geboren | Motihari | Motihari
+Q192506 | 50.45,30.524 | geboren | Kiev | Kyiv
+Q72984 | 47.252,-122.448 | geboren | Tacoma | Tacoma
+Q55402 | 35.689,139.692 | geboren | Fukagawa-ku | Fukagawa-ku
+Q152388 | 50.111,8.682 | geboren | Frankfurt am Main | Frankfurt
+Q296317 | 6.117,100.367 | geboren | Alor Setar | Alor Setar
+Q78496 | 48.208,16.372 | geboren | Wenen | Vienna
+Q153224 | 52.723,41.454 | geboren | Tambov | Tambov
+Q17455 | 47.498,19.041 | geboren | Boedapest | Budapest
+Q204685 | 51.491,-0.177 | geboren | South Kensington | South Kensington
+Q83410 | 51.454,-2.598 | geboren | Bristol | Bristol
+Q310184 | 59.95,30.317 | geboren | Sint-Petersburg | Saint Petersburg
+Q5577 | 42.267,2.95 | geboren | Figueres | Figueres
+Q298685 | 42.112,-72.547 | geboren | Springfield | Springfield
+Q34189 | -36.15,-71.833 | geboren | Parral | Parral
+Q216466 | 46.533,6.633 | geboren | Lausanne | Lausanne
+Q213195 | 41.945,-75.604 | geboren | Susquehanna Depot | Susquehanna Depot
+Q181782 | 9.8,6.15 | geboren | Zungeru | Zungeru
+Q16977 | 30.537,106.637 | geboren | Xiexing Town | Xiexing Town
+Q132537 | 40.728,-73.994 | geboren | Manhattan | Manhattan
+Q151284 | 45.728,21.181 | geboren | Freidorf | Freidorf
+Q5443 | 59.317,18.078 | geboren | Katarina church parish | Katarina church parish
+Q42398 | 49.436,41.766 | geboren | Kruzhilin | Kruzhilin
+Q189081 | 29.763,-95.383 | geboren | Houston | Houston
+Q9364 | 48.857,2.352 | geboren | Parijs | Paris
+Q214407 | 6.816,-5.274 | overleden | Yamoussoukro | Yamoussoukro
+Q1267 | 57.783,14.167 | geboren | Jönköping | Jönköping
+Q381138 | 25.45,81.85 | geboren | Prayagraj | Prayagraj
+Q151972 | 38.626,-90.199 | geboren | Saint Louis | St. Louis
+Q37327 | 53.267,-6.174 | geboren | Foxrock | Foxrock
+Q80135 | 59.95,30.317 | geboren | Sint-Petersburg | Saint Petersburg
+Q51547 | 49.74,19.589 | geboren | Sucha Beskidzka | Sucha Beskidzka
+Q60025 | 52.367,9.715 | geboren | Lindener Marktplatz 2, Hannover | Lindener Marktplatz 2, Hannover
+Q154545 | 14.153,-16.832 | geboren | Joal-Fadiouth | Joal-Fadiouth
+Q185152 | 39.91,116.36 | geboren | Xicheng-district | Xicheng District
+Q765165 | 48.517,34.613 | geboren | Kamjanske | Kamyanske
+Q211379 | 27.117,31.233 | geboren | Musha | Musha
+Q155794 | 48.573,7.752 | geboren | Straatsburg | Strasbourg
+Q360098 | 38.276,-112.639 | geboren | Beaver | Beaver
+Q170842 | 50.254,28.658 | geboren | Zjytomyr | Zhytomyr
+Q41390 | 49.195,16.608 | geboren | Brno | Brno
+Q11641 | 40.713,-74.006 | geboren | New York | New York City
+Q55245 | 51.233,-0.331 | geboren | Dorking | Dorking
+Q56016 | 41.763,-72.685 | geboren | Hartford | Hartford
+Q40531 | 41.336,-94.014 | geboren | Winterset | Winterset
+Q5588 | 19.354,-99.136 | geboren | Coyoacán | Coyoacán
+Q52985 | 50.836,4.386 | geboren | Etterbeek | Etterbeek
+Q134165 | -22.911,-43.206 | geboren | Rio de Janeiro | Rio de Janeiro
+Q123078 | 38.259,-94.335 | geboren | Butler | Butler
+Q55767 | 57.666,15.858 | geboren | Vimmerby Parish | Vimmerby Parish
+Q187697 | 18.547,-72.34 | geboren | Port-au-Prince | Port-au-Prince
+Q100948 | 40.546,-79.783 | geboren | Rachel Carson Homestead | Rachel Carson Homestead
+Q71206 | 42.639,-71.315 | geboren | Lowell | Lowell
+Q102462 | 40.621,-79.155 | geboren | Indiana | Indiana
+Q156567 | 48.855,2.739 | geboren | Chanteloup-en-Brie | Chanteloup-en-Brie
+Q353935 | 36.072,-79.79 | geboren | Greensboro | Greensboro
+Q154895 | 47.8,13.045 | geboren | Salzburg | Salzburg
+Q55260 | 51.374,-0.1 | geboren | Croydon | Croydon
+Q285493 | 40.735,-73.865 | geboren | Corona | Corona
+Q7197 | 48.851,2.332 | geboren | 6e arrondissement van Parijs | 6th arrondissement of Paris
+Q186042 | 42.709,-81.41 | geboren | Iona Station | Iona Station
+Q128126 | 50.847,4.352 | geboren | Brussel | Brussels
+Q23357 | 40.651,-73.95 | geboren | Brooklyn | Brooklyn
+Q440 | -33.438,-70.65 | geboren | Santiago | Santiago
+Q9640 | 30.241,-98.624 | geboren | LBJ Ranch | LBJ Ranch
+Q6733 | 47.498,19.041 | geboren | Boedapest | Budapest
+Q949 | 43.075,-89.384 | geboren | Madison | Madison
+Q313591 | -34.648,148.034 | geboren | Cootamundra | Cootamundra
+Q72717 | 41.012,28.976 | geboren | Constantinopel | Constantinople
+Q205162 | 56.947,24.107 | geboren | Riga | Riga
+Q8620 | 4.964,-2.322 | geboren | Nkroful | Nkroful
+Q44122 | 50.514,4.421 | geboren | Liberchies | Liberchies
+Q8006 | 35.602,139.737 | geboren | Ōi | Ōi
+Q30547 | 41.996,21.432 | geboren | Skopje | Skopje
+Q7487 | 30.044,31.236 | geboren | Caïro | Cairo
+Q83233 | 44.995,-0.446 | geboren | Saint-André-de-Cubzac | Saint-André-de-Cubzac
+Q163415 | 51.507,-0.128 | geboren | Londen | London
+Q60093 | 52.483,13.317 | geboren | Berlin-Wilmersdorf | Wilmersdorf
+Q95089 | 39.093,-94.414 | geboren | Independence | Independence
+Q209662 | 42.096,-79.239 | geboren | Jamestown | Jamestown
+Q7176 | 30.051,31.265 | geboren | Al-Jamāliyah | Al-Jamāliyah
+Q134262 | 33.502,-88.415 | geboren | Columbus | Columbus
+Q192133 | 31.865,-90.391 | geboren | Hazlehurst | Hazlehurst
+Q193871 | 53.533,-113.5 | geboren | Edmonton | Edmonton
+Q9960 | 41.631,-89.786 | geboren | Birthplace of Ronald Reagan | Birthplace of Ronald Reagan
+Q315522 | 18.85,95.383 | geboren | Paungdale | Paungdale
+Q179910 | 17.238,106.754 | geboren | Lộc Thủy | Lộc Thủy
+Q2069 | -37.846,-58.256 | geboren | Balcarce | Balcarce
+Q231983 | 29.885,-93.94 | geboren | Port Arthur | Port Arthur
+Q73089 | 40.442,-80 | geboren | Pittsburgh | Pittsburgh
+Q37571 | 44.523,-109.057 | geboren | Cody | Cody
+Q184440 | -14.786,-39.28 | geboren | Itabuna | Itabuna
+Q180727 | 34.054,-118.265 | geboren | Good Samaritan Hospital | Good Samaritan Hospital
+Q4061 | 35.431,-96.306 | geboren | Okemah | Okemah
+Q55433 | 44.839,11.617 | geboren | Ferrara | Ferrara
+Q47426 | 40.651,-73.95 | geboren | Brooklyn | Brooklyn
+Q152534 | -27.333,-55.867 | geboren | Encarnación | Encarnación
+Q41117 | 38.991,125.66 | geboren | Mangyŏngdae | Mangyŏngdae
+Q2607 | 49.345,7.18 | geboren | Neunkirchen | Neunkirchen
+Q450317 | 31.504,121.266 | geboren | Liuhe, Taicang | Liuhe, Taicang
+Q57384 | 53.15,17.267 | geboren | Wyrzysk | Wyrzysk
+Q204205 | 59.913,10.739 | geboren | Oslo | Oslo
+Q129429 | 27.038,88.263 | geboren | Darjeeling | Darjeeling
+Q151794 | 34.573,135.483 | geboren | Sakai | Sakai
+Q34670 | 36.683,7.75 | geboren | Dréan | Dréan
+Q150767 | 52.48,1.75 | geboren | Lowestoft | Lowestoft
+Q313931 | 40.442,-80 | geboren | Pittsburgh | Pittsburgh
+Q9588 | 33.889,-117.818 | geboren | Geboorteplaats van Richard Nixon | Birthplace of Richard Nixon
+Q2514 | 53.87,10.686 | geboren | Meierstraße | Meierstraße
+Q41921 | 32.432,-85.707 | geboren | Tuskegee | Tuskegee
+Q52651 | 34.445,-87.161 | geboren | Oakville | Oakville
+Q2737 | 48.897,2.252 | geboren | Courbevoie | Courbevoie
+Q46739 | 19.376,-99.188 | geboren | Mixcoac | Mixcoac
+Q191023 | 51.617,-3.95 | geboren | Swansea | Swansea
+Q80732 | 27.836,86.764 | geboren | Tengboche | Tengboche
+Q152265 | 34.533,69.166 | geboren | Kaboel | Kabul
+Q236017 | 36,119.417 | geboren | Zhucheng | Zhucheng
+Q154824 | 43.374,-92.115 | geboren | Cresco | Cresco
+Q200101 | 40.713,-74.006 | geboren | New York | New York City
+Q273206 | 32.899,-85.401 | geboren | La Fayette | LaFayette
+Q43247 | 59.336,18.081 | geboren | Hedvig Eleonora parish | Hedvig Eleonora parish
+Q83059 | 45.433,-73.681 | geboren | Lachine | Lachine
+Q80596 | 40.809,-73.948 | geboren |  | 
+Q124890 | 50.254,28.658 | geboren | Zjytomyr | Zhytomyr
+Q104358 | 39.953,-75.164 | geboren | Philadelphia | Philadelphia
+Q40912 | 40.745,-74.032 | geboren | Hoboken | Hoboken
+Q1631 | 48.857,2.352 | geboren | Parijs | Paris
+Q24829 | 42.582,-87.846 | geboren | Kenosha | Kenosha
+Q102454 | 41.581,-87.346 | geboren | Gary | Gary
+Q368 | -33.046,-71.62 | geboren | Valparaíso | Valparaíso
+Q194161 | 20.35,95.401 | geboren | Natmauk | Natmauk
+Q234335 | 41.409,-75.662 | geboren | Scranton | Scranton
+Q25161 | 51.493,-3.213 | geboren | Llandaff | Llandaff
+Q31073 | 39.769,-94.847 | geboren | St. Joseph | St. Joseph
+Q2038 | 45.681,-0.18 | geboren | Maison natale de François Mitterrand | Maison natale de François Mitterrand
+Q123280 | 52.25,-0.846 | geboren | Weston Favell | Weston Favell
+Q92760 | 45.373,-84.955 | geboren | Petoskey | Petoskey
+Q309850 | 40.651,-73.95 | geboren | Brooklyn | Brooklyn
+Q311607 | 40.713,-74.006 | geboren | New York | New York City
+Q46868 | 23.13,113.26 | geboren | Guangzhou | Guangzhou
+Q47087 | 51.204,-3.474 | geboren | Minehead | Minehead
+Q1768 | 37.071,-76.484 | geboren | Newport News | Newport News
+Q34933 | 31.198,29.892 | geboren | Alexandrië | Alexandria
+Q9696 | 42.346,-71.124 | geboren | John Fitzgerald Kennedy National Historic Site | John Fitzgerald Kennedy National Historic Site
+Q14356 | 36.21,128.354 | geboren | Gumi | Gumi
+Q1463 | 18.158,120.645 | geboren | Sarrat | Sarrat
+Q1149 | 25.45,81.85 | geboren | Prayagraj | Prayagraj
+Q232316 | 42.36,-71.058 | geboren | Boston | Boston
+Q34474 | 43.91,42.72 | geboren | Kislovodsk | Kislovodsk
+Q152505 | 42.707,-71.163 | geboren | Lawrence | Lawrence
+Q7546 | 59.85,17.639 | geboren | Uppsala | Uppsala
+Q148669 | 51.507,-0.128 | geboren | Londen | London
+Q497827 | 35.856,-97.934 | geboren | Kingfisher | Kingfisher
+Q213550 | 35.227,-80.843 | geboren | Charlotte | Charlotte
+Q39524 | 31.236,29.957 | geboren | Bakos | Bakos
+Q42013 | 30.637,30.914 | geboren | Mit Abu al-Kum | Mit Abu al-Kum
+Q80504 | 44.595,24.547 | geboren | Scornicești | Scornicești
+Q39246 | 40.601,-73.757 | geboren | Far Rockaway | Far Rockaway
+Q151564 | 51.785,-1.975 | geboren | Rendcomb | Rendcomb
+Q229046 | 52.179,5.222 | geboren | Lage Vuursche | Lage Vuursche
+Q33817 | -36.849,174.765 | geboren | Auckland | Auckland
+Q315916 | 40.651,-73.95 | geboren | Brooklyn | Brooklyn
+Q8619 | 45.518,-73.611 | geboren | Outremont | Outremont
+Q128245 | 35.689,51.39 | geboren | Teheran | Tehran
+Q221048 | 30.883,-84.217 | geboren | Cairo | Cairo
+Q37001 | 36.117,120.4 | geboren | Qingdao | Qingdao
+Q236129 | 35.46,139.596 | geboren | Hodogaya-ku | Hodogaya-ku
+Q34981 | 53.976,32.163 | geboren | Petrovitsji | Petrovichi
+Q40640 | 42.364,-87.845 | geboren | Waukegan | Waukegan
+Q103774 | 25.319,83.013 | geboren | Varanasi | Varanasi
+Q103767 | 39.107,-94.676 | geboren | Kansas City | Kansas City
+Q7371 | 44.059,12.568 | geboren | Rimini | Rimini
+Q989 | 49.883,19.494 | geboren | Holy Father John Paul II Family Home in Wadowice | Holy Father John Paul II Family Home in Wadowice
+Q191375 | 22.9,89.883 | geboren | Tungipara | Tungipara Upazila
+Q7474 | 51.51,-0.204 | geboren | Notting Hill | Notting Hill
+Q172505 | -38,-57.55 | geboren | Mar del Plata | Mar del Plata
+Q8873 | 22.567,88.37 | geboren | Calcutta | Kolkata
+Q172544 | 39.286,-76.615 | geboren | Baltimore | Baltimore
+Q44819 | -7.817,110.283 | geboren | Kemusuk | Kemusuk
+Q150543 | 48.75,18.333 | geboren | Uhrovec | Uhrovec
+Q234604 | 40.693,-89.59 | geboren | Peoria | Peoria
+Q997 | 55.751,37.617 | geboren | Moskou | Moscow
+Q316706 | 32.187,-82.569 | geboren | Ailey | Ailey
+Q11637 | 47.237,-93.53 | geboren | Grand Rapids | Grand Rapids
+Q160534 | 42.639,-71.315 | geboren | Lowell | Lowell
+Q49074 | 39.769,-86.158 | geboren | Indianapolis | Indianapolis
+Q181900 | 40.787,-73.975 | geboren | Upper West Side | Upper West Side
+Q37060 | 39.35,-8.533 | geboren | Azinhaga | Azinhaga
+Q468356 | 23.972,91.11 | geboren | Brahmanbaria | Brahmanbaria
+Q186525 | -1.767,33.967 | geboren | Butiama | Butiama
+Q181665 | -9.111,13.688 | geboren | Catete | Catete
+Q181369 | 31.864,117.281 | geboren | Hefei | Hefei
+Q157191 | 48.573,7.752 | geboren | Straatsburg | Strasbourg
+Q47619 | -26.255,28.443 | geboren | Springs | Springs
+Q154331 | 46.33,24.27 | geboren | Târnăveni | Târnăveni
+Q128297 | 40.713,-74.006 | geboren | New York | New York City
+Q206181 | 33.684,-86.875 | geboren | Mount Olive | Mount Olive
+Q314966 | 12.586,-16.271 | geboren | Ziguinchor | Ziguinchor
+Q131248 | 1.3,103.8 | geboren | Singapore | Singapore
+Q182031 | 38.577,-92.174 | geboren | Jefferson City | Jefferson City
+Q55469 | 41.617,13.55 | geboren | Fontana Liri | Fontana Liri
+Q34012 | 41.259,-95.938 | geboren | Omaha | Omaha
+Q180626 | 30.533,120.683 | geboren | Haining | Haining
+Q1785 | 48.851,2.332 | geboren | 6e arrondissement van Parijs | 6th arrondissement of Paris
+Q55407 | 34.014,71.567 | geboren | Pesjawar | Peshawar
+Q105480 | -10.533,32.05 | geboren | Chinsali | Chinsali
+Q10707 | -17.807,30.386 | geboren | Kutama | Kutama
+Q233289 | 26.212,78.177 | geboren | Gwalior | Gwalior
+Q101740 | 52.23,21.011 | geboren | Warschau | Warsaw
+Q134456 | 35.684,139.774 | geboren | Tokio | Tokyo
+Q156193 | 45.608,4.065 | geboren | Montbrison | Montbrison
+Q77060 | 52.434,13.259 | geboren | Berlin-Zehlendorf | Zehlendorf
+Q474045 | 23.137,-82.359 | geboren | Havana | Havana
+Q188969 | 33.472,-90.365 | geboren | Berclair | Berclair
+Q193670 | 14.6,-61.067 | geboren | Fort-de-France | Fort-de-France
+Q153753 | 53.591,-112.336 | geboren | Mundare | Mundare
+Q161672 | -3.4,24.42 | geboren | Katako-Kombe | Katakokombe
+Q48231 | 3.414,30.96 | geboren | Koboko | Koboko
+Q39464 | 12.7,104.9 | geboren | Prek Sbauv | Prek Sbauv
+Q181383 | 6.117,100.367 | geboren | Alor Setar | Alor Setar
+Q7416 | 52.916,-0.645 | geboren | 2, 4 And 6, North Parade | 2, 4 And 6, North Parade
+Q43303 | 41.259,-95.938 | geboren | Omaha | Omaha
+Q92614 | 45.515,-122.679 | geboren | Portland | Portland
+Q4616 | 34.052,-118.244 | geboren | Los Angeles | Los Angeles
+Q183337 | 51.467,-0.336 | geboren | Isleworth | Isleworth
+Q207269 | -33.865,151.251 | geboren | Point Piper | Point Piper
+Q93341 | 38.9,-90.16 | geboren | Alton | Alton
+Q7346 | 34.888,-79.706 | geboren | Hamlet | Hamlet
+Q5921 | 38.626,-90.199 | geboren | Saint Louis | St. Louis
+Q44272 | 46.581,0.335 | geboren | Poitiers | Poitiers
+Q310956 | 37.775,-122.419 | geboren | San Francisco | San Francisco
+Q11256 | 20.527,-75.895 | geboren | Birán | Birán
+Q16597 | 32.391,119.436 | geboren | Yangzhou | Yangzhou
+Q9682 | 51.51,-0.146 | geboren | 17 Bruton Street | 17 Bruton Street
+Q164546 | -34.6,-58.382 | geboren | Buenos Aires | Buenos Aires
+Q104049 | 25.774,-80.194 | geboren | Miami | Miami
+Q313256 | 41.882,-87.628 | geboren | Chicago | Chicago
+Q5878 | 10.591,-74.185 | geboren | Aracataca | Aracataca
+Q152043 | 40.367,49.835 | geboren | Bakoe | Baku
+Q200131 | -22.911,-43.206 | geboren | Rio de Janeiro | Rio de Janeiro
+Q855252 | 42.374,-71.134 | geboren | Mount Auburn Hospital | Mount Auburn Hospital
+Q106099 | 48.876,2.358 | geboren | 10e arrondissement van Parijs | 10th arrondissement of Paris
+Q1275768 | 40.315,-79.381 | geboren | Latrobe | Latrobe
+Q5603 | 40.442,-80 | geboren | Pittsburgh | Pittsburgh
+Q193300 | 34.781,135.47 | geboren | Toyonaka | Toyonaka
+Q19526 | 38.626,-90.199 | geboren | Saint Louis | St. Louis
+Q484292 | 42.53,71.15 | geboren | Sheker | Sheker
+Q18391 | 47.93,23.89 | geboren | Sighetu Marmației | Sighetu Marmației
+Q154556 | 50.885,6.72 | geboren | Mödrath castle | Mödrath castle
+Q1698 | 48.856,2.356 | geboren | 4e arrondissement van Parijs | 4th arrondissement of Paris
+Q229990 | 50.833,4.367 | geboren | Elsene | Elsene/Ixelles
+Q2001 | 40.847,-73.873 | geboren | The Bronx | The Bronx
+Q20151 | 23.465,116.674 | geboren | Chao’an | Chao'an District
+Q9049 | 40.053,-75.128 | geboren | East Oak Lane | East Oak Lane
+Q151929 | 42.021,42.033 | geboren | Mamati | Mamati
+Q5809 | -32.958,-60.639 | geboren | Rosario | Rosario
+Q83333 | 41.882,-87.628 | geboren | Chicago | Chicago
+Q77141 | 52.517,13.383 | geboren | Berlijn | Berlin
+Q358519 | 52.057,-106.511 | geboren | Floral | Floral
+Q42786 | 50.834,4.362 | geboren | Keienveldstraat | Rue Keyenveld – Keienveldstraat
+Q180374 | 43.67,-79.387 | geboren | Toronto | Toronto
+Q181659 | 37.87,-122.268 | geboren | Berkeley | Berkeley
+Q156347 | 22.719,75.855 | geboren | Indore | Indore
+Q76357 | 51.226,6.777 | geboren | Düsseldorf | Düsseldorf
+Q34211 | 30.044,31.236 | geboren | Caïro | Cairo
+Q172840 | 40.708,-74.012 | geboren | Lower Manhattan | Lower Manhattan
+Q4573 | 55.922,-3.137 | geboren | Simpson Memorial Maternity Hospital | Simpson Memorial Maternity Hospital
+Q43203 | 37.775,-122.419 | geboren | San Francisco | San Francisco
+Q155845 | 6.15,6.867 | geboren | Ogidi | Ogidi
+Q544387 | 31.582,-84.166 | geboren | Albany | Albany
+Q53001 | 48.859,2.313 | geboren | 7e arrondissement van Parijs | 7th arrondissement of Paris
+Q12908 | 47.498,19.041 | geboren | Boedapest | Budapest
+Q47213 | 41.259,-95.938 | geboren | Omaha | Omaha
+Q130631 | 36.768,3.031 | geboren | El-Biar | El Biar
+Q156268 | 43.362,-0.508 | geboren | Denguin | Denguin
+Q164535 | 2.14,21.51 | geboren | Lisala | Lisala
+Q2518 | 49.496,8.416 | geboren | Friesenheim | Friesenheim
+Q17141 | 40.636,-73.719 | geboren | Woodmere | Woodmere
+Q8556 | 51.92,4.48 | geboren | Rotterdam | Rotterdam
+Q72334 | 41.448,-82.169 | geboren | Lorain | Lorain
+Q53944 | -37.814,144.963 | geboren | Melbourne | Melbourne
+Q43033 | -26.075,27.753 | geboren | Munsieville | Munsieville
+Q34453 | 56.717,63.783 | geboren | Boetka | Butka
+Q30487 | 45.917,41.307 | geboren | Privolnoe | Privolnoye
+Q103876 | 53.797,-1.544 | geboren | Leeds | Leeds
+Q34851 | 51.583,-0.185 | geboren | Hampstead Garden Suburb | Hampstead Garden Suburb
+Q164351 | 51.049,13.738 | geboren | Dresden | Dresden
+Q44593 | 10.514,-61.407 | geboren | Chaguanas | Chaguanas
+Q133054 | 42.307,-71.113 | geboren | Jamaica Plain | Jamaica Plain
+Q12807 | 44.913,8.62 | geboren | Alessandria | Alessandria
+Q131285 | 40.766,-73.833 | geboren | Flushing | Flushing
+Q216924 | 43.67,-79.387 | geboren | Toronto | Toronto
+Q146256 | -26.204,28.042 | geboren | Johannesburg | Johannesburg
+Q42775 | 33.861,-92.294 | geboren | Kingsland | Kingsland
+Q82222 | 32.841,-83.632 | geboren | Macon | Macon
+Q853 | 57.409,43.153 | geboren | Zavrajié | Zavrazhye
+Q53002 | 48.882,2.308 | geboren | 17e arrondissement van Parijs | 17th arrondissement of Paris
+Q41914 | 33.03,72.39 | geboren | Gah | Gah
+Q36881 | 28.614,77.209 | geboren | New Delhi | New Delhi
+Q5950 | 33.244,-81.363 | geboren | Barnwell | Barnwell
+Q51552 | 48.857,2.352 | geboren | Parijs | Paris
+Q57272 | 3.117,12.267 | geboren | Mvomeka’a | Mvomeka’a
+Q219918 | -23.75,32.75 | geboren | Gaza | Gaza Province
+Q1480 | 15.668,120.579 | geboren | Paniqui | Paniqui
+Q16389 | 31.233,121.469 | geboren | Shanghai | Shanghai
+Q43252 | 41.893,12.483 | geboren | Rome | Rome
+Q36268 | 48.841,2.3 | geboren | 15e arrondissement van Parijs | 15th arrondissement of Paris
+Q41488 | 7.15,3.35 | geboren | Abeokuta | Abeokuta
+Q7327 | 55.671,35.05 | geboren | Kloesjino | Klushino
+Q410 | 40.651,-73.95 | geboren | Brooklyn | Brooklyn
+Q184746 | 51.554,-0.174 | geboren | Hampstead | Hampstead
+Q22102 | 46.642,32.625 | geboren | Cherson | Kherson
+Q106529 | 48.779,2.291 | geboren | Sceaux | Sceaux
+Q161819 | 51.387,-0.413 | geboren | Walton-on-Thames | Walton-on-Thames
+Q80095 | 33.574,132.717 | geboren | Ōse | Ōse
+Q37615 | 44.646,10.926 | geboren | Modena | Modena
+Q3247658 | 33.892,35.498 | geboren | Zuqaq al-Blat | Zuqaq al-Blat
+Q303 | 34.258,-88.703 | geboren | Tupelo | Tupelo
+Q25089 | 40.847,-73.873 | geboren | The Bronx | The Bronx
+Q201538 | 31.777,35.234 | geboren | Jeruzalem | Jerusalem
+Q17293 | 36.378,101.866 | geboren | Taktser | Taktser
+Q171556 | 35.697,-0.633 | geboren | Oran | Oran
+Q39803 | -16.399,-71.537 | geboren | Arequipa | Arequipa
+Q179695 | 40.076,20.139 | geboren | Gjirokastër | Gjirokastër
+Q5977 | 33.585,-101.845 | geboren | Lubbock | Lubbock
+Q191037 | 33.399,-91.052 | geboren | Greenville | Greenville
+Q36233 | 50.087,14.421 | geboren | Praag | Prague
+Q39792 | 40.2,-74.034 | geboren | Neptune City | Neptune City
+Q150651 | 40.713,-74.006 | geboren | New York | New York City
+Q219780 | 38.256,-85.751 | geboren | Louisville | Louisville
+Q189729 | 39.286,-76.615 | geboren | Baltimore | Baltimore
+Q44371 | 57.704,39.469 | geboren | Bolsjoe Maslennikovo | Bolshoye Maslennikovo
+Q202006 | 7.15,3.35 | geboren | Abeokuta | Abeokuta
+Q1316 | 34.6,43.683 | geboren | Tikrit | Tikrit
+Q84217 | 43.533,131.897 | geboren | Razdol'noye | Razdolnoe
+Q302910 | -1.12,36.63 | geboren | Kamirithu | Kamirithu
+Q512 | 55.751,37.617 | geboren | Moskou | Moscow
+Q313868 | 7.15,3.35 | geboren | Abeokuta | Abeokuta
+Q193368 | 39.1,-84.513 | geboren | Cincinnati | Cincinnati
+Q1254 | 6.7,-1.625 | geboren | Kumasi | Kumasi
+Q43179 | 6.311,-10.805 | geboren | Monrovia | Monrovia
+Q19943 | 41.893,12.483 | geboren | Rome | Rome
+Q17457 | 43.05,-87.95 | geboren | Milwaukee | Milwaukee
+Q105550 | -23.379,150.511 | geboren | Rockhampton | Rockhampton
+Q183492 | 45.425,-75.695 | geboren | Ottawa | Ottawa
+Q189758 | 38.895,-77.037 | geboren | Washington D.C. | Washington, D.C.
+Q56094 | 42.332,-83.047 | geboren | Detroit | Detroit
+Q41163 | 40.728,-73.994 | geboren | Manhattan | Manhattan
+Q294912 | 40.693,-89.59 | geboren | Peoria | Peoria
+Q43293 | -33.925,18.424 | geboren | Kaapstad | Cape Town
+Q862 | 59.95,30.317 | geboren | Sint-Petersburg | Saint Petersburg
+Q1238247 | 36.297,59.606 | geboren | Mashhad | Mashhad
+Q1203 | 53.403,-2.965 | geboren | Liverpool Maternity Hospital | Liverpool Maternity Hospital
+Q55210 | 35.689,51.39 | geboren | Teheran | Tehran
+Q170419 | 19.354,-99.136 | geboren | Mexico-Stad | Mexico City
+Q31083 | 36.53,-87.359 | geboren | Clarksville | Clarksville
+Q9424 | 39.962,-83.001 | geboren | Columbus | Columbus
+Q16397 | 37.796,-122.409 | geboren | San Francisco Chinese Hospital | San Francisco Chinese Hospital
+Q12897 | -21.695,-45.255 | geboren | Três Corações | Três Corações
+Q130853 | 40.408,-3.677 | geboren | Retiro | Retiro
+Q392 | 46.784,-92.105 | geboren | Duluth | Duluth
+Q55400 | 35.708,139.752 | geboren | Bunkyo | Bunkyō-ku
+Q47139 | 44.62,21.19 | geboren | Požarevac | Požarevac
+Q316292 | 4.676,7.365 | geboren | Bori | Bori
+Q180619 | 40.714,-73.828 | geboren | Queens | Queens
+Q45575 | 40.94,-73.826 | geboren | Bronxville | Bronxville
+Q9570 | 25.45,81.85 | geboren | Prayagraj | Prayagraj
+Q125121 | 35.146,-90.052 | geboren | Memphis | Memphis
+Q2599 | 53.451,-2.969 | geboren | Walton Hospital | Walton Hospital
+Q5928 | 47.605,-122.33 | geboren | Seattle | Seattle
+Q44131 | 48.138,11.575 | geboren | München | Munich
+Q41148 | 40.714,-73.828 | geboren | Queens | Queens
+Q19878 | 31.059,16.659 | geboren | Qasr Abu Hadi | Qasr Abu Hadi
+Q57313 | -8.815,13.23 | geboren | Luanda | Luanda
+Q36107 | 38.256,-85.751 | geboren | Louisville | Louisville
+Q202342 | -36.073,146.914 | geboren | Albury | Albury
+Q36949 | 40.713,-74.006 | geboren | New York | New York City
+Q122003 | 40.417,-3.703 | geboren | Madrid | Madrid
+Q205721 | 49.727,-113.407 | geboren | Fort Macleod | Fort Macleod
+Q1514 | 29.885,-93.94 | geboren | Port Arthur | Port Arthur
+Q444 | 52.7,19.407 | geboren | Popowo | Popowo
+Q41314 | 41.882,-87.628 | geboren | Chicago | Chicago
+Q38222 | 37.661,-120.994 | geboren | Modesto | Modesto
+Q409 | 18.298,-77.278 | geboren | Nine Miles | Nine Mile
+Q37181 | -8.773,-36.623 | geboren | Caetés | Caetés
+Q36740 | 16.795,96.16 | geboren | Yangon | Yangon
+Q103756 | 50.896,4.924 | geboren | Meensel-Kiezegem | Meensel-Kiezegem
+Q4457 | 48.138,11.575 | geboren | München | Munich
+Q180453 | 35.758,-83.395 | geboren | Pittman Center | Pittman Center
+Q2071 | 46.862,-114.012 | geboren | Missoula | Missoula
+Q8877 | 39.1,-84.513 | geboren | Cincinnati | Cincinnati
+Q22686 | 40.7,-73.816 | geboren | Jamaica Hospital Medical Center | Jamaica Hospital Medical Center
+Q207 | 41.304,-72.936 | geboren | Yale – New Haven Hospital | Yale – New Haven Hospital
+Q214473 | -32.883,27.4 | geboren | Koning Willemstad | Qonce
+Q39829 | 43.66,-70.255 | geboren | Portland | Portland
+Q44306 | 19.076,72.877 | geboren | Mumbai | Mumbai
+Q153300 | 36.127,-5.454 | geboren | Algeciras | Algeciras
+Q5383 | 51.458,-0.117 | geboren | Brixton | Brixton
+Q483672 | 15.267,44.283 | geboren | Sanhan | Sanhan
+Q2685 | 47.078,15.354 | geboren | Thal | Thal
+Q179051 | 40.713,-74.006 | geboren | New York | New York City
+Q295420 | 56.947,24.107 | geboren | Riga | Riga
+Q274334 | 48.923,24.711 | geboren | Ivano-Frankivsk | Ivano-Frankivsk
+Q299073 | 31.418,73.079 | geboren | Faisalabad | Faisalabad
+Q569003 | 52.106,1.332 | geboren | Melton | Melton
+Q180975 | 51.5,-0.191 | geboren | Kensington | Kensington
+Q873 | 40.716,-74.365 | geboren | Summit | Summit
+Q134798 | 34.936,135.761 | geboren | Fushimi-ku | Fushimi-ku
+Q202155 | 12.967,-2.267 | geboren | Yako | Yako
+Q43723 | 32.08,34.78 | geboren | Tel Aviv | Tel Aviv
+Q187447 | 6.153,-75.374 | geboren | Rionegro | Rio negro
+Q60068 | 12.979,77.591 | geboren | Bangalore | Bengaluru
+Q47780 | 33.315,44.366 | geboren | Bagdad | Baghdad
+Q714 | 43.42,-83.95 | geboren | Saginaw | Saginaw
+Q1058 | 23.785,72.64 | geboren | Vadnagar | Vadnagar
+Q483382 | 37.304,-121.873 | geboren | San Jose | San Jose
+Q12382 | 35.107,135.47 | geboren | Sonobe | Sonobe
+Q241248 | 41.01,28.96 | geboren | Istanbul | Istanbul
+Q7747 | 59.95,30.317 | geboren | V.F. Snegiryov Maternity Hospital No.6 | V.F. Snegiryov Maternity Hospital No.6
+Q463945 | 23.717,120.3 | geboren | Baozhong | Baojhong Township
+Q15031 | 39.904,116.408 | geboren | Peking | Beijing
+Q34413 | 24.86,67.01 | geboren | Karachi | Karachi
+Q36970 | 22.275,114.144 | geboren | Victoria Peak | Victoria Peak
+Q55800 | 33.058,-89.588 | geboren | Kosciusko | Kosciusko
+Q272855 | 32.75,129.88 | geboren | Nagasaki | Nagasaki
+Q160726 | 22.533,120.55 | geboren | Chaojhou Township | Chaojhou Township
+Q42574 | 49.415,-82.417 | geboren | Kapuskasing | Kapuskasing
+Q8440 | 8.752,-69.933 | geboren | Sabaneta | Sabaneta
+Q132345 | 35.694,139.703 | geboren | Shinjuku | Shinjuku
+Q39259 | 41.01,28.96 | geboren | Istanbul | Istanbul
+Q567 | 53.572,9.966 | geboren | Elim hospital | Elim hospital
+Q19837 | 37.775,-122.419 | geboren | San Francisco | San Francisco
+Q5284 | 47.605,-122.33 | geboren | Seattle | Seattle
+Q80 | 51.507,-0.128 | geboren | Londen | London
+Q2263 | 37.978,-122.031 | geboren | Concord | Concord
+Q54545 | 50.087,14.421 | geboren | Praag | Prague
+Q1231345 | -2.232,29.78 | geboren | Ruhango | Ruhango
+Q1317 | 24.638,46.715 | geboren | Riyad | Riyadh
+Q1744 | 43.595,-83.889 | geboren | Bay City | Bay City
+Q218837 | 42.332,-83.047 | ontstaan | Detroit | Detroit
+Q7542 | 44.982,-93.269 | geboren | Minneapolis | Minneapolis
+Q55431 | 31.233,121.469 | geboren | Shanghai | Shanghai
+Q315362 | 9.614,6.557 | geboren | Minna | Minna
+Q31082 | 34.052,-118.244 | geboren | Los Angeles | Los Angeles
+Q1299 | 53.407,-2.992 | ontstaan | Liverpool | Liverpool
+Q17515 | -34.7,-58.4 | geboren | Lanús | Lanús
+Q44892 | 51.226,6.777 | ontstaan | Düsseldorf | Düsseldorf
+Q183048 | 33.917,-118.349 | ontstaan | Hawthorne | Hawthorne
+Q76 | 21.3,-157.833 | geboren | Kapiolani Medical Center for Women and Children | Kapiolani Medical Center for Women and Children
+Q131237 | 33.517,-86.809 | geboren | Birmingham | Birmingham
+Q33228 | 46.25,26.767 | geboren | Onești | Onești
+Q209518 | 43.141,-80.263 | geboren | Brantford | Brantford
+Q11036 | 51.507,-0.128 | ontstaan | Londen | London
+Q3772 | 35.962,-83.923 | geboren | Knoxville | Knoxville
+Q28614 | 40.367,49.835 | geboren | Bakoe | Baku
+Q41421 | 40.651,-73.95 | geboren | Brooklyn | Brooklyn
+Q2306 | 51.507,-0.128 | ontstaan | Londen | London
+Q187247 | 55.033,82.917 | geboren | Novosibirsk | Novosibirsk
+Q2331 | 51.507,-0.128 | ontstaan | Londen | London
+Q47670 | 52.48,-1.903 | ontstaan | Birmingham | Birmingham
+Q16402 | 54.6,-2 | ontstaan | Verenigd Koninkrijk | United Kingdom
+Q34253 | 60.171,24.938 | geboren | Helsinki | Helsinki
+Q9671 | 50.877,6.876 | geboren | Hürth | Hürth
+Q11662 | 49.488,8.466 | geboren | Mannheim | Mannheim
+Q15862 | 51.507,-0.128 | ontstaan | Londen | London
+Q6107 | 40.799,-73.942 | geboren | East Harlem | East Harlem
+Q317521 | -25.746,28.188 | geboren | Pretoria | Pretoria
+Q18233 | 59.329,18.069 | ontstaan | Stockholm | Stockholm
+Q1835 | 43.375,5.305 | geboren | 16th arrondissement of Marseille | 16th arrondissement of Marseille
+Q171500 | 7.95,39.133 | geboren | Asela | Assela
+Q9488 | 19.076,72.877 | geboren | Mumbai | Mumbai
+Q10993 | 33.818,-118.039 | geboren | Cypress | Cypress
+Q363717 | -36.849,174.765 | geboren | Auckland | Auckland
+Q34424 | 10.983,-74.802 | geboren | Barranquilla | Barranquilla
+Q313381 | 37.554,-122.313 | geboren | San Mateo | San Mateo
+Q159351 | 40.711,-73.762 | ontstaan | Hollis | Hollis
+Q15920 | 34.052,-118.244 | ontstaan | Los Angeles | Los Angeles
+Q1426 | 47.558,7.588 | geboren | Bazel | Basel
+Q11459 | 43.42,-83.95 | geboren | Saginaw | Saginaw
+Q36159 | 41.073,-81.518 | geboren | Akron | Akron
+Q39562 | 39.286,-76.615 | geboren | Baltimore | Baltimore
+Q11571 | 32.648,-16.924 | geboren | Hospital Dr. Nélio Mendonça | Hospital Dr. Nélio Mendonça
+Q216856 | 33.897,-118.225 | ontstaan | Compton | Compton
+Q1189 | 18.391,-77.627 | geboren | Sherwood Content | Sherwood Content
+Q228616 | -9.393,-37.101 | geboren | Dois Riachos | Dois Riachos
+Q11649 | 46.975,-123.816 | ontstaan | Aberdeen | Aberdeen
+Q5812 | 44.818,20.457 | geboren | Belgrado | Belgrade
+Q615 | -32.958,-60.639 | geboren | Rosario | Rosario
+Q26876 | 40.332,-75.943 | geboren | Reading Hospital | Reading Hospital
+Q597023 | 38.268,140.869 | geboren | Sendai | Sendai
+Q7520267 | 39.962,-83.001 | geboren | Columbus | Columbus
+Q166623 | 52.15,5.38 | geboren | Amersfoort | Amersfoort
+Q318362 | 51.796,4.678 | geboren | Dordrecht | Dordrecht
+Q311455 | 52.08,4.31 | geboren | Den Haag | The Hague
+Q380949 | 53.2,5.783 | geboren | Leeuwarden | Leeuwarden
+Q312215 | 52.08,4.31 | geboren | Den Haag | The Hague
+Q2079957 | 52.08,4.31 | geboren | Den Haag | The Hague
+Q182509 | 52.517,6.1 | geboren | Zwolle | Zwolle
+Q125649 | 50.847,4.365 | geboren | Paleis der Natie | Palace of the Nation
+Q320014 | 51.919,4.257 | geboren | Maassluis | Maassluis
+Q150747 | 52.081,4.306 | geboren | Paleis Noordeinde | Noordeinde Palace
+Q12769 | 52.367,4.883 | geboren | Amsterdam | Amsterdam
+Q537005 | 51.812,4.89 | geboren | Werkendam | Werkendam
+Q154946 | 52.08,4.31 | geboren | Den Haag | The Hague
+Q318320 | 52.23,5.18 | geboren | Hilversum | Hilversum
+Q29574 | 52.191,5.282 | geboren | Soestdijk | Soestdijk
+Q159840 | 51.92,4.48 | geboren | Rotterdam | Rotterdam
+Q57792 | 52.08,4.31 | geboren | Den Haag | The Hague
+Q11184 | 41.9,12.5 | gemaakt | Romeinse Keizerrijk | Roman Empire
+Q171043 | 51.758,-3.37 | gemaakt | Penydarren | Penydarren
+Q483400 | 48.857,2.352 | gemaakt | Parijs | Paris
+Q58148 | 46.903,5.774 | gemaakt | Arbois | Arbois
+Q80728 | 53.55,10 | gemaakt | Hamburg | Hamburg
+Q83125 | 51.506,-0.075 | zelf |  | 
+Q20075 | 51.493,-0.101 | zelf |  | 
+Q174174 | 48.138,11.575 | gemaakt | München | Munich
+Q83913 | 48.573,7.752 | gemaakt | Straatsburg | Strasbourg
+Q7733 | 40.7,-74 | zelf |  | 
+Q172822 | 36.016,-114.738 | zelf |  | 
+Q44440 | 37.82,-122.479 | zelf |  | 
+Q23548 | 38.883,-77.016 | zelf |  | 
+Q38891 | 23.971,32.88 | zelf |  | 
+Q831790 | 19.822,-155.475 | zelf |  | 
+Q244169 | -25.408,-54.59 | zelf |  | 
+Q42262 | 48.857,2.352 | zetel | Parijs | Paris
+Q190795 | 55.751,37.617 | zetel | Moskou | Moscow
+Q10257 | 51.017,1.45 | zelf |  | 
+Q320644 | 39.904,116.408 | zetel | Peking | Beijing
+Q12514 | 30.824,111.004 | zelf |  | 
+Q51501 | 51.512,-0.116 | gemaakt | King's College London | King's College London
+Q2225 | 52.204,0.119 | gevonden | Cavendish Laboratory Of Experimental Physics | Cavendish Laboratory Of Experimental Physics
+Q1648751 | 53.487,-2.227 | plek | University of Manchester Institute of Science and Technology | University of Manchester Institute of Science and Technology
+Q11452 | 52.517,13.383 | gemaakt | Berlijn | Berlin
+Q2294 | 53.466,-2.232 | gevonden | Universiteit van Manchester | University of Manchester
+Q2348 | 52.204,0.119 | gevonden | Cavendish Laboratory Of Experimental Physics | Cavendish Laboratory Of Experimental Physics
+Q39950 | 22.208,76.97 | gemaakt | Indiaas subcontinent | Indian subcontinent
+Q3750514 | 37.972,23.722 | plek | Oude Athene | Classical Athens
+Q9453 | 37.941,27.339 | plek | Efeze | Ephesus
+Q9268 | 33.7,43.5 | ontstaan | Mesopotamië | Mesopotamia
+Q48235 | 37.972,23.722 | gemaakt | Oude Athene | Classical Athens
+Q9592 | 31.777,35.234 | ontstaan | Jeruzalem | Jerusalem
+Q5043 | 31.777,35.234 | ontstaan | Jeruzalem | Jerusalem
+Q198998 | 30.072,31.276 | zetel | Saint Mark's Coptic Orthodox Cathedral | Saint Mark's Coptic Orthodox Cathedral
+Q179829 | 9.036,38.752 | zetel | Addis Abeba | Addis Ababa
+Q432 | 21.422,39.826 | gemaakt | Mekka | Mecca
+Q428 | 21.422,39.826 | gemaakt | Mekka | Mecca
+Q176770 | 21.422,39.826 | gemaakt | Mekka | Mecca
+Q60995 | 55.711,37.631 | zetel | Danilovklooster | Danilov Monastery
+Q41726 | 51.507,-0.128 | ontstaan | Londen | London
+Q104319 | 42.312,-85.204 | ontstaan | Battle Creek | Battle Creek
+Q5994 | 43.771,11.254 | gemaakt | Florence | Florence
+Q232367 | 48.208,16.372 | gemaakt | Wenen | Vienna
+Q188709 | 48.208,16.372 | gemaakt | Wenen | Vienna
+Q11401 | 40.847,-73.873 | gemaakt | The Bronx | The Bronx
+Q3071 | 40.713,-74.006 | ontstaan | New York | New York City
+Q130958 | 29.975,31.138 | zelf |  | 
+Q202927 | 30.962,46.102 | zelf |  | 
+Q12501 | 40.431,116.564 | zelf |  | 
+Q131013 | 37.972,23.726 | zelf |  | 
+Q323133 | 25.61,85.141 | gemaakt | Mauriaanse Rijk | Maurya empire
+Q47672 | 34.385,109.273 | zelf |  | 
+Q151952 | 48.86,2.337 | zelf |  | 
+Q10285 | 41.89,12.492 | zelf |  | 
+Q99309 | 41.899,12.477 | zelf |  | 
+Q29466 | 21.422,39.826 | zelf |  | 
+Q42798 | -7.608,110.204 | zelf |  | 
+Q204221 | 53.344,-6.258 | plek | Trinity College Dublin | Trinity College, Dublin
+Q714802 | 39.916,116.391 | plek | Verboden Stad | Forbidden City
+Q187483 | 49.274,-0.7 | zelf |  | 
+Q2981 | 48.853,2.35 | zelf |  | 
+Q39054 | 43.723,10.397 | zelf |  | 
+Q47476 | 37.176,-3.588 | zelf |  | 
+Q191739 | 43.773,11.257 | zelf |  | 
+Q270983 | 35.039,135.728 | zelf |  | 
+Q80290 | 39.916,116.391 | zelf |  | 
+Q133274 | 55.752,37.618 | zelf |  | 
+Q220859 | 51.509,-0.128 | plek | Room 52 - Creating Illusion: Netherlandish Painting 1420–1480 | Room 52 - Creating Illusion: Netherlandish Painting 1420–1480
+Q2943 | 41.903,12.454 | zelf |  | 
+Q151047 | 43.768,11.255 | plek | Uffizi Gallery - Room 11-12, Botticelli's, Florence, Italy | Uffizi Gallery - Room 11-12, Botticelli's, Florence, Italy
+Q321303 | 40.414,-3.692 | plek | Museo Nacional del Prado | Museo del Prado
+Q128910 | 45.467,9.171 | zelf |  | 
+Q179900 | 43.777,11.259 | zelf |  | 
+Q12512 | 41.902,12.453 | zelf |  | 
+Q182955 | 41.906,12.454 | zelf |  | 
+Q186953 | 41.904,12.456 | plek | Apostolisch Paleis | Apostolic Palace
+Q51252 | 43.768,11.255 | zelf |  | 
+Q180422 | 31.62,74.877 | zelf |  | 
+Q9141 | 27.175,78.042 | zelf |  | 
+Q45957 | 28.656,77.24 | zelf |  | 
+Q208758 | 40.414,-3.692 | plek | Museo Nacional del Prado | Museo del Prado
+Q2946 | 48.805,2.12 | zelf |  | 
+Q6373 | 51.519,-0.127 | zelf |  | 
+Q132783 | 59.941,30.314 | zelf |  | 
+Q335101 | 39.904,116.408 | gemaakt | Peking | Beijing
+Q19675 | 48.861,2.336 | zelf |  | 
+Q160112 | 40.414,-3.692 | zelf |  | 
+Q180788 | 51.509,-0.128 | zelf |  | 
+Q29530 | 48.857,2.352 | gemaakt | Parijs | Paris
+Q252485 | 35,136 | gemaakt | Japan | Japan
+Q131626 | 38.889,-77.026 | zelf |  | 
+Q217717 | 40.781,-73.974 | zelf |  | 
+Q160236 | 40.779,-73.963 | zelf |  | 
+Q669694 | 59.914,10.718 | plek | Nationale Bibliotheek van Noorwegen | National Library of Norway
+Q309388 | 51.496,-0.176 | zelf |  | 
+Q48435 | 41.404,2.174 | zelf |  | 
+Q18003128 | 48.855,2.316 | plek | Musée Rodin | Musée Rodin
+Q1044742 | 41.879,-87.624 | plek | Art Institute of Chicago | Art Institute of Chicago
+Q9202 | 40.689,-74.044 | zelf |  | 
+Q243 | 48.858,2.294 | zelf |  | 
+Q45585 | 43.789,4.832 | gemaakt | Saint-Rémy-de-Provence | Saint-Rémy-de-Provence
+Q471379 | 59.916,10.738 | zelf |  | 
+Q201219 | 30.048,31.233 | zelf |  | 
+Q910199 | 48.886,2.338 | gemaakt | Le Bateau-Lavoir | Le Bateau-Lavoir
+Q1189907 | 47,2 | plek | Frankrijk | France
+Q79961 | -22.952,-43.21 | zelf |  | 
+Q188740 | 40.762,-73.978 | zelf |  | 
+Q19020 | 34.098,-118.327 | zetel | Hollywood | Hollywood
+Q9188 | 40.748,-73.986 | zelf |  | 
+Q25729 | 40.762,-73.978 | plek | Museum of Modern Art New York | Museum of Modern Art
+Q175036 | 48.857,2.352 | gemaakt | Parijs | Paris
+Q79015 | 41.499,-81.695 | gemaakt | Cleveland | Cleveland
+Q338430 | 40.713,-74.006 | gemaakt | New York | New York City
+Q42369 | 43.551,7.018 | zelf |  | 
+Q276 | 41.893,12.467 | ontstaan | Palazzo Corsini | Palazzo Corsini
+Q42490 | 48.91,2.439 | gemaakt | Bobigny | Bobigny
+Q2697937 | 40.762,-73.978 | plek | Museum of Modern Art New York | Museum of Modern Art
+Q45178 | -33.857,151.215 | zelf |  | 
+Q23402 | 48.86,2.327 | zelf |  | 
+Q1074318 | 39.904,116.395 | zelf |  | 
+Q12495 | 25.197,55.274 | zelf |  | 

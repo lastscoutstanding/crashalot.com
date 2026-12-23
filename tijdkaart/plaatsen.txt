@@ -1,0 +1,172 @@
+# Tijdkaart: plekken op de wereldkaart, met de hand
+#
+# Dit bestand gaat altijd voor de plekken die automatisch uit Wikidata komen (kaart/plekken.txt).
+# Een regel per item: naam | plek. De naam is precies die uit gebeurtenissen.txt (of een extra lijst).
+#   Hunebedden | 52.93,6.8                 breedte,lengte (noord en oost positief)
+#   Zwarte Dood | route 45,35.4; 41,29     een lijn langs punten; / begint een nieuw stuk
+#   Kruistochten | 45,20,300; 36,36,200    een of meer cirkels met een straal in km (globaal gebied)
+#   Perzische Rijk | gebied Q389688        neemt de grenzen van dit rijk over (Wikidata-ID uit kaart/grenzen/)
+#   Een item | geen                        niet op de kaart zetten
+# Een item mag twee regels hebben: een plek en een gebied. Personen staan op hun geboorteplaats;
+# een regel hier zet iemand ergens anders. Regels met # worden overgeslagen.
+#
+# LET OP: ingevuld door Claude, december 2026, nog niet nagekeken door Bas.
+
+# ---- routes (globaal)
+Uit Afrika | route 9,38; 12.6,43.3; 16,48; 24,56; 27,62; 20,75; 13,100; 0,105; -9,125; -13,131
+Mensen bereiken Amerika | route 62,130; 66,170; 66,179.9 / 66,-179.9; 65,-155; 55,-130; 40,-122; 20,-102; -5,-79; -41,-73
+Zijderoute | route 34.3,108.9; 40.1,94.7; 39.5,76; 39.65,66.97; 37.7,62.2; 35.7,51.4; 33.3,44.4; 36.2,36.2; 41,29
+Romeinse limes in Nederland | route 51.84,5.86; 51.97,5.3; 52.09,5.12; 52.09,4.75; 52.2,4.4
+Kruistochten | route 45.8,3.1; 45.4,11; 44.8,20.5; 41,29; 37.9,32.5; 36.2,36.2; 31.8,35.2
+Zwarte Dood | route 45,35.4; 41,29; 38.2,15.6; 43.3,5.4; 48.9,2.3; 51.5,-0.1; 60.4,5.3; 55.8,37.6
+Columbus bereikt Amerika | route 37.2,-6.9; 28.1,-17; 27,-40; 24,-74.5
+Vasco da Gama bereikt India | route 38.7,-9.1; 15,-24; -10,-24; -33,5; -34.8,20; -15,41; -4,40; 11.3,75.8
+Eerste reis rond de wereld | route 36.8,-6.4; 15,-22; -23,-43; -49.3,-67.7; -53,-72; -30,-80; -15,-130; 0,-179.9 / 0,179.9; 13,145; 10.3,124; 1,127.5; -20,90; -36,20; 0,-18; 15,-24; 36.8,-6.4
+Trans-Atlantische slavenhandel | route 6.4,2; 0,-15; -13,-38.5 / 14.7,-17.4; 15,-40; 18,-76 / -8.8,13.2; -12,-10; -23,-43
+VOC | route 52.4,4.9; 48,-7; 15,-25; -33.9,18.4; -36,60; -15,103; -6.1,106.8; 3,107; 32.7,129.9
+Eerste trein in Nederland | route 52.37,4.9; 52.38,4.64
+
+# ---- rijken: het punt op de kaart; de omvang komt uit de grenzendata
+Sumer | 31.3,45.6
+Oude Egypte | 30,31.2
+Oude Egypte | gebied Q187979 Q177819 Q191324 Q180568 Q728479 Q737695 Q642301 Q748151 Q737629 Q748170 Q662410 Q386303
+Indusbeschaving | 27.3,68.1
+Minoïsche beschaving | 35.3,25.2
+Akkadische Rijk | 33.1,44.1
+Myceense beschaving | 37.7,22.8
+Shang-dynastie | 36.1,114.3
+Olmeken | 18.1,-94
+Zhou-dynastie | 34.3,108.9
+Zhou-dynastie | gebied Q307066
+Nieuw-Assyrische Rijk | 36.4,43.2
+Perzische Rijk | 30,52.9
+Perzische Rijk | gebied Q389688
+Romeinse Republiek | 41.9,12.5
+Rijk van Alexander de Grote | 40.8,22.5
+Rijk van Alexander de Grote | gebied Q83958
+Mauryarijk | 25.6,85.1
+Han-dynastie | 34.3,108.9
+Romeinse Keizerrijk | 41.9,12.5
+Sassanidische Rijk | 33.1,44.6
+Klassieke Maya | 17.2,-89.6
+Guptarijk | 25.6,85.1
+Byzantijnse Rijk | 41,29
+Tang-dynastie | 34.3,108.9
+Rashidun-kalifaat | 24.5,39.6
+Omajjaden | 33.5,36.3
+Omajjaden | gebied Q8575586
+Abbasiden | 33.3,44.4
+Karolingische Rijk | 50.8,6.1
+Karolingische Rijk | gebied Q146246
+Vikingtijd | 60,10
+Heilige Roomse Rijk | 50,10.5
+Song-dynastie | 34.8,114.3
+Mongoolse Rijk | 47,103
+Malirijk | 13,-7
+Ottomaanse Rijk | 41,29
+Ming-dynastie | 39.9,116.4
+Aztekenrijk | 19.4,-99.1
+Incarijk | -13.5,-72
+Mogolrijk | 27.2,78
+Britse Rijk | 52.5,-1.5
+Republiek der Zeven Verenigde Nederlanden | 52.2,5.4
+Qing-dynastie | 39.9,116.4
+Koninkrijk der Nederlanden | gebied Q55
+Wedloop om Afrika | 5,20
+Sovjet-Unie | 56,38
+
+# ---- gebieden zonder grenzendata (globaal)
+Ineenstorting van de Bronstijd | 35.6,35.8,600
+Honderdjarige Oorlog | 48,1,400
+Tachtigjarige Oorlog | 52,5,150
+Dertigjarige Oorlog | 50.5,11,400
+Amerikaanse Revolutie | 40,-75,450
+Napoleontische oorlogen | 48.5,10,900
+Eerste Wereldoorlog | 49.5,3,300; 52,24,500; 46,13,180
+Tweede Wereldoorlog | 50,15,1500; 30,115,1000; 15,140,1800
+Industriële Revolutie | 53.5,-2.2,170
+
+# ---- losse plekken
+Mensen bereiken Australië | -12.5,133
+Begin van de landbouw | 37,39
+Democratie in Athene | 37.98,23.73
+China verenigd | 34.3,108.9
+Val van West-Rome | 44.42,12.2
+Franse Revolutie | 48.86,2.35
+Afschaffing slavernij | 5.85,-55.2
+Russische Revolutie | 59.94,30.31
+Beurskrach Wall Street | 40.71,-74.01
+Europese Unie | 50.85,4.35
+Aanslagen van 11 september | 40.71,-74.01
+Rusland valt Oekraïne binnen | 49,32
+Aardewerk | 28.7,117
+Schrift | 31.3,45.6
+Fenicisch alfabet | 34.1,35.6
+Elementen van Euclides | 31.2,29.9
+Papier | 34.7,112.4
+Nul als getal | 25.2,72.2
+Buskruit | 34.3,108.9
+Boekdrukkunst | 50,8.27
+De zon in het midden | 54.36,19.68
+Telescoop | 51.5,3.61
+Micro-organismen ontdekt | 52.01,4.36
+Principia van Newton | 52.2,0.12
+Stoommachine van Watt | 55.86,-4.25
+Eerste vaccin | 51.69,-2.46
+Batterij | 45.19,9.16
+Eerste openbare spoorlijn | 54.53,-1.55
+Fotografie | 48.86,2.35
+Evolutietheorie | 51.33,0.05
+Telefoon | 42.36,-71.06
+Gloeilamp | 40.57,-74.34
+Automobiel | 49.49,8.47
+Röntgenstraling | 49.79,9.93
+Eerste gemotoriseerde vlucht | 36.02,-75.67
+Relativiteitstheorie | 46.95,7.45
+Kernsplijting | 52.45,13.29
+Atoombom | 33.68,-106.48
+Transistor | 40.68,-74.4
+DNA-dubbele helix | 52.2,0.12
+Spoetnik | 45.92,63.34
+Laser | 34.04,-118.7
+Maanlanding | 28.61,-80.6
+ARPANET | 34.07,-118.44
+Microprocessor | 37.39,-121.96
+Smartphone | 37.77,-122.42
+Higgs-deeltje | 46.23,6.05
+ChatGPT | 37.77,-122.42
+Hunebedden | 52.93,6.8
+Gilgamesj-epos | 31.32,45.64
+Rigveda | 30.5,74
+Begin van het christendom | 31.78,35.22
+Renaissance | 43.77,11.26
+Reformatie | 51.87,12.65
+Don Quichot | 40.42,-3.7
+Impressionisme | 48.86,2.35
+Eerste filmvoorstelling | 48.86,2.35
+Jazz | 29.95,-90.07
+Mansa Musa | 16.77,-3.01
+Doggerland verdwijnt | 54.7,2.5
+Wolharige mammoet | 71.2,-179.5
+Laatste trekduif | 39.1,-84.5
+Buidelwolf uitgestorven | -42.9,147.3
+Sahelanthropus | 16.3,17.5
+
+# ---- vindplaatsen uit de oertijd; schuiven mee met het continent
+Inslag Chicxulub | 21.4,-89.5
+Himalaya begint te rijzen | 28,87
+Tyrannosaurus rex | 47,-107
+Archaeopteryx | 48.9,11.1
+Tiktaalik | 77.2,-86.2
+Cambrische explosie | 51.4,-116.5
+Eerste gewervelden | 24.7,102.9
+Eerste reptielen | 45.7,-64.4
+Eerste bossen | 42.3,-74
+Eerste insecten | 57.3,-2.8
+Ediacara-fauna | -31.3,138.6
+Eerste bloemplanten | 41.5,120.8
+Eerste zoogdieren | 33.5,-101
+Dinosauriërs | -30.1,-67.9
+De Grote Sterfte | 66,95
+Massa-extinctie Trias-Jura | 32,-6
+Walvissen terug naar zee | 33.6,72.5
