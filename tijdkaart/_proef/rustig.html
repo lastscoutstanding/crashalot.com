@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Proef: rustige wereldkaart · Tijdkaart</title>
+    <!-- Trial page (not published: folder starts with _). The real app with another map script. -->
+    <meta name="description" content="Zoom door de geschiedenis van alles, van de oerknal tot nu, zoals je door een kaart zoomt.">
+    <meta name="theme-color" content="#0b0c0f">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23111'/><circle cx='50' cy='50' r='30' fill='none' stroke='%23ff6a33' stroke-width='8'/><path d='M50 30v22l14 10' fill='none' stroke='%23ff6a33' stroke-width='8' stroke-linecap='round'/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../theme.css">
+    <link rel="stylesheet" href="../app.css">
+    <link rel="stylesheet" href="rustig.css">
+</head>
+<body>
+    <header class="kop">
+        <div class="titel">
+            <h1 data-t="kop">Tijdkaart</h1>
+            <p class="sub" data-t="sub">De geschiedenis van alles, van de oerknal tot nu</p>
+        </div>
+        <div class="kop-rechts">
+            <div class="zoekbox">
+                <input id="zoek" type="search" autocomplete="off" spellcheck="false"
+                       placeholder="Zoek, bijvoorbeeld Romeinen, Darwin of Jura" data-t-placeholder="zoek" data-t-aria-label="zoekLabel"
+                       role="combobox" aria-expanded="false" aria-controls="resultaten" aria-autocomplete="list"
+                       aria-label="Zoek in de tijdkaart">
+                <ul id="resultaten" role="listbox" hidden></ul>
+            </div>
+            <span class="taalkeuze" id="taalkeuze" data-taal="nl" role="group" aria-label="Taal / Language">
+                <span class="schuif" aria-hidden="true"></span>
+                <button type="button" data-taal="nl" aria-pressed="true" lang="nl">NL</button>
+                <button type="button" data-taal="en" aria-pressed="false" lang="en">EN</button>
+            </span>
+        </div>
+    </header>
+
+    <nav class="balk" aria-label="Navigatie" data-t-aria-label="navLabel">
+        <button id="kaartknop" type="button" class="sprong kaartknop" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c4.4 4 4.4 8.4 0 12.4M8 1.8c-4.4 4-4.4 8.4 0 12.4"/></svg><span data-t="wKnop">Wereldkaart</span></button>
+        <div id="sprongen" class="sprongen" aria-label="Spring naar" data-t-aria-label="sprongen"></div>
+        <div class="bereik" aria-live="polite"><span id="bereik"></span><span id="schaal" class="schaal"></span></div>
+    </nav>
+    <div id="lagen" class="lagen" aria-label="Lagen kiezen" data-t-aria-label="lagenLabel"></div>
+
+    <main id="werk" class="werk">
+    <section id="wereld" class="wereld" hidden aria-label="Wereldkaart" data-t-aria-label="wKnop">
+        <div id="w-vak" class="w-vak">
+            <canvas id="w-kaart" role="img" aria-label="Wereldkaart" data-t-aria-label="wKaart"></canvas>
+            <div class="w-boven">
+                <button id="w-regioknop" type="button" class="chip" aria-expanded="false">Regio ▾</button>
+                <button id="w-alles" type="button" class="chip" aria-pressed="false">Hele tijdvak</button>
+                <button id="w-lijstknop" type="button" class="chip" hidden>☰ In deze tijd</button>
+                <button id="w-optieknop" type="button" class="chip" aria-expanded="false" aria-label="Kaartopties">⋯</button>
+            </div>
+            <div id="w-regios" class="w-menu" role="group" aria-label="Regio" data-t-aria-label="wRegio" hidden></div>
+            <div id="w-opties" class="w-menu w-menu-r" role="group" hidden>
+                <button id="w-grens" type="button" aria-pressed="true" data-t="wGrenzen">Grenzen</button>
+                <button id="w-volg" type="button" aria-pressed="true" hidden data-t="wVolg" data-t-title="wVolgTitel">Tijdlijn volgt kaart</button>
+                <button id="w-kant" type="button" data-t="wKant">Kaart links of rechts</button>
+                <button id="w-bronnen" type="button" data-t="wBronnen">Bronnen</button>
+            </div>
+            <p id="w-bron" class="w-bron"></p>
+            <p id="w-melding" class="melding" hidden></p>
+        </div>
+        <div id="w-zij" class="w-zij" hidden>
+            <aside id="w-lijst" class="w-lijst" aria-labelledby="w-lijst-kop">
+                <div class="w-lijst-top"><div><p id="w-lijst-boven" class="w-zacht">In deze tijd</p><h2 id="w-lijst-kop"></h2></div>
+                <button id="w-lijst-dicht" type="button" class="w-rond" aria-label="Lijst inklappen">⇥</button></div>
+                <div class="w-midden"><div class="w-rijen"></div><div class="w-meervak"></div></div>
+            </aside>
+        </div>
+    </section>
+    <div id="deler" class="deler" role="separator" aria-orientation="horizontal" tabindex="0" hidden aria-label="Verhouding tussen kaart en tijdlijn" data-t-aria-label="wDeler" data-t-title="wDelerTitel"></div>
+    <div class="kaart-wrap">
+        <button id="w-speel" type="button" class="w-speel" aria-label="Afspelen" hidden>▶</button>
+        <canvas id="kaart" role="img" aria-label="Interactieve tijdkaart. Knijp of Ctrl+scroll om te zoomen, scroll of sleep om te schuiven." data-t-aria-label="kaart"></canvas>
+        <div class="zoomknoppen">
+            <button id="zoom-in" type="button" aria-label="Inzoomen" data-t-aria-label="zoomIn">+</button>
+            <button id="zoom-uit" type="button" aria-label="Uitzoomen" data-t-aria-label="zoomUit">−</button>
+        </div>
+        <aside id="info" class="info paneel" hidden aria-live="polite">
+            <div class="paneel-kop sleep">
+                <p class="info-laag"><span class="stip" aria-hidden="true"></span><span id="info-laag"></span></p>
+                <button id="info-sluit" type="button" aria-label="Sluiten" data-t-aria-label="sluit">×</button>
+            </div>
+            <div class="paneel-midden">
+            <h2 id="info-naam"></h2>
+            <p id="info-datum"></p>
+            <p id="info-plek" class="info-plek" hidden></p>
+            <p id="info-tekst"></p>
+            <p id="info-link" class="info-link" hidden><a href="#" target="_blank" rel="noopener"></a></p>
+            <div id="info-cats" class="info-cats" hidden><span class="info-cats-kop" data-t="catKop">Hoort bij</span></div>
+            <dl id="info-familie" class="info-familie" hidden></dl>
+            <div id="info-wikipedia" class="info-wikipedia" hidden>
+                <img id="info-wiki-img" alt="" hidden>
+                <div>
+                    <p id="info-wiki-kop" class="info-wiki-kop">Uit Wikipedia</p>
+                    <p id="info-wiki-tekst"></p>
+                </div>
+            </div>
+            <p id="info-prive" class="info-bron" hidden data-t="prive">Eigen data: alleen in deze browser opgeslagen.</p>
+            <p id="info-extra" class="info-bron" hidden data-t="extraBron">Automatisch uit Wikidata toegevoegd, niet nagekeken.</p>
+            <p id="info-bron" class="info-bron" hidden><span data-t="bron">Samenvatting en afbeelding: Wikipedia,</span> <a id="info-licentie" href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl" target="_blank" rel="noopener">CC BY-SA</a><a id="info-qid" href="#" target="_blank" rel="noopener" hidden></a></p>
+            </div>
+            <div class="info-acties paneel-voet">
+                <button id="info-zoom" type="button" data-t="zoomHier">Zoom hierheen</button>
+                <button id="info-vergelijk" type="button" aria-pressed="false">+ Vergelijk</button>
+                <a id="info-wiki" href="#" target="_blank" rel="noopener">Zoek op Wikipedia ↗</a>
+            </div>
+        </aside>
+        <aside id="eigen" class="info eigen" hidden aria-labelledby="eigen-kop">
+            <button id="eigen-sluit" type="button" class="sluit" aria-label="Sluiten" data-t-aria-label="sluit">×</button>
+            <h2 id="eigen-kop" data-t="eigenKop">Eigen data</h2>
+            <p class="eigen-uitleg" data-t="eigenUitleg">Een GEDCOM-bestand (.ged, bijvoorbeeld uit Gramps) of een txt in het formaat van gebeurtenissen.txt.</p>
+            <label class="eigen-knop"><input id="eigen-bestand" type="file" accept=".ged,.txt,text/plain" hidden><span data-t="kiesBestand">Bestand kiezen</span></label>
+            <p id="eigen-status" class="eigen-status"></p>
+            <label id="eigen-ik-wrap" class="eigen-ik" hidden><span data-t="ikBen">Ik ben</span> <select id="eigen-ik"></select></label>
+            <p class="eigen-prive" data-t="eigenPrive">Blijft in deze browser. Niets gaat naar internet of GitHub.</p>
+            <button id="eigen-weg" type="button" class="eigen-knop" hidden data-t="verwijder">Verwijderen</button>
+        </aside>
+        <aside id="vergelijking" class="vergelijking paneel" hidden aria-labelledby="vg-kop" aria-live="polite">
+            <div class="paneel-kop sleep">
+                <div class="vg-titel"><h2 id="vg-kop">Vergelijking</h2><p id="vg-cat" class="vg-cat" hidden></p></div>
+                <button id="vg-vouw" type="button" aria-expanded="true">−</button>
+            </div>
+            <div id="vg-tekst" class="paneel-midden"></div>
+            <div class="vg-acties paneel-voet">
+                <button id="vg-zoom" type="button">Zoom op selectie</button>
+                <button id="vg-alleen" type="button" aria-pressed="false">Alleen selectie</button>
+                <button id="vg-wis" type="button">Wissen</button>
+            </div>
+        </aside>
+        <aside id="w-paneel" class="info paneel w-paneel" hidden aria-labelledby="w-paneel-kop">
+            <div class="paneel-kop"><h2 id="w-paneel-kop"></h2><button id="w-paneel-sluit" type="button" aria-label="Sluiten" data-t-aria-label="sluit">×</button></div>
+            <div class="paneel-midden"></div>
+        </aside>
+        <p id="melding" class="melding" hidden></p>
+    </div>
+    </main>
+
+    <div class="mini-wrap"><canvas id="minimap" aria-label="Overzicht van de hele tijdlijn; klik om erheen te gaan" data-t-aria-label="mini"></canvas></div>
+
+    <footer class="voet">
+        <span class="voet-tips" data-t-html="voet1"><kbd>Ctrl</kbd>+scroll zoomt · <kbd>/</kbd> zoeken · <kbd>0</kbd> hele tijdlijn</span>
+        <span class="voet-as" data-t="voet2">Tijdas: recent lineair, verder terug logaritmisch</span>
+        <span id="aantal" class="voet-aantal"></span>
+    </footer>
+
+    <script>
+        // The app loads its files next to index.html; this page sits one folder deeper.
+        const realFetch = window.fetch.bind(window);
+        window.fetch = (u, o) => realFetch(typeof u === 'string' && !/^https?:/.test(u) ? `../${u}` : u, o);
+        // A moment with something to see, and the map open.
+        if (!location.hash) history.replaceState(null, '', '#j=1400,1900&k=w&p=50');
+    </script>
+    <script src="../tijd.js"></script>
+    <script src="rustig.js"></script>
+    <script src="../app.js"></script>
+</body>
+</html>
