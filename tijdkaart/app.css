@@ -217,6 +217,9 @@ kbd { font: inherit; font-size: 11px; padding: 0 4px; border-radius: 4px; }
 /* World map (wereld.js): map and side panel above the time line, with a divider to drag. */
 .kaartknop { display: inline-flex; align-items: center; gap: 6px; }
 .kaartknop svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.2; }
+/* Dragging the map, the divider or the time line must not select texts; those in the panels can be. */
+.wereld, .deler, .kaart-wrap { user-select: none; -webkit-user-select: none; }
+.werk .info, .werk .paneel-midden { user-select: text; -webkit-user-select: text; }
 .wereld { flex: none; display: flex; min-height: 0; overflow: hidden; }
 .wereld.rechts { flex-direction: row-reverse; }
 .wereld[hidden], .deler[hidden], .w-zij[hidden], .w-inzet[hidden], .w-regios[hidden], .w-knoppen [hidden] { display: none; }
