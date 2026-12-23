@@ -2185,7 +2185,8 @@
     async function loadText(file, inlineId) {
         const inline = document.getElementById(inlineId);
         if (inline) return inline.textContent;
-        const r = await fetch(file, { cache: 'no-cache' });
+        const ask = () => fetch(file, { cache: 'no-cache' });
+        const r = await ask().catch(() => new Promise((ok) => setTimeout(ok, 800)).then(ask));   // a dropped connection: once more
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.text();
     }
