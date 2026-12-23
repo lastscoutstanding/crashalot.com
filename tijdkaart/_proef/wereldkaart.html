@@ -8,81 +8,100 @@
 <link rel="stylesheet" href="../theme.css">
 <style>
     /* Trial page only (not published: folder starts with _). */
-    :root { --zee: #0c1118; --land: #232a35; --land-rand: #3b4554; }
+    :root { --zee: #0c1118; --land: #232a35; --land-rand: #3b4554; --oerland: #3a3a30; --oerland-rand: #6a6752;
+        --rijk-1: #5b7fa6; --rijk-2: #8a6fa8; --rijk-3: #5f9486; --rijk-4: #a08256; --rijk-5: #a3636c; --rijk-6: #7c8a55; }
     * { box-sizing: border-box; }
     html, body { height: 100%; margin: 0; overflow: hidden; }
     body { display: flex; flex-direction: column; font: 14px/1.4 "Instrument Sans", system-ui, sans-serif; }
     button { font: inherit; cursor: pointer; }
-    header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 16px 8px; }
     h1, h2 { font-family: "Newsreader", Georgia, serif; font-weight: 500; margin: 0; }
-    h1 { font-size: 26px; margin-right: auto; }
+    h1 { font-size: 26px; }
     h1 small { font: 13px "Instrument Sans", sans-serif; color: var(--gedempt); margin-left: 8px; }
-    .rij { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 8px; align-items: center; }
-    .knop { padding: 4px 10px; border-radius: 999px; font-size: 13px; background: var(--paneel); color: var(--tekst-zacht); border: 1px solid var(--paneel-rand); white-space: nowrap; }
+    .rij { display: flex; gap: 6px; padding: 0 16px 8px; align-items: center; overflow-x: auto; scrollbar-width: none; }
+    .rij::-webkit-scrollbar { display: none; }
+    .kop { padding-top: 10px; }
+    .kop h1 { margin-right: auto; white-space: nowrap; }
+    .knop { flex: none; padding: 4px 10px; border-radius: 999px; font-size: 13px; background: var(--paneel); color: var(--tekst-zacht); border: 1px solid var(--paneel-rand); white-space: nowrap; }
     .knop:hover { color: var(--tekst); border-color: #3a3f4a; }
     .knop[aria-pressed="true"] { color: var(--tekst); border-color: var(--accent); }
-    .lagen .knop[aria-pressed="true"] { border-color: var(--paneel-rand); }
-    .lagen .knop[aria-pressed="false"] { opacity: .5; }
-    .lagen { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+    #lagen { display: contents; }
+    #lagen .knop[aria-pressed="true"] { border-color: var(--paneel-rand); }
+    #lagen .knop[aria-pressed="false"] { opacity: .5; }
     .stip { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
 
     main { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
-    #kaartvak, #tijdvak { position: relative; min-height: 0; overflow: hidden; }
+    #boven { flex: none; display: flex; min-height: 0; overflow: hidden; }
+    #boven[data-kant="rechts"] { flex-direction: row-reverse; }
+    #kaartvak, #tijdvak, #inzetvak { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+    #kaartvak { flex: none; }
+    #tijdvak { flex: 1; }
+    #zij { flex: 1; min-width: 0; display: flex; gap: 10px; padding: 0 10px; }
+    #inzetvak { flex: 1; border: 1px solid var(--paneel-rand); border-radius: 10px; }
+    #inzettitel { position: absolute; left: 12px; top: 8px; margin: 0; font-size: 12px; color: var(--tekst-zacht); pointer-events: none; text-shadow: 0 1px 4px #000; }
     canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
-    canvas.wijs { cursor: pointer; }
+    #inzet, canvas.wijs { cursor: pointer; }
     canvas.sleept { cursor: grabbing; }
-    #tijdvak { border-top: 1px solid var(--paneel-rand); }
-    [data-vorm="boven"] #kaartvak { flex: 1.15; }
-    [data-vorm="boven"] #tijdvak { flex: 1; }
-    [data-vorm="groot"] #kaartvak { flex: 1; }
-    [data-vorm="groot"] #tijdvak { flex: 0 0 112px; }
-    [data-vorm="zwevend"] #tijdvak { flex: 1; border-top: 0; }
-    [data-vorm="zwevend"] #kaartvak {
-        position: absolute; z-index: 5; left: 12px; bottom: 38px; width: min(460px, calc(100% - 24px)); height: 260px;
-        border: 1px solid var(--zwevend-rand); border-radius: 12px; box-shadow: 0 18px 48px rgba(0,0,0,.7);
-    }
-    #periode { position: absolute; left: 16px; bottom: 10px; pointer-events: none; font: 500 24px "Newsreader", Georgia, serif; text-shadow: 0 1px 8px #000; }
-    #telling { display: block; font: 12px "Instrument Sans", sans-serif; color: var(--tekst-zacht); }
-    [data-vorm="zwevend"] #periode { font-size: 16px; left: 12px; bottom: 8px; }
-    #wereld { position: absolute; right: 12px; bottom: 12px; }
-    #kaartje { position: absolute; z-index: 10; right: 12px; top: 12px; width: min(300px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto; padding: 12px 16px; border-radius: 12px; background: var(--zwevend); border: 1px solid var(--zwevend-rand); box-shadow: 0 18px 48px rgba(0,0,0,.7); }
+    canvas.peil { cursor: ew-resize; }
+    #deler { flex: none; height: 14px; display: grid; place-items: center; cursor: ns-resize; touch-action: none; border-top: 1px solid var(--paneel-rand); border-bottom: 1px solid var(--paneel-rand); background: var(--paneel); }
+    #deler::before { content: ""; width: 44px; height: 4px; border-radius: 2px; background: var(--gedempt); }
+    #deler:hover::before, #deler.sleept::before { background: var(--accent); }
+    #regios { position: absolute; left: 10px; right: 10px; top: 8px; display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; }
+    #regios[hidden] { display: none; }
+    #regios::-webkit-scrollbar { display: none; }
+    #regios .knop { font-size: 12px; padding: 2px 9px; }
+    #periode { position: absolute; left: 14px; bottom: 8px; pointer-events: none; font: 500 24px/1.2 "Newsreader", Georgia, serif; text-shadow: 0 1px 8px #000; }
+    #periode span { display: block; font: 12px "Instrument Sans", sans-serif; color: var(--tekst-zacht); }
+    #kaartje { overflow: auto; padding: 12px 16px; border-radius: 10px; background: var(--zwevend); border: 1px solid var(--zwevend-rand); position: relative; }
+    #zij #kaartje { flex: 0 0 300px; }
+    #zij.smal #kaartje { flex: 1; }
+    #zij.smal:has(#kaartje:not([hidden])) #inzetvak { display: none; }
+    main > #kaartje { position: absolute; z-index: 10; right: 10px; top: 10px; width: min(300px, calc(100% - 20px)); max-height: calc(100% - 20px); }
     #kaartje[hidden] { display: none; }
     #kaartje h2 { font-size: 21px; line-height: 1.2; margin-right: 28px; }
     #kaartje p { margin: 4px 0 0; }
     #kaartje .zacht { color: var(--tekst-zacht); font-size: 13px; }
+    #kaartje .knop { margin: 10px 6px 0 0; }
     #kaartje .dicht { position: absolute; right: 8px; top: 8px; width: 28px; height: 28px; border-radius: 6px; background: var(--paneel); color: var(--tekst-zacht); border: 1px solid var(--paneel-rand); }
     #kaartje .item { display: block; width: 100%; text-align: left; padding: 5px 0; border: 0; background: none; color: var(--tekst); }
     #kaartje .item:hover { text-decoration: underline; }
     #kaartje .item span:last-child { color: var(--gedempt); font-size: 12px; margin-left: 6px; }
-    #fout { position: absolute; left: 16px; top: 12px; margin: 0; padding: 6px 10px; border-radius: 8px; background: #3a1d12; color: #ffcbb6; }
+    footer { padding: 5px 16px 7px; font-size: 11px; color: var(--gedempt); }
+    footer a { color: inherit; }
+    #fout { position: absolute; left: 14px; top: 40px; margin: 0; padding: 6px 10px; border-radius: 8px; background: #3a1d12; color: #ffcbb6; }
     #fout[hidden] { display: none; }
+    @media (max-width: 700px) { .rij { padding: 0 12px 6px; } footer { display: none; } #periode { font-size: 20px; } }
 </style>
 </head>
 <body>
-<header>
+<div class="rij kop">
     <h1>Tijdkaart <small>proef met wereldkaart</small></h1>
-    <div class="rij" id="vormen" style="padding:0" role="group" aria-label="Indeling">
-        <button class="knop" data-vorm="boven">A · Kaart boven</button>
-        <button class="knop" data-vorm="zwevend">B · Zwevend kaartje</button>
-        <button class="knop" data-vorm="groot">C · Kaart groot</button>
-    </div>
-</header>
+    <button class="knop" id="kaartknop" aria-pressed="true">Kaart</button>
+    <button class="knop" id="grensknop" aria-pressed="true">Grenzen</button>
+    <button class="knop" id="volg" aria-pressed="true" title="Ingezoomd op de kaart: de tijdlijn toont alleen wat daar gebeurde">Tijdlijn volgt kaart</button>
+    <button class="knop" id="kant" title="Kaart links of rechts uitlijnen">⇄ Links/rechts</button>
+</div>
 <div class="rij">
     <button class="knop" id="speel">▶ Afspelen</button>
     <span id="sprongen" style="display:contents"></span>
-    <button class="knop" id="volg" aria-pressed="true" title="Ingezoomd op de kaart: de tijdlijn toont alleen wat daar gebeurde">Tijdlijn volgt kaart</button>
-    <div class="lagen" id="lagen"></div>
 </div>
-<main id="toneel" data-vorm="boven">
-    <div id="kaartvak">
-        <canvas id="kaart" role="img" aria-label="Wereldkaart met de gebeurtenissen uit de gekozen periode"></canvas>
-        <div id="periode"><span id="jaren"></span><span id="telling"></span></div>
-        <button class="knop" id="wereld" hidden>Hele wereld</button>
-        <p id="fout" hidden></p>
+<div class="rij" style="padding-bottom:10px"><div id="lagen"></div></div>
+<main id="toneel">
+    <div id="boven" data-kant="links">
+        <div id="kaartvak">
+            <canvas id="kaart" role="img" aria-label="Wereldkaart met de gebeurtenissen uit de gekozen periode"></canvas>
+            <div id="regios" role="group" aria-label="Regio"></div>
+            <div id="periode"><b id="jaren" style="font-weight:500"></b><span id="bron"></span><span id="telling"></span></div>
+            <p id="fout" hidden></p>
+        </div>
+        <div id="zij">
+            <div id="inzetvak"><canvas id="inzet" role="img" aria-label="Tweede kaartje"></canvas><p id="inzettitel"></p></div>
+            <aside id="kaartje" hidden aria-live="polite"></aside>
+        </div>
     </div>
+    <div id="deler" role="separator" aria-orientation="horizontal" aria-label="Verhouding kaart en tijdlijn" tabindex="0" title="Sleep om de verhouding te kiezen; dubbelklik = standaard"></div>
     <div id="tijdvak"><canvas id="tijd" role="img" aria-label="Tijdlijn"></canvas></div>
-    <aside id="kaartje" hidden aria-live="polite"></aside>
 </main>
+<footer>Grenzen: <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria</a> (Seshat) · oude kustlijnen: <a href="https://zenodo.org/records/7994000" target="_blank" rel="noopener">PaleoMAP PaleoCoastlines</a> (Kocsis &amp; Scotese), beide CC BY 4.0, vereenvoudigd · kust van nu: Natural Earth. Oude grenzen en kusten zijn reconstructies.</footer>
 
 <!-- Possible format of a future plaatsen.txt: name | place(s).
      lat,lon = point; lat,lon,km = rough area (circles joined with ;); route = line (/ breaks at the date line).
@@ -319,6 +338,17 @@ Stephen Hawking | 51.75,-1.26
 Johan Cruijff | 52.35,4.95
 Michael Jackson | 41.59,-87.35
 Willem-Alexander | 52.09,5.12
+Vesuvius begraaft Pompeii | 40.75,14.49
+Uitbarsting Tambora | -8.25,118
+Uitbarsting Krakatau | -6.1,105.4
+Uitbarsting Toba | 2.7,98.9
+Doggerland verdwijnt | 54.7,2.5
+Wolharige mammoet | 71.2,-179.5
+Dodo uitgestorven | -20.3,57.55
+Laatste trekduif | 39.1,-84.5
+Buidelwolf uitgestorven | -42.9,147.3
+Sahelanthropus | 16.3,17.5
+'Lucy' | 11.1,40.6
 </script>
 <script>
 // Opened as a loose file the page cannot load its data and colours: say so instead of staying empty.
@@ -335,17 +365,17 @@ if (!/^https?:$/.test(location.protocol)) {
     'use strict';
     if (!/^https?:$/.test(location.protocol)) return;
     const $ = (s) => document.querySelector(s);
-    const css = getComputedStyle(document.documentElement);
-    const v = (n) => css.getPropertyValue(n).trim();
-    const LAGEN = [['mens', 'Mens & beschaving'], ['techniek', 'Wetenschap & techniek'], ['cultuur', 'Cultuur & religie'], ['personen', 'Personen']];
+    const css = getComputedStyle(document.documentElement), kleuren = {};
+    const v = (n) => (kleuren[n] ??= css.getPropertyValue(n).trim());
+    const LAGEN = [['kosmos', 'Kosmos & aarde'], ['leven', 'Leven'], ['mens', 'Mens & beschaving'], ['techniek', 'Wetenschap & techniek'], ['cultuur', 'Cultuur & religie'], ['personen', 'Personen']];
     const KLEUR = Object.fromEntries(LAGEN.map(([id]) => [id, v(`--laag-${id}`)]));
     const aan = new Set(LAGEN.map(([id]) => id));
     const FONT = '"Instrument Sans", system-ui, sans-serif';
 
     // ---- data: the real events, plus the trial places above ----
-    const [tekst, lagenTekst] = await Promise.all(['../gebeurtenissen.txt', '../lagen.txt'].map((u) => fetch(u).then((r) => r.text())));
-    const laneIds = Tijd.parseLanes(lagenTekst).lanes.map((l) => l.id);
-    const items = Tijd.parseData(tekst, laneIds).items.filter((i) => KLEUR[i.laag]);
+    const [tekst, lagenTekst, wereld] = await Promise.all([
+        fetch('../gebeurtenissen.txt').then((r) => r.text()), fetch('../lagen.txt').then((r) => r.text()), fetch('wereld-data.json').then((r) => r.json())]);
+    const items = Tijd.parseData(tekst, Tijd.parseLanes(lagenTekst).lanes.map((l) => l.id)).items.filter((i) => KLEUR[i.laag]);
 
     // Miller projection, in radians; y points down.
     const rad = Math.PI / 180;
@@ -366,6 +396,12 @@ if (!/^https?:$/.test(location.protocol)) {
             if (ps[0].length > 2) it.vlak = ps.map(cirkel);
         }
     }
+    // Deep-time items: place now, and the place per step of the past coastlines
+    for (const [naam, p] of Object.entries(wereld.plek)) {
+        const it = opNaam.get(naam);
+        if (!it) { onbekend.push(naam); continue; }
+        it.xy = proj(...p.nu); it.toen = p.toen.map((q) => q && proj(...q));
+    }
     if (onbekend.length) console.warn('Geen item voor plaats:', onbekend.join(', '));
 
     // Circle on the globe (lat, lon, km) as projected polygon
@@ -380,32 +416,78 @@ if (!/^https?:$/.test(location.protocol)) {
         return uit;
     }
 
+    // "x y dx dy ...;..." in 1/q degree -> Path2D, plus the largest ring for the label
+    function pad2d(d, q) {
+        const p = new Path2D();
+        let groot = null, max = 0;
+        for (const ring of d.split(';')) {
+            const n = ring.split(' ').map(Number);
+            let x = 0, y = 0, x0 = 9, x1 = -9, opp = 0, sx = 0, sy = 0, vx = 0, vy = 0;
+            for (let i = 0; i < n.length; i += 2) {
+                x += n[i]; y += n[i + 1];
+                const [px, py] = proj(Math.max(-89, Math.min(89, y / q)), x / q);
+                i ? p.lineTo(px, py) : p.moveTo(px, py);
+                if (i) { const c = vx * py - px * vy; opp += c; sx += (vx + px) * c; sy += (vy + py) * c; }
+                vx = px; vy = py; x0 = Math.min(x0, px); x1 = Math.max(x1, px);
+            }
+            p.closePath();
+            if (Math.abs(opp) > max) { max = Math.abs(opp); groot = { x: sx / (3 * opp), y: sy / (3 * opp), b: x1 - x0 }; }
+        }
+        return { p, groot };
+    }
+    const GRENS = wereld.grenzen, OER = wereld.land;
+    const vormPad = (s) => (s.pad ??= pad2d(s.d, 10));
+    const oerPad = (i) => ((OER.pad ??= [])[i] ??= pad2d(OER.d[i], 5).p);
+    // Items whose Wikidata id differs from the one in the border data
+    const ALIAS = { 'Perzische Rijk': ['Q389688'], 'Rijk van Alexander de Grote': ['Q83958'], Omajjaden: ['Q8575586'], 'Karolingische Rijk': ['Q146246'] };
+    const opQid = new Map();
+    for (const it of items) for (const q of [it.qid, ...(ALIAS[it.naam] || [])]) if (q && !opQid.has(q)) opQid.set(q, it);
+    const itemVan = (s) => opQid.get(s.q) || (/Egypt/.test(s.n) && s.n.includes('Kingdom of') ? opNaam.get('Oude Egypte') : null);
+
     // ---- state ----
     const jaar = (h) => Math.log10(Math.max(Tijd.T_MIN, Tijd.NOW - h));
     let zicht = { a: jaar(1450), b: jaar(1700) };
-    const kaart = { x: 0, y: -0.35, k: 0 };   // centre + pixels per radian
-    let volg = true, zweef = null, gekozen = null, speelt = false, land = null;
-    const ck = $('#kaart'), ct = $('#tijd');
-    const maat = (c) => ({ w: c.clientWidth, h: c.clientHeight });
-    const TOP = proj(80, 0)[1], ONDER = proj(-57, 0)[1];
-    const kMin = () => { const { w, h } = maat(ck); return Math.min(w / (2 * Math.PI), h / (ONDER - TOP)); };
-    const ingezoomd = () => kaart.k > kMin() * 1.15;
-    function klem() {
-        const { w, h } = maat(ck), m = kMin();
-        kaart.k = Math.min(Math.max(kaart.k, m), m * 60);
-        const hx = w / 2 / kaart.k, hy = h / 2 / kaart.k, mid = (TOP + ONDER) / 2;
-        kaart.x = hx >= Math.PI ? 0 : Math.min(Math.max(kaart.x, -Math.PI + hx), Math.PI - hx);
-        kaart.y = 2 * hy >= ONDER - TOP ? mid : Math.min(Math.max(kaart.y, TOP + hy), ONDER - hy);
+    let peil = 0.5;                       // reference year: fixed place on the time line, as a fraction of its width
+    const hoofd = { c: $('#kaart'), x: 0, y: -0.35, k: 0 }, inzet = { c: $('#inzet'), x: 0, y: 0, k: 0 };
+    const ck = hoofd.c, ct = $('#tijd');
+    let volg = true, grenzenAan = true, zweef = null, gekozen = null, rijk = null, speelt = false, land = null;
+    const STAND = 0.52;
+    let deel = STAND, open = true;
+    try { const s = JSON.parse(localStorage.getItem('tk.proefkaart')); if (s) { deel = s.deel; open = s.open; $('#boven').dataset.kant = s.kant; } } catch { /* first visit */ }
+    const bewaar = () => { try { localStorage.setItem('tk.proefkaart', JSON.stringify({ deel, open, kant: $('#boven').dataset.kant })); } catch { /* private mode */ } };
+
+    const maat = (c) => ({ w: c.clientWidth || 1, h: c.clientHeight || 1 });
+    let TOP = proj(80, 0)[1], ONDER = proj(-57, 0)[1];   // past worlds reach further north and south
+    const rand = (diep) => { TOP = proj(diep ? 86 : 80, 0)[1]; ONDER = proj(diep ? -86 : -57, 0)[1]; };
+    const kMin = (m) => { const { w, h } = maat(m.c); return Math.min(w / (2 * Math.PI), h / (ONDER - TOP)); };
+    const ingezoomd = () => open && hoofd.k > kMin(hoofd) * 1.3;
+    function klem(m) {
+        const { w, h } = maat(m.c), min = kMin(m);
+        m.k = Math.min(Math.max(m.k, min), min * 60);
+        const hx = w / 2 / m.k, hy = h / 2 / m.k;
+        m.x = hx >= Math.PI ? 0 : Math.min(Math.max(m.x, -Math.PI + hx), Math.PI - hx);
+        m.y = 2 * hy >= ONDER - TOP ? (TOP + ONDER) / 2 : Math.min(Math.max(m.y, TOP + hy), ONDER - hy);
     }
-    const naarPx = ([x, y]) => { const { w, h } = maat(ck); return [w / 2 + (x - kaart.x) * kaart.k, h / 2 + (y - kaart.y) * kaart.k]; };
-    const opKaart = (it) => {
-        const { w, h } = maat(ck), binnen = (p) => { const [x, y] = naarPx(p); return x > 0 && x < w && y > 0 && y < h; };
-        return it.xy && (binnen(it.xy) || (it.route || []).some((d) => d.some(binnen)));
-    };
+    const naarPx = (m, [x, y]) => { const { w, h } = maat(m.c); return [w / 2 + (x - m.x) * m.k, h / 2 + (y - m.y) * m.k]; };
+    const vanPx = (m, x, y) => { const { w, h } = maat(m.c); return [m.x + (x - w / 2) / m.k, m.y + (y - h / 2) / m.k]; };
     const inTijd = (it) => it.uS >= zicht.b && it.uE <= zicht.a && aan.has(it.laag);
 
+    // What the map shows at the reference moment: today's coast, a past coast, or nothing.
+    function moment() {
+        const t = 10 ** Tijd.axis(zicht.a, zicht.b).uAt(peil);
+        const dicht = (lijst, x) => lijst.reduce((b, y, i) => (Math.abs(y - x) < Math.abs(lijst[b] - x) ? i : b), 0);
+        const h = Math.floor(Tijd.NOW - t), hist = h < 1 ? h - 1 : h;
+        const label = t > 12000 ? Tijd.formatAgo(t) : Tijd.formatYear(hist);
+        if (t > 545e6) return { t, label, diep: true, oer: -1, bron: 'Zo ver terug is er geen kaart' };
+        if (t > 3e6) { const oer = dicht(OER.ma, t / 1e6); return { t, label, diep: true, oer, bron: `Kustlijn van ${OER.ma[oer]} miljoen jaar geleden` }; }
+        if (hist < -3400) return { t, label, grens: -1, bron: 'Kustlijn van nu; nog geen grenzen' };
+        const grens = dicht(GRENS.jaren, hist);
+        return { t, label, grens: grenzenAan ? grens : -1, bron: grenzenAan ? `Grenzen van ${Tijd.formatYear(GRENS.jaren[grens])}` : '' };
+    }
+    const plek = (it, mo) => (mo.diep ? (mo.oer >= 0 && it.toen ? it.toen[mo.oer] : null) : it.xy);
+
     // ---- drawing ----
-    let bezig = false;
+    let bezig = false, groepen = [], inzetGroepen = [], blokken = [], mo = moment();
     const teken = () => { if (!bezig) { bezig = true; requestAnimationFrame(() => { bezig = false; tekenAlles(); }); } };
     function doek(c) {
         const { w, h } = maat(c), r = window.devicePixelRatio || 1;
@@ -414,102 +496,123 @@ if (!/^https?:$/.test(location.protocol)) {
         g.setTransform(r, 0, 0, r, 0, 0);
         return { g, w, h, r };
     }
-    let groepen = [], blokken = [];
+    const tint = (naam) => { let s = 0; for (const ch of naam) s = (s * 31 + ch.charCodeAt(0)) >>> 0; return v(`--rijk-${(s % 6) + 1}`); };
 
-    function tekenKaart(lijst) {
-        const { g, w, h, r } = doek(ck), k = kaart.k;
+    function tekenKaart(m, lijst, mo, kader) {
+        const { g, w, h, r } = doek(m.c), k = m.k;
         g.fillStyle = v('--zee'); g.fillRect(0, 0, w, h);
-        if (land) {
-            g.setTransform(k * r, 0, 0, k * r, (w / 2 - kaart.x * k) * r, (h / 2 - kaart.y * k) * r);
-            g.save(); g.beginPath(); g.rect(-Math.PI, -9, 2 * Math.PI, 18); g.clip();
-            g.fillStyle = v('--land'); g.fill(land, 'evenodd');
-            g.strokeStyle = v('--land-rand'); g.lineWidth = 0.7 / k; g.stroke(land); g.restore();
-            g.setTransform(r, 0, 0, r, 0, 0);
-        }
-        const pad = (pts, dicht) => { pts.forEach((p, i) => { const [x, y] = naarPx(p); i ? g.lineTo(x, y) : g.moveTo(x, y); }); if (dicht) g.closePath(); };
+        const rijken = mo.grens >= 0 ? GRENS.per[mo.grens].map((i) => GRENS.vormen[i]) : [];
         const vol = zweef || gekozen;
-        for (const it of lijst.filter((i) => i.vlak || i.route)) {
-            const fel = it === zweef || it === gekozen;
+        const kust = mo.diep ? (mo.oer >= 0 ? oerPad(mo.oer) : null) : land;
+        g.setTransform(k * r, 0, 0, k * r, (w / 2 - m.x * k) * r, (h / 2 - m.y * k) * r);
+        g.save(); g.beginPath(); g.rect(-Math.PI, -9, 2 * Math.PI, 18); g.clip();
+        if (kust) {
+            g.fillStyle = v(mo.diep ? '--oerland' : '--land'); g.fill(kust, mo.diep ? 'nonzero' : 'evenodd');
+            g.strokeStyle = v(mo.diep ? '--oerland-rand' : '--land-rand'); g.lineWidth = 0.7 / k; g.stroke(kust);
+        }
+        for (const s of rijken) {
+            const { p } = vormPad(s), it = itemVan(s), fel = s === rijk || (it && it === vol);
+            g.globalAlpha = fel ? 0.75 : vol || rijk ? 0.16 : 0.34;
+            g.fillStyle = fel && it ? KLEUR[it.laag] : tint(s.n); g.fill(p, 'evenodd');
+            g.globalAlpha = fel ? 1 : 0.55; g.strokeStyle = fel ? v('--selectie') : v('--tekst-zacht'); g.lineWidth = (fel ? 1.4 : 0.5) / k; g.stroke(p);
+        }
+        g.restore(); g.globalAlpha = 1;
+        g.setTransform(r, 0, 0, r, 0, 0);
+
+        const trek = (pts, dicht) => { pts.forEach((p, i) => { const [x, y] = naarPx(m, p); i ? g.lineTo(x, y) : g.moveTo(x, y); }); if (dicht) g.closePath(); };
+        if (!mo.diep) for (const it of lijst.filter((i) => i.vlak || i.route)) {
+            const fel = it === vol;
+            // Rough circles only when there is no real territory to show.
+            if (it.vlak && (rijken.length ? !fel || rijken.some((s) => itemVan(s) === it) : false)) continue;
             g.beginPath();
             if (it.vlak) {
-                it.vlak.forEach((c) => pad(c, true));
-                g.globalAlpha = fel ? 0.45 : vol ? 0.05 : 0.10;
-                g.fillStyle = KLEUR[it.laag]; g.fill('nonzero');
+                it.vlak.forEach((c) => trek(c, true));
+                g.globalAlpha = fel ? 0.4 : vol ? 0.05 : 0.10; g.fillStyle = KLEUR[it.laag]; g.fill('nonzero');
             } else {
-                it.route.forEach((d) => pad(d));
-                g.globalAlpha = fel ? 1 : vol ? 0.2 : 0.5;
-                g.strokeStyle = KLEUR[it.laag]; g.lineWidth = fel ? 2.5 : 1.5; g.lineJoin = 'round';
+                it.route.forEach((d) => trek(d));
+                g.globalAlpha = fel ? 1 : vol ? 0.2 : 0.5; g.strokeStyle = KLEUR[it.laag]; g.lineWidth = fel ? 2.5 : 1.5; g.lineJoin = 'round';
                 g.setLineDash([5, 5]); g.stroke(); g.setLineDash([]);
             }
             g.globalAlpha = 1;
         }
         // Nearby points share one ring; its colours show the lanes.
-        groepen = [];
+        const gr = [];
         for (const it of [...lijst].sort((p, q) => q.belang - p.belang)) {
-            if (!it.xy) continue;
-            const [x, y] = naarPx(it.xy);
+            const p = plek(it, mo);
+            if (!p) continue;
+            const [x, y] = naarPx(m, p);
             if (x < -20 || x > w + 20 || y < -20 || y > h + 20) continue;
-            const bij = groepen.find((q) => Math.hypot(q.x - x, q.y - y) < 22);
-            if (bij) bij.items.push(it); else groepen.push({ x, y, items: [it] });
+            const bij = gr.find((q) => Math.hypot(q.x - x, q.y - y) < 22);
+            if (bij) bij.items.push(it); else gr.push({ x, y, items: [it] });
         }
-        const bezet = groepen.map((q) => ({ x0: q.x - 10, x1: q.x + 10, y0: q.y - 10, y1: q.y + 10, q }));
-        for (const q of groepen) {
+        const bezet = gr.map((q) => ({ x0: q.x - 10, x1: q.x + 10, y0: q.y - 10, y1: q.y + 10, q }));
+        for (const q of gr) {
             const n = q.items.length;
             q.r = n === 1 ? 3 + q.items[0].belang * 0.7 : Math.min(16, 8 + Math.sqrt(n) * 1.6);
             g.globalAlpha = vol && !q.items.includes(vol) ? 0.45 : 1;
-            if (n === 1) {
-                g.beginPath(); g.arc(q.x, q.y, q.r, 0, 7); g.fillStyle = KLEUR[q.items[0].laag]; g.fill();
-                g.strokeStyle = v('--zee'); g.lineWidth = 1.5; g.stroke();
-            } else {
-                g.beginPath(); g.arc(q.x, q.y, q.r, 0, 7); g.fillStyle = v('--paneel'); g.fill();
-                let hoek = -Math.PI / 2;
-                for (const [id] of LAGEN) {
-                    const deel = q.items.filter((i) => i.laag === id).length / n * 2 * Math.PI;
-                    if (!deel) continue;
-                    g.beginPath(); g.arc(q.x, q.y, q.r, hoek, hoek + deel); g.strokeStyle = KLEUR[id]; g.lineWidth = 2.5; g.stroke();
-                    hoek += deel;
-                }
-                g.fillStyle = v('--tekst'); g.font = `600 11px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle';
-                g.fillText(n, q.x, q.y + 0.5);
+            g.beginPath(); g.arc(q.x, q.y, q.r, 0, 7);
+            if (n === 1) { g.fillStyle = KLEUR[q.items[0].laag]; g.fill(); g.strokeStyle = v('--zee'); g.lineWidth = 1.5; g.stroke(); continue; }
+            g.fillStyle = v('--paneel'); g.fill();
+            let hoek = -Math.PI / 2;
+            for (const [id] of LAGEN) {
+                const d = q.items.filter((i) => i.laag === id).length / n * 2 * Math.PI;
+                if (!d) continue;
+                g.beginPath(); g.arc(q.x, q.y, q.r, hoek, hoek + d); g.strokeStyle = KLEUR[id]; g.lineWidth = 2.5; g.stroke();
+                hoek += d;
             }
+            g.fillStyle = v('--tekst'); g.font = `600 11px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+            g.fillText(n, q.x, q.y + 0.5);
         }
-        g.globalAlpha = 1;
-        g.textAlign = 'left'; g.textBaseline = 'middle';
-        const klein = $('#toneel').dataset.vorm === 'zwevend';
-        const label = (x, y, s, fel) => {
-            g.font = `${fel ? 600 : 500} 12px ${FONT}`;
-            g.lineWidth = 3; g.strokeStyle = 'rgba(8,10,14,.85)'; g.lineJoin = 'round'; g.strokeText(s, x, y);
-            g.fillStyle = fel ? v('--tekst') : v('--tekst-zacht'); g.fillText(s, x, y);
+        g.globalAlpha = 1; g.textAlign = 'left'; g.textBaseline = 'middle';
+        const label = (x, y, s, stijl, kleur) => {
+            g.font = stijl; g.lineWidth = 3; g.strokeStyle = 'rgba(8,10,14,.8)'; g.lineJoin = 'round'; g.strokeText(s, x, y);
+            g.fillStyle = kleur; g.fillText(s, x, y);
         };
-        if (!vol && !klein) for (const q of groepen) {
-            const it = q.items[0], s = it.naam;
+        if (kader) { bezet.push({ x0: 0, x1: w, y0: 0, y1: 36 }, { x0: 0, x1: 250, y0: h - 70, y1: h }); }
+        const vrij = (b, q) => b.x1 < w - 4 && b.x0 > 2 && !bezet.some((o) => (!q || o.q !== q) && o.x0 < b.x1 && o.x1 > b.x0 && o.y0 < b.y1 && o.y1 > b.y0);
+        if (!vol) for (const q of gr) {
+            const s = q.items[0].naam;
             g.font = `500 12px ${FONT}`;
-            const vak = { x0: q.x + q.r + 5, y0: q.y - 8, y1: q.y + 8 };
-            vak.x1 = vak.x0 + g.measureText(s).width;
-            if (vak.x1 > w - 4 || (vak.x0 < 260 && vak.y1 > h - 60)) continue;
-            if (bezet.some((b) => b.q !== q && b.x0 < vak.x1 && b.x1 > vak.x0 && b.y0 < vak.y1 && b.y1 > vak.y0)) continue;
-            bezet.push(vak); label(vak.x0, q.y, s);
+            const b = { x0: q.x + q.r + 5, y0: q.y - 8, y1: q.y + 8 };
+            b.x1 = b.x0 + g.measureText(s).width;
+            if (vrij(b, q)) { bezet.push(b); label(b.x0, q.y, s, `500 12px ${FONT}`, v('--tekst')); }
         }
-        if (vol && vol.xy && inTijd(vol)) {
-            const [x, y] = naarPx(vol.xy);
+        // Names of the realms where they fit (Dutch when the realm is an item on the map)
+        for (const s of [...rijken].sort((p, q) => q.a - p.a)) {
+            const { groot } = vormPad(s);
+            if (!groot || groot.b * k < 40) continue;
+            const it = itemVan(s), n = it ? it.naam : s.n, [x, y] = naarPx(m, [groot.x, groot.y]);
+            g.font = `italic 11px ${FONT}`;
+            const tw = g.measureText(n).width, b = { x0: x - tw / 2, x1: x + tw / 2, y0: y - 7, y1: y + 7 };
+            if (tw > groot.b * k * 1.1 || y < 10 || y > h - 10 || !vrij(b)) continue;
+            bezet.push(b); label(b.x0, y, n, `italic 11px ${FONT}`, v('--tekst-zacht'));
+        }
+        const vp = vol && inTijd(vol) && plek(vol, mo);
+        if (vp) {
+            const [x, y] = naarPx(m, vp);
             g.beginPath(); g.arc(x, y, 6, 0, 7); g.fillStyle = KLEUR[vol.laag]; g.fill();
             g.beginPath(); g.arc(x, y, 11, 0, 7); g.strokeStyle = v('--selectie'); g.lineWidth = 1.5; g.stroke();
             g.font = `600 12px ${FONT}`;
             const b = g.measureText(vol.naam).width;
-            label(x + 17 + b > w ? x - 17 - b : x + 17, y, vol.naam, true);
+            label(x + 17 + b > w ? x - 17 - b : x + 17, y, vol.naam, `600 12px ${FONT}`, v('--tekst'));
         }
+        return gr;
     }
 
     function tekenTijd(lijst) {
         const { g, w, h } = doek(ct), as = Tijd.axis(zicht.a, zicht.b), AS = 26;
-        const smal = $('#toneel').dataset.vorm === 'groot';
-        const lanen = LAGEN.filter(([id]) => aan.has(id));
+        let lanen = LAGEN.filter(([id]) => aan.has(id)).map(([id, naam]) => ({ id, naam, mijn: lijst.filter((it) => it.laag === id).sort((p, q) => q.belang - p.belang || q.uS - p.uS) }));
+        // Lanes without anything in view shrink to their title.
+        // Too low for all: the empty ones go.
+        if (lanen.reduce((s, l) => s + (l.mijn.length ? 39 : 18), 0) > h - AS) lanen = lanen.filter((l) => l.mijn.length);
+        const KOP = 18, som = lanen.reduce((s, l) => s + Math.sqrt(l.mijn.length), 0) || 1, vast = (l) => KOP + (l.mijn.length ? 21 : 0), ruim = Math.max(0, h - AS - lanen.reduce((s, l) => s + vast(l), 0));
         g.fillStyle = v('--kaart-bg'); g.fillRect(0, 0, w, h);
-        const lh = (h - AS) / Math.max(1, lanen.length), rij = 20;
         g.textBaseline = 'middle'; g.textAlign = 'left';
-        lanen.forEach(([id], i) => {
-            g.fillStyle = v(i % 2 ? '--baan-b' : '--baan-a'); g.fillRect(0, i * lh, w, lh);
-            g.globalAlpha = 0.045; g.fillStyle = KLEUR[id]; g.fillRect(0, i * lh, w, lh); g.globalAlpha = 1;
+        let y0 = 0;
+        lanen.forEach((l, i) => {
+            l.y = y0; l.h = vast(l) + ruim * Math.sqrt(l.mijn.length) / som; y0 += l.h;
+            g.fillStyle = v(i % 2 ? '--baan-b' : '--baan-a'); g.fillRect(0, l.y, w, l.h);
+            g.globalAlpha = 0.045; g.fillStyle = KLEUR[l.id]; g.fillRect(0, l.y, w, l.h); g.globalAlpha = 1;
         });
         g.font = `12px ${FONT}`;
         for (const t of Tijd.ticks(zicht.a, zicht.b, w)) {
@@ -519,107 +622,209 @@ if (!/^https?:$/.test(location.protocol)) {
         }
         g.textAlign = 'left';
         blokken = [];
-        lanen.forEach(([id, naam], i) => {
-            const y0 = i * lh, kop = smal ? 0 : 18, max = smal ? 1 : Math.max(1, Math.floor((lh - kop - 2) / rij));
-            const rijen = Array.from({ length: max }, () => []);
+        for (const l of lanen) {
+            const rijen = Array.from({ length: Math.floor((l.h - KOP) / 20) }, () => []);
             let over = 0;
-            const mijn = lijst.filter((it) => it.laag === id).sort((p, q) => q.belang - p.belang || q.uS - p.uS);
-            for (const it of mijn) {
+            for (const it of l.mijn) {
                 const x0 = Math.max(0, as.frac(it.uS) * w), x1 = Math.min(w, as.frac(it.uE) * w), duur = !!it.end && x1 - x0 > 8;
                 g.font = `500 12px ${FONT}`;
                 const b = g.measureText(it.naam).width, past = duur && x1 - x0 > b + 14;
-                const eind = smal ? Math.max(x1, x0 + 6) : past ? x1 : (duur ? x1 : x0 + 6) + b + 8;
-                const ri = smal ? 0 : rijen.findIndex((q) => q.every((s) => s[1] + 4 < x0 - 5 || s[0] > eind + 9));
+                const eind = past ? x1 : (duur ? x1 : x0 + 6) + b + 8;
+                const ri = rijen.findIndex((q) => q.every((s) => s[1] + 4 < x0 - 5 || s[0] > eind + 9));
                 if (ri < 0) { over++; continue; }
                 rijen[ri].push([x0 - 5, eind]);
-                const y = smal ? y0 + lh / 2 : y0 + kop + ri * rij + rij / 2;
-                const fel = it === zweef || it === gekozen;
-                g.fillStyle = KLEUR[id];
-                if (duur) {
-                    g.globalAlpha = fel ? 0.9 : smal ? 0.16 : 0.32;
-                    g.beginPath(); g.roundRect(x0, y - 8, x1 - x0, 16, 4); g.fill(); g.globalAlpha = 1;
-                } else { g.beginPath(); g.arc(x0, y, fel ? 6 : 4, 0, 7); g.fill(); }
+                const y = l.y + KOP + ri * 20 + 10, fel = it === zweef || it === gekozen;
+                g.fillStyle = KLEUR[l.id];
+                if (duur) { g.globalAlpha = fel ? 0.9 : 0.32; g.beginPath(); g.roundRect(x0, y - 8, x1 - x0, 16, 4); g.fill(); g.globalAlpha = 1; }
+                else { g.beginPath(); g.arc(x0, y, fel ? 6 : 4, 0, 7); g.fill(); }
                 if (fel) { g.strokeStyle = v('--selectie'); g.lineWidth = 1.5; g.stroke(); }
-                if (!smal) {
-                    g.fillStyle = fel && past ? v('--pagina') : it.xy ? v('--tekst') : v('--gedempt');
-                    g.fillText(it.naam, past ? x0 + 7 : (duur ? x1 : x0 + 6) + 4, y + 0.5);
-                }
+                g.fillStyle = fel && past ? v('--pagina') : it.xy ? v('--tekst') : v('--gedempt');
+                g.fillText(it.naam, past ? x0 + 7 : (duur ? x1 : x0 + 6) + 4, y + 0.5);
                 blokken.push({ it, x0: x0 - 6, x1: Math.max(eind, x0 + 8), y0: y - 10, y1: y + 10 });
             }
-            if (!smal) {
-                g.fillStyle = KLEUR[id]; g.font = `600 11px ${FONT}`;
-                g.fillText(naam + (over ? `  · nog ${over}, zoom in` : ''), 12, y0 + 10);
-            }
-        });
+            g.fillStyle = KLEUR[l.id]; g.font = `600 11px ${FONT}`;
+            g.fillText(l.naam + (over ? `  · nog ${over}, zoom in` : ''), 12, l.y + 10);
+        }
+        // Axis strip on top of lanes that do not fit
+        if (y0 > h - AS + 1) {
+            g.fillStyle = v('--kaart-bg'); g.fillRect(0, h - AS, w, AS);
+            g.font = `12px ${FONT}`; g.fillStyle = v('--gedempt'); g.textAlign = 'center';
+            for (const t of Tijd.ticks(zicht.a, zicht.b, w)) g.fillText(t.label, as.frac(t.u) * w, h - AS / 2);
+            g.textAlign = 'left';
+        }
+        // Reference line with its year
+        if (!open) return;
+        const x = Math.round(peil * w);
+        g.fillStyle = v('--accent'); g.fillRect(x - 1, 0, 2, h - AS);
+        g.font = `600 12px ${FONT}`;
+        const b = g.measureText(mo.label).width + 18, px = Math.max(2, Math.min(w - b - 2, x - b / 2));
+        g.beginPath(); g.roundRect(px, h - AS + 2, b, 21, 10); g.fill();
+        g.fillStyle = v('--pagina'); g.fillText(mo.label, px + 9, h - AS + 13);
+    }
+
+    // ---- layout: map keeps its own shape, the rest of the width is for the side panel ----
+    function indeling() {
+        const W = $('#toneel').clientWidth, H = $('#toneel').clientHeight - 14;
+        const hk = open ? Math.max(130, Math.min(H - 110, deel * H)) : 0;
+        const zij = open && W >= 900;
+        const bk = zij ? Math.min(W - 340, Math.max(420, hk * 2 * Math.PI / (ONDER - TOP))) : W;
+        $('#boven').style.height = `${hk}px`;
+        $('#kaartvak').style.width = `${bk}px`;
+        $('#zij').style.display = zij ? '' : 'none';
+        $('#zij').classList.toggle('smal', W - bk < 560);
+        const thuis = zij ? $('#zij') : $('#toneel');
+        if ($('#kaartje').parentElement !== thuis) thuis.append($('#kaartje'));
+        $('#kaartknop').setAttribute('aria-pressed', open);
+        return zij;
     }
 
     function tekenAlles() {
-        klem();
-        const nu = items.filter(inTijd), metPlek = nu.filter((i) => i.xy), filter = volg && ingezoomd();
-        const zichtbaar = metPlek.filter(opKaart);
-        tekenKaart(metPlek);
-        tekenTijd(filter ? zichtbaar : nu);
-        $('#jaren').textContent = Tijd.describeRange(zicht.a, zicht.b).text;
-        $('#telling').textContent = `${zichtbaar.length} op de kaart · ${nu.length - metPlek.length} zonder plek`;
-        $('#wereld').hidden = !ingezoomd();
+        rand(false);
+        const zij = indeling();
+        mo = moment();
+        $('#regios').hidden = mo.diep;
+        rand(mo.diep);
+        // A map that showed the whole world keeps doing so after a resize or a jump to deep time.
+        const vorm = `${maat(ck).w},${maat(ck).h},${mo.diep}`;
+        if (vorm !== hoofd.vorm) { if (hoofd.heel) hoofd.k = 0; hoofd.vorm = vorm; }
+        klem(hoofd); hoofd.heel = hoofd.k <= kMin(hoofd) * 1.02;
+        const nu = items.filter(inTijd), { w, h } = maat(ck);
+        const binnen = (p) => { const [x, y] = naarPx(hoofd, p); return x > 0 && x < w && y > 0 && y < h; };
+        const metPlek = nu.filter((i) => plek(i, mo));
+        const zichtbaar = metPlek.filter((i) => binnen(plek(i, mo)) || (!mo.diep && (i.route || []).some((d) => d.some(binnen))));
+        if (open) groepen = tekenKaart(hoofd, metPlek, mo, true);
+        if (zij && $('#inzetvak').offsetParent) {
+            // Second map: today's world in deep time, the overview when zoomed in, otherwise crowded Europe.
+            const soort = mo.diep ? 'nu' : ingezoomd() ? 'wereld' : 'europa';
+            if (soort === 'europa') { inzet.k = 1e-6; Object.assign(inzet, naarRegio(inzet, REGIOS[1])); } else { inzet.k = 0; }
+            rand(false); klem(inzet);
+            const mi = mo.diep ? { diep: false, grens: -1 } : mo;
+            inzetGroepen = tekenKaart(inzet, mo.diep ? metPlek : nu.filter((i) => i.xy), mi, false);
+            inzet.soort = soort;
+            $('#inzettitel').textContent = { nu: 'De wereld van nu, met de vindplaatsen', wereld: 'Overzicht', europa: 'Europa uitvergroot' }[soort];
+            if (soort === 'wereld') {
+                const g = inzet.c.getContext('2d'), [x0, y0] = naarPx(inzet, vanPx(hoofd, 0, 0)), [x1, y1] = naarPx(inzet, vanPx(hoofd, w, h));
+                g.strokeStyle = v('--accent'); g.lineWidth = 1.5; g.strokeRect(x0, y0, x1 - x0, y1 - y0);
+            }
+            rand(mo.diep);
+        }
+        tekenTijd(volg && ingezoomd() ? zichtbaar : nu);
+        $('#jaren').textContent = mo.label;
+        $('#bron').textContent = mo.bron;
+        $('#telling').textContent = `${zichtbaar.length} op de kaart · tijdvak ${Tijd.describeRange(zicht.a, zicht.b).text}`;
     }
 
     // ---- card ----
     const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
     const datum = (it) => { const l = (p) => (p.now ? 'nu' : Tijd.label(p)); return it.end ? `${l(it.start)} – ${l(it.end)}` : l(it.start); };
+    // Move the reference line into the life of an item, so the map shows its time.
+    function peilNaar(it) {
+        const as = Tijd.axis(zicht.a, zicht.b), a = as.frac(it.uS), b = as.frac(it.uE);
+        if (b < 0 || a > 1 || (peil >= a && peil <= b)) return;
+        peil = Math.max(0.01, Math.min(0.99, it.end ? (Math.max(0, a) + Math.min(1, b)) / 2 : a));
+    }
+    function kaartje(...delen) {
+        const k = $('#kaartje'), x = el('button', 'dicht', '×');
+        x.setAttribute('aria-label', 'Sluiten'); x.onclick = () => toon([]);
+        k.replaceChildren(x, ...delen.filter(Boolean)); k.hidden = false; k.scrollTop = 0;
+    }
+    function knop(tekst, doe) { const b = el('button', 'knop', tekst); b.onclick = doe; return b; }
     function toon(lijst) {
-        const k = $('#kaartje');
-        k.replaceChildren(); k.hidden = !lijst.length;
-        gekozen = lijst.length === 1 ? lijst[0] : null;
-        teken();
-        if (!lijst.length) return;
-        const x = el('button', 'dicht', '×'); x.setAttribute('aria-label', 'Sluiten'); x.onclick = () => toon([]); k.append(x);
+        gekozen = lijst.length === 1 ? lijst[0] : null; rijk = null; zweef = null;
+        if (!lijst.length) { $('#kaartje').hidden = true; teken(); return; }
         if (gekozen) {
-            k.append(el('h2', '', gekozen.naam), el('p', 'zacht', datum(gekozen)), el('p', '', gekozen.beschrijving));
-            k.append(el('p', 'zacht', !gekozen.xy ? 'Geen plek: staat alleen op de tijdlijn.' : gekozen.vlak ? 'Gebied is een grove schets.' : ''));
-            if (gekozen.xy) {
-                const z = el('button', 'knop', 'Zoom hierheen'); z.style.marginTop = '10px';
-                z.onclick = () => { [kaart.x, kaart.y] = gekozen.xy; kaart.k = Math.max(kaart.k, kMin() * (gekozen.vlak || gekozen.route ? 2.5 : 7)); teken(); };
-                k.append(z);
-            }
+            const it = gekozen;
+            peilNaar(it);
+            kaartje(el('h2', '', it.naam), el('p', 'zacht', datum(it)), it.beschrijving && el('p', '', it.beschrijving),
+                !it.xy && el('p', 'zacht', 'Geen plek: staat alleen op de tijdlijn.'),
+                it.toen && el('p', 'zacht', 'De plek schuift mee met het continent.'),
+                it.xy && knop('Zoom hierheen', () => {
+                    const p = plek(it, moment()); if (!p) return;
+                    vlieg({ x: p[0], y: p[1], k: Math.max(hoofd.k, kMin(hoofd) * (it.vlak || it.route || it.toen ? 2.5 : 7)) });
+                }));
         } else {
-            k.append(el('h2', '', `${lijst.length} op deze plek`));
-            for (const it of [...lijst].sort((p, q) => q.uS - p.uS)) {
+            kaartje(el('h2', '', `${lijst.length} op deze plek`), ...[...lijst].sort((p, q) => q.uS - p.uS).map((it) => {
                 const b = el('button', 'item'), s = el('span', 'stip'); s.style.background = KLEUR[it.laag];
                 b.append(s, el('span', '', it.naam), el('span', '', datum(it)));
                 b.onmouseenter = () => { zweef = it; teken(); }; b.onmouseleave = () => { zweef = null; teken(); };
-                b.onclick = () => { zweef = null; toon([it]); };
-                k.append(b);
-            }
-        }
-    }
-
-    // ---- input: same handling for both canvases ----
-    function raak(c, x, y) {
-        if (c === ct) { const b = blokken.findLast((q) => x >= q.x0 && x <= q.x1 && y >= q.y0 && y <= q.y1); return b ? [b.it] : []; }
-        const q = groepen.find((p) => Math.hypot(p.x - x, p.y - y) < p.r + 5);
-        return q ? q.items : [];
-    }
-    function zoom(c, x, y, f) {
-        const { w, h } = maat(c);
-        if (c === ct) { zicht = Tijd.zoomView(zicht, Tijd.axis(zicht.a, zicht.b).uAt(x / w), x / w, f); }
-        else {
-            const px = kaart.x + (x - w / 2) / kaart.k, py = kaart.y + (y - h / 2) / kaart.k;
-            kaart.k /= f; klem();
-            kaart.x = px - (x - w / 2) / kaart.k; kaart.y = py - (y - h / 2) / kaart.k;
+                b.onclick = () => toon([it]);
+                return b;
+            }));
         }
         teken();
     }
+    function toonRijk(s) {
+        const it = itemVan(s);
+        if (it && inTijd(it)) { toon([it]); return; }
+        gekozen = null; rijk = s;
+        const a = el('a', '', 'Wikipedia (Engels) ↗');
+        a.href = `https://en.wikipedia.org/wiki/${encodeURIComponent((s.w || s.n).replace(/ /g, '_'))}`; a.target = '_blank'; a.rel = 'noopener';
+        const p = el('p'); p.append(a);
+        kaartje(el('h2', '', it ? it.naam : s.n), el('p', 'zacht', `${mo.bron.toLowerCase()} · ca. ${(s.a * 1000).toLocaleString('nl-NL')} km²`), el('p', 'zacht', 'Uit de grenzendata; staat niet als item op de tijdlijn.'), p);
+        teken();
+    }
+
+    // ---- regions ----
+    const REGIOS = [['Wereld'], ['Europa', 35, -12, 61, 42], ['Middellandse Zee', 29, -8, 47, 38], ['Midden-Oosten', 12, 25, 43, 66], ['Azië', -5, 60, 55, 146], ['Afrika', -36, -20, 38, 53], ['Amerika', -56, -130, 60, -32], ['Nederland', 50.6, 2.8, 53.7, 7.5]];
+    function naarRegio(m, [, la0, lo0, la1, lo1]) {
+        if (la0 === undefined) return { x: 0, y: 0, k: kMin(m) };
+        const { w, h } = maat(m.c), [x0, y1] = proj(la0, lo0), [x1, y0] = proj(la1, lo1);
+        return { x: (x0 + x1) / 2, y: (y0 + y1) / 2, k: Math.min(w / (x1 - x0), h / (y1 - y0)) };
+    }
+    let vlucht = 0;
+    function vlieg(naar) {
+        const van = { x: hoofd.x, y: hoofd.y, k: hoofd.k }, t0 = performance.now(), mijn = ++vlucht;
+        const duur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 500;
+        (function stap() {
+            if (mijn !== vlucht) return;
+            const f = Math.min(1, (performance.now() - t0) / duur), e = 1 - (1 - f) ** 3;
+            hoofd.k = van.k * (naar.k / van.k) ** e; hoofd.x = van.x + (naar.x - van.x) * e; hoofd.y = van.y + (naar.y - van.y) * e;
+            teken(); if (f < 1) requestAnimationFrame(stap);
+        })();
+    }
+    for (const r of REGIOS) $('#regios').append(knop(r[0], () => vlieg(naarRegio(hoofd, r))));
+
+    // ---- input: same handling for map and time line ----
+    const rijkOp = (m, x, y) => {
+        if (!(mo.grens >= 0)) return null;
+        const p = vanPx(m, x, y), g = document.createElement('canvas').getContext('2d');
+        return GRENS.per[mo.grens].map((i) => GRENS.vormen[i]).filter((s) => g.isPointInPath(vormPad(s).p, p[0], p[1], 'evenodd')).sort((a, b) => a.a - b.a)[0] || null;
+    };
+    const uitGroep = (gr, x, y) => (gr.find((p) => Math.hypot(p.x - x, p.y - y) < p.r + 5) || { items: [] }).items;
+    function raak(c, x, y) {
+        if (c === ck) return uitGroep(groepen, x, y);
+        const b = blokken.filter((q) => x >= q.x0 && x <= q.x1 && y >= q.y0 && y <= q.y1).pop();
+        return b ? [b.it] : [];
+    }
+    const opPeil = (x) => open && Math.abs(x - peil * maat(ct).w) < 7;
+    function zoom(c, x, y, f) {
+        const { w } = maat(c);
+        if (c === ct) zicht = Tijd.zoomView(zicht, Tijd.axis(zicht.a, zicht.b).uAt(x / w), x / w, f);
+        else {
+            vlucht++;
+            const p = vanPx(hoofd, x, y);
+            hoofd.k /= f; klem(hoofd);
+            const q = vanPx(hoofd, x, y);
+            hoofd.x += p[0] - q[0]; hoofd.y += p[1] - q[1];
+        }
+        teken();
+    }
+    const waar = (e, c) => { const b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
     for (const c of [ck, ct]) {
         const vingers = new Map();
         let start = null, afstand = 0;
-        const plek = (e) => { const b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
-        const begin = ([x, y]) => { start = { x, y, z: zicht, u: Tijd.axis(zicht.a, zicht.b).uAt(x / maat(c).w), kx: kaart.x, ky: kaart.y }; };
-        c.addEventListener('pointerdown', (e) => { c.setPointerCapture(e.pointerId); const p = plek(e); vingers.set(e.pointerId, p); if (vingers.size === 1) { begin(p); start.klik = true; } afstand = 0; stop(); });
+        const begin = ([x, y], klik) => { start = { x, y, klik, z: zicht, u: Tijd.axis(zicht.a, zicht.b).uAt(x / maat(c).w), kx: hoofd.x, ky: hoofd.y }; };
+        c.addEventListener('pointerdown', (e) => {
+            c.setPointerCapture(e.pointerId);
+            const p = waar(e, c); vingers.set(e.pointerId, p);
+            if (vingers.size === 1) { begin(p, true); start.peil = c === ct && opPeil(p[0]); }
+            afstand = 0; stop(); if (c === ck) vlucht++;
+        });
         c.addEventListener('pointermove', (e) => {
-            const p = plek(e);
+            const p = waar(e, c);
             if (!vingers.has(e.pointerId)) {
                 const r = raak(c, ...p), n = r.length === 1 ? r[0] : null;
+                c.classList.toggle('peil', c === ct && opPeil(p[0]));
                 c.classList.toggle('wijs', r.length > 0);
                 if (n !== zweef) { zweef = n; teken(); }
                 return;
@@ -628,77 +833,97 @@ if (!/^https?:$/.test(location.protocol)) {
             if (vingers.size === 2) {
                 const [p1, p2] = [...vingers.values()], d = Math.hypot(p1[0] - p2[0], p1[1] - p2[1]) || 1;
                 if (afstand) zoom(c, (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2, afstand / d);
-                afstand = d; start.klik = false; return;
+                afstand = d; start.klik = false; start.peil = false; return;
             }
             const dx = p[0] - start.x, dy = p[1] - start.y;
             if (start.klik && Math.hypot(dx, dy) < 4) return;
-            start.klik = false; c.classList.add('sleept');
-            if (c === ct) zicht = Tijd.dragView(start.z, start.u, p[0] / maat(c).w);
-            else { kaart.x = start.kx - dx / kaart.k; kaart.y = start.ky - dy / kaart.k; }
+            start.klik = false;
+            if (start.peil) peil = Math.max(0.005, Math.min(0.995, p[0] / maat(c).w));
+            else if (c === ct) zicht = Tijd.dragView(start.z, start.u, p[0] / maat(c).w);
+            else { hoofd.x = start.kx - dx / hoofd.k; hoofd.y = start.ky - dy / hoofd.k; }
+            c.classList.toggle('sleept', !start.peil);
             teken();
         });
         const los = (e) => {
             if (!vingers.delete(e.pointerId)) return;
             c.classList.remove('sleept');
-            if (vingers.size) { const klik = false; begin([...vingers.values()][0]); start.klik = klik; }
-            else if (e.type === 'pointerup' && start.klik) toon(raak(c, ...plek(e)));
+            if (vingers.size) begin([...vingers.values()][0], false);
+            else if (e.type === 'pointerup' && start.klik) {
+                const p = waar(e, c), r = raak(c, ...p), s = !r.length && c === ck && rijkOp(hoofd, ...p);
+                if (s) toonRijk(s); else toon(r);
+            }
         };
         c.addEventListener('pointerup', los); c.addEventListener('pointercancel', los);
         c.addEventListener('pointerleave', () => { if (zweef) { zweef = null; teken(); } });
         c.addEventListener('wheel', (e) => {
             e.preventDefault(); stop();
-            const [x, y] = plek(e);
+            const [x, y] = waar(e, c);
             if (c === ct && !e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
-                const w = maat(c).w; zicht = Tijd.dragView(zicht, Tijd.axis(zicht.a, zicht.b).uAt(0.5), 0.5 - e.deltaX / w); teken();
+                zicht = Tijd.dragView(zicht, Tijd.axis(zicht.a, zicht.b).uAt(0.5), 0.5 - e.deltaX / maat(c).w); teken();
             } else zoom(c, x, y, Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * (e.ctrlKey ? 0.01 : 0.003)));
         }, { passive: false });
     }
+    inzet.c.addEventListener('click', (e) => {
+        const p = waar(e, inzet.c), r = uitGroep(inzetGroepen, ...p);
+        if (r.length) toon(r);
+        else if (inzet.soort === 'europa') vlieg(naarRegio(hoofd, REGIOS[1]));
+        else if (inzet.soort === 'wereld') { const [x, y] = vanPx(inzet, ...p); vlieg({ x, y, k: hoofd.k }); }
+    });
+
+    // Divider: drag, arrow keys, double-click for the default; dragging to the top closes the map.
+    const deler = $('#deler');
+    let sleep = false, deelVoor = deel;
+    deler.addEventListener('pointerdown', (e) => { sleep = true; deelVoor = open ? deel : STAND; deler.setPointerCapture(e.pointerId); deler.classList.add('sleept'); });
+    deler.addEventListener('pointermove', (e) => {
+        if (!sleep) return;
+        const b = $('#toneel').getBoundingClientRect(), y = e.clientY - b.top;
+        open = y > 80; if (open) deel = Math.max(130 / b.height, Math.min(1 - 110 / b.height, y / (b.height - 14)));
+        teken();
+    });
+    const klaar = () => { sleep = false; if (!open) deel = deelVoor; deler.classList.remove('sleept'); bewaar(); };
+    deler.addEventListener('pointerup', klaar); deler.addEventListener('pointercancel', klaar);
+    deler.addEventListener('dblclick', () => { deel = STAND; open = true; bewaar(); teken(); });
+    deler.addEventListener('keydown', (e) => {
+        const d = { ArrowUp: -0.04, ArrowDown: 0.04 }[e.key]; if (!d) return;
+        e.preventDefault(); deel = Math.max(0.2, Math.min(0.85, deel + d)); open = true; bewaar(); teken();
+    });
 
     // ---- buttons ----
-    const SPRONGEN = [['Uit Afrika', -80000, -8000], ['Vroege beschavingen', -4000, -800], ['Oudheid', -800, 476], ['Middeleeuwen', 476, 1450], ['Ontdekkingen', 1450, 1700], ['1700–1900', 1700, 1900], ['Sinds 1900', 1900, 2027]];
-    for (const [naam, van, tot] of SPRONGEN) {
-        const b = el('button', 'knop', naam);
-        b.onclick = () => { stop(); zicht = { a: jaar(van), b: jaar(tot) }; toon([]); };
-        $('#sprongen').append(b);
-    }
+    const u = Tijd.tokenToU;
+    const SPRONGEN = [['Oude continenten', '535Ma', '252Ma', 0.75], ['Dinosaurussen', '252Ma', '60Ma', 0.5], ['Uit Afrika', '80ka', '10ka', 0.4], ['Vroege beschavingen', '-3500', '-800', 0.7], ['Oudheid', '-800', '476', 0.72], ['Middeleeuwen', '476', '1450', 0.6], ['Ontdekkingen', '1450', '1700', 0.5], ['1700–1900', '1700', '1900', 0.56], ['Sinds 1900', '1900', 'nu', 0.11]];
+    for (const [naam, van, tot, p] of SPRONGEN) $('#sprongen').append(knop(naam, () => { stop(); zicht = { a: u(van), b: u(tot) }; peil = p; toon([]); }));
     for (const [id, naam] of LAGEN) {
-        const b = el('button', 'knop'), s = el('span', 'stip'); s.style.background = KLEUR[id];
+        const s = el('span', 'stip'); s.style.background = KLEUR[id];
+        const b = knop('', () => { aan.has(id) ? aan.delete(id) : aan.add(id); b.setAttribute('aria-pressed', aan.has(id)); teken(); });
         b.append(s, naam); b.setAttribute('aria-pressed', 'true');
-        b.onclick = () => { aan.has(id) ? aan.delete(id) : aan.add(id); b.setAttribute('aria-pressed', aan.has(id)); teken(); };
         $('#lagen').append(b);
     }
     $('#volg').onclick = (e) => { volg = !volg; e.currentTarget.setAttribute('aria-pressed', volg); teken(); };
-    $('#wereld').onclick = () => { kaart.k = 0; teken(); };
+    $('#grensknop').onclick = (e) => { grenzenAan = !grenzenAan; e.currentTarget.setAttribute('aria-pressed', grenzenAan); teken(); };
+    $('#kaartknop').onclick = () => { open = !open; bewaar(); teken(); };
+    $('#kant').onclick = () => { const b = $('#boven'); b.dataset.kant = b.dataset.kant === 'links' ? 'rechts' : 'links'; bewaar(); teken(); };
 
-    // Play: slide the window towards now, a quarter of its width per second.
+    // Play: slide the window towards now, a fifth of its width per second; the line stays put.
     function stop() { speelt = false; $('#speel').textContent = '▶ Afspelen'; }
     $('#speel').onclick = () => {
         if (speelt) { stop(); return; }
         speelt = true; $('#speel').textContent = '❚❚ Pauze'; toon([]);
-        let oud = 10 ** zicht.a, vorige = performance.now();
-        const breed = Math.max(20, oud - 10 ** zicht.b);
-        if (oud - breed < 1) oud = Tijd.NOW + 800;
+        let oud = 10 ** zicht.a, vorige = performance.now(), breed = Math.max(20, oud - 10 ** zicht.b);
+        if (oud - breed < 1) { oud = Tijd.NOW + 800; breed = Math.min(breed, 600); }
         (function stap(nu) {
             if (!speelt) return;
-            oud -= breed * 0.25 * Math.min(0.1, Math.max(0, nu - vorige) / 1000); vorige = nu;
+            oud -= breed * 0.2 * Math.min(0.1, Math.max(0, nu - vorige) / 1000); vorige = nu;
             if (oud - breed <= Tijd.T_MIN) { oud = breed + Tijd.T_MIN; stop(); }
             zicht = { a: Math.log10(oud), b: Math.log10(Math.max(Tijd.T_MIN, oud - breed)) };
             teken(); requestAnimationFrame(stap);
         })(vorige);
     };
 
-    function vorm(naam) {
-        $('#toneel').dataset.vorm = naam;
-        document.querySelectorAll('#vormen button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.vorm === naam));
-        history.replaceState(null, '', `#${naam}`);
-        kaart.k = 0; teken();
-    }
-    document.querySelectorAll('#vormen button').forEach((b) => { b.onclick = () => vorm(b.dataset.vorm); });
-    vorm(['boven', 'zwevend', 'groot'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'boven');
-    new ResizeObserver(teken).observe(ck); new ResizeObserver(teken).observe(ct);
+    for (const c of ['#toneel', '#kaart', '#inzet', '#tijd']) new ResizeObserver(teken).observe($(c));
     document.fonts.ready.then(teken);
+    teken();
 
-    // ---- coastlines: Natural Earth 1:50m (public domain), via a CDN in this trial only ----
+    // ---- today's coast: Natural Earth 1:50m (public domain), via a CDN in this trial only ----
     try {
         const topo = await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-50m.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
         const { scale: [sx, sy], translate: [tx, ty] } = topo.transform;
