@@ -7,7 +7,7 @@
 # --- INSTELLINGEN -------------------------------------------
 # kansen = dobbelstenen   middelste nummers komen vaker voor (echte dobbelstenen)
 # kansen = gelijk         elk nummer heeft evenveel kans
-kansen = dobbelstenen
+kansen = gelijk
 
 # Alleen van belang bij kansen = dobbelstenen
 # 2 stenen = nummers 2 t/m 12, 3 stenen = 3 t/m 18, 4 stenen = 4 t/m 24
@@ -36,11 +36,11 @@ en | A little gift | Give someone 3 bricks you want to get rid of.
 6  | aanval    | Dief          | Kijk in iemands zakje en pak 3 steentjes. |
 en | Thief | Look in someone's bag and take 3 bricks.
 
-7  | aanval    | Blinde ruil   | Wissel met iemand 5 steentjes zonder te kijken. |
-en | Blind swap | Swap 5 bricks with someone without looking.
+7  | aanval    | Blinde ruil   | Wissel met iemand 4 steentjes zonder te kijken. |
+en | Blind swap | Swap 4 bricks with someone without looking.
 
-8  | steentjes | Potruil       | Leg 5 steentjes in de pot en zoek er 5 andere uit. |
-en | Pot swap | Put 5 bricks in the pot and pick out 5 others.
+8  | steentjes | Potruil       | Leg 4 steentjes in de pot en zoek er 4 andere uit. |
+en | Pot swap | Put 4 bricks in the pot and pick out 4 others.
 
 9  | bouwen    | Bouwen        | Jij en je twee buren bouwen 45 seconden. | 45
 en | Build | You and both your neighbours build for 45 seconds.
@@ -48,14 +48,14 @@ en | Build | You and both your neighbours build for 45 seconds.
 10 | bouwen    | Snel bouwen   | Jij en je twee buren bouwen 20 seconden. | 20
 en | Quick build | You and both your neighbours build for 20 seconds.
 
-11 | steentjes | Gezocht       | Noem 2 steentjes die je zoekt. Wie ze heeft, moet ze geven. Heeft niemand ze? Zoek ze in de pot. |
+11 | steentjes | Gezocht       | Vraag 2 personen om een steentje dat je zoekt. Hebben ze die niet? Dan mag je de steentjes in de pot zoeken. |
 en | Wanted | Name 2 bricks you are looking for. Whoever has them must hand them over. Nobody has them? Search the pot.
 
 12 | bouwen    | Samen         | Kies iemand. Jullie bouwen allebei 45 seconden. | 45
 en | Together | Choose someone. You both build for 45 seconds.
 
-13 | steentjes | Boekjesruil   | Kies: ruil je boekje met iemand die dat ook wil, ruil het met een boekje uit het midden, of pak 3 steentjes uit de pot. |
-en | Booklet swap | Choose: swap your booklet with someone who agrees, swap it for one from the middle, or take 3 bricks from the pot.
+13 | aanval | Boekjesruil   | Kies: ruil je boekje met iemand of pak 3 steentjes uit de pot. |
+en | Booklet swap | Choose: swap your booklet with someone or take 3 bricks from the pot.
 
 14 | bouwen    | Eén hand      | Jij en je twee buren bouwen 45 seconden, allemaal met één hand. | 45
 en | One hand | You and both your neighbours build for 45 seconds, each using only one hand.
@@ -63,11 +63,11 @@ en | One hand | You and both your neighbours build for 45 seconds, each using on
 15 | aanval    | Bevroren      | Kies iemand die een beurt overslaat. |
 en | Frozen | Choose someone to skip a turn.
 
-16 | steentjes | Marktplein    | Iedereen mag 45 seconden vrij ruilen, met elkaar en met de pot. | 45
-en | Market square | Everyone can trade freely for 45 seconds, with each other and with the pot.
+16 | steentjes | Marktplein    | Iedereen mag 45 seconden vrij ruilen, met elkaar. | 45
+en | Market square | Everyone can trade freely for 45 seconds, with each.
 
 17 | bouwen    | Bouwfeest     | Iedereen bouwt 45 seconden. | 45
 en | Building party | Everyone builds for 45 seconds.
 
-18 | bouwen    | Jackpot       | Zoek 3 steentjes uit de pot. Daarna bouwen jij en je twee buren 1 minuut. | 60
-en | Jackpot | Pick 3 bricks from the pot. Then you and both your neighbours build for 1 minute.
+18 | bouwen    | Jackpot       | Jij zoek 3 steentjes uit de pot. Daarna bouwen jij en je twee buren 1 minuut. | 60
+en | Jackpot | You pick 3 bricks from the pot. Then you and both your neighbours build for 1 minute.
