@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="nl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Bloemenspel</title>
+<style>
+:root{--bg:#14251d;--panel:#1d3429;--ink:#f6f1e2;--mute:#a9bfb0;--line:#34503f;--btn:#ffc629;--btnink:#2a1d00;
+--bouwen:#ffc629;--steentjes:#8fd3ff;--aanval:#ff8f7d;--chaos:#d6a8ff}
+[data-theme=light]{--bg:#f1f5e9;--panel:#fff;--ink:#183024;--mute:#526b5c;--line:#cbd8c6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif;
+min-height:100dvh;display:flex;flex-direction:column;max-width:560px;margin:auto;padding:16px 18px calc(16px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:1.15rem;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--steentjes);outline-offset:3px}
+#theme{background:none;border:1px solid var(--line);border-radius:99px;min-height:44px;padding:0 16px;font-size:.9rem}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:20px 0}
+#dice{display:flex;gap:12px;justify-content:center;min-height:64px;align-items:center}
+.die{width:60px;height:60px;border-radius:13px;background:#fffaf0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:9px;box-shadow:0 4px 0 #b9ae95}
+.die i{width:11px;height:11px;border-radius:50%;background:#1b2d23;place-self:center}
+.rolling .die{animation:s .22s infinite alternate}
+@keyframes s{from{transform:rotate(-9deg)}to{transform:rotate(9deg) translateY(-5px)}}
+#card{--c:var(--line);background:var(--c);color:#182219;border-radius:22px;padding:24px;min-height:250px;display:flex;flex-direction:column;justify-content:center}
+#card.empty{background:var(--panel);color:var(--ink)}
+#kind{font-weight:700;font-size:.95rem}
+#title{font-size:2.3rem;line-height:1.08;margin:4px 0 10px;font-weight:800;overflow-wrap:anywhere}
+#text{font-size:1.25rem;margin:0}
+#def{margin:16px 0 0;font-size:1rem;border-top:2px solid #18221940;padding-top:12px}
+#timer{margin-top:18px;min-height:56px;border:0;border-radius:14px;background:#182219;color:#fff;font-weight:700;font-size:1.25rem;font-variant-numeric:tabular-nums}
+#roll{width:100%;min-height:76px;border:0;border-radius:20px;background:var(--btn);color:var(--btnink);font-size:1.6rem;font-weight:800;box-shadow:0 5px 0 #b48400}
+#roll:active{transform:translateY(4px);box-shadow:0 1px 0 #b48400}
+#roll:disabled{opacity:.4;cursor:default}
+details{margin-top:20px}summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--mute)}
+ol{list-style:none;padding:0;margin:0}
+li{display:grid;grid-template-columns:2.2em 1fr;padding:10px 0;border-top:1px solid var(--line);font-size:1rem}
+li b{font-variant-numeric:tabular-nums}
+#note{color:var(--mute);font-size:.95rem;margin:12px 0 0}#note:empty{display:none}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.rolling .die{animation:none}}
+</style>
+</head>
+<body>
+<header><h1>Bloemenspel</h1><button id="theme">Licht</button></header>
+<main>
+<div id="dice" aria-hidden="true"></div>
+<section id="card" class="empty" aria-live="polite">
+<div id="kind"></div><h2 id="title">Jouw beurt?</h2><p id="text">Druk op Rol en lees je opdracht hardop voor.</p>
+<p id="def" hidden>Verdedigen: gooi allebei een dobbelsteen. De aanval lukt alleen als de aanvaller hoger gooit. Gooit de verdediger een 6, dan kaatst de aanval terug.</p>
+<button id="timer" hidden></button>
+</section>
+</main>
+<button id="roll" disabled>Rol</button>
+<details><summary>Alle opdrachten</summary><ol id="list"></ol></details>
+<p id="note"></p>
+<script id="std" type="text/plain"># ============================================================
+#  BLOEMENSPEL - opdrachten
+#  Pas dit bestand aan en sla het op. De website leest het in.
+#  Regels die met # beginnen worden overgeslagen.
+# ============================================================
+
+# --- INSTELLINGEN -------------------------------------------
+# kansen = dobbelstenen   middelste nummers komen vaker voor (echte dobbelstenen)
+# kansen = gelijk         elk nummer heeft evenveel kans
+kansen = dobbelstenen
+
+# Alleen van belang bij kansen = dobbelstenen
+# 2 stenen = nummers 2 t/m 12, 3 stenen = 3 t/m 18, 4 stenen = 4 t/m 24
+aantal_dobbelstenen = 3
+
+# --- OPDRACHTEN ---------------------------------------------
+# nummer | soort | titel | opdracht | seconden
+#
+# soort    = bouwen, steentjes, aanval of chaos (bepaalt de kleur)
+# seconden = tijd op de timer, leeg laten als er geen timer nodig is
+# Bij kansen = gelijk mag je zoveel nummers toevoegen als je wilt.
+
+3  | chaos     | Doorschuiven  | Iedereen geeft zijn zakje aan de linkerbuur. |
+4  | aanval    | Zakkenruil    | Wissel je hele zakje met iemand. |
+5  | aanval    | Cadeautje     | Geef iemand 5 steentjes die je kwijt wilt. |
+6  | aanval    | Dief          | Kijk in iemands zakje en pak 5 steentjes. |
+7  | aanval    | Blinde ruil   | Wissel met iemand 10 steentjes zonder te kijken. |
+8  | steentjes | Handelaar     | Wissel met iemand 10 steentjes. Jullie kiezen allebei zelf welke je geeft. |
+9  | bouwen    | Bouwen        | Je hele bloementeam bouwt 1 minuut. | 60
+10 | bouwen    | Snel bouwen   | Je hele bloementeam bouwt een halve minuut. | 30
+11 | steentjes | Gezocht       | Noem 3 steentjes die je zoekt. Wie ze heeft, moet ze geven. |
+12 | bouwen    | Samen         | Kies een ander team. Jullie teams bouwen allebei een halve minuut. | 30
+13 | steentjes | Marktplein    | Iedereen mag 1 minuut vrij ruilen. | 60
+14 | bouwen    | Eén hand      | Je hele bloementeam bouwt 1 minuut, iedereen met één hand. | 60
+15 | aanval    | Bevroren      | Kies iemand die een beurt overslaat. |
+16 | steentjes | Collecte      | Iedereen geeft je 1 steentje dat je nodig hebt, als ze dat hebben. |
+17 | bouwen    | Bouwfeest     | Iedereen bouwt 1 minuut. | 60
+18 | bouwen    | Jackpot       | Pak 5 steentjes naar keuze. Daarna bouwt je hele bloementeam 2 minuten. | 120
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const NAMES={bouwen:'Bouwen',steentjes:'Steentjes',aanval:'Aanval',chaos:'Chaos'};
+let game,tick,audio;
+
+function parse(t){
+  const g={kansen:'dobbelstenen',n:3,items:[],bad:[]};
+  t.replace(/^\uFEFF/,'').split(/\r?\n/).forEach((l,i)=>{
+    l=l.trim(); if(!l||l[0]==='#')return;
+    if(!l.includes('|')){
+      const [k,v='']=l.split('=').map(x=>x.trim().toLowerCase());
+      if(k==='kansen'&&/^(dobbelstenen|gelijk)$/.test(v))g.kansen=v;
+      else if(k==='aantal_dobbelstenen'&&/^[1-6]$/.test(v))g.n=+v;
+      else g.bad.push(i+1);
+      return;
+    }
+    const p=l.split('|').map(x=>x.trim());
+    if(!/^\d+$/.test(p[0])||!p[2]||g.items.some(o=>o.nr===+p[0])||(p[4]&&!/^\d+$/.test(p[4]))){g.bad.push(i+1);return}
+    g.items.push({nr:+p[0],soort:p[1].toLowerCase(),titel:p[2],tekst:p[3]||'',sec:+p[4]||0});
+  });
+  g.items.sort((a,b)=>a.nr-b.nr);
+  return g;
+}
+const d6=()=>1+Math.floor(Math.random()*6);
+function draw(){
+  if(game.kansen==='gelijk')return{it:game.items[Math.floor(Math.random()*game.items.length)]};
+  for(let k=0;k<5000;k++){ // een som zonder opdracht: opnieuw gooien
+    const d=Array.from({length:game.n},d6),s=d.reduce((a,b)=>a+b),it=game.items.find(o=>o.nr===s);
+    if(it)return{it,d};
+  }
+}
+const PIPS={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
+function dice(d){
+  $('dice').innerHTML=d.map(v=>'<div class="die">'+PIPS[v].map(p=>`<i style="grid-area:${Math.ceil(p/3)}/${(p-1)%3+1}"></i>`).join('')+'</div>').join('');
+}
+const clock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function sound(){
+  try{audio=audio||new (window.AudioContext||webkitAudioContext)();audio.resume()}catch(e){}
+}
+function beep(){
+  try{[0,.25,.5].forEach(t=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;g.gain.value=.25;
+    o.connect(g).connect(audio.destination);o.start(audio.currentTime+t);o.stop(audio.currentTime+t+.15)})}catch(e){}
+  if(navigator.vibrate)navigator.vibrate([200,100,200]);
+}
+function stopTimer(label){clearInterval(tick);tick=0;$('roll').disabled=false;$('timer').textContent=label}
+function show(it){
+  const c=$('card');c.className='';c.style.setProperty('--c',`var(--${NAMES[it.soort]?it.soort:'steentjes'})`);
+  $('kind').textContent=it.nr+' · '+(NAMES[it.soort]||it.soort);
+  $('title').textContent=it.titel;$('text').textContent=it.tekst;
+  $('def').hidden=it.soort!=='aanval';
+  const b=$('timer');b.hidden=!it.sec;b.textContent='Start '+clock(it.sec);
+  b.onclick=()=>{
+    if(tick)return stopTimer('Start '+clock(it.sec));
+    sound();const end=Date.now()+it.sec*1000;$('roll').disabled=true;
+    const f=()=>{const r=Math.ceil((end-Date.now())/1000);
+      if(r<=0){stopTimer('Tijd! Handen los');beep()}else b.textContent=clock(r)+'  (stop)'};
+    tick=setInterval(f,200);f();
+  };
+}
+$('roll').onclick=()=>{
+  const r=draw();if(!r){$('note').textContent='Geen enkele opdracht past bij dit aantal dobbelstenen.';return}
+  $('roll').disabled=true;$('timer').hidden=true;$('def').hidden=true;
+  $('card').className='empty';$('kind').textContent='';$('title').textContent='Rollen…';$('text').textContent='';
+  $('dice').classList.add('rolling');
+  const a=r.d&&setInterval(()=>dice(r.d.map(d6)),90);
+  setTimeout(()=>{clearInterval(a);$('dice').classList.remove('rolling');if(r.d)dice(r.d);show(r.it);$('roll').disabled=false},800);
+};
+function theme(t){document.documentElement.dataset.theme=t;$('theme').textContent=t==='dark'?'Licht':'Donker';try{localStorage.setItem('bloemenspel-thema',t)}catch(e){}}
+$('theme').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+try{theme(localStorage.getItem('bloemenspel-thema')||'dark')}catch(e){}
+(async()=>{
+  let t,note='';
+  try{
+    const r=await fetch('opdrachten.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
+    const b=await r.arrayBuffer();
+    try{t=new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(e){t=new TextDecoder('windows-1252').decode(b)}
+  }catch(e){t=$('std').textContent;note='opdrachten.txt is niet geladen, dit is de standaardlijst.'}
+  game=parse(t);
+  if(!game.items.length){game=parse($('std').textContent);note='Geen opdrachten gevonden in opdrachten.txt, dit is de standaardlijst.'}
+  else if(game.bad.length)note='Overgeslagen in opdrachten.txt: regel '+game.bad.join(', ')+'.';
+  const out=game.kansen==='gelijk'?[]:game.items.filter(o=>o.nr<game.n||o.nr>6*game.n).map(o=>o.nr);
+  if(out.length)note+=' Niet te gooien met '+game.n+' dobbelstenen: '+out.join(', ')+'.';
+  $('note').textContent=note;
+  game.items.forEach(o=>{const li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');b.textContent=o.nr;s.textContent=o.titel+': '+o.tekst;li.append(b,s);$('list').append(li)});
+  if(game.kansen==='gelijk')$('dice').hidden=true;else dice(Array.from({length:game.n},d6));
+  $('roll').disabled=false;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+# ============================================================
+#  BLOEMENSPEL - opdrachten
+#  Pas dit bestand aan en sla het op. De website leest het in.
+#  Regels die met # beginnen worden overgeslagen.
+# ============================================================
+
+# --- INSTELLINGEN -------------------------------------------
+# kansen = dobbelstenen   middelste nummers komen vaker voor (echte dobbelstenen)
+# kansen = gelijk         elk nummer heeft evenveel kans
+kansen = dobbelstenen
+
+# Alleen van belang bij kansen = dobbelstenen
+# 2 stenen = nummers 2 t/m 12, 3 stenen = 3 t/m 18, 4 stenen = 4 t/m 24
+aantal_dobbelstenen = 3
+
+# --- OPDRACHTEN ---------------------------------------------
+# nummer | soort | titel | opdracht | seconden
+#
+# soort    = bouwen, steentjes, aanval of chaos (bepaalt de kleur)
+# seconden = tijd op de timer, leeg laten als er geen timer nodig is
+# Bij kansen = gelijk mag je zoveel nummers toevoegen als je wilt.
+
+3  | chaos     | Doorschuiven  | Iedereen geeft zijn zakje aan de linkerbuur. |
+4  | aanval    | Zakkenruil    | Wissel je hele zakje met iemand. |
+5  | aanval    | Cadeautje     | Geef iemand 5 steentjes die je kwijt wilt. |
+6  | aanval    | Dief          | Kijk in iemands zakje en pak 5 steentjes. |
+7  | aanval    | Blinde ruil   | Wissel met iemand 10 steentjes zonder te kijken. |
+8  | steentjes | Handelaar     | Wissel met iemand 10 steentjes. Jullie kiezen allebei zelf welke je geeft. |
+9  | bouwen    | Bouwen        | Je hele bloementeam bouwt 1 minuut. | 60
+10 | bouwen    | Snel bouwen   | Je hele bloementeam bouwt een halve minuut. | 30
+11 | steentjes | Gezocht       | Noem 3 steentjes die je zoekt. Wie ze heeft, moet ze geven. |
+12 | bouwen    | Samen         | Kies een ander team. Jullie teams bouwen allebei een halve minuut. | 30
+13 | steentjes | Marktplein    | Iedereen mag 1 minuut vrij ruilen. | 60
+14 | bouwen    | Eén hand      | Je hele bloementeam bouwt 1 minuut, iedereen met één hand. | 60
+15 | aanval    | Bevroren      | Kies iemand die een beurt overslaat. |
+16 | steentjes | Collecte      | Iedereen geeft je 1 steentje dat je nodig hebt, als ze dat hebben. |
+17 | bouwen    | Bouwfeest     | Iedereen bouwt 1 minuut. | 60
+18 | bouwen    | Jackpot       | Pak 5 steentjes naar keuze. Daarna bouwt je hele bloementeam 2 minuten. | 120
