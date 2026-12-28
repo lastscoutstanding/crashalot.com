@@ -17,6 +17,7 @@ h1{font-size:1.15rem;margin:0}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 button:focus-visible,summary:focus-visible{outline:3px solid var(--steentjes);outline-offset:3px}
 nav{display:flex;gap:8px}
+#theme{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pill{background:none;border:1px solid var(--line);border-radius:99px;min-height:44px;padding:0 16px;font-size:.9rem}
 main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:20px 0}
 #dice{display:flex;gap:12px;justify-content:center;min-height:64px;align-items:center}
@@ -54,7 +55,7 @@ li b{font-variant-numeric:tabular-nums}
 </section>
 </main>
 <button id="roll" disabled></button>
-<details><summary id="all"></summary><ol id="list"></ol></details>
+<details id="lijst" hidden><summary id="all"></summary><ol id="list"></ol></details>
 <p id="note"></p>
 <script id="std" type="text/plain"># ============================================================
 #  FLOWERPOWER - opdrachten / assignments
@@ -238,7 +239,15 @@ $('roll').onclick=()=>{
   const a=r.d&&setInterval(()=>dice(r.d.map(d6)),90);
   setTimeout(()=>{clearInterval(a);$('dice').classList.remove('rolling');if(r.d)dice(r.d);cur=r.it;rolling=false;render()},800);
 };
-$('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;bewaar('flowerpower-thema',t);render()};
+// Verborgen: licht/donker 5 seconden ingedrukt houden toont of verbergt de lijst met opdrachten
+let houd=0,lang5=false;
+$('theme').onpointerdown=()=>{lang5=false;clearTimeout(houd);houd=setTimeout(()=>{
+  lang5=true;const d=$('lijst');d.hidden=!d.hidden;d.open=!d.hidden;
+  if(navigator.vibrate)navigator.vibrate(60);if(d.open)d.scrollIntoView({block:'start'});
+},5000)};
+['pointerup','pointercancel','pointerleave'].forEach(e=>$('theme').addEventListener(e,()=>clearTimeout(houd)));
+$('theme').oncontextmenu=e=>e.preventDefault();
+$('theme').onclick=()=>{if(lang5){lang5=false;return}const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;bewaar('flowerpower-thema',t);render()};
 $('lang').onclick=()=>{lang=lang==='nl'?'en':'nl';bewaar('flowerpower-taal',lang);render()};
 document.documentElement.dataset.theme=lees('flowerpower-thema')==='light'?'light':'dark';
 // Taal: ?taal= in de link, anders eerdere keuze, anders de taal van de telefoon

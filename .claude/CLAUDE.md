@@ -20,7 +20,7 @@ Vanilla HTML/CSS/JS, geen build-stap. Elke pagina is grotendeels zelfstandig (CS
 | `index.html` | Homepage "Projecten": tegels uit de `PROJECTEN`-array in het script (titel, tekst, url, kleur, hoog, nav). Taal: NL |
 | `centrale/` | Telefooncentrale: interactieve uitleg over de analoge (hefdraaikiezer-)centrale. NL |
 | `tijdkaart/` | Doorstuurpagina naar timescope.eu (eigen repo) |
-| `flowerpower/` | Flowerpower: opdrachtenroller voor een LEGO-spelletjesavond. Opdrachten (NL, met `en`-regel eronder) en kansen staan in `opdrachten.txt` (formaat bovenin dat bestand); `index.html` bevat een kopie als reserve. Vaste UI-teksten in `T` in het script; taal ook via `?taal=`. Geen tegel op de homepage. NL/EN |
+| `flowerpower/` | Flowerpower: opdrachtenroller voor een LEGO-spelletjesavond. Opdrachten (NL, met `en`-regel eronder) en kansen staan in `opdrachten.txt` (formaat bovenin dat bestand); `index.html` bevat een kopie als reserve. Vaste UI-teksten in `T` in het script; taal ook via `?taal=`. De lijst met alle opdrachten is verborgen: licht/donker-knop 5 s ingedrukt houden. Geen tegel op de homepage. NL/EN |
 | `bloemenspel/` | Doorstuurpagina naar `flowerpower/` (oude naam) |
 | `rangecard/` | Range Card: ballistiek/holdover-calculator voor luchtdruk. Eigen `README.md` met alle details |
 | `domeinen/index.html` + `domeinen.txt` | Domeinnamen te koop: nep-websiteje per domein met verkooptekst en contactformulier. NL/EN |
