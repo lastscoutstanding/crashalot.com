@@ -48,13 +48,13 @@ en | Build | You and both your neighbours build for 45 seconds.
 10 | bouwen    | Snel bouwen   | Jij en je twee buren bouwen 20 seconden. | 20
 en | Quick build | You and both your neighbours build for 20 seconds.
 
-11 | steentjes | Gezocht       | Vraag 2 personen om een steentje dat je zoekt. Hebben ze die niet? Dan mag je de steentjes in de pot zoeken. |
-en | Wanted | Name 2 bricks you are looking for. Whoever has them must hand them over. Nobody has them? Search the pot.
+11 | steentjes | Gezocht       | Vraag 2 personen om een steentje dat je zoekt. Hebben ze dat niet? Dan mag je het in de pot zoeken. |
+en | Wanted | Ask 2 people for a brick you are looking for. They don't have it? Then you may search for it in the pot.
 
 12 | bouwen    | Samen         | Kies iemand. Jullie bouwen allebei 45 seconden. | 45
 en | Together | Choose someone. You both build for 45 seconds.
 
-13 | aanval | Boekjesruil   | Kies: ruil je boekje met iemand of pak 3 steentjes uit de pot. |
+13 | aanval    | Boekjesruil   | Kies: ruil je boekje met iemand of pak 3 steentjes uit de pot. |
 en | Booklet swap | Choose: swap your booklet with someone or take 3 bricks from the pot.
 
 14 | bouwen    | Eén hand      | Jij en je twee buren bouwen 45 seconden, allemaal met één hand. | 45
@@ -63,11 +63,11 @@ en | One hand | You and both your neighbours build for 45 seconds, each using on
 15 | aanval    | Bevroren      | Kies iemand die een beurt overslaat. |
 en | Frozen | Choose someone to skip a turn.
 
-16 | steentjes | Marktplein    | Iedereen mag 45 seconden vrij ruilen, met elkaar. | 45
-en | Market square | Everyone can trade freely for 45 seconds, with each.
+16 | steentjes | Marktplein    | Iedereen mag 45 seconden vrij ruilen met elkaar. | 45
+en | Market square | Everyone can trade freely with each other for 45 seconds.
 
 17 | bouwen    | Bouwfeest     | Iedereen bouwt 45 seconden. | 45
 en | Building party | Everyone builds for 45 seconds.
 
-18 | bouwen    | Jackpot       | Jij zoek 3 steentjes uit de pot. Daarna bouwen jij en je twee buren 1 minuut. | 60
+18 | bouwen    | Jackpot       | Jij zoekt 3 steentjes uit de pot. Daarna bouwen jij en je twee buren 1 minuut. | 60
 en | Jackpot | You pick 3 bricks from the pot. Then you and both your neighbours build for 1 minute.
