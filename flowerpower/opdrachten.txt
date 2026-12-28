@@ -1,5 +1,5 @@
 # ============================================================
-#  BLOEMENSPEL - opdrachten
+#  FLOWERPOWER - opdrachten / assignments
 #  Pas dit bestand aan en sla het op. De website leest het in.
 #  Regels die met # beginnen worden overgeslagen.
 # ============================================================
@@ -15,24 +15,59 @@ aantal_dobbelstenen = 3
 
 # --- OPDRACHTEN ---------------------------------------------
 # nummer | soort | titel | opdracht | seconden
+# en | titel in het Engels | opdracht in het Engels
+#
+# De regel met "en" hoort bij de opdracht erboven. Ontbreekt die regel,
+# dan zien Engelse spelers de Nederlandse tekst.
 #
 # soort    = bouwen, steentjes, aanval of chaos (bepaalt de kleur)
 # seconden = tijd op de timer, leeg laten als er geen timer nodig is
 # Bij kansen = gelijk mag je zoveel nummers toevoegen als je wilt.
 
 3  | chaos     | Doorschuiven  | Iedereen geeft zijn zakje aan de linkerbuur. |
+en | Pass it on | Everyone passes their bag to the player on their left.
+
 4  | aanval    | Zakkenruil    | Wissel je hele zakje met iemand. |
+en | Bag swap | Swap your whole bag with someone.
+
 5  | aanval    | Cadeautje     | Geef iemand 5 steentjes die je kwijt wilt. |
+en | A little gift | Give someone 5 bricks you want to get rid of.
+
 6  | aanval    | Dief          | Kijk in iemands zakje en pak 5 steentjes. |
+en | Thief | Look in someone's bag and take 5 bricks.
+
 7  | aanval    | Blinde ruil   | Wissel met iemand 10 steentjes zonder te kijken. |
+en | Blind swap | Swap 10 bricks with someone without looking.
+
 8  | steentjes | Handelaar     | Wissel met iemand 10 steentjes. Jullie kiezen allebei zelf welke je geeft. |
+en | Trader | Swap 10 bricks with someone. You each choose which ones you give.
+
 9  | bouwen    | Bouwen        | Je hele bloementeam bouwt 1 minuut. | 60
+en | Build | Your whole flower team builds for 1 minute.
+
 10 | bouwen    | Snel bouwen   | Je hele bloementeam bouwt een halve minuut. | 30
+en | Quick build | Your whole flower team builds for 30 seconds.
+
 11 | steentjes | Gezocht       | Noem 3 steentjes die je zoekt. Wie ze heeft, moet ze geven. |
+en | Wanted | Name 3 bricks you are looking for. Whoever has them must hand them over.
+
 12 | bouwen    | Samen         | Kies een ander team. Jullie teams bouwen allebei een halve minuut. | 30
+en | Together | Choose another team. Both your teams build for 30 seconds.
+
 13 | steentjes | Marktplein    | Iedereen mag 1 minuut vrij ruilen. | 60
+en | Market square | Everyone can trade freely for 1 minute.
+
 14 | bouwen    | Eén hand      | Je hele bloementeam bouwt 1 minuut, iedereen met één hand. | 60
+en | One hand | Your whole flower team builds for 1 minute, each using only one hand.
+
 15 | aanval    | Bevroren      | Kies iemand die een beurt overslaat. |
+en | Frozen | Choose someone to skip a turn.
+
 16 | steentjes | Collecte      | Iedereen geeft je 1 steentje dat je nodig hebt, als ze dat hebben. |
+en | Collection | Everyone gives you 1 brick you need, if they have one.
+
 17 | bouwen    | Bouwfeest     | Iedereen bouwt 1 minuut. | 60
+en | Building party | Everyone builds for 1 minute.
+
 18 | bouwen    | Jackpot       | Pak 5 steentjes naar keuze. Daarna bouwt je hele bloementeam 2 minuten. | 120
+en | Jackpot | Take any 5 bricks you like. Then your whole flower team builds for 2 minutes.
