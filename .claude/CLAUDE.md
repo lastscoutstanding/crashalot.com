@@ -20,6 +20,7 @@ Vanilla HTML/CSS/JS, geen build-stap. Elke pagina is grotendeels zelfstandig (CS
 | `index.html` | Homepage "Projecten": tegels uit de `PROJECTEN`-array in het script (titel, tekst, url, kleur, hoog, nav). Taal: NL |
 | `centrale/` | Telefooncentrale: interactieve uitleg over de analoge (hefdraaikiezer-)centrale. NL |
 | `tijdkaart/` | Doorstuurpagina naar timescope.eu (eigen repo) |
+| `bloemenspel/` | Bloemenspel: opdrachtenroller voor een LEGO-spelletjesavond. Opdrachten en kansen staan in `opdrachten.txt` (formaat bovenin dat bestand); `index.html` bevat een kopie als reserve. Geen tegel op de homepage. NL |
 | `rangecard/` | Range Card: ballistiek/holdover-calculator voor luchtdruk. Eigen `README.md` met alle details |
 | `domeinen/index.html` + `domeinen.txt` | Domeinnamen te koop: nep-websiteje per domein met verkooptekst en contactformulier. NL/EN |
 | `hoofdkwartier/index.html` | Archief: eerdere homepage in spionagestijl (UV-lamp, codewoord) |
@@ -32,6 +33,7 @@ localStorage-keys:
 - `rc.theme`, `rc.view`, `rc.state`: Range Card (alles met prefix `rc.`).
 - `crashalot-taal`: taalkeuze van de domeinenpagina.
 - `crashalot-toegang`: ontgrendeld-status van het hoofdkwartier.
+- `bloemenspel-thema`: licht/donker van het Bloemenspel.
 - `centrale.theme`, `centrale.geluid`: Telefooncentrale (licht/donker, geluid aan/uit).
 
 ## Domeinen
