@@ -24,11 +24,11 @@ aantal_dobbelstenen = 3
 # seconden = tijd op de timer, leeg laten als er geen timer nodig is
 # Bij kansen = gelijk mag je zoveel nummers toevoegen als je wilt.
 
-3  | chaos     | Doorschuiven  | Iedereen geeft zijn zakje aan de linkerbuur. |
-en | Pass it on | Everyone passes their bag to the player on their left.
+3  | chaos     | Steentjesregen | Iedereen pakt zonder te kijken 5 steentjes uit de pot. |
+en | Brick rain | Everyone takes 5 bricks from the pot without looking.
 
-4  | aanval    | Zakkenruil    | Wissel je hele zakje met iemand. |
-en | Bag swap | Swap your whole bag with someone.
+4  | aanval    | Weg ermee     | Kijk in iemands zakje, kies 5 steentjes en gooi ze in de pot. |
+en | Into the pot | Look in someone's bag, choose 5 bricks and throw them in the pot.
 
 5  | aanval    | Cadeautje     | Geef iemand 5 steentjes die je kwijt wilt. |
 en | A little gift | Give someone 5 bricks you want to get rid of.
@@ -39,35 +39,35 @@ en | Thief | Look in someone's bag and take 5 bricks.
 7  | aanval    | Blinde ruil   | Wissel met iemand 10 steentjes zonder te kijken. |
 en | Blind swap | Swap 10 bricks with someone without looking.
 
-8  | steentjes | Handelaar     | Wissel met iemand 10 steentjes. Jullie kiezen allebei zelf welke je geeft. |
-en | Trader | Swap 10 bricks with someone. You each choose which ones you give.
+8  | steentjes | Potruil       | Leg 10 steentjes in de pot en zoek er 10 andere uit. |
+en | Pot swap | Put 10 bricks in the pot and pick out 10 others.
 
-9  | bouwen    | Bouwen        | Je hele bloementeam bouwt 1 minuut. | 60
-en | Build | Your whole flower team builds for 1 minute.
+9  | bouwen    | Bouwen        | Jij en je twee buren bouwen 1 minuut. | 60
+en | Build | You and both your neighbours build for 1 minute.
 
-10 | bouwen    | Snel bouwen   | Je hele bloementeam bouwt een halve minuut. | 30
-en | Quick build | Your whole flower team builds for 30 seconds.
+10 | bouwen    | Snel bouwen   | Jij en je twee buren bouwen een halve minuut. | 30
+en | Quick build | You and both your neighbours build for 30 seconds.
 
-11 | steentjes | Gezocht       | Noem 3 steentjes die je zoekt. Wie ze heeft, moet ze geven. |
-en | Wanted | Name 3 bricks you are looking for. Whoever has them must hand them over.
+11 | steentjes | Gezocht       | Noem 3 steentjes die je zoekt. Wie ze heeft, moet ze geven. Heeft niemand ze? Zoek ze in de pot. |
+en | Wanted | Name 3 bricks you are looking for. Whoever has them must hand them over. Nobody has them? Search the pot.
 
-12 | bouwen    | Samen         | Kies een ander team. Jullie teams bouwen allebei een halve minuut. | 30
-en | Together | Choose another team. Both your teams build for 30 seconds.
+12 | bouwen    | Samen         | Kies iemand. Jullie bouwen allebei 1 minuut. | 60
+en | Together | Choose someone. You both build for 1 minute.
 
-13 | steentjes | Marktplein    | Iedereen mag 1 minuut vrij ruilen. | 60
-en | Market square | Everyone can trade freely for 1 minute.
+13 | steentjes | Boekjesruil   | Kies: ruil je boekje met iemand die dat ook wil, ruil het met een boekje uit het midden, of pak 5 steentjes uit de pot. |
+en | Booklet swap | Choose: swap your booklet with someone who agrees, swap it for one from the middle, or take 5 bricks from the pot.
 
-14 | bouwen    | Eén hand      | Je hele bloementeam bouwt 1 minuut, iedereen met één hand. | 60
-en | One hand | Your whole flower team builds for 1 minute, each using only one hand.
+14 | bouwen    | Eén hand      | Jij en je twee buren bouwen 1 minuut, allemaal met één hand. | 60
+en | One hand | You and both your neighbours build for 1 minute, each using only one hand.
 
 15 | aanval    | Bevroren      | Kies iemand die een beurt overslaat. |
 en | Frozen | Choose someone to skip a turn.
 
-16 | steentjes | Collecte      | Iedereen geeft je 1 steentje dat je nodig hebt, als ze dat hebben. |
-en | Collection | Everyone gives you 1 brick you need, if they have one.
+16 | steentjes | Marktplein    | Iedereen mag 1 minuut vrij ruilen, met elkaar en met de pot. | 60
+en | Market square | Everyone can trade freely for 1 minute, with each other and with the pot.
 
 17 | bouwen    | Bouwfeest     | Iedereen bouwt 1 minuut. | 60
 en | Building party | Everyone builds for 1 minute.
 
-18 | bouwen    | Jackpot       | Pak 5 steentjes naar keuze. Daarna bouwt je hele bloementeam 2 minuten. | 120
-en | Jackpot | Take any 5 bricks you like. Then your whole flower team builds for 2 minutes.
+18 | bouwen    | Jackpot       | Zoek 5 steentjes uit de pot. Daarna bouwen jij en je twee buren 2 minuten. | 120
+en | Jackpot | Pick 5 bricks from the pot. Then you and both your neighbours build for 2 minutes.
