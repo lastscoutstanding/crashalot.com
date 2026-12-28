@@ -193,10 +193,14 @@ const clock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function sound(){
   try{audio=audio||new (window.AudioContext||webkitAudioContext)();audio.resume()}catch(e){}
 }
-function beep(){
-  try{[0,.25,.5].forEach(t=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;g.gain.value=.25;
-    o.connect(g).connect(audio.destination);o.start(audio.currentTime+t);o.stop(audio.currentTime+t+.15)})}catch(e){}
-  if(navigator.vibrate)navigator.vibrate([200,100,200]);
+function beep(){ // vrolijk riedeltje als de tijd om is: [toon in Hz, start, duur in s]
+  try{audio.resume();const t0=audio.currentTime+.05;
+    [[523,0,.14],[659,.14,.14],[784,.28,.14],[1047,.42,.26],[784,.7,.14],[880,.84,.14],[988,.98,.14],[1047,1.12,.6]].forEach(([hz,t,d])=>{
+      const o=audio.createOscillator(),g=audio.createGain();o.type='triangle';o.frequency.value=hz;
+      g.gain.setValueAtTime(0,t0+t);g.gain.linearRampToValueAtTime(.5,t0+t+.015);g.gain.exponentialRampToValueAtTime(.001,t0+t+d);
+      o.connect(g).connect(audio.destination);o.start(t0+t);o.stop(t0+t+d+.02)});
+  }catch(e){}
+  if(navigator.vibrate)navigator.vibrate([150,80,150,80,400]);
 }
 function render(){ // tekent alles opnieuw, ook na wisselen van taal of thema
   const L=T[lang],c=$('card'),b=$('timer'),dark=document.documentElement.dataset.theme==='dark';
