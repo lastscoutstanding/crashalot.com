@@ -15,6 +15,8 @@
 #             (een of meer, met een komma ertussen). Staat er niets,
 #             dan geldt de standaard uit index.html: alle drie.
 #             Alleen koop = geen keuzemenu en geen extra regel.
+#             Let op: dit is nu niet zichtbaar. Het werkt pas weer met
+#             uitgebreidFormulier: true in index.html.
 #  verwant    (optioneel) andere domeinnamen die erbij horen, met een
 #             komma ertussen, bv.  verwant: taqqer.com, taqqer.nl
 #             Ze verschijnen dan bij "Ook beschikbaar" en staan

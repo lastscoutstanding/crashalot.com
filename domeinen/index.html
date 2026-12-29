@@ -18,7 +18,6 @@
             --wit: #fff;
             --gedempt: #9a9a9a;
             --lijn: #262626;
-            --veld: #121212;
 
             --serif: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
             --sans: "Instrument Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
@@ -241,23 +240,33 @@
         /* =========================================================
            Uitgelicht domein
            ========================================================= */
+        /* Light panel in a tint of the domain colour (--accent, set by the script) */
         .uitgelicht {
+            --inkt: #14120f;
+            --inkt-zacht: #2b2824;
+            --rand-licht: rgba(0, 0, 0, 0.4);
             display: grid;
-            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-            gap: clamp(20px, 3vw, 44px);
-            align-items: start;
-            width: 100%;
-            max-width: 76%;
-            padding: 0 0 clamp(16px, 2vw, 24px);
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+            gap: clamp(24px, 4vw, 60px);
+            align-items: center;
+            padding: clamp(18px, 3.4vw, 48px);
+            margin-bottom: clamp(18px, 2.4vw, 28px);
+            border-radius: clamp(14px, 1.8vw, 22px);
+            color: var(--inkt);
+            background: #e4e4e0;
+            background: color-mix(in srgb, var(--accent, #999) 36%, #fff);
         }
+        .uitgelicht :focus-visible { outline-color: var(--inkt); }
 
         .uitgelicht .venster {
             border-radius: 14px;
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 0 0 1px #2c2c2e;
+            box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.45);
         }
         .uitgelicht .venster-balk { padding: 12px 16px; }
         .uitgelicht .stipjes i { width: 12px; height: 12px; }
         .uitgelicht .adres { font-size: clamp(15px, 1.6vw, 18px); padding: 7px 14px; }
+
+        .tekst-kolom { container-type: inline-size; min-width: 0; }
 
         .status {
             display: flex;
@@ -265,31 +274,28 @@
             gap: 10px;
             margin: 0 0 14px;
             font-size: 0.95rem;
-            font-weight: 500;
-            color: var(--gedempt);
+            font-weight: 600;
         }
-        .status i {
-            width: 10px; height: 10px; border-radius: 50%;
-            background: var(--accent, #28c840);
-        }
+        .status i { width: 10px; height: 10px; border-radius: 50%; background: var(--inkt); }
 
         .domein-titel {
             font-family: var(--serif);
-            font-weight: 400;
-            font-size: clamp(1.8rem, 2.6vw, 2.3rem);
+            font-weight: 500;
+            /* One line, as large as the length of the name (--n) allows */
+            font-size: clamp(1.5rem, calc(100cqi / (var(--n) * 0.53)), 4rem);
             line-height: 1.02;
             letter-spacing: -0.02em;
-            margin: 0 0 10px;
+            margin: 0 0 16px;
             overflow-wrap: anywhere;
         }
         .domein-titel:focus { outline: none; }
 
         .domein-tekst {
             font-family: var(--serif);
-            font-size: clamp(1rem, 1.15vw, 1.1rem);
+            font-size: clamp(1.05rem, 1.3vw, 1.2rem);
             line-height: 1.55;
-            color: #d6d6d6;
-            margin: 0 0 12px;
+            color: var(--inkt-zacht);
+            margin: 0 0 18px;
             max-width: 52ch;
         }
 
@@ -300,23 +306,33 @@
             gap: 8px;
             margin: 0 0 12px;
             font-size: 0.9rem;
-            color: var(--gedempt);
+            color: var(--inkt-zacht);
         }
         .ook button {
             font: inherit;
             font-weight: 600;
-            color: var(--wit);
+            color: var(--inkt);
             background: none;
-            border: 1px solid #3a3a3a;
+            border: 1px solid var(--rand-licht);
             border-radius: 999px;
             padding: 3px 12px;
             cursor: pointer;
         }
-        .ook button:hover { border-color: var(--wit); }
+        .ook button:hover { border-color: var(--inkt); }
 
-        /* Formulier */
+        /* Interest only: one question, one button */
+        .interesse {
+            border-top: 1px solid rgba(0, 0, 0, 0.2);
+            padding-top: 18px;
+            margin-top: 20px;
+        }
+        .interesse h2 { font-size: 1.15rem; font-weight: 600; margin: 0 0 4px; }
+        .interesse p { margin: 0; color: var(--inkt-zacht); max-width: 48ch; }
+        .interesse .versturen { margin-top: 14px; }
+
+        /* Formulier (alleen met CONFIG.uitgebreidFormulier) */
         .formulier {
-            border-top: 1px solid var(--lijn);
+            border-top: 1px solid rgba(0, 0, 0, 0.2);
             padding-top: 12px;
         }
         .formulier h2 {
@@ -335,7 +351,7 @@
         label {
             display: block;
             font-size: 0.85rem;
-            color: var(--gedempt);
+            color: var(--inkt-zacht);
             margin-bottom: 4px;
         }
 
@@ -343,9 +359,9 @@
             width: 100%;
             font: inherit;
             font-size: 0.95rem;
-            color: var(--wit);
-            background: var(--veld);
-            border: 1px solid #333;
+            color: var(--inkt);
+            background: #fff;
+            border: 1px solid var(--rand-licht);
             border-radius: 6px;
             padding: 8px 12px;
         }
@@ -355,22 +371,22 @@
             width: 100%;
             font: inherit;
             font-size: 0.95rem;
-            color: var(--wit);
-            background: var(--veld);
-            border: 1px solid #333;
+            color: var(--inkt);
+            background: #fff;
+            border: 1px solid var(--rand-licht);
             border-radius: 6px;
             padding: 8px 12px;
         }
-        select:focus-visible { outline: none; border-color: var(--wit); }
+        select:focus-visible { outline: none; border-color: var(--inkt); box-shadow: 0 0 0 1px var(--inkt); }
 
         .huur-regel {
             margin: 0 0 12px;
             font-size: 0.95rem;
             line-height: 1.5;
-            color: var(--gedempt);
+            color: var(--inkt-zacht);
             max-width: 52ch;
         }
-        input:focus-visible, textarea:focus-visible { outline: none; border-color: var(--wit); }
+        input:focus-visible, textarea:focus-visible { outline: none; border-color: var(--inkt); box-shadow: 0 0 0 1px var(--inkt); }
 
         .versturen {
             display: flex;
@@ -383,21 +399,22 @@
         .knop {
             font: inherit;
             font-weight: 600;
-            color: var(--zwart);
-            background: var(--wit);
+            color: #fff;
+            background: var(--inkt);
+            text-decoration: none;
             border: 0;
             border-radius: 6px;
-            padding: 10px 20px;
+            padding: 13px 24px;
             cursor: pointer;
         }
-        .knop:hover { background: #e5e5e5; }
+        .knop:hover { background: #3a362f; }
         .knop:disabled { opacity: 0.6; cursor: default; }
 
-        .direct { font-size: 0.9rem; color: var(--gedempt); }
-        .direct a { color: var(--wit); text-underline-offset: 3px; }
+        .direct { font-size: 0.9rem; color: var(--inkt-zacht); }
+        .direct a { color: var(--inkt); text-underline-offset: 3px; }
 
         .melding { margin: 8px 0 0; font-size: 0.95rem; min-height: 1.2em; }
-        .melding.fout { color: #ff8a80; }
+        .melding.fout { color: #8f1010; }
 
         /* =========================================================
            Suggesties
@@ -436,7 +453,7 @@
         }
         .suggesties .venster:focus-visible { outline-offset: 4px; }
 
-        .laden { color: var(--gedempt); padding: 40px 0; }
+        .laden { grid-column: 1 / -1; color: var(--inkt); padding: 40px 0; }
 
         /* Nieuw uitgelicht domein komt kort in beeld */
         .uitgelicht.wissel .venster { animation: wissel 0.45s cubic-bezier(.2, .8, .3, 1); }
@@ -446,11 +463,8 @@
             to   { opacity: 1; transform: none; }
         }
 
-        @media (max-width: 1100px) {
-            .uitgelicht { max-width: 100%; }
-        }
         @media (max-width: 860px) {
-            .uitgelicht { grid-template-columns: 1fr; }
+            .uitgelicht { grid-template-columns: minmax(0, 1fr); }
             .naar-beneden { animation: none; }
         }
         @media (max-width: 480px) {
@@ -898,7 +912,10 @@
             // Of vul een formulierdienst in (bv. https://formspree.io/f/abcdwxyz),
             // dan wordt het bericht direct verstuurd.
             formulierAdres: "",
-            bestand: "domeinen.txt"
+            bestand: "domeinen.txt",
+            // false: only ask for interest (one button).
+            // true: full form with buy, rent and instalments.
+            uitgebreidFormulier: false
         };
 
         const SJABLONEN = ["saas", "app", "tech", "bureau", "slaap", "horloges", "kaart", "persoonlijk", "game"];
@@ -921,6 +938,9 @@
                 vormen: { koop: "Kopen", huur: "Huren", termijnen: "In termijnen kopen", onbekend: "Weet ik nog niet" },
                 ook: "Ook beschikbaar:",
                 formTitel: (d) => `Interesse in ${d}?`,
+                interesseTekst: "Laat het me weten, dan neem ik contact met u op.",
+                interesseKnop: "Ik heb interesse",
+                interesseMail: (d) => `Hallo,\n\nIk heb interesse in ${d}.\n\n`,
                 labelNaam: "Naam",
                 labelEmail: "E-mailadres",
                 labelBericht: "Bericht",
@@ -959,6 +979,9 @@
                 vormen: { koop: "Buying", huur: "Renting", termijnen: "Buying in instalments", onbekend: "Not sure yet" },
                 ook: "Also available:",
                 formTitel: (d) => `Interested in ${d}?`,
+                interesseTekst: "Let me know and I will get in touch with you.",
+                interesseKnop: "I am interested",
+                interesseMail: (d) => `Hello,\n\nI am interested in ${d}.\n\n`,
                 labelNaam: "Name",
                 labelEmail: "Email address",
                 labelBericht: "Message",
@@ -1272,17 +1295,18 @@
             const meerDanKoop = vormen.length > 1 || !vormen.includes("koop");
             const blok = $("#uitgelicht");
 
+            blok.style.setProperty("--accent", d.kleur);
             blok.innerHTML = `
                 ${venster(d)}
                 <div class="tekst-kolom">
-                    <p class="status" style="--accent:${d.kleur}"><i aria-hidden="true"></i>${vormen.includes("koop") ? T().status : T().statusHuur}</p>
-                    <h1 class="domein-titel" tabindex="-1">${esc(d.domein)}</h1>
+                    <p class="status"><i aria-hidden="true"></i>${vormen.includes("koop") ? T().status : T().statusHuur}</p>
+                    <h1 class="domein-titel" tabindex="-1" style="--n:${d.domein.length}">${esc(d.domein)}</h1>
                     <p class="domein-tekst">${esc(veld(d, "tekst") || T().geenTekst)}</p>
-                    ${meerDanKoop ? `<p class="huur-regel">${T().ookHuur}</p>` : ""}
+                    ${CONFIG.uitgebreidFormulier && meerDanKoop ? `<p class="huur-regel">${T().ookHuur}</p>` : ""}
                     ${zusjes.length ? `<div class="ook">${T().ook} ${zusjes.map((z) =>
                         `<button type="button" data-domein="${esc(z.domein)}">${esc(z.domein)}</button>`).join("")}</div>` : ""}
 
-                    <form class="formulier" id="formulier" novalidate>
+                    ${CONFIG.uitgebreidFormulier ? `<form class="formulier" id="formulier" novalidate>
                         <h2>${T().formTitel(esc(d.domein))}</h2>
                         <div class="velden">
                             <div>
@@ -1311,7 +1335,14 @@
                             <span class="direct">${T().ofMail} <a href="mailto:${esc(CONFIG.email)}?subject=${encodeURIComponent(T().onderwerp(d.domein))}">${esc(CONFIG.email)}</a></span>
                         </div>
                         <p class="melding" id="melding" aria-live="polite"></p>
-                    </form>
+                    </form>` : `<div class="interesse">
+                        <h2>${T().formTitel(esc(d.domein))}</h2>
+                        <p>${T().interesseTekst}</p>
+                        <div class="versturen">
+                            <a class="knop" href="mailto:${esc(CONFIG.email)}?subject=${encodeURIComponent(T().onderwerp(d.domein))}&amp;body=${encodeURIComponent(T().interesseMail(d.domein))}">${T().interesseKnop}</a>
+                            <span class="direct">${T().ofMail} <a href="mailto:${esc(CONFIG.email)}?subject=${encodeURIComponent(T().onderwerp(d.domein))}">${esc(CONFIG.email)}</a></span>
+                        </div>
+                    </div>`}
                 </div>`;
 
             blok.classList.remove("wissel");
@@ -1319,7 +1350,7 @@
 
             blok.querySelectorAll(".ook button").forEach((b) =>
                 b.addEventListener("click", () => kies(b.dataset.domein)));
-            $("#formulier").addEventListener("submit", verstuur);
+            $("#formulier")?.addEventListener("submit", verstuur);
 
             /* Suggesties: verwante namen eerst, daarna de rest in lijstvolgorde */
             const verwantSet = new Set(zusjes.map((z) => z.domein));

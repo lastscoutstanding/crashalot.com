@@ -43,6 +43,8 @@ localStorage-keys:
 - Inhoud staat volledig in `domeinen.txt`; het formaat staat bovenin dat bestand uitgelegd (`[domein]` + `sleutel: waarde`, `-en`-varianten, `sjabloon`, `tonen`, `vorm`, `verwant`).
 - Welk domein getoond wordt: `?d=` / `?domein=` in de URL, anders de hostname (voor domeinen die hierheen doorverwijzen).
 - `CONFIG` bovenin het script: contactadres `info@crashalot.com`; `formulierAdres` is leeg, dus het formulier opent het mailprogramma van de bezoeker.
+- `CONFIG.uitgebreidFormulier` staat bewust op `false`: de pagina vraagt alleen om interesse (één mailknop). Op `true` komt het volledige formulier met koop/huur/termijnen terug; `vorm` in `domeinen.txt` telt alleen dan mee.
+- Het uitgelichte domein staat in een licht kader: 36% van de `kleur` uit `domeinen.txt`, gemengd met wit (`--accent`). De domeinnaam schaalt mee met zijn lengte (`--n`).
 - Vaste UI-teksten NL/EN staan in `TEKSTEN` in het script; taal ook via `?taal=`.
 
 ## Range Card
