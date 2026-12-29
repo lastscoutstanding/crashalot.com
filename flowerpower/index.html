@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-32 -32 64 64'><g fill='%23ff7eb6'><circle r='11' cx='0' cy='-19'/><circle r='11' cx='18' cy='-6'/><circle r='11' cx='11' cy='15'/><circle r='11' cx='-11' cy='15'/><circle r='11' cx='-18' cy='-6'/></g><circle r='11' fill='%23ffc629'/></svg>">
 <style>
 :root{--bg:#14251d;--panel:#1d3429;--ink:#f6f1e2;--mute:#a9bfb0;--line:#34503f;--btn:#ffc629;--btnink:#2a1d00;
---bouwen:#ffc629;--steentjes:#8fd3ff;--aanval:#ff8f7d;--chaos:#d6a8ff}
+--bouwen:#ffc629;--steentjes:#8fd3ff;--aanval:#ff8f7d;--chaos:#d6a8ff;--nacht:#2c3a86}
 [data-theme=light]{--bg:#f1f5e9;--panel:#fff;--ink:#183024;--mute:#526b5c;--line:#cbd8c6}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif;
@@ -31,6 +31,7 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px;p
 background:linear-gradient(90deg,transparent 24%,var(--c) 24% 76%,transparent 76%) 0 0/52px 100% round}
 #card{--c:var(--line);position:relative;background:var(--c);color:#182219;border-radius:10px;box-shadow:inset 0 -7px 0 #0000002b;padding:22px 24px 28px;min-height:220px;display:flex;flex-direction:column;justify-content:center}
 #card.empty{--c:var(--panel);color:var(--ink)}
+#card.nacht{color:#fff}#card.nacht #timer{background:#0d1440}
 #kind{font-weight:700;font-size:.95rem}
 #title{font-size:2.3rem;line-height:1.08;margin:4px 0 10px;font-weight:800;overflow-wrap:anywhere}
 #text{font-size:1.25rem;margin:0}
@@ -49,6 +50,10 @@ details{margin-top:14px}summary{cursor:pointer;min-height:44px;padding:10px 0;co
 ol{list-style:none;padding:0;margin:0}
 li{display:grid;grid-template-columns:2.2em 1fr;padding:10px 0;border-top:1px solid var(--line);font-size:1rem}
 #rlijst li{display:block}#rlijst b{display:block}
+#instel label{display:flex;justify-content:space-between;align-items:center;min-height:52px;border-top:1px solid var(--line)}
+#instel input{width:5.5em;min-height:44px;padding:0 12px;font:inherit;text-align:right;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px}
+#uitkomst{margin:6px 0 14px}#deel{width:100%;min-height:52px;border:0;border-radius:10px;background:var(--steentjes);color:#182219;font-weight:700}
+#link{font-size:.9rem;overflow-wrap:anywhere;color:var(--mute)}#v1{display:inline-block;padding:12px 0;color:var(--mute)}
 li b{font-variant-numeric:tabular-nums}
 #note{color:var(--mute);font-size:.95rem;margin:12px 0 0}#note:empty{display:none}
 [hidden]{display:none!important}
@@ -70,13 +75,19 @@ li b{font-variant-numeric:tabular-nums}
 </main>
 <svg id="tuin" viewBox="0 0 340 128" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><symbol id="madelief" viewBox="-32 -32 64 64" overflow="visible"><g transform="rotate(0.0)"><rect x="-5" y="-30" width="10" height="24" rx="5" fill="#fff" stroke="#c9cfd6" stroke-width="1.2"/><circle cx="0" cy="-23.1" r="2.9" fill="#c3cad2"/><circle cx="0" cy="-23.5" r="2.9" fill="#fff"/><path d="M-1.6 -23.8a1.7 1.7 0 0 1 1.7 -1.4" fill="none" stroke="#fff" stroke-width="0.6" stroke-linecap="round"/></g><g transform="rotate(45.0)"><rect x="-5" y="-30" width="10" height="24" rx="5" fill="#fff" stroke="#c9cfd6" stroke-width="1.2"/><circle cx="0" cy="-23.1" r="2.9" fill="#c3cad2"/><circle cx="0" cy="-23.5" r="2.9" fill="#fff"/><path d="M-1.6 -23.8a1.7 1.7 0 0 1 1.7 -1.4" fill="none" stroke="#fff" stroke-width="0.6" stroke-linecap="round"/></g><g transform="rotate(90.0)"><rect x="-5" y="-30" width="10" height="24" rx="5" fill="#fff" stroke="#c9cfd6" stroke-width="1.2"/><circle cx="0" cy="-23.1" r="2.9" fill="#c3cad2"/><circle cx="0" cy="-23.5" r="2.9" fill="#fff"/><path d="M-1.6 -23.8a1.7 1.7 0 0 1 1.7 -1.4" fill="none" stroke="#fff" stroke-width="0.6" stroke-linecap="round"/></g><g transform="rotate(135.0)"><rect x="-5" y="-30" width="10" height="24" rx="5" fill="#fff" stroke="#c9cfd6" stroke-width="1.2"/><circle cx="0" cy="-23.1" r="2.9" fill="#c3cad2"/><circle cx="0" cy="-23.5" r="2.9" fill="#fff"/><path d="M-1.6 -23.8a1.7 1.7 0 0 1 1.7 -1.4" fill="none" stroke="#fff" stroke-width="0.6" stroke-linecap="round"/></g><g transform="rotate(180.0)"><rect x="-5" y="-30" width="10" height="24" rx="5" fill="#fff" stroke="#c9cfd6" stroke-width="1.2"/><circle cx="0" cy="-23.1" r="2.9" fill="#c3cad2"/><circle cx="0" cy="-23.5" r="2.9" fill="#fff"/><path d="M-1.6 -23.8a1.7 1.7 0 0 1 1.7 -1.4" fill="none" stroke="#fff" stroke-width="0.6" stroke-linecap="round"/></g><g transform="rotate(225.0)"><rect x="-5" y="-30" width="10" height="24" rx="5" fill="#fff" stroke="#c9cfd6" stroke-width="1.2"/><circle cx="0" cy="-23.1" r="2.9" fill="#c3cad2"/><circle cx="0" cy="-23.5" r="2.9" fill="#fff"/><path d="M-1.6 -23.8a1.7 1.7 0 0 1 1.7 -1.4" fill="none" stroke="#fff" stroke-width="0.6" stroke-linecap="round"/></g><g transform="rotate(270.0)"><rect x="-5" y="-30" width="10" height="24" rx="5" fill="#fff" stroke="#c9cfd6" stroke-width="1.2"/><circle cx="0" cy="-23.1" r="2.9" fill="#c3cad2"/><circle cx="0" cy="-23.5" r="2.9" fill="#fff"/><path d="M-1.6 -23.8a1.7 1.7 0 0 1 1.7 -1.4" fill="none" stroke="#fff" stroke-width="0.6" stroke-linecap="round"/></g><g transform="rotate(315.0)"><rect x="-5" y="-30" width="10" height="24" rx="5" fill="#fff" stroke="#c9cfd6" stroke-width="1.2"/><circle cx="0" cy="-23.1" r="2.9" fill="#c3cad2"/><circle cx="0" cy="-23.5" r="2.9" fill="#fff"/><path d="M-1.6 -23.8a1.7 1.7 0 0 1 1.7 -1.4" fill="none" stroke="#fff" stroke-width="0.6" stroke-linecap="round"/></g><circle r="10.5" cy="1.5" fill="#c98a00"/><circle r="10.5" fill="#ffc629"/><circle cx="0" cy="0.8" r="6" fill="#d99a00"/><circle cx="0" cy="0" r="6" fill="#ffd65c"/><path d="M-3.3 -0.6a3.6 3.6 0 0 1 3.6 -3.0" fill="none" stroke="#fff3c4" stroke-width="1.2" stroke-linecap="round"/></symbol><symbol id="roze" viewBox="-32 -32 64 64" overflow="visible"><g transform="rotate(0.0)"><path d="M-4-6L-9.5-23q0-6 6-6h7q6 0 6 6L4-6z" fill="#ff7eb6" stroke="#d64d8b" stroke-width="1.2"/><circle cx="0" cy="-20.9" r="4" fill="#d64d8b"/><circle cx="0" cy="-21.5" r="4" fill="#ff7eb6"/><path d="M-2.2 -21.9a2.4 2.4 0 0 1 2.4 -2.0" fill="none" stroke="#ffd3e6" stroke-width="0.8" stroke-linecap="round"/></g><g transform="rotate(60.0)"><path d="M-4-6L-9.5-23q0-6 6-6h7q6 0 6 6L4-6z" fill="#ff7eb6" stroke="#d64d8b" stroke-width="1.2"/><circle cx="0" cy="-20.9" r="4" fill="#d64d8b"/><circle cx="0" cy="-21.5" r="4" fill="#ff7eb6"/><path d="M-2.2 -21.9a2.4 2.4 0 0 1 2.4 -2.0" fill="none" stroke="#ffd3e6" stroke-width="0.8" stroke-linecap="round"/></g><g transform="rotate(120.0)"><path d="M-4-6L-9.5-23q0-6 6-6h7q6 0 6 6L4-6z" fill="#ff7eb6" stroke="#d64d8b" stroke-width="1.2"/><circle cx="0" cy="-20.9" r="4" fill="#d64d8b"/><circle cx="0" cy="-21.5" r="4" fill="#ff7eb6"/><path d="M-2.2 -21.9a2.4 2.4 0 0 1 2.4 -2.0" fill="none" stroke="#ffd3e6" stroke-width="0.8" stroke-linecap="round"/></g><g transform="rotate(180.0)"><path d="M-4-6L-9.5-23q0-6 6-6h7q6 0 6 6L4-6z" fill="#ff7eb6" stroke="#d64d8b" stroke-width="1.2"/><circle cx="0" cy="-20.9" r="4" fill="#d64d8b"/><circle cx="0" cy="-21.5" r="4" fill="#ff7eb6"/><path d="M-2.2 -21.9a2.4 2.4 0 0 1 2.4 -2.0" fill="none" stroke="#ffd3e6" stroke-width="0.8" stroke-linecap="round"/></g><g transform="rotate(240.0)"><path d="M-4-6L-9.5-23q0-6 6-6h7q6 0 6 6L4-6z" fill="#ff7eb6" stroke="#d64d8b" stroke-width="1.2"/><circle cx="0" cy="-20.9" r="4" fill="#d64d8b"/><circle cx="0" cy="-21.5" r="4" fill="#ff7eb6"/><path d="M-2.2 -21.9a2.4 2.4 0 0 1 2.4 -2.0" fill="none" stroke="#ffd3e6" stroke-width="0.8" stroke-linecap="round"/></g><g transform="rotate(300.0)"><path d="M-4-6L-9.5-23q0-6 6-6h7q6 0 6 6L4-6z" fill="#ff7eb6" stroke="#d64d8b" stroke-width="1.2"/><circle cx="0" cy="-20.9" r="4" fill="#d64d8b"/><circle cx="0" cy="-21.5" r="4" fill="#ff7eb6"/><path d="M-2.2 -21.9a2.4 2.4 0 0 1 2.4 -2.0" fill="none" stroke="#ffd3e6" stroke-width="0.8" stroke-linecap="round"/></g><circle r="10.5" cy="1.5" fill="#c98a00"/><circle r="10.5" fill="#ffc629"/><circle cx="0" cy="0.8" r="6" fill="#d99a00"/><circle cx="0" cy="0" r="6" fill="#ffd65c"/><path d="M-3.3 -0.6a3.6 3.6 0 0 1 3.6 -3.0" fill="none" stroke="#fff3c4" stroke-width="1.2" stroke-linecap="round"/></symbol><symbol id="paars" viewBox="-32 -32 64 64" overflow="visible"><g transform="rotate(0.0)"><path d="M-4-6L-9.5-23q0-6 6-6h7q6 0 6 6L4-6z" fill="#b57bff" stroke="#8148cf" stroke-width="1.2"/><circle cx="0" cy="-20.9" r="4" fill="#8148cf"/><circle cx="0" cy="-21.5" r="4" fill="#b57bff"/><path d="M-2.2 -21.9a2.4 2.4 0 0 1 2.4 -2.0" fill="none" stroke="#e6d2ff" stroke-width="0.8" stroke-linecap="round"/></g><g transform="rotate(60.0)"><path d="M-4-6L-9.5-23q0-6 6-6h7q6 0 6 6L4-6z" fill="#b57bff" stroke="#8148cf" stroke-width="1.2"/><circle cx="0" cy="-20.9" r="4" fill="#8148cf"/><circle cx="0" cy="-21.5" r="4" fill="#b57bff"/><path d="M-2.2 -21.9a2.4 2.4 0 0 1 2.4 -2.0" fill="none" stroke="#e6d2ff" stroke-width="0.8" stroke-linecap="round"/></g><g transform="rotate(120.0)"><path d="M-4-6L-9.5-23q0-6 6-6h7q6 0 6 6L4-6z" fill="#b57bff" stroke="#8148cf" stroke-width="1.2"/><circle cx="0" cy="-20.9" r="4" fill="#8148cf"/><circle cx="0" cy="-21.5" r="4" fill="#b57bff"/><path d="M-2.2 -21.9a2.4 2.4 0 0 1 2.4 -2.0" fill="none" stroke="#e6d2ff" stroke-width="0.8" stroke-linecap="round"/></g><g transform="rotate(180.0)"><path d="M-4-6L-9.5-23q0-6 6-6h7q6 0 6 6L4-6z" fill="#b57bff" stroke="#8148cf" stroke-width="1.2"/><circle cx="0" cy="-20.9" r="4" fill="#8148cf"/><circle cx="0" cy="-21.5" r="4" fill="#b57bff"/><path d="M-2.2 -21.9a2.4 2.4 0 0 1 2.4 -2.0" fill="none" stroke="#e6d2ff" stroke-width="0.8" stroke-linecap="round"/></g><g transform="rotate(240.0)"><path d="M-4-6L-9.5-23q0-6 6-6h7q6 0 6 6L4-6z" fill="#b57bff" stroke="#8148cf" stroke-width="1.2"/><circle cx="0" cy="-20.9" r="4" fill="#8148cf"/><circle cx="0" cy="-21.5" r="4" fill="#b57bff"/><path d="M-2.2 -21.9a2.4 2.4 0 0 1 2.4 -2.0" fill="none" stroke="#e6d2ff" stroke-width="0.8" stroke-linecap="round"/></g><g transform="rotate(300.0)"><path d="M-4-6L-9.5-23q0-6 6-6h7q6 0 6 6L4-6z" fill="#b57bff" stroke="#8148cf" stroke-width="1.2"/><circle cx="0" cy="-20.9" r="4" fill="#8148cf"/><circle cx="0" cy="-21.5" r="4" fill="#b57bff"/><path d="M-2.2 -21.9a2.4 2.4 0 0 1 2.4 -2.0" fill="none" stroke="#e6d2ff" stroke-width="0.8" stroke-linecap="round"/></g><circle r="10.5" cy="1.5" fill="#c98a00"/><circle r="10.5" fill="#ffc629"/><circle cx="0" cy="0.8" r="6" fill="#d99a00"/><circle cx="0" cy="0" r="6" fill="#ffd65c"/><path d="M-3.3 -0.6a3.6 3.6 0 0 1 3.6 -3.0" fill="none" stroke="#fff3c4" stroke-width="1.2" stroke-linecap="round"/></symbol><symbol id="lavendel" viewBox="-12 -36 24 72" overflow="visible"><rect x="-11.0" y="26" width="22" height="10" rx="1.5" fill="#9a6be0"/><rect x="-11.0" y="34" width="22" height="2" fill="#6a3fb0"/><rect x="-8.5" y="23" width="5" height="3" rx=".8" fill="#9a6be0"/><rect x="3.5" y="23" width="5" height="3" rx=".8" fill="#9a6be0"/><rect x="-11.0" y="13" width="22" height="10" rx="1.5" fill="#b088ee"/><rect x="-11.0" y="21" width="22" height="2" fill="#6a3fb0"/><rect x="-8.5" y="10" width="5" height="3" rx=".8" fill="#b088ee"/><rect x="3.5" y="10" width="5" height="3" rx=".8" fill="#b088ee"/><rect x="-8.0" y="0" width="16" height="10" rx="1.5" fill="#9a6be0"/><rect x="-8.0" y="8" width="16" height="2" fill="#6a3fb0"/><rect x="-6.5" y="-3" width="5" height="3" rx=".8" fill="#9a6be0"/><rect x="1.5" y="-3" width="5" height="3" rx=".8" fill="#9a6be0"/><rect x="-8.0" y="-13" width="16" height="10" rx="1.5" fill="#b088ee"/><rect x="-8.0" y="-5" width="16" height="2" fill="#6a3fb0"/><rect x="-6.5" y="-16" width="5" height="3" rx=".8" fill="#b088ee"/><rect x="1.5" y="-16" width="5" height="3" rx=".8" fill="#b088ee"/><rect x="-4.5" y="-26" width="9" height="10" rx="1.5" fill="#9a6be0"/><rect x="-4.5" y="-18" width="9" height="2" fill="#6a3fb0"/><rect x="-2.5" y="-29" width="5" height="3" rx=".8" fill="#9a6be0"/></symbol></defs><g class="plant" style="transform-origin:28px 128px;animation-delay:0s"><rect x="25.5" y="74.0" width="5" height="54.0" fill="#3fa35a"/><rect x="28" y="108" width="17" height="8" rx="2" fill="#57bd72"/><rect x="28" y="114" width="17" height="2" fill="#2f8147"/><rect x="36" y="105.5" width="6" height="2.5" rx=".8" fill="#57bd72"/><use href="#roze" x="2.0" y="48" width="52.0" height="52"/></g><g class="plant" style="transform-origin:70px 128px;animation-delay:-1.1s"><rect x="67.5" y="57.0" width="5" height="71.0" fill="#3fa35a"/><rect x="53" y="100" width="17" height="8" rx="2" fill="#57bd72"/><rect x="53" y="106" width="17" height="2" fill="#2f8147"/><rect x="56" y="97.5" width="6" height="2.5" rx=".8" fill="#57bd72"/><use href="#lavendel" x="61.0" y="30" width="18.0" height="54"/></g><g class="plant" style="transform-origin:112px 128px;animation-delay:-0.6s"><rect x="109.5" y="43.0" width="5" height="85.0" fill="#3fa35a"/><rect x="112" y="98" width="17" height="8" rx="2" fill="#57bd72"/><rect x="112" y="104" width="17" height="2" fill="#2f8147"/><rect x="120" y="95.5" width="6" height="2.5" rx=".8" fill="#57bd72"/><rect x="95" y="86" width="17" height="8" rx="2" fill="#57bd72"/><rect x="95" y="92" width="17" height="2" fill="#2f8147"/><rect x="98" y="83.5" width="6" height="2.5" rx=".8" fill="#57bd72"/><use href="#madelief" x="83.0" y="14" width="58.0" height="58"/></g><g class="plant" style="transform-origin:168px 128px;animation-delay:-1.9s"><rect x="165.5" y="73.0" width="5" height="55.0" fill="#3fa35a"/><rect x="151" y="108" width="17" height="8" rx="2" fill="#57bd72"/><rect x="151" y="114" width="17" height="2" fill="#2f8147"/><rect x="154" y="105.5" width="6" height="2.5" rx=".8" fill="#57bd72"/><use href="#paars" x="141.0" y="46" width="54.0" height="54"/></g><g class="plant" style="transform-origin:222px 128px;animation-delay:-1.4s"><rect x="219.5" y="37.0" width="5" height="91.0" fill="#3fa35a"/><rect x="222" y="92" width="17" height="8" rx="2" fill="#57bd72"/><rect x="222" y="98" width="17" height="2" fill="#2f8147"/><rect x="230" y="89.5" width="6" height="2.5" rx=".8" fill="#57bd72"/><rect x="205" y="106" width="17" height="8" rx="2" fill="#57bd72"/><rect x="205" y="112" width="17" height="2" fill="#2f8147"/><rect x="208" y="103.5" width="6" height="2.5" rx=".8" fill="#57bd72"/><use href="#madelief" x="195.0" y="10" width="54.0" height="54"/></g><g class="plant" style="transform-origin:266px 128px;animation-delay:-0.3s"><rect x="263.5" y="61.0" width="5" height="67.0" fill="#3fa35a"/><rect x="266" y="104" width="17" height="8" rx="2" fill="#57bd72"/><rect x="266" y="110" width="17" height="2" fill="#2f8147"/><rect x="274" y="101.5" width="6" height="2.5" rx=".8" fill="#57bd72"/><use href="#lavendel" x="257.7" y="36" width="16.7" height="50"/></g><g class="plant" style="transform-origin:312px 128px;animation-delay:-2.2s"><rect x="309.5" y="70.0" width="5" height="58.0" fill="#3fa35a"/><rect x="295" y="108" width="17" height="8" rx="2" fill="#57bd72"/><rect x="295" y="114" width="17" height="2" fill="#2f8147"/><rect x="298" y="105.5" width="6" height="2.5" rx=".8" fill="#57bd72"/><use href="#roze" x="286.0" y="44" width="52.0" height="52"/></g></svg>
 <button id="roll" disabled></button>
+<details id="instel"><summary id="ititel"></summary>
+<label><span id="lspelers"></span><input id="spelers" type="number" inputmode="numeric" min="2" max="20"></label>
+<label><span id="lsteentjes"></span><input id="steentjes" type="number" inputmode="numeric" min="20" max="5000"></label>
+<label><span id="lbloemen"></span><input id="bloemen" type="number" inputmode="numeric" min="1" max="100"></label>
+<p id="uitkomst" aria-live="polite"></p><button id="deel"></button><p id="link" hidden></p><a id="v1" href="v1/"></a></details>
 <details id="regels"><summary id="rtitel"></summary><ol id="rlijst"></ol></details>
 <details id="lijst" hidden><summary id="all"></summary><ol id="list"></ol></details>
 <p id="note"></p>
 <script id="std" type="text/plain"># ============================================================
-#  FLOWERPOWER - opdrachten / assignments
+#  FLOWERPOWER versie 2 - opdrachten / assignments
 #  Pas dit bestand aan en sla het op. De website leest het in.
 #  Regels die met # beginnen worden overgeslagen.
+#  Versie 1 (28 december 2026) staat in de map v1.
 # ============================================================
 
 # --- INSTELLINGEN -------------------------------------------
@@ -86,7 +97,14 @@ kansen = dobbelstenen
 
 # Alleen van belang bij kansen = dobbelstenen
 # 2 stenen = nummers 2 t/m 12, 3 stenen = 3 t/m 18, 4 stenen = 4 t/m 24
-aantal_dobbelstenen = 3
+aantal_dobbelstenen = 2
+
+# Beginwaarden. Spelers, steentjes en bloemen kun je ook in de app instellen.
+spelers = 7
+steentjes = 304
+bloemen = 13
+# Percentage van de steentjes dat in de pot gaat
+pot = 33
 
 # --- OPDRACHTEN ---------------------------------------------
 # nummer | soort | titel | opdracht | seconden
@@ -95,99 +113,92 @@ aantal_dobbelstenen = 3
 # De regel met "en" hoort bij de opdracht erboven. Ontbreekt die regel,
 # dan zien Engelse spelers de Nederlandse tekst.
 #
-# soort    = bouwen, steentjes, aanval of chaos (bepaalt de kleur)
+# soort    = bouwen, steentjes, aanval, chaos of nacht (bepaalt de kleur)
+#            bij aanval staat de uitleg over verdedigen op de kaart
 # seconden = tijd op de timer, leeg laten als er geen timer nodig is
 # Bij kansen = gelijk mag je zoveel nummers toevoegen als je wilt.
 
-3  | chaos     | Steentjesregen | Iedereen pakt zonder te kijken 3 steentjes uit de pot. |
-en | Brick rain | Everyone takes 3 bricks from the pot without looking.
+2  | steentjes | Jackpot       | Pak 5 steentjes naar keuze uit de pot. |
+en | Jackpot | Take any 5 bricks you like from the pot.
 
-4  | aanval    | Weg ermee     | Kijk in iemands zakje, kies 3 steentjes en gooi ze in de pot. |
-en | Into the pot | Look in someone's bag, choose 3 bricks and throw them in the pot.
+3  | chaos     | Doorschuiven  | Iedereen geeft 2 losse steentjes naar keuze aan zijn linkerbuur. |
+en | Pass it on | Everyone gives 2 loose bricks of their choice to the player on their left.
 
-5  | aanval    | Cadeautje     | Geef iemand 3 steentjes die je kwijt wilt. |
-en | A little gift | Give someone 3 bricks you want to get rid of.
+4  | chaos     | Bouwstop      | Alleen jij mag bouwen, tot je weer aan de beurt bent. |
+en | Building freeze | Only you may build, until your next turn.
 
-6  | aanval    | Dief          | Kijk in iemands zakje en pak 3 steentjes. |
-en | Thief | Look in someone's bag and take 3 bricks.
+5  | aanval    | Sloper        | Haal 2 steentjes van iemands bloem en gooi ze in de pot. |
+en | Wrecker | Take 2 bricks off someone's flower and throw them in the pot.
 
-7  | aanval    | Blinde ruil   | Wissel met iemand 4 steentjes zonder te kijken. |
-en | Blind swap | Swap 4 bricks with someone without looking.
+6  | aanval    | Dief          | Pak 3 losse steentjes van iemand. |
+en | Thief | Take 3 loose bricks from someone.
 
-8  | steentjes | Potruil       | Leg 4 steentjes in de pot en zoek er 4 andere uit. |
-en | Pot swap | Put 4 bricks in the pot and pick out 4 others.
+7  | steentjes | Marktplein    | Iedereen mag 1 minuut vrij handelen met elkaar. | 60
+en | Market square | Everyone can trade freely with each other for 1 minute.
 
-9  | bouwen    | Bouwen        | Jij en je twee buren bouwen 45 seconden. | 45
-en | Build | You and both your neighbours build for 45 seconds.
+8  | steentjes | Greep in de pot | Pak 3 steentjes naar keuze uit de pot. |
+en | Pot luck | Take any 3 bricks you like from the pot.
 
-10 | bouwen    | Snel bouwen   | Jij en je twee buren bouwen 20 seconden. | 20
-en | Quick build | You and both your neighbours build for 20 seconds.
+9  | aanval    | Boekjesruil   | Ruil je boekje met iemand. Jij kiest: met of zonder jullie half gebouwde bloemen. |
+en | Booklet swap | Swap your booklet with someone. You choose: with or without your half-built flowers.
 
-11 | steentjes | Gezocht       | Vraag 2 personen om een steentje dat je zoekt. Hebben ze dat niet? Dan mag je het in de pot zoeken. |
-en | Wanted | Ask 2 people for a brick you are looking for. They don't have it? Then you may search for it in the pot.
+10 | aanval    | Bouwverbod    | Kies iemand. Die mag niet bouwen tot na zijn volgende beurt. |
+en | Building ban | Choose someone. They may not build until after their next turn.
 
-12 | bouwen    | Samen         | Kies iemand. Jullie bouwen allebei 45 seconden. | 45
-en | Together | Choose someone. You both build for 45 seconds.
+11 | steentjes | Gezocht       | Noem een steentje. Iedereen die het los heeft liggen, geeft je er één. |
+en | Wanted | Name a brick. Everyone who has it lying loose gives you one.
 
-13 | aanval    | Boekjesruil   | Kies: ruil je boekje met iemand, met of zonder jullie half gebouwde bloemen, of pak 3 steentjes uit de pot. |
-en | Booklet swap | Choose: swap your booklet with someone, with or without your half-built flowers, or take 3 bricks from the pot.
-
-14 | bouwen    | Eén hand      | Jij en je twee buren bouwen 45 seconden, allemaal met één hand. | 45
-en | One hand | You and both your neighbours build for 45 seconds, each using only one hand.
-
-15 | aanval    | Bevroren      | Kies iemand die een beurt overslaat. |
-en | Frozen | Choose someone to skip a turn.
-
-16 | steentjes | Marktplein    | Iedereen mag 45 seconden vrij ruilen met elkaar. | 45
-en | Market square | Everyone can trade freely with each other for 45 seconds.
-
-17 | bouwen    | Bouwfeest     | Iedereen bouwt 45 seconden. | 45
-en | Building party | Everyone builds for 45 seconds.
-
-18 | bouwen    | Jackpot       | Jij zoekt 3 steentjes uit de pot. Daarna bouwen jij en je twee buren 1 minuut. | 60
-en | Jackpot | You pick 3 bricks from the pot. Then you and both your neighbours build for 1 minute.
+12 | nacht     | Dief in de nacht | Alle anderen: handen voor je ogen! Pak 4 steentjes waar je maar wilt: van spelers, van hun bloemen of uit de pot. Bij het riedeltje mogen de ogen open. | 20
+en | Thief in the night | Everyone else: cover your eyes! Take 4 bricks from anywhere: from players, off their flowers or from the pot. Open your eyes when you hear the tune.
 
 # --- SPELREGELS ---------------------------------------------
 # regel | titel | tekst
 # en | titel in het Engels | tekst in het Engels
+#
+# De app vult deze woorden zelf in: {spelers}, {steentjes}, {bloemen},
+# {perspeler} (steentjes per speler), {inpot} en {doel} (de helft van de bloemen)
 
-regel | Start | Iedereen krijgt een zakje steentjes, een dobbelsteen en een boekje. De pot en de andere boekjes liggen in het midden.
-en | Start | Everyone gets a bag of bricks, a die and a booklet. The pot and the other booklets go in the middle.
+regel | Start | Iedereen krijgt {perspeler} steentjes, een dobbelsteen en een boekje. De andere {inpot} steentjes zijn de pot. Leg je steentjes open voor je op tafel.
+en | Start | Everyone gets {perspeler} bricks, a die and a booklet. The other {inpot} bricks are the pot. Put your bricks in front of you where everyone can see them.
 
-regel | Beurt | Rol om de beurt en lees je opdracht hardop voor. Is alles gedaan en de tijd om? Dan is de volgende aan de beurt.
-en | Your turn | Take turns rolling and read your assignment out loud. All done and time is up? Then it is the next player's turn.
+regel | Jouw beurt | 1. Pak 2 steentjes naar keuze uit de pot. 2. Sluit één ruil met wie je wilt. 3. Rol en lees je opdracht hardop voor.
+en | Your turn | 1. Take any 2 bricks from the pot. 2. Make one trade with anyone you like. 3. Roll and read your assignment out loud.
 
-regel | Bouwen | Losse steentjes blijven in je zakje. Mag je bouwen, leeg dan eerst je zakje op tafel en druk daarna op Start. Is de tijd om, dan gaan ze terug.
-en | Building | Loose bricks stay in your bag. When you may build, empty your bag on the table first, then press Start. When time is up, they go back in.
+regel | Bouwen | Mag altijd, ook als je niet aan de beurt bent. Behalve bij een Bouwstop of Bouwverbod.
+en | Building | Always allowed, even when it is not your turn. Except during a Building freeze or Building ban.
 
-regel | Aanval | Je mag alleen losse steentjes pakken. Wat al vastzit aan een bloem, is veilig.
-en | Attack | You may only take loose bricks. Bricks already attached to a flower are safe.
+regel | Aanval | Kies één speler en gooi allebei een dobbelsteen. Kaatst de aanval terug, dan doet de ander met jou wat jij met hem wilde doen.
+en | Attack | Choose one player and both roll a die. If the attack bounces back, they do to you what you wanted to do to them.
 
-regel | Boekjesruil | De aanvaller kiest. Met bloem: jullie half gebouwde bloemen gaan mee met de boekjes. Zonder bloem: ieder houdt zijn eigen bloem en mag die uit elkaar halen. Kaatst de aanval terug, dan pakt de verdediger 3 steentjes uit de pot. Kies je zelf voor de pot, dan is het geen aanval.
-en | Booklet swap | The attacker chooses. With flowers: your half-built flowers move along with the booklets. Without: you each keep your own flower and may take it apart. If the attack bounces back, the defender takes 3 bricks from the pot. If you choose the pot yourself, it is not an attack.
+regel | Boekjesruil | Met bloem: jullie half gebouwde bloemen gaan mee met de boekjes. Zonder bloem: ieder houdt zijn eigen bloem en mag die uit elkaar halen.
+en | Booklet swap | With flowers: your half-built flowers move along with the booklets. Without: you each keep your own flower and may take it apart.
 
-regel | Bloem af | Zet hem in de vaas en schrijf je punten op. Niemand kan hem nog afpakken. Pak een nieuw boekje uit het midden.
-en | Flower finished | Put it in the vase and write down your points. Nobody can take it anymore. Take a new booklet from the middle.
+regel | Bloem af | Zet hem in de vaas en schrijf je punten op. Daar is hij veilig, ook voor de Dief in de nacht. Leg het boekje terug als de bloem vaker gebouwd moet worden en pak een nieuw boekje uit het midden.
+en | Flower finished | Put it in the vase and write down your points. It is safe there, even from the Thief in the night. Put the booklet back if the flower must be built more than once and take a new one from the middle.
 
 regel | Punten | Grote margriet of cosmos: 2 punten. Kleine margriet, lavendel of siergras: 1 punt. Wie de bloem afmaakt, krijgt de punten.
 en | Points | Large daisy or cosmos: 2 points. Small daisy, lavender or grass: 1 point. Whoever finishes the flower gets the points.
 
-regel | Winnen | Het spel stopt als alle bloemen af zijn, of na 90 minuten. De meeste punten wint en kiest als eerste een bloem om mee naar huis te nemen. Gelijk? Gooi een dobbelsteen.
-en | Winning | The game ends when all flowers are finished, or after 90 minutes. Most points wins and gets first pick of a flower to take home. A tie? Roll a die.
+regel | Winnen | Het spel stopt zodra er {doel} bloemen af zijn. De meeste punten wint en kiest als eerste een bloem. Gelijk? Gooi een dobbelsteen. Daarna bouwen jullie de rest samen af.
+en | Winning | The game ends as soon as {doel} flowers are finished. Most points wins and gets first pick of a flower. A tie? Roll a die. Then build the rest together.
 </script>
 <script>
 const $=id=>document.getElementById(id);
 const T={
-  nl:{soort:{bouwen:'Bouwen',steentjes:'Steentjes',aanval:'Aanval',chaos:'Chaos'},
-    titel:'Jouw beurt?',tekst:'Druk op Rol en lees je opdracht hardop voor.',rol:'Rol',rollen:'Rollen…',alle:'Alle opdrachten',regels:'Spelregels',
-    licht:'Licht',donker:'Donker',ander:'English',start:'Start',stop:'stop',tijd:'Tijd! Handen los',
+  nl:{soort:{bouwen:'Bouwen',steentjes:'Steentjes',aanval:'Aanval',chaos:'Chaos',nacht:'Nacht'},
+    instel:'Spel instellen',spelers:'Spelers',steentjes:'Steentjes',bloemen:'Bloemen',deel:'Deel met de groep',gekopieerd:'Link gekopieerd',v1:'Versie 1 spelen',
+    uit:v=>`Per speler ${v.perspeler} steentjes, in de pot ${v.inpot}. Het spel stopt bij ${v.doel} bloemen.`,
+    titel:'Jouw beurt?',tekst:'Pak 2 steentjes uit de pot, sluit één ruil en rol.',rol:'Rol',rollen:'Rollen…',alle:'Alle opdrachten',regels:'Spelregels',
+    licht:'Licht',donker:'Donker',ander:'English',start:'Start',stop:'stop',tijd:'Tijd is om!',
     def:'Verdedigen: gooi allebei een dobbelsteen. De aanval lukt alleen als de aanvaller hoger gooit. Gooit de verdediger een 6, dan kaatst de aanval terug.',
     geen:()=>'Geen enkele opdracht past bij dit aantal dobbelstenen.',
     std:()=>'opdrachten.txt is niet geladen, dit is de standaardlijst.',leeg:()=>'Geen opdrachten gevonden in opdrachten.txt, dit is de standaardlijst.',
     fout:x=>`Overgeslagen in opdrachten.txt: regel ${x}.`,buiten:x=>`Niet te gooien met ${game.n} dobbelstenen: ${x}.`},
-  en:{soort:{bouwen:'Build',steentjes:'Bricks',aanval:'Attack',chaos:'Chaos'},
-    titel:'Your turn?',tekst:'Press Roll and read your assignment out loud.',rol:'Roll',rollen:'Rolling…',alle:'All assignments',regels:'Rules',
-    licht:'Light',donker:'Dark',ander:'Nederlands',start:'Start',stop:'stop',tijd:'Time! Hands off',
+  en:{soort:{bouwen:'Build',steentjes:'Bricks',aanval:'Attack',chaos:'Chaos',nacht:'Night'},
+    instel:'Game setup',spelers:'Players',steentjes:'Bricks',bloemen:'Flowers',deel:'Share with the group',gekopieerd:'Link copied',v1:'Play version 1',
+    uit:v=>`${v.perspeler} bricks per player, ${v.inpot} in the pot. The game ends at ${v.doel} flowers.`,
+    titel:'Your turn?',tekst:'Take 2 bricks from the pot, make one trade and roll.',rol:'Roll',rollen:'Rolling…',alle:'All assignments',regels:'Rules',
+    licht:'Light',donker:'Dark',ander:'Nederlands',start:'Start',stop:'stop',tijd:'Time is up!',
     def:'Defend: you both roll a die. The attack only works if the attacker rolls higher. If the defender rolls a 6, the attack bounces back.',
     geen:()=>'No assignment matches this number of dice.',
     std:()=>'opdrachten.txt did not load, this is the default list.',leeg:()=>'No assignments found in opdrachten.txt, this is the default list.',
@@ -196,10 +207,17 @@ const T={
 let game,tick,audio,cur=null,rolling=false,done=false,end=0,notes=[],lang='nl';
 const bewaar=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const lees=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-const titel=o=>lang==='en'&&o.titelEn||o.titel,tekst=o=>lang==='en'&&o.tekstEn||o.tekst;
+const titel=o=>lang==='en'&&o.titelEn||o.titel,tekst=o=>(lang==='en'&&o.tekstEn||o.tekst).replace(/\{(\w+)\}/g,(m,k)=>waarden()[k]??m);
+// Verdeling: percentage in de pot, rest gelijk over de spelers (afronding gaat naar de pot); stoppen bij de helft van de bloemen
+const GRENS={spelers:[2,20],steentjes:[20,5000],bloemen:[1,100]};
+function waarden(){
+  const {spelers,steentjes,bloemen,pot}=game.set,perspeler=Math.floor(steentjes*(100-pot)/100/spelers);
+  return{spelers,steentjes,bloemen,perspeler,inpot:steentjes-perspeler*spelers,doel:Math.ceil(bloemen/2)};
+}
+const geldig=(k,v)=>/^\d+$/.test(v)&&+v>=GRENS[k][0]&&+v<=GRENS[k][1];
 
 function parse(t){
-  const g={kansen:'dobbelstenen',n:3,items:[],regels:[],bad:[]};
+  const g={kansen:'dobbelstenen',n:2,set:{spelers:7,steentjes:304,bloemen:13,pot:33},items:[],regels:[],bad:[]};
   let laatste=null;
   t.replace(/^\uFEFF/,'').split(/\r?\n/).forEach((l,i)=>{
     l=l.trim(); if(!l||l[0]==='#')return;
@@ -207,6 +225,8 @@ function parse(t){
       const [k,v='']=l.split('=').map(x=>x.trim().toLowerCase());
       if(k==='kansen'&&/^(dobbelstenen|gelijk)$/.test(v))g.kansen=v;
       else if(k==='aantal_dobbelstenen'&&/^[1-6]$/.test(v))g.n=+v;
+      else if(GRENS[k]&&geldig(k,v))g.set[k]=+v;
+      else if(k==='pot'&&/^\d+$/.test(v)&&+v<=90)g.set.pot=+v;
       else g.bad.push(i+1);
       return;
     }
@@ -272,7 +292,7 @@ function render(){ // tekent alles opnieuw, ook na wisselen van taal of thema
   $('roll').textContent=L.rol;$('roll').disabled=!game||rolling||!!tick;
   $('all').textContent=L.alle;$('rtitel').textContent=L.regels;$('def').textContent=L.def;
   const it=rolling?null:cur;
-  c.className=it?'':'empty';if(!it)c.style.removeProperty('--c');
+  c.className=it?(it.soort==='nacht'?'nacht':''):'empty';if(!it)c.style.removeProperty('--c');
   if(it)c.style.setProperty('--c',`var(--${T.nl.soort[it.soort]?it.soort:'steentjes'})`);
   $('kind').textContent=it?it.nr+' · '+(L.soort[it.soort]||it.soort):'';
   $('title').textContent=it?titel(it):rolling?L.rollen:L.titel;
@@ -281,6 +301,8 @@ function render(){ // tekent alles opnieuw, ook na wisselen van taal of thema
   b.hidden=!it||!it.sec;if(!b.hidden)timerText();
   if(!game)return;
   $('note').textContent=notes.map(([k,x])=>L[k](x)).join(' ');
+  $('ititel').textContent=L.instel;$('deel').textContent=L.deel;$('v1').textContent=L.v1;$('uitkomst').textContent=L.uit(waarden());
+  Object.keys(GRENS).forEach(k=>$('l'+k).textContent=L[k]);
   $('regels').hidden=!game.regels.length;
   $('rlijst').replaceChildren(...game.regels.map(o=>{const li=document.createElement('li'),b=document.createElement('b'),t=document.createElement('span');
     b.textContent=titel(o);t.textContent=tekst(o);li.append(b,t);return li}));
@@ -303,6 +325,18 @@ $('roll').onclick=()=>{
   $('dice').classList.add('rolling');
   const a=r.d&&setInterval(()=>dice(r.d.map(d6)),90);
   setTimeout(()=>{clearInterval(a);$('dice').classList.remove('rolling');if(r.d)dice(r.d);cur=r.it;rolling=false;render()},800);
+};
+// Instellingen staan in de link, zodat iedereen met dezelfde link hetzelfde ziet
+function link(){const u=new URL(location.pathname,location.origin);Object.keys(GRENS).forEach(k=>u.searchParams.set(k,game.set[k]));return u.href}
+Object.keys(GRENS).forEach(k=>{
+  $(k).oninput=()=>{if(!geldig(k,$(k).value))return;game.set[k]=+$(k).value;history.replaceState(null,'',link());$('link').hidden=true;render()};
+  $(k).onblur=()=>{$(k).value=game.set[k]};
+});
+$('deel').onclick=async()=>{
+  const u=link();
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Flowerpower',url:u});return}catch(e){if(e.name==='AbortError')return}}
+  let ok='';try{await navigator.clipboard.writeText(u);ok=T[lang].gekopieerd+': '}catch(e){}
+  $('link').textContent=ok+u;$('link').hidden=false;
 };
 // Verborgen: licht/donker 5 seconden ingedrukt houden toont of verbergt de lijst met opdrachten
 let houd=0,lang5=false;
@@ -328,6 +362,8 @@ render();
   game=parse(t);
   if(!game.items.length){game=parse($('std').textContent);notes=[['leeg']]}
   else if(game.bad.length)notes.push(['fout',game.bad.join(', ')]);
+  const q=new URLSearchParams(location.search);
+  Object.keys(GRENS).forEach(k=>{if(geldig(k,q.get(k)))game.set[k]=+q.get(k);$(k).value=game.set[k]});
   const out=game.kansen==='gelijk'?[]:game.items.filter(o=>o.nr<game.n||o.nr>6*game.n).map(o=>o.nr);
   if(out.length)notes.push(['buiten',out.join(', ')]);
   if(game.kansen==='gelijk')$('dice').hidden=true;else dice(Array.from({length:game.n},d6));

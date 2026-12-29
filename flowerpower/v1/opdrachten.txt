@@ -1,0 +1,101 @@
+# ============================================================
+#  FLOWERPOWER - opdrachten / assignments
+#  Pas dit bestand aan en sla het op. De website leest het in.
+#  Regels die met # beginnen worden overgeslagen.
+# ============================================================
+
+# --- INSTELLINGEN -------------------------------------------
+# kansen = dobbelstenen   middelste nummers komen vaker voor (echte dobbelstenen)
+# kansen = gelijk         elk nummer heeft evenveel kans
+kansen = dobbelstenen
+
+# Alleen van belang bij kansen = dobbelstenen
+# 2 stenen = nummers 2 t/m 12, 3 stenen = 3 t/m 18, 4 stenen = 4 t/m 24
+aantal_dobbelstenen = 3
+
+# --- OPDRACHTEN ---------------------------------------------
+# nummer | soort | titel | opdracht | seconden
+# en | titel in het Engels | opdracht in het Engels
+#
+# De regel met "en" hoort bij de opdracht erboven. Ontbreekt die regel,
+# dan zien Engelse spelers de Nederlandse tekst.
+#
+# soort    = bouwen, steentjes, aanval of chaos (bepaalt de kleur)
+# seconden = tijd op de timer, leeg laten als er geen timer nodig is
+# Bij kansen = gelijk mag je zoveel nummers toevoegen als je wilt.
+
+3  | chaos     | Steentjesregen | Iedereen pakt zonder te kijken 3 steentjes uit de pot. |
+en | Brick rain | Everyone takes 3 bricks from the pot without looking.
+
+4  | aanval    | Weg ermee     | Kijk in iemands zakje, kies 3 steentjes en gooi ze in de pot. |
+en | Into the pot | Look in someone's bag, choose 3 bricks and throw them in the pot.
+
+5  | aanval    | Cadeautje     | Geef iemand 3 steentjes die je kwijt wilt. |
+en | A little gift | Give someone 3 bricks you want to get rid of.
+
+6  | aanval    | Dief          | Kijk in iemands zakje en pak 3 steentjes. |
+en | Thief | Look in someone's bag and take 3 bricks.
+
+7  | aanval    | Blinde ruil   | Wissel met iemand 4 steentjes zonder te kijken. |
+en | Blind swap | Swap 4 bricks with someone without looking.
+
+8  | steentjes | Potruil       | Leg 4 steentjes in de pot en zoek er 4 andere uit. |
+en | Pot swap | Put 4 bricks in the pot and pick out 4 others.
+
+9  | bouwen    | Bouwen        | Jij en je twee buren bouwen 45 seconden. | 45
+en | Build | You and both your neighbours build for 45 seconds.
+
+10 | bouwen    | Snel bouwen   | Jij en je twee buren bouwen 20 seconden. | 20
+en | Quick build | You and both your neighbours build for 20 seconds.
+
+11 | steentjes | Gezocht       | Vraag 2 personen om een steentje dat je zoekt. Hebben ze dat niet? Dan mag je het in de pot zoeken. |
+en | Wanted | Ask 2 people for a brick you are looking for. They don't have it? Then you may search for it in the pot.
+
+12 | bouwen    | Samen         | Kies iemand. Jullie bouwen allebei 45 seconden. | 45
+en | Together | Choose someone. You both build for 45 seconds.
+
+13 | aanval    | Boekjesruil   | Kies: ruil je boekje met iemand, met of zonder jullie half gebouwde bloemen, of pak 3 steentjes uit de pot. |
+en | Booklet swap | Choose: swap your booklet with someone, with or without your half-built flowers, or take 3 bricks from the pot.
+
+14 | bouwen    | Eén hand      | Jij en je twee buren bouwen 45 seconden, allemaal met één hand. | 45
+en | One hand | You and both your neighbours build for 45 seconds, each using only one hand.
+
+15 | aanval    | Bevroren      | Kies iemand die een beurt overslaat. |
+en | Frozen | Choose someone to skip a turn.
+
+16 | steentjes | Marktplein    | Iedereen mag 45 seconden vrij ruilen met elkaar. | 45
+en | Market square | Everyone can trade freely with each other for 45 seconds.
+
+17 | bouwen    | Bouwfeest     | Iedereen bouwt 45 seconden. | 45
+en | Building party | Everyone builds for 45 seconds.
+
+18 | bouwen    | Jackpot       | Jij zoekt 3 steentjes uit de pot. Daarna bouwen jij en je twee buren 1 minuut. | 60
+en | Jackpot | You pick 3 bricks from the pot. Then you and both your neighbours build for 1 minute.
+
+# --- SPELREGELS ---------------------------------------------
+# regel | titel | tekst
+# en | titel in het Engels | tekst in het Engels
+
+regel | Start | Iedereen krijgt een zakje steentjes, een dobbelsteen en een boekje. De pot en de andere boekjes liggen in het midden.
+en | Start | Everyone gets a bag of bricks, a die and a booklet. The pot and the other booklets go in the middle.
+
+regel | Beurt | Rol om de beurt en lees je opdracht hardop voor. Is alles gedaan en de tijd om? Dan is de volgende aan de beurt.
+en | Your turn | Take turns rolling and read your assignment out loud. All done and time is up? Then it is the next player's turn.
+
+regel | Bouwen | Losse steentjes blijven in je zakje. Mag je bouwen, leeg dan eerst je zakje op tafel en druk daarna op Start. Is de tijd om, dan gaan ze terug.
+en | Building | Loose bricks stay in your bag. When you may build, empty your bag on the table first, then press Start. When time is up, they go back in.
+
+regel | Aanval | Je mag alleen losse steentjes pakken. Wat al vastzit aan een bloem, is veilig.
+en | Attack | You may only take loose bricks. Bricks already attached to a flower are safe.
+
+regel | Boekjesruil | De aanvaller kiest. Met bloem: jullie half gebouwde bloemen gaan mee met de boekjes. Zonder bloem: ieder houdt zijn eigen bloem en mag die uit elkaar halen. Kaatst de aanval terug, dan pakt de verdediger 3 steentjes uit de pot. Kies je zelf voor de pot, dan is het geen aanval.
+en | Booklet swap | The attacker chooses. With flowers: your half-built flowers move along with the booklets. Without: you each keep your own flower and may take it apart. If the attack bounces back, the defender takes 3 bricks from the pot. If you choose the pot yourself, it is not an attack.
+
+regel | Bloem af | Zet hem in de vaas en schrijf je punten op. Niemand kan hem nog afpakken. Pak een nieuw boekje uit het midden.
+en | Flower finished | Put it in the vase and write down your points. Nobody can take it anymore. Take a new booklet from the middle.
+
+regel | Punten | Grote margriet of cosmos: 2 punten. Kleine margriet, lavendel of siergras: 1 punt. Wie de bloem afmaakt, krijgt de punten.
+en | Points | Large daisy or cosmos: 2 points. Small daisy, lavender or grass: 1 point. Whoever finishes the flower gets the points.
+
+regel | Winnen | Het spel stopt als alle bloemen af zijn, of na 90 minuten. De meeste punten wint en kiest als eerste een bloem om mee naar huis te nemen. Gelijk? Gooi een dobbelsteen.
+en | Winning | The game ends when all flowers are finished, or after 90 minutes. Most points wins and gets first pick of a flower to take home. A tie? Roll a die.
